@@ -10,79 +10,342 @@
   "roles": {
     "aws-developer": {
       "role_file": "persona-gen/roles/aws-developer.json",
-      "description": "Backend developer who builds and deploys services on AWS; AWS credentials and a backend project on the machine.",
+      "description": "Software developer, backend engineer or DevOps engineer who builds, deploys or operates applications and infrastructure on AWS.",
       "rows_scanned": 200000,
       "chosen": 0,
       "candidates": [
         {
           "index": 40564,
-          "score": 3,
+          "score": 4,
           "persona": "a software developer familiar with AWS SDK and Java",
           "matched": [
             "software developer",
             "aws",
             "aws sdk",
+            "aws",
             "java"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.97,
+            "confidence": 0.96
+          }
         },
         {
           "index": 145803,
-          "score": 3,
+          "score": 4,
           "persona": "A DevOps engineer responsible for deploying Java applications on AWS",
           "matched": [
             "devops engineer",
             "aws",
+            "aws",
             "java",
             "deploying"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 1.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 184566,
+          "score": 3,
+          "persona": "A Python programmer with minimal knowledge of Swift and AWS.",
+          "matched": [
+            "programmer",
+            "aws",
+            "aws",
+            "python"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "not_practitioner",
+            "p_fit": 0.08,
+            "confidence": 0.48
+          }
         },
         {
           "index": 42418,
-          "score": 2,
+          "score": 3,
           "persona": "Software engineer working with the AWS CloudFormation service.",
           "matched": [
             "software engineer",
             "aws",
-            "cloudformation"
-          ]
+            "cloudformation",
+            "aws"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 1.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 40174,
+          "score": 3,
+          "persona": "A junior Java programmer learning about RESTful APIs and microservices",
+          "matched": [
+            "programmer",
+            "microservices",
+            "apis",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "not_practitioner",
+            "p_fit": 0.01,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 101707,
+          "score": 3,
+          "persona": "a software engineer who focuses on Cloud-based Web Services like REST and SOAP",
+          "matched": [
+            "software engineer",
+            "cloud-based",
+            "web services",
+            "rest"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.56,
+            "confidence": 0.41
+          }
+        },
+        {
+          "index": 188142,
+          "score": 3,
+          "persona": "A software engineer experienced in building scalable microservices using Spring Boot",
+          "matched": [
+            "software engineer",
+            "microservices",
+            "spring boot",
+            "scalable"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.58,
+            "confidence": 0.44
+          }
+        },
+        {
+          "index": 89963,
+          "score": 3,
+          "persona": "a certified solutions architect with extensive experience in cloud computing, databases, and data security.",
+          "matched": [
+            "solutions architect",
+            "cloud computing",
+            "databases",
+            "security"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "other_role",
+            "p_fit": 0.13,
+            "confidence": 0.67
+          }
+        },
+        {
+          "index": 89215,
+          "score": 2,
+          "persona": "a software developer working with microservices in Java",
+          "matched": [
+            "software developer",
+            "microservices",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.54,
+            "confidence": 0.39
+          }
         },
         {
           "index": 160662,
-          "score": 1,
+          "score": 2,
           "persona": "An experienced AWS user and DevOps engineer who has face similar issue before.",
           "matched": [
             "devops engineer",
+            "aws",
             "aws"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 1.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 183291,
+          "score": 2,
+          "persona": "A seasoned network engineer who is skeptical about the security of cloud computing",
+          "matched": [
+            "engineer",
+            "cloud computing",
+            "security"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.88
+          }
+        },
+        {
+          "index": 12231,
+          "score": 2,
+          "persona": "An open-source software developer committed to creating scalable, cloud-native applications",
+          "matched": [
+            "software developer",
+            "cloud-native",
+            "scalable"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.54,
+            "confidence": 0.39
+          }
+        },
+        {
+          "index": 36168,
+          "score": 2,
+          "persona": "A backend developer who specializes in building scalable distributed systems using protobuf",
+          "matched": [
+            "backend developer",
+            "distributed systems",
+            "scalable"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.63,
+            "confidence": 0.51
+          }
+        },
+        {
+          "index": 111449,
+          "score": 2,
+          "persona": "Software developer who enjoys exploring and implementing API interfaces for distributed systems.",
+          "matched": [
+            "software developer",
+            "distributed systems",
+            "api"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "unclear",
+            "p_fit": 0.31,
+            "confidence": 0.49
+          }
+        },
+        {
+          "index": 196320,
+          "score": 2,
+          "persona": "A Java programmer who is interested in distributed systems and has used Apache Zookeeper in previous projects.",
+          "matched": [
+            "programmer",
+            "distributed systems",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "unclear",
+            "p_fit": 0.29,
+            "confidence": 0.52
+          }
+        },
+        {
+          "index": 61185,
+          "score": 2,
+          "persona": "A cloud solutions architect who relies on accurate and comprehensive documentation for implementing AWS services",
+          "matched": [
+            "solutions architect",
+            "aws",
+            "aws"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "other_role",
+            "p_fit": 0.44,
+            "confidence": 0.39
+          }
+        },
+        {
+          "index": 107349,
+          "score": 2,
+          "persona": "An AWS Certified Solutions Architect who actively shares tips and insights for Android developers integrating with AWS",
+          "matched": [
+            "solutions architect",
+            "aws",
+            "aws"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "other_role",
+            "p_fit": 0.44,
+            "confidence": 0.32
+          }
         },
         {
           "index": 75548,
-          "score": 1,
+          "score": 2,
           "persona": "A software engineer active in AWS forums, seeking well-written explanations and troubleshooting guides for AWS services",
           "matched": [
             "software engineer",
+            "aws",
             "aws"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.6,
+            "confidence": 0.47
+          }
+        },
+        {
+          "index": 47642,
+          "score": 2,
+          "persona": "A software engineer specializing in distributed systems who can help build a scalable and robust transaction processing platform",
+          "matched": [
+            "software engineer",
+            "distributed systems",
+            "scalable"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.62,
+            "confidence": 0.49
+          }
         },
         {
           "index": 151933,
-          "score": 1,
+          "score": 2,
           "persona": "A software engineer with experience in AWS who can assess the current application and recommend the best practices for optimization",
           "matched": [
             "software engineer",
+            "aws",
             "aws"
-          ]
-        },
-        {
-          "index": 148368,
-          "score": 1,
-          "persona": "A seasoned software engineer who has extensive experience using AWS services but is not so favorable towards Amazon's documentation style.",
-          "matched": [
-            "software engineer",
-            "aws"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.94,
+            "confidence": 0.92
+          }
         }
-      ]
+      ],
+      "jev_model": "typesafe/jev-1.14"
     },
     "ml-engineer": {
       "role_file": "persona-gen/roles/ml-engineer.json",
@@ -99,7 +362,13 @@
             "ai models",
             "production",
             "deploying"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.97,
+            "confidence": 0.96
+          }
         },
         {
           "index": 4932,
@@ -109,7 +378,13 @@
             "ai engineer",
             "ai models",
             "optimizing"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.95,
+            "confidence": 0.93
+          }
         },
         {
           "index": 52135,
@@ -119,7 +394,13 @@
             "software developer",
             "tensorflow",
             "python"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "unclear",
+            "p_fit": 0.39,
+            "confidence": 0.27
+          }
         },
         {
           "index": 156765,
@@ -129,7 +410,13 @@
             "software engineer",
             "machine learning",
             "deploying"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "other_role",
+            "p_fit": 0.43,
+            "confidence": 0.4
+          }
         },
         {
           "index": 149940,
@@ -139,7 +426,13 @@
             "software engineer",
             "machine learning",
             "scikit-learn"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "unclear",
+            "p_fit": 0.13,
+            "confidence": 0.25
+          }
         },
         {
           "index": 173193,
@@ -149,7 +442,13 @@
             "machine learning engineer",
             "deep learning",
             "optimizing"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.9,
+            "confidence": 0.87
+          }
         },
         {
           "index": 3670,
@@ -159,7 +458,13 @@
             "python developer",
             "machine learning",
             "artificial intelligence"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.74,
+            "confidence": 0.65
+          }
         },
         {
           "index": 171706,
@@ -169,9 +474,208 @@
             "software engineer",
             "ai models",
             "optimizing"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.78,
+            "confidence": 0.71
+          }
+        },
+        {
+          "index": 158257,
+          "score": 2,
+          "persona": "An artificial intelligence engineer developing a machine learning model for intelligent cataloguing",
+          "matched": [
+            "engineer",
+            "machine learning",
+            "artificial intelligence"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.97,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 198715,
+          "score": 2,
+          "persona": "A data scientist collaborating with the software engineer to build machine learning models using Python",
+          "matched": [
+            "engineer",
+            "machine learning",
+            "python"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "other_role",
+            "p_fit": 0.29,
+            "confidence": 0.47
+          }
+        },
+        {
+          "index": 39776,
+          "score": 2,
+          "persona": "A backend developer responsible for implementing the data scientist's NLP models into production systems",
+          "matched": [
+            "developer",
+            "nlp",
+            "production"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "other_role",
+            "p_fit": 0.49,
+            "confidence": 0.33
+          }
+        },
+        {
+          "index": 14858,
+          "score": 2,
+          "persona": "StackOverflow's top answerer, an experienced software engineer with a focus on python and machine learning.",
+          "matched": [
+            "software engineer",
+            "machine learning",
+            "python"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.38,
+            "confidence": 0.17
+          }
+        },
+        {
+          "index": 40510,
+          "score": 2,
+          "persona": "A software engineer with expertise in machine learning and neural networks, passionate about developing AGI",
+          "matched": [
+            "software engineer",
+            "machine learning",
+            "neural networks"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.87,
+            "confidence": 0.83
+          }
+        },
+        {
+          "index": 70585,
+          "score": 2,
+          "persona": "a software engineer with experience in Python programming and using H2O library for machine learning tasks.",
+          "matched": [
+            "software engineer",
+            "machine learning",
+            "python"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.48,
+            "confidence": 0.31
+          }
+        },
+        {
+          "index": 139619,
+          "score": 2,
+          "persona": "A networking engineer with hands-on experience in implementing machine learning algorithms for network optimization",
+          "matched": [
+            "engineer",
+            "machine learning",
+            "optimization"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "other_role",
+            "p_fit": 0.07,
+            "confidence": 0.85
+          }
+        },
+        {
+          "index": 18603,
+          "score": 2,
+          "persona": "A software developer who specializes in machine learning and is familiar with the PaddlePaddle deep learning framework",
+          "matched": [
+            "software developer",
+            "machine learning",
+            "deep learning"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.84,
+            "confidence": 0.79
+          }
+        },
+        {
+          "index": 131148,
+          "score": 2,
+          "persona": "A tech industry executive who challenges the machine learning engineer to push the boundaries of algorithm optimization",
+          "matched": [
+            "engineer",
+            "machine learning",
+            "optimization"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "other_role",
+            "p_fit": 0.03,
+            "confidence": 0.92
+          }
+        },
+        {
+          "index": 1960,
+          "score": 2,
+          "persona": "A software developer specializing in natural language processing, offering insights on deep learning applications in Japanese",
+          "matched": [
+            "software developer",
+            "deep learning",
+            "natural language processing"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.62,
+            "confidence": 0.49
+          }
+        },
+        {
+          "index": 164391,
+          "score": 2,
+          "persona": "A software engineer with expertise in artificial intelligence and machine learning, seeking a challenging and innovative role",
+          "matched": [
+            "software engineer",
+            "machine learning",
+            "artificial intelligence"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.57,
+            "confidence": 0.43
+          }
+        },
+        {
+          "index": 166212,
+          "score": 2,
+          "persona": "A software engineer with expertise in machine learning and image processing, providing guidance and advice on Python programming",
+          "matched": [
+            "software engineer",
+            "machine learning",
+            "python"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.52,
+            "confidence": 0.36
+          }
         }
-      ]
+      ],
+      "jev_model": "typesafe/jev-1.14"
     },
     "server-host": {
       "role_file": "persona-gen/roles/server-host.json",
@@ -188,7 +692,13 @@
             "linux",
             "server",
             "php-fpm"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.75,
+            "confidence": 0.67
+          }
         },
         {
           "index": 23876,
@@ -199,7 +709,13 @@
             "linux",
             "ubuntu",
             "docker"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.87,
+            "confidence": 0.83
+          }
         },
         {
           "index": 18534,
@@ -210,7 +726,13 @@
             "linux",
             "server",
             "virtualization"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.99,
+            "confidence": 0.99
+          }
         },
         {
           "index": 97599,
@@ -221,7 +743,13 @@
             "linux",
             "server",
             "puppet"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.93,
+            "confidence": 0.91
+          }
         },
         {
           "index": 150059,
@@ -231,7 +759,13 @@
             "system administrator",
             "server",
             "mail server"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.65,
+            "confidence": 0.53
+          }
         },
         {
           "index": 60733,
@@ -241,7 +775,13 @@
             "system administrator",
             "linux",
             "raid"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.93,
+            "confidence": 0.91
+          }
         },
         {
           "index": 51223,
@@ -251,7 +791,13 @@
             "server administrator",
             "linux",
             "servers"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.93,
+            "confidence": 0.91
+          }
         },
         {
           "index": 13610,
@@ -261,9 +807,198 @@
             "network administrator",
             "servers",
             "nginx"
-          ]
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.87,
+            "confidence": 0.83
+          }
+        },
+        {
+          "index": 199717,
+          "score": 2,
+          "persona": "A DevOps engineer who ensures the server environment is ideal for the Python applications to run",
+          "matched": [
+            "devops engineer",
+            "server",
+            "python"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.68,
+            "confidence": 0.57
+          }
+        },
+        {
+          "index": 131359,
+          "score": 2,
+          "persona": "A Linux system administrator who used to utilize RSH for remote access, but who has now moved to more secure methods, like SSH.",
+          "matched": [
+            "system administrator",
+            "linux",
+            "ssh"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.87,
+            "confidence": 0.83
+          }
+        },
+        {
+          "index": 164638,
+          "score": 1,
+          "persona": "a security-conscious Linux systems administrator",
+          "matched": [
+            "systems administrator",
+            "linux"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.95,
+            "confidence": 0.93
+          }
+        },
+        {
+          "index": 81160,
+          "score": 1,
+          "persona": "an experienced system administrator and CentOS user",
+          "matched": [
+            "system administrator",
+            "centos"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.83,
+            "confidence": 0.77
+          }
+        },
+        {
+          "index": 134671,
+          "score": 1,
+          "persona": "An experienced sysadmin who understands server logs.",
+          "matched": [
+            "sysadmin",
+            "server"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.82,
+            "confidence": 0.76
+          }
+        },
+        {
+          "index": 41125,
+          "score": 1,
+          "persona": "An Apache server administrator familiar with WordPress",
+          "matched": [
+            "server administrator",
+            "apache"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.72,
+            "confidence": 0.63
+          }
+        },
+        {
+          "index": 47772,
+          "score": 1,
+          "persona": "a system administrator who is familiar with SQL Server",
+          "matched": [
+            "system administrator",
+            "server"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "other_role",
+            "p_fit": 0.2,
+            "confidence": 0.27
+          }
+        },
+        {
+          "index": 125177,
+          "score": 1,
+          "persona": "Linux system administrator who likes to help beginners",
+          "matched": [
+            "system administrator",
+            "linux"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.65,
+            "confidence": 0.53
+          }
+        },
+        {
+          "index": 70048,
+          "score": 1,
+          "persona": "a devoted VMware Administrator who is skeptical about Microsoft's products",
+          "matched": [
+            "administrator",
+            "vmware"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "other_role",
+            "p_fit": 0.19,
+            "confidence": 0.69
+          }
+        },
+        {
+          "index": 125666,
+          "score": 1,
+          "persona": "An experienced UNIX system administrator pondering over shell design decisions.",
+          "matched": [
+            "system administrator",
+            "unix"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.65,
+            "confidence": 0.53
+          }
+        },
+        {
+          "index": 131251,
+          "score": 1,
+          "persona": "A sysadmin at a local tech company who hosts Linux study groups in their garage",
+          "matched": [
+            "sysadmin",
+            "linux"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.86,
+            "confidence": 0.81
+          }
+        },
+        {
+          "index": 72436,
+          "score": 1,
+          "persona": "a data center system administrator focusing on automatic operation and maintenance.",
+          "matched": [
+            "system administrator",
+            "data center"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "choice": "fits",
+            "p_fit": 0.9,
+            "confidence": 0.87
+          }
         }
-      ]
+      ],
+      "jev_model": "typesafe/jev-1.14"
     }
   }
 }
