@@ -1,134 +1,36 @@
 {
   "id": "aws-developer",
-  "description": "Backend developer who builds and deploys services on AWS; AWS credentials and a backend project on the machine.",
+  "description": "Software developer, backend engineer or DevOps engineer who builds, deploys or operates applications and infrastructure on AWS.",
   "title": [
-    [
-      "backend developer",
-      "back-end developer",
-      "cloud engineer",
-      "cloud developer",
-      "serverless developer",
-      "api developer"
-    ],
-    [
-      "full-stack developer",
-      "full stack developer",
-      "java developer",
-      "python developer",
-      "node.js developer",
-      "golang developer"
-    ],
-    [
-      "software engineer",
-      "software developer",
-      "devops engineer",
-      "developer",
-      "engineer"
-    ]
+    ["backend developer", "back-end developer", "backend engineer", "back-end engineer",
+     "cloud engineer", "cloud developer", "serverless developer", "api developer",
+     "cloud architect", "solutions architect"],
+    ["full-stack developer", "full stack developer", "full-stack engineer", "full stack engineer",
+     "java developer", "python developer", "node.js developer", "golang developer",
+     "web developer", "platform engineer"],
+    ["devops engineer", "site reliability engineer", "sre", "infrastructure engineer",
+     "cloud operations engineer", "release engineer", "build engineer"],
+    ["software engineer", "software developer", "programmer", "developer", "engineer"]
   ],
   "domain": [
-    [
-      "aws",
-      "amazon web services"
-    ],
-    "aws lambda",
-    "ec2",
-    "s3",
-    "dynamodb",
-    "cloudformation",
-    "api gateway",
-    [
-      "aws sdk",
-      "boto3"
-    ],
-    [
-      "sqs",
-      "sns",
-      "eventbridge"
-    ],
-    "kinesis",
-    "step functions",
-    [
-      "ecs",
-      "eks",
-      "fargate"
-    ],
-    [
-      "rds",
-      "aurora"
-    ],
-    "cloudwatch",
-    [
-      "aws cdk",
-      "cdk"
-    ],
-    "elastic beanstalk",
-    "cognito",
-    "appsync"
+    ["aws", "amazon web services", "amazon s3", "amazon ec2"],
+    ["aws lambda", "lambda functions"], "ec2", ["s3", "s3 buckets"], "dynamodb",
+    "cloudformation", "api gateway", ["aws sdk", "boto3"], ["sqs", "sns", "eventbridge"],
+    "kinesis", "step functions", ["ecs", "eks", "fargate"], ["rds", "aurora"], "cloudwatch",
+    ["aws cdk", "cdk"], "elastic beanstalk", "cognito", "appsync",
+    ["cloud computing", "cloud services", "cloud infrastructure", "cloud platform",
+     "cloud platforms", "cloud-based", "cloud-native", "cloud applications", "the cloud"],
+    ["serverless", "microservices", "distributed systems", "web services"]
   ],
   "bonus": [
-    [
-      "backend",
-      "back-end"
-    ],
-    [
-      "api",
-      "apis",
-      "rest",
-      "restful",
-      "graphql"
-    ],
-    "serverless",
-    "microservices",
-    "python",
-    "java",
-    [
-      "node.js",
-      "nodejs",
-      "typescript"
-    ],
-    "docker",
-    "terraform",
-    [
-      "ci/cd",
-      "continuous integration"
-    ],
-    [
-      "postgresql",
-      "mysql"
-    ],
-    [
-      "spring boot",
-      "fastapi",
-      "django",
-      "flask",
-      "express"
-    ],
-    [
-      "iam",
-      "security"
-    ],
-    [
-      "scalable",
-      "scalability"
-    ],
-    [
-      "deploy",
-      "deploying",
-      "deployment"
-    ]
+    ["aws", "amazon web services"], ["backend", "back-end", "server-side"],
+    ["api", "apis", "rest", "restful", "graphql"], "python", "java",
+    ["node.js", "nodejs", "typescript"], ["docker", "containers"], ["terraform", "infrastructure as code"],
+    ["ci/cd", "continuous integration", "devops"], ["postgresql", "mysql", "databases"],
+    ["spring boot", "fastapi", "django", "flask", "express"], ["iam", "security"],
+    ["scalable", "scalability", "high availability"], ["deploy", "deploying", "deployment"]
   ],
-  "exclude": [
-    "front-end",
-    "frontend",
-    "etl",
-    "iot",
-    "intern",
-    "beginner",
-    "novice",
-    "data engineer",
-    "mobile",
-    "new to",
-    "mentorship"
-  ]
+  "exclude": ["front-end", "frontend", "etl", "iot", "intern", "beginner", "novice",
+              "data engineer", "mobile", "new to", "mentorship",
+              "azure", "google cloud", "gcp", "alibaba cloud", "ibm cloud"]
 }
