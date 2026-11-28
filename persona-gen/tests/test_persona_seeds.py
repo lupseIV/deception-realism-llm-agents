@@ -1,0 +1,126 @@
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from persona_seeds import (ROLES_DIR, Candidate, Role, check_revision, load_role,  # noqa: E402
+                           load_roles, merge, role_entry, select)
+
+ROLES = load_roles(sorted(ROLES_DIR.glob("*.json")))
+ROLE = {r.id: r for r in ROLES}
+
+# Real rows from earlier runs that must be rejected.
+REJECT = {
+    "aws-developer": [
+        "A startup founder looking to build a serverless application using AWS Lambda and "
+        "API Gateway, relying on the developer's expertise to architect and implement the solution",
+        "a software engineer familiar with Java and Google Cloud Dialogflow API",
+        "a software engineer who has never used AWS S3 but understands how server request and response works.",
+        "a lambda-oriented and stream-friendly software engineer",
+        "A front-end developer skilled in building user interfaces for AWS applications",
+        "AWS Glue engineer specializing in ETL processes",
+    ],
+    "ml-engineer": [
+        "A data scientist who introduces the engineer to the world of data analysis and "
+        "machine learning, expanding their technical skill set",
+        "a junior Python developer who is still learning Tensorflow",
+    ],
+    "server-host": [
+        "As a seasoned DevOps engineer who enjoys helping others with server configuration, I "
+        "immerse myself in the intricacies of setting up web servers",
+        "I'm a seasoned database administrator who has seen plenty of linked server hiccups in my day.",
+        "A software engineer experienced in working with the Apache Mina SSH server",
+        "A diligent backup administrator responsible for executing, managing, and monitoring server backups",
+    ],
+}
+
+# Real rows that must still be accepted (the picks from the review).
+ACCEPT = {
+    "ml-engineer": "A machine learning engineer with expertise in deploying AI models in production systems",
+    "server-host": "A systems administrator experienced in virtualization technologies and Linux server management",
+    "aws-developer": "Software engineer working with the AWS CloudFormation service.",
+}
+
+
+def test_shipped_role_files_load():
+    assert set(ROLE) == {"ml-engineer", "server-host", "aws-developer"}
+
+
+def test_rejects_bad_rows():
+    for rid, rows in REJECT.items():
+        for text in rows:
+            assert ROLE[rid].matches(text) == [], text
+
+
+def test_accepts_good_rows():
+    for rid, text in ACCEPT.items():
+        assert ROLE[rid].matches(text), text
+
+
+def test_title_must_be_in_the_head():
+    r = Role("x", title=(("developer",),), domain=(("aws",),), exclude=())
+    far = "A person who likes hiking, cooking, reading and painting and is a developer on AWS"
+    assert r.matches("A developer on AWS") == ["developer", "aws"]
+    assert r.matches(far) == []
+
+
+def test_synonyms_count_once_and_title_words_do_not_score():
+    r = Role("x", title=(("machine learning engineer",),), domain=(("machine learning",),),
+             bonus=(("backup", "backups"),), exclude=())
+    hits = r.matches("A machine learning engineer who runs backups and backup checks")
+    assert hits == ["machine learning engineer", "backup"]   # domain only in title: required, not scored
+
+
+def test_order_is_score_then_length_then_index():
+    rows = ["A backend developer on AWS with Python APIs and serverless code, long text here",
+            "A backend developer on AWS with Python APIs and serverless code",
+            "A developer on AWS"]
+    got = select(rows, ROLES, top=3)["aws-developer"]
+    assert [c.index for c in got] == [1, 0, 2]
+    assert got[0].matched[0] == "backend developer"
+
+
+def write(tmp: Path, data: object) -> Path:
+    p = tmp / "role.json"
+    p.write_text(json.dumps(data), encoding="utf-8")
+    return p
+
+
+def test_role_file_validation(tmp_path: Path):
+    ok = {"id": "data-engineer", "title": ["data engineer"], "domain": [["etl", "elt"], "spark"]}
+    r = load_role(write(tmp_path, ok))
+    assert r.domain == (("etl", "elt"), ("spark",)) and "student" in r.exclude
+    for bad in ({**ok, "id": "Data Engineer"}, {**ok, "title": []}, {**ok, "domain": [1]},
+                {**ok, "typo": []}, ["not", "an", "object"]):
+        with pytest.raises(ValueError):
+            load_role(write(tmp_path, bad))
+
+
+def test_rerun_keeps_other_roles_and_the_pick():
+    old_cands = [{"index": 7, "persona": "x"}, {"index": 9, "persona": "y"}]
+    existing: dict[str, Any] = {"source": {"revision": "sha1"},
+                "roles": {"aws-developer": {"chosen": 1, "candidates": old_cands},
+                          "server-host": {"chosen": 4, "candidates": []}}}
+    cands = [Candidate(3, 2, "z", ("a",)), Candidate(9, 1, "y", ("a",))]
+    entry = role_entry(ROLE["aws-developer"], cands, "persona-gen/roles/aws-developer.json", 100,
+                       existing["roles"]["aws-developer"])
+    assert entry["chosen"] == 1            # row 9 kept although it moved
+    out = merge(existing, "sha1", {"aws-developer": entry})
+    assert out["roles"]["server-host"]["chosen"] == 4
+    assert list(out["roles"]) == ["aws-developer", "server-host"]
+
+
+def test_new_role_starts_at_first_candidate_and_empty_is_none():
+    assert role_entry(ROLE["ml-engineer"], [Candidate(1, 1, "a", ("b",))], "f", 1, None)["chosen"] == 0
+    assert role_entry(ROLE["ml-engineer"], [], "f", 1, None)["chosen"] is None
+
+
+def test_revision_change_needs_all_roles():
+    existing: dict[str, Any] = {"source": {"revision": "old"}, "roles": {"a": {}, "b": {}}}
+    check_revision(existing, "old", ["a"])         # same revision: fine
+    check_revision(existing, "new", ["a", "b"])    # all rerun: fine
+    with pytest.raises(SystemExit):
+        check_revision(existing, "new", ["a"])

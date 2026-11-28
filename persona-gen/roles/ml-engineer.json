@@ -1,0 +1,27 @@
+{
+  "id": "ml-engineer",
+  "description": "Machine learning engineer who trains and deploys models; local GPU tools and AI-tool artifacts on the machine.",
+  "title": [
+    ["machine learning engineer", "ml engineer", "mlops engineer", "ai engineer",
+     "deep learning engineer", "computer vision engineer", "nlp engineer",
+     "research engineer", "applied scientist"],
+    ["software engineer", "software developer", "python developer", "engineer", "developer"]
+  ],
+  "domain": [
+    "machine learning", "deep learning", ["ml", "mlops"],
+    ["llm", "llms", "large language model", "large language models"],
+    ["neural network", "neural networks"], "pytorch", "tensorflow", "keras", "jax",
+    ["computer vision", "image recognition"], ["natural language processing", "nlp"],
+    "reinforcement learning", ["transformer", "transformers"], "hugging face",
+    ["scikit-learn", "sklearn"], ["fine-tuning", "fine-tune", "fine tuning"],
+    ["embedding", "embeddings"], ["artificial intelligence", "ai models", "ai model"]
+  ],
+  "bonus": [
+    "production", ["deploy", "deploying", "deployment"], ["pipeline", "pipelines"],
+    "training", "inference", "python", ["gpu", "gpus", "cuda"], "docker", "kubernetes",
+    ["mlflow", "kubeflow", "weights & biases"], ["model serving", "serving"], "onnx",
+    ["jupyter", "notebooks"], ["pandas", "numpy"], "linux", ["optimization", "optimizing"],
+    ["experiment tracking", "experiments"], ["api", "apis"]
+  ],
+  "exclude": ["junior", "intern", "beginner", "novice", "data analysis"]
+}

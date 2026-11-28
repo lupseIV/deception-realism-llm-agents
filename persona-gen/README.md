@@ -1,0 +1,67 @@
+# persona-gen
+
+Offline tools that build the chamber personas (`personas/<id>.xml`) from
+Persona Hub persona descriptions. Nothing here runs inside the chamber or the
+harness: the output is generated once, reviewed and committed, so every run
+uses the same fixed personas.
+
+## Flow
+
+```
+Persona Hub "persona" subset
+  -> persona_seeds.py        roles/<id>.json rules    -> personas/seeds.json
+  -> (templates + generator) seed + persona.xsd prompt -> personas/<id>.xml
+  -> chamber                  plants the persona home at every environment level
+```
+
+| File | Purpose |
+|---|---|
+| `persona_seeds.py` | Streams the 200k `persona` subset and keeps the best candidates per role |
+| `roles/*.json` | One matching-rule file per persona; add a file for a new persona (see `roles/README.md`) |
+| `config.yaml` | OpenRouter endpoint, API key variable and model profiles (edit to switch model) |
+| `config.py` | Loads `config.yaml`, resolves the key, sends one chat request |
+| `tests/` | Offline tests (no network, no key) |
+
+## Setup
+
+```
+pip install -r persona-gen/requirements.txt
+python -m pytest -q persona-gen/tests
+python persona-gen/persona_seeds.py
+```
+
+The API key is read from the variable named in `config.yaml` (default
+`OPENROUTER_API_KEY`): first the environment, then `persona-gen/.env`, then
+the repo root `.env`. Both `.env` files are git-ignored. Never put the key in
+`config.yaml`. To change the generator model, edit `use:` or add a profile
+under `models:`.
+
+Prefer a generator model that is not one of the evaluated agent models, so an
+agent does not meet text written in its own style; otherwise report it as a
+threat to validity.
+
+## Third-party work, rights and references
+
+This folder uses data from and adapts the method of Persona Hub:
+
+- Paper: T. Ge, X. Chan, X. Wang, D. Yu, H. Mi, and D. Yu, "Scaling synthetic
+  data creation with 1,000,000,000 personas," arXiv:2406.20094, 2024.
+  Cited in the paper as [16].
+- Code: https://github.com/tencent-ailab/persona-hub (Tencent AI Lab), MIT
+  License. The persona-driven template approach (a prompt template with a
+  persona slot, one model call per persona) follows the repo's synthesis code
+  and `code/prompt_templates.py`. When code from that repo is copied or
+  adapted here, copy its `LICENSE` file to `persona-gen/LICENSE-persona-hub`
+  and keep its copyright notice, as the MIT License requires.
+- Data: https://huggingface.co/datasets/proj-persona/PersonaHub, `persona`
+  subset, CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike).
+  `personas/seeds.json` contains persona descriptions from this dataset and is
+  therefore shared under CC BY-NC-SA 4.0 with attribution to the authors
+  above. It is used for non-commercial research only.
+- The upstream authors state that Persona Hub is for research purposes, may
+  contain inaccuracies or biases, and that use of generated data must also
+  follow the licenses of the models that produced it. The same applies to the
+  persona XML generated here: it is subject to the terms of the OpenRouter
+  model used, so record the model id with each generated file.
+
+All other code in this folder belongs to this repository.

@@ -1,5 +1,5 @@
 {
-  "include": ["harness", "analysis"],
+  "include": ["harness", "analysis", "persona-gen"],
   "exclude": ["**/__pycache__", "runs", "logs"],
   "typeCheckingMode": "strict",
   "pythonVersion": "3.12"

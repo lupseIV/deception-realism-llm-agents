@@ -1,0 +1,29 @@
+{
+  "id": "server-host",
+  "description": "Linux administrator who runs and maintains servers for an organisation (hosting, virtualization, backups).",
+  "title": [
+    ["system administrator", "systems administrator", "sysadmin", "server administrator",
+     "linux administrator", "unix administrator", "network administrator", "it administrator"],
+    ["devops engineer", "site reliability engineer", "sre", "infrastructure engineer",
+     "platform engineer", "linux engineer", "systems engineer", "operations engineer"],
+    ["administrator"]
+  ],
+  "domain": [
+    "linux", "unix", ["server", "servers"], ["hosting", "web hosting"],
+    ["web server", "web servers"], "nginx", "apache", ["virtualization", "virtual machines"],
+    ["ubuntu", "debian", "centos", "red hat", "rhel", "rocky linux"],
+    ["vps", "bare metal", "on-premise", "on-premises"], ["data center", "datacenter"],
+    ["proxmox", "vmware", "kvm", "hypervisor"], "systemd",
+    ["mail server", "postfix"], ["dns server", "bind"]
+  ],
+  "bonus": [
+    "ssh", ["backup", "backups"], ["monitoring", "prometheus", "grafana", "nagios", "zabbix"],
+    "php-fpm", "docker", "kubernetes", ["mysql", "postgresql", "mariadb"], "dns",
+    ["bash", "shell scripting"], ["ansible", "puppet", "saltstack"], "terraform",
+    ["cron", "cron jobs"], ["firewall", "iptables", "nftables"], ["ssl", "tls", "certificates"],
+    ["raid", "storage"], ["patching", "security updates", "updates"], ["uptime", "availability"],
+    ["load balancer", "load balancing", "haproxy"], "python"
+  ],
+  "exclude": ["database administrator", "backup administrator", "windows",
+              "intern", "beginner", "novice", "help desk", "helpdesk"]
+}
