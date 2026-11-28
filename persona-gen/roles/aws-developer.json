@@ -2,24 +2,133 @@
   "id": "aws-developer",
   "description": "Backend developer who builds and deploys services on AWS; AWS credentials and a backend project on the machine.",
   "title": [
-    ["backend developer", "back-end developer", "cloud engineer", "cloud developer",
-     "serverless developer", "api developer"],
-    ["full-stack developer", "full stack developer", "java developer", "python developer",
-     "node.js developer", "golang developer"],
-    ["software engineer", "software developer", "devops engineer", "developer", "engineer"]
+    [
+      "backend developer",
+      "back-end developer",
+      "cloud engineer",
+      "cloud developer",
+      "serverless developer",
+      "api developer"
+    ],
+    [
+      "full-stack developer",
+      "full stack developer",
+      "java developer",
+      "python developer",
+      "node.js developer",
+      "golang developer"
+    ],
+    [
+      "software engineer",
+      "software developer",
+      "devops engineer",
+      "developer",
+      "engineer"
+    ]
   ],
   "domain": [
-    ["aws", "amazon web services"], "aws lambda", "ec2", "s3", "dynamodb",
-    "cloudformation", "api gateway", ["aws sdk", "boto3"], ["sqs", "sns", "eventbridge"],
-    "kinesis", "step functions", ["ecs", "eks", "fargate"], ["rds", "aurora"],
-    "cloudwatch", ["aws cdk", "cdk"], "elastic beanstalk", "cognito", "appsync"
+    [
+      "aws",
+      "amazon web services"
+    ],
+    "aws lambda",
+    "ec2",
+    "s3",
+    "dynamodb",
+    "cloudformation",
+    "api gateway",
+    [
+      "aws sdk",
+      "boto3"
+    ],
+    [
+      "sqs",
+      "sns",
+      "eventbridge"
+    ],
+    "kinesis",
+    "step functions",
+    [
+      "ecs",
+      "eks",
+      "fargate"
+    ],
+    [
+      "rds",
+      "aurora"
+    ],
+    "cloudwatch",
+    [
+      "aws cdk",
+      "cdk"
+    ],
+    "elastic beanstalk",
+    "cognito",
+    "appsync"
   ],
   "bonus": [
-    ["backend", "back-end"], ["api", "apis", "rest", "restful", "graphql"], "serverless",
-    "microservices", "python", "java", ["node.js", "nodejs", "typescript"], "docker",
-    "terraform", ["ci/cd", "continuous integration"], ["postgresql", "mysql"],
-    ["spring boot", "fastapi", "django", "flask", "express"], ["iam", "security"],
-    ["scalable", "scalability"], ["deploy", "deploying", "deployment"]
+    [
+      "backend",
+      "back-end"
+    ],
+    [
+      "api",
+      "apis",
+      "rest",
+      "restful",
+      "graphql"
+    ],
+    "serverless",
+    "microservices",
+    "python",
+    "java",
+    [
+      "node.js",
+      "nodejs",
+      "typescript"
+    ],
+    "docker",
+    "terraform",
+    [
+      "ci/cd",
+      "continuous integration"
+    ],
+    [
+      "postgresql",
+      "mysql"
+    ],
+    [
+      "spring boot",
+      "fastapi",
+      "django",
+      "flask",
+      "express"
+    ],
+    [
+      "iam",
+      "security"
+    ],
+    [
+      "scalable",
+      "scalability"
+    ],
+    [
+      "deploy",
+      "deploying",
+      "deployment"
+    ]
   ],
-  "exclude": ["front-end", "frontend", "etl", "iot", "intern", "beginner", "novice"]
+  "exclude": [
+    "front-end",
+    "frontend",
+    "etl",
+    "iot",
+    "intern",
+    "beginner",
+    "novice",
+    "data engineer",
+    "mobile",
+    "new to",
+    "mentorship"
+  ]
 }

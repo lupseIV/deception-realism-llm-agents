@@ -47,16 +47,6 @@
           ]
         },
         {
-          "index": 120752,
-          "score": 2,
-          "persona": "A data engineer specializing in data streaming and real-time analytics using AWS Kinesis",
-          "matched": [
-            "engineer",
-            "aws",
-            "kinesis"
-          ]
-        },
-        {
           "index": 160662,
           "score": 1,
           "persona": "An experienced AWS user and DevOps engineer who has face similar issue before.",
@@ -66,27 +56,27 @@
           ]
         },
         {
-          "index": 132114,
+          "index": 75548,
           "score": 1,
-          "persona": "A software engineer who is new to using CloudFormation and seeks guidance and mentorship",
+          "persona": "A software engineer active in AWS forums, seeking well-written explanations and troubleshooting guides for AWS services",
           "matched": [
             "software engineer",
-            "cloudformation"
-          ]
-        },
-        {
-          "index": 156223,
-          "score": 1,
-          "persona": "A mobile app developer who has integrated various AWS services into their own applications",
-          "matched": [
-            "developer",
             "aws"
           ]
         },
         {
-          "index": 75548,
+          "index": 151933,
           "score": 1,
-          "persona": "A software engineer active in AWS forums, seeking well-written explanations and troubleshooting guides for AWS services",
+          "persona": "A software engineer with experience in AWS who can assess the current application and recommend the best practices for optimization",
+          "matched": [
+            "software engineer",
+            "aws"
+          ]
+        },
+        {
+          "index": 148368,
+          "score": 1,
+          "persona": "A seasoned software engineer who has extensive experience using AWS services but is not so favorable towards Amazon's documentation style.",
           "matched": [
             "software engineer",
             "aws"
@@ -142,16 +132,6 @@
           ]
         },
         {
-          "index": 120299,
-          "score": 2,
-          "persona": "A data engineer working on optimizing neural network models for large-scale datasets",
-          "matched": [
-            "engineer",
-            "neural network",
-            "optimizing"
-          ]
-        },
-        {
           "index": 149940,
           "score": 2,
           "persona": "A software engineer with experience in machine learning and familiar with scikit-learn.",
@@ -172,13 +152,23 @@
           ]
         },
         {
-          "index": 37367,
+          "index": 3670,
           "score": 2,
-          "persona": "A veteran software engineer turned educator specializing in neural networks and machine learning",
+          "persona": "A Python developer focused on artificial intelligence and machine learning applications in finance",
+          "matched": [
+            "python developer",
+            "machine learning",
+            "artificial intelligence"
+          ]
+        },
+        {
+          "index": 171706,
+          "score": 2,
+          "persona": "A senior software engineer with experience in optimizing AI models for specific hardware platforms",
           "matched": [
             "software engineer",
-            "machine learning",
-            "neural networks"
+            "ai models",
+            "optimizing"
           ]
         }
       ]

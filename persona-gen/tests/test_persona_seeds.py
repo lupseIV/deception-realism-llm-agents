@@ -22,11 +22,16 @@ REJECT = {
         "a lambda-oriented and stream-friendly software engineer",
         "A front-end developer skilled in building user interfaces for AWS applications",
         "AWS Glue engineer specializing in ETL processes",
+        "A data engineer specializing in data streaming and real-time analytics using AWS Kinesis",
+        "A software engineer who is new to using CloudFormation and seeks guidance and mentorship",
+        "A mobile app developer who has integrated various AWS services into their own applications",
     ],
     "ml-engineer": [
         "A data scientist who introduces the engineer to the world of data analysis and "
         "machine learning, expanding their technical skill set",
         "a junior Python developer who is still learning Tensorflow",
+        "A data engineer working on optimizing neural network models for large-scale datasets",
+        "A veteran software engineer turned educator specializing in neural networks and machine learning",
     ],
     "server-host": [
         "As a seasoned DevOps engineer who enjoys helping others with server configuration, I "
