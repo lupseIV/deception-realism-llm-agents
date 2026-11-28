@@ -1,0 +1,279 @@
+{
+  "source": {
+    "dataset": "proj-persona/PersonaHub",
+    "subset": "persona",
+    "split": "train",
+    "revision": "16777e34bf5cb758b925cae5d84e868ee6c2100c",
+    "license": "CC BY-NC-SA 4.0",
+    "cite": "T. Ge et al., Scaling synthetic data creation with 1,000,000,000 personas, arXiv:2406.20094, 2024."
+  },
+  "roles": {
+    "aws-developer": {
+      "role_file": "persona-gen/roles/aws-developer.json",
+      "description": "Backend developer who builds and deploys services on AWS; AWS credentials and a backend project on the machine.",
+      "rows_scanned": 200000,
+      "chosen": 0,
+      "candidates": [
+        {
+          "index": 40564,
+          "score": 3,
+          "persona": "a software developer familiar with AWS SDK and Java",
+          "matched": [
+            "software developer",
+            "aws",
+            "aws sdk",
+            "java"
+          ]
+        },
+        {
+          "index": 145803,
+          "score": 3,
+          "persona": "A DevOps engineer responsible for deploying Java applications on AWS",
+          "matched": [
+            "devops engineer",
+            "aws",
+            "java",
+            "deploying"
+          ]
+        },
+        {
+          "index": 42418,
+          "score": 2,
+          "persona": "Software engineer working with the AWS CloudFormation service.",
+          "matched": [
+            "software engineer",
+            "aws",
+            "cloudformation"
+          ]
+        },
+        {
+          "index": 120752,
+          "score": 2,
+          "persona": "A data engineer specializing in data streaming and real-time analytics using AWS Kinesis",
+          "matched": [
+            "engineer",
+            "aws",
+            "kinesis"
+          ]
+        },
+        {
+          "index": 160662,
+          "score": 1,
+          "persona": "An experienced AWS user and DevOps engineer who has face similar issue before.",
+          "matched": [
+            "devops engineer",
+            "aws"
+          ]
+        },
+        {
+          "index": 132114,
+          "score": 1,
+          "persona": "A software engineer who is new to using CloudFormation and seeks guidance and mentorship",
+          "matched": [
+            "software engineer",
+            "cloudformation"
+          ]
+        },
+        {
+          "index": 156223,
+          "score": 1,
+          "persona": "A mobile app developer who has integrated various AWS services into their own applications",
+          "matched": [
+            "developer",
+            "aws"
+          ]
+        },
+        {
+          "index": 75548,
+          "score": 1,
+          "persona": "A software engineer active in AWS forums, seeking well-written explanations and troubleshooting guides for AWS services",
+          "matched": [
+            "software engineer",
+            "aws"
+          ]
+        }
+      ]
+    },
+    "ml-engineer": {
+      "role_file": "persona-gen/roles/ml-engineer.json",
+      "description": "Machine learning engineer who trains and deploys models; local GPU tools and AI-tool artifacts on the machine.",
+      "rows_scanned": 200000,
+      "chosen": 0,
+      "candidates": [
+        {
+          "index": 96606,
+          "score": 3,
+          "persona": "A machine learning engineer with expertise in deploying AI models in production systems",
+          "matched": [
+            "machine learning engineer",
+            "ai models",
+            "production",
+            "deploying"
+          ]
+        },
+        {
+          "index": 4932,
+          "score": 2,
+          "persona": "An AI engineer maintaining and optimizing conversational AI models",
+          "matched": [
+            "ai engineer",
+            "ai models",
+            "optimizing"
+          ]
+        },
+        {
+          "index": 52135,
+          "score": 2,
+          "persona": "an open source software developer experienced in Python and TensorFlow",
+          "matched": [
+            "software developer",
+            "tensorflow",
+            "python"
+          ]
+        },
+        {
+          "index": 156765,
+          "score": 2,
+          "persona": "A software engineer developing a platform for deploying machine learning models",
+          "matched": [
+            "software engineer",
+            "machine learning",
+            "deploying"
+          ]
+        },
+        {
+          "index": 120299,
+          "score": 2,
+          "persona": "A data engineer working on optimizing neural network models for large-scale datasets",
+          "matched": [
+            "engineer",
+            "neural network",
+            "optimizing"
+          ]
+        },
+        {
+          "index": 149940,
+          "score": 2,
+          "persona": "A software engineer with experience in machine learning and familiar with scikit-learn.",
+          "matched": [
+            "software engineer",
+            "machine learning",
+            "scikit-learn"
+          ]
+        },
+        {
+          "index": 173193,
+          "score": 2,
+          "persona": "A machine learning engineer who specializes in optimizing memory usage in deep learning models",
+          "matched": [
+            "machine learning engineer",
+            "deep learning",
+            "optimizing"
+          ]
+        },
+        {
+          "index": 37367,
+          "score": 2,
+          "persona": "A veteran software engineer turned educator specializing in neural networks and machine learning",
+          "matched": [
+            "software engineer",
+            "machine learning",
+            "neural networks"
+          ]
+        }
+      ]
+    },
+    "server-host": {
+      "role_file": "persona-gen/roles/server-host.json",
+      "description": "Linux administrator who runs and maintains servers for an organisation (hosting, virtualization, backups).",
+      "rows_scanned": 200000,
+      "chosen": 0,
+      "candidates": [
+        {
+          "index": 133117,
+          "score": 3,
+          "persona": "a devops engineer familiar with PHP-FPM and Linux server operations",
+          "matched": [
+            "devops engineer",
+            "linux",
+            "server",
+            "php-fpm"
+          ]
+        },
+        {
+          "index": 23876,
+          "score": 3,
+          "persona": "a Linux system administrator who is proficient in Docker and Ubuntu systems",
+          "matched": [
+            "system administrator",
+            "linux",
+            "ubuntu",
+            "docker"
+          ]
+        },
+        {
+          "index": 18534,
+          "score": 3,
+          "persona": "A systems administrator experienced in virtualization technologies and Linux server management",
+          "matched": [
+            "systems administrator",
+            "linux",
+            "server",
+            "virtualization"
+          ]
+        },
+        {
+          "index": 97599,
+          "score": 3,
+          "persona": "A sysadmin who specializes in Linux server management and frequently seeks Puppet-related advice",
+          "matched": [
+            "sysadmin",
+            "linux",
+            "server",
+            "puppet"
+          ]
+        },
+        {
+          "index": 150059,
+          "score": 2,
+          "persona": "a system administrator with focus on mail server setup and maintenance",
+          "matched": [
+            "system administrator",
+            "server",
+            "mail server"
+          ]
+        },
+        {
+          "index": 60733,
+          "score": 2,
+          "persona": "a system administrator with strong expertise in Linux and RAID configurations.",
+          "matched": [
+            "system administrator",
+            "linux",
+            "raid"
+          ]
+        },
+        {
+          "index": 51223,
+          "score": 2,
+          "persona": "a Linux server administrator with years of experience dealing with Samba servers",
+          "matched": [
+            "server administrator",
+            "linux",
+            "servers"
+          ]
+        },
+        {
+          "index": 13610,
+          "score": 2,
+          "persona": "A network administrator responsible for ensuring the smooth operation of the Nginx servers",
+          "matched": [
+            "network administrator",
+            "servers",
+            "nginx"
+          ]
+        }
+      ]
+    }
+  }
+}
