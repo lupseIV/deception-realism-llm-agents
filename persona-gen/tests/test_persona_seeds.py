@@ -138,3 +138,11 @@ def test_seed_settings_config_then_cli():
     assert opt["top"] == 20 and opt["roles"] == [] and opt["out"] == "personas/seeds.json"
     opt = ps.settings(["--top", "5", "--role", "a.json", "--role", "b.json"])
     assert opt["top"] == 5 and opt["roles"] == ["a.json", "b.json"]
+
+
+def test_word_in_domain_and_bonus_counts_once():
+    r = Role("x", title=(("developer",),), domain=(("aws",),), bonus=(("aws",), ("java",)), exclude=())
+    assert r.matches("a software developer familiar with AWS SDK and Java") == ["developer", "aws", "java"]
+    assert r.score("a software developer familiar with AWS SDK and Java") == 2
+    aws = ROLE["aws-developer"].matches("a software developer familiar with AWS SDK and Java")
+    assert len(aws) == len(set(aws))

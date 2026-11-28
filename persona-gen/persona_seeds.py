@@ -82,8 +82,10 @@ class Role:
             return []
         if not _hits(low, self.domain, skip=""):  # the title may carry the domain
             return []
-        # Score only what the title does not already say ("machine learning engineer").
-        return [title] + _hits(low, self.domain, skip=title) + _hits(low, self.bonus, skip=title)
+        # Score only what the title does not already say ("machine learning engineer"),
+        # and each word once even if it is listed under both domain and bonus.
+        hits = _hits(low, self.domain, skip=title) + _hits(low, self.bonus, skip=title)
+        return [title] + list(dict.fromkeys(hits))
 
     def score(self, text: str) -> int:
         """Domain and bonus groups hit; 0 if the description does not fit."""

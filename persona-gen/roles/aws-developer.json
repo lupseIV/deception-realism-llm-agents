@@ -23,7 +23,7 @@
     ["serverless", "microservices", "distributed systems", "web services"]
   ],
   "bonus": [
-    ["aws", "amazon web services"], ["backend", "back-end", "server-side"],
+    ["backend", "back-end", "server-side"],
     ["api", "apis", "rest", "restful", "graphql"], "python", "java",
     ["node.js", "nodejs", "typescript"], ["docker", "containers"], ["terraform", "infrastructure as code"],
     ["ci/cd", "continuous integration", "devops"], ["postgresql", "mysql", "databases"],
