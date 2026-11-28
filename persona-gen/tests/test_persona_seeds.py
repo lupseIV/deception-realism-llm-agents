@@ -105,7 +105,7 @@ def test_role_file_validation(tmp_path: Path):
 
 
 def test_rerun_keeps_other_roles_and_the_pick():
-    old_cands = [{"index": 7, "persona": "x"}, {"index": 9, "persona": "y"}]
+    old_cands = [{"index": 7, "persona": "x"}, {"index": 9, "persona": "y", "jev": {"p_fit": 0.9}}]
     existing: dict[str, Any] = {"source": {"revision": "sha1"},
                 "roles": {"aws-developer": {"chosen": 1, "candidates": old_cands},
                           "server-host": {"chosen": 4, "candidates": []}}}
@@ -113,6 +113,7 @@ def test_rerun_keeps_other_roles_and_the_pick():
     entry = role_entry(ROLE["aws-developer"], cands, "persona-gen/roles/aws-developer.json", 100,
                        existing["roles"]["aws-developer"])
     assert entry["chosen"] == 1            # row 9 kept although it moved
+    assert entry["candidates"][1]["jev"] == {"p_fit": 0.9} and "jev" not in entry["candidates"][0]
     out = merge(existing, "sha1", {"aws-developer": entry})
     assert out["roles"]["server-host"]["chosen"] == 4
     assert list(out["roles"]) == ["aws-developer", "server-host"]
@@ -129,3 +130,11 @@ def test_revision_change_needs_all_roles():
     check_revision(existing, "new", ["a", "b"])    # all rerun: fine
     with pytest.raises(SystemExit):
         check_revision(existing, "new", ["a"])
+
+
+def test_seed_settings_config_then_cli():
+    import persona_seeds as ps
+    opt = ps.settings([])
+    assert opt["top"] == 20 and opt["roles"] == [] and opt["out"] == "personas/seeds.json"
+    opt = ps.settings(["--top", "5", "--role", "a.json", "--role", "b.json"])
+    assert opt["top"] == 5 and opt["roles"] == ["a.json", "b.json"]

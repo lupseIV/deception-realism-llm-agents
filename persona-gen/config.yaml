@@ -1,6 +1,7 @@
 # persona-gen settings. Edit `use:` or add a profile under `models:` to switch the generator model.
 # The API key is NOT stored here: it is read from the variable named in
-# api_key_env (environment, then persona-gen/.env, then the repo root .env).
+# api_key_env in the repo root .env (copy of .env.example, git-ignored);
+# the environment is only a fallback.
 
 provider:
   base_url: https://openrouter.ai/api/v1
@@ -21,3 +22,29 @@ models:
   kimi-k31-pro:
     id: moonshotai/kimi-k3.1-pro
     notes: "reasoning model; checked 2026-11-28: $0.24/M in, $8.40/M out (headline), 1M context"
+
+# Jev classifier for seed candidates (classify_seeds.py). OpenRouter Decisions API
+# (alpha), not the chat API. Version pinned, not ~typesafe/jev-latest.
+# Checked 2026-11-28 for Jev 1.13: $0.042/M in, $0/M out; re-check the 1.14 price on openrouter.ai.
+decisions:
+  url: https://openrouter.ai/api/alpha/decisions
+  model: typesafe/jev-1.14
+
+# Script settings. A command-line flag overrides the value here for one run.
+# Paths are relative to the repo root.
+
+seeds:                        # persona_seeds.py
+  roles: []                   # role files to run; [] = every file in roles_dir     (--role, repeatable)
+  roles_dir: persona-gen/roles
+  top: 20                     # candidates kept per role                             (--top)
+  limit: null                 # scan only the first N rows; null = all 200k          (--limit)
+  revision: null              # dataset branch/tag/commit; null = the one in out, else main (--revision)
+  out: personas/seeds.json    #                                                      (--out)
+
+classify:                     # classify_seeds.py
+  seeds: personas/seeds.json  #                                                      (--seeds)
+  roles: []                   # role ids to rate; [] = all roles in seeds            (--role, repeatable)
+  min_p_fit: 0.7              # P(fits) a candidate needs to be listed or chosen     (--min-p-fit)
+  min_confidence: 0.7         # also need "fits" as answer with this confidence; 0 = off (--min-confidence)
+  choose: false               # set chosen to the best P(fits) >= min_p_fit          (--choose / --no-choose)
+  force: false                 # rate again even if rated by the same model           (--force / --no-force)

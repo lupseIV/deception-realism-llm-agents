@@ -17,8 +17,11 @@ Roles are JSON files (see roles/README.md), one per persona:
 An entry is a word/phrase or a list of synonyms that counts once.
 Descriptions in first person or longer than MAX_WORDS are dropped.
 
+Settings come from the `seeds:` section of config.yaml; a flag overrides
+the config value for one run.
+
   pip install -r persona-gen/requirements.txt
-  python persona-gen/persona_seeds.py                               # every roles/*.json
+  python persona-gen/persona_seeds.py                               # config.yaml settings
   python persona-gen/persona_seeds.py --role persona-gen/roles/data-engineer.json
   python persona-gen/persona_seeds.py --limit 20000 --top 10
 """
@@ -36,7 +39,6 @@ from typing import Any, cast
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ROLES_DIR = HERE / "roles"
-OUT = ROOT / "personas" / "seeds.json"
 DATASET = "proj-persona/PersonaHub"
 SUBSET = "persona"
 LICENSE = "CC BY-NC-SA 4.0"
@@ -190,10 +192,17 @@ def role_entry(role: Role, cands: Sequence[Candidate], role_file: str, scanned: 
             keep = [i for i, c in enumerate(cands) if c.index == old[k].get("index")]
             if keep:
                 chosen = keep[0]
+    rated = {c.get("index"): c["jev"] for c in cast(list[dict[str, Any]], (previous or {}).get("candidates", []))
+             if c.get("jev")}  # keep Jev ratings (classify_seeds.py) of rows that stay
+    out: list[dict[str, Any]] = []
+    for c in cands:
+        d: dict[str, Any] = {"index": c.index, "score": c.score, "persona": c.persona,
+                             "matched": list(c.matched)}
+        if c.index in rated:
+            d["jev"] = rated[c.index]
+        out.append(d)
     return {"role_file": role_file, "description": role.description,
-            "rows_scanned": scanned, "chosen": chosen,
-            "candidates": [{"index": c.index, "score": c.score, "persona": c.persona,
-                            "matched": list(c.matched)} for c in cands]}
+            "rows_scanned": scanned, "chosen": chosen, "candidates": out}
 
 
 def merge(existing: Mapping[str, Any] | None, revision: str,
@@ -238,25 +247,43 @@ def stream_personas(revision: str, limit: int | None) -> Iterator[str]:
         yield str(row["persona"])
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--role", type=Path, action="append",
-                    help="role JSON file; repeat for several (default: every roles/*.json)")
-    ap.add_argument("--top", type=int, default=8, help="candidates kept per role")
-    ap.add_argument("--limit", type=int, default=None, help="scan only the first N rows")
-    ap.add_argument("--revision", default=None,
-                    help="dataset branch, tag or commit (default: the one in seeds.json, else main)")
-    ap.add_argument("--out", type=Path, default=OUT)
-    args = ap.parse_args()
+DEFAULTS: dict[str, Any] = {"roles": [], "roles_dir": "persona-gen/roles", "top": 8,
+                            "limit": None, "revision": None, "out": "personas/seeds.json"}
 
-    paths: list[Path] = args.role or sorted(ROLES_DIR.glob("*.json"))
+
+def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
+    """Flags default to None so that unset flags keep the config.yaml value."""
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--role", dest="roles", action="append",
+                    help="role JSON file; repeat for several (config: seeds.roles, [] = every file in roles_dir)")
+    ap.add_argument("--roles-dir", dest="roles_dir", help="folder of role files (config: seeds.roles_dir)")
+    ap.add_argument("--top", type=int, help="candidates kept per role (config: seeds.top)")
+    ap.add_argument("--limit", type=int, help="scan only the first N rows (config: seeds.limit)")
+    ap.add_argument("--revision", help="dataset branch, tag or commit (config: seeds.revision)")
+    ap.add_argument("--out", help="output file (config: seeds.out)")
+    return ap.parse_args(argv)
+
+
+def settings(argv: Sequence[str] | None = None) -> dict[str, Any]:
+    import config
+
+    return config.options(config.load(), "seeds", DEFAULTS, vars(parse_args(argv)))
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    import config
+
+    opt = settings(argv)
+    out = config.repo_path(opt["out"])
+    roles_dir = config.repo_path(opt["roles_dir"])
+    paths = [config.repo_path(p) for p in opt["roles"]] or sorted(roles_dir.glob("*.json"))
     if not paths:
-        raise SystemExit(f"no role files in {ROLES_DIR}")
+        raise SystemExit(f"no role files in {roles_dir}")
     roles = load_roles(paths)
-    existing: dict[str, Any] | None = (json.loads(args.out.read_text(encoding="utf-8"))
-                                       if args.out.is_file() else None)
+    existing: dict[str, Any] | None = (json.loads(out.read_text(encoding="utf-8"))
+                                       if out.is_file() else None)
     old_rev = cast(Mapping[str, Any], (existing or {}).get("source", {})).get("revision")
-    revision = resolve_revision(args.revision or old_rev or "main")
+    revision = resolve_revision(opt["revision"] or old_rev or "main")
     check_revision(existing, revision, [r.id for r in roles])
 
     scanned = 0
@@ -267,16 +294,16 @@ def main() -> None:
             scanned += 1
             yield r
 
-    result = select(counted(stream_personas(revision, args.limit)), roles, args.top)
+    result = select(counted(stream_personas(revision, opt["limit"])), roles, int(opt["top"]))
     previous = cast(Mapping[str, Any], (existing or {}).get("roles", {}))
     entries = {r.id: role_entry(r, result[r.id], _rel(p), scanned, previous.get(r.id))
                for r, p in zip(roles, paths)}
-    args.out.write_text(json.dumps(merge(existing, revision, entries), indent=2,
-                                   ensure_ascii=False) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(merge(existing, revision, entries), indent=2,
+                              ensure_ascii=False) + "\n", encoding="utf-8")
     for r in roles:
         cands = result[r.id]
         print(f"{r.id}: {len(cands)} candidate(s)" + (f" -> {cands[0].persona[:90]}" if cands else ""))
-    print(f"wrote {args.out} ({scanned} rows scanned, revision {revision[:12]})")
+    print(f"wrote {out} ({scanned} rows scanned, revision {revision[:12]})")
 
 
 def _rel(p: Path) -> str:

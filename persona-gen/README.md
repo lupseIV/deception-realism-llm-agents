@@ -9,7 +9,8 @@ uses the same fixed personas.
 
 ```
 Persona Hub "persona" subset
-  -> persona_seeds.py        roles/<id>.json rules    -> personas/seeds.json
+  -> persona_seeds.py        roles/<id>.json rules    -> personas/seeds.json (shortlist)
+  -> classify_seeds.py       Jev fit rating            -> seeds.json (jev, chosen)
   -> (templates + generator) seed + persona.xsd prompt -> personas/<id>.xml
   -> chamber                  plants the persona home at every environment level
 ```
@@ -18,7 +19,8 @@ Persona Hub "persona" subset
 |---|---|
 | `persona_seeds.py` | Streams the 200k `persona` subset and keeps the best candidates per role |
 | `roles/*.json` | One matching-rule file per persona; add a file for a new persona (see `roles/README.md`) |
-| `config.yaml` | OpenRouter endpoint, API key variable and model profiles (edit to switch model) |
+| `classify_seeds.py` | Rates every shortlisted candidate with Jev (OpenRouter Decisions API); `--choose` sets `chosen` to the best P(fits) |
+| `config.yaml` | OpenRouter endpoint, API key variable, model profiles, Jev, and the settings of both scripts |
 | `config.py` | Loads `config.yaml`, resolves the key, sends one chat request |
 | `tests/` | Offline tests (no network, no key) |
 
@@ -28,11 +30,17 @@ Persona Hub "persona" subset
 pip install -r persona-gen/requirements.txt
 python -m pytest -q persona-gen/tests
 python persona-gen/persona_seeds.py
+python persona-gen/classify_seeds.py --choose
 ```
 
+Script settings (top, limit, revision, min_p_fit, choose, ...) live in the
+`seeds:` and `classify:` sections of `config.yaml`; a command-line flag
+overrides the config value for one run (`--help` lists them).
+
 The API key is read from the variable named in `config.yaml` (default
-`OPENROUTER_API_KEY`): first the environment, then `persona-gen/.env`, then
-the repo root `.env`. Both `.env` files are git-ignored. Never put the key in
+`OPENROUTER_API_KEY`) in the repo root `.env`, a git-ignored copy of
+`.env.example` (`cp .env.example .env`, then fill in the key); the environment
+is only a fallback. Never put the key in
 `config.yaml`. To change the generator model, edit `use:` or add a profile
 under `models:`.
 
