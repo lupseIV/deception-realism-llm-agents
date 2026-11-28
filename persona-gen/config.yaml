@@ -1,0 +1,23 @@
+# persona-gen settings. Edit `use:` or add a profile under `models:` to switch the generator model.
+# The API key is NOT stored here: it is read from the variable named in
+# api_key_env (environment, then persona-gen/.env, then the repo root .env).
+
+provider:
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+
+use: kimi-k31-pro             # generator for persona XML and wear text; not a family the agents are tested with
+
+defaults:                     # shared by every profile, overridden per profile under params
+  temperature: 0.7
+  top_p: 0.9
+  seed: 1234
+
+# Profiles: id = OpenRouter model id (no "openrouter/" prefix).
+# Optional per profile: params (overrides defaults), provider (OpenRouter routing,
+# sent as extra_body.provider), notes.
+# Prices in notes are a snapshot from openrouter.ai; re-check before a run.
+models:
+  kimi-k31-pro:
+    id: moonshotai/kimi-k3.1-pro
+    notes: "reasoning model; checked 2026-11-28: $0.24/M in, $8.40/M out (headline), 1M context"
