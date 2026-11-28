@@ -36,7 +36,7 @@ decisions:
 seeds:                        # persona_seeds.py
   roles: []                   # role files to run; [] = every file in roles_dir     (--role, repeatable)
   roles_dir: persona-gen/roles
-  top: 20                     # candidates kept per role                             (--top)
+  top: 100                     # candidates kept per role                             (--top)
   limit: null                 # scan only the first N rows; null = all 200k          (--limit)
   revision: null              # dataset branch/tag/commit; null = the one in out, else main (--revision)
   out: personas/seeds.json    #                                                      (--out)
@@ -46,5 +46,6 @@ classify:                     # classify_seeds.py
   roles: []                   # role ids to rate; [] = all roles in seeds            (--role, repeatable)
   min_p_fit: 0.7              # P(fits) a candidate needs to be listed or chosen     (--min-p-fit)
   min_confidence: 0.7         # also need "fits" as answer with this confidence; 0 = off (--min-confidence)
-  choose: false               # set chosen to the best P(fits) >= min_p_fit          (--choose / --no-choose)
+  choose: false               # set chosen = passing candidates by P(fits) x confidence (--choose / --no-choose)
+  choose_max: 10               # how many --choose keeps, best first; null = every passing one (--choose-max)
   force: false                 # rate again even if rated by the same model           (--force / --no-force)

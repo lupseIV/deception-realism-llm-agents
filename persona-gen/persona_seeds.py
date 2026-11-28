@@ -3,9 +3,10 @@
 Streams the 200k "persona" subset of Persona Hub [16] (Hugging Face
 proj-persona/PersonaHub, CC BY-NC-SA 4.0), keeps descriptions that match the
 rules of each role and merges the best candidates per role into
-personas/seeds.json. The first candidate is chosen on a new role; change
-"chosen" by hand to pick another. A rerun keeps the other roles and keeps a
-chosen candidate if it is still in the list. The seed is only a role
+personas/seeds.json. "chosen" is a list of candidate positions, best first;
+a new role starts with [0] and classify_seeds.py --choose replaces it with the
+best Jev ratings. A rerun keeps the other roles and keeps every chosen
+candidate that is still in the list. The seed is only a role
 description: names, company and host still come from personas/<id>.xml.
 
 Roles are JSON files (see roles/README.md), one per persona:
@@ -186,14 +187,7 @@ def select(rows: Iterable[str], roles: Iterable[Role], top: int) -> dict[str, li
 def role_entry(role: Role, cands: Sequence[Candidate], role_file: str, scanned: int,
                previous: Mapping[str, Any] | None) -> dict[str, Any]:
     """One role in seeds.json; keeps the previous pick if that row is still a candidate."""
-    chosen: int | None = 0 if cands else None
-    if previous and previous.get("chosen") is not None:
-        old = cast(list[dict[str, Any]], previous.get("candidates", []))
-        k = cast(int, previous["chosen"])
-        if 0 <= k < len(old):
-            keep = [i for i, c in enumerate(cands) if c.index == old[k].get("index")]
-            if keep:
-                chosen = keep[0]
+    chosen = _carry_chosen(cands, previous)
     rated = {c.get("index"): c["jev"] for c in cast(list[dict[str, Any]], (previous or {}).get("candidates", []))
              if c.get("jev")}  # keep Jev ratings (classify_seeds.py) of rows that stay
     out: list[dict[str, Any]] = []
@@ -205,6 +199,26 @@ def role_entry(role: Role, cands: Sequence[Candidate], role_file: str, scanned: 
         out.append(d)
     return {"role_file": role_file, "description": role.description,
             "rows_scanned": scanned, "chosen": chosen, "candidates": out}
+
+
+def chosen_list(value: Any) -> list[int]:
+    """`chosen` as a list; an old single position or null is converted."""
+    if value is None:
+        return []
+    if isinstance(value, int):
+        return [value]
+    return [int(v) for v in cast(list[Any], value)]
+
+
+def _carry_chosen(cands: Sequence[Candidate], previous: Mapping[str, Any] | None) -> list[int]:
+    """Previous picks mapped to their new positions by dataset row; [0] for a new role."""
+    if not previous or "chosen" not in previous:
+        return [0] if cands else []
+    old = cast(list[dict[str, Any]], previous.get("candidates", []))
+    rows = [old[k].get("index") for k in chosen_list(previous["chosen"]) if 0 <= k < len(old)]
+    pos = {c.index: i for i, c in enumerate(cands)}
+    kept = [pos[r] for r in rows if r in pos]
+    return kept or ([0] if cands else [])
 
 
 def merge(existing: Mapping[str, Any] | None, revision: str,

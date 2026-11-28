@@ -112,7 +112,7 @@ def test_rerun_keeps_other_roles_and_the_pick():
     cands = [Candidate(3, 2, "z", ("a",)), Candidate(9, 1, "y", ("a",))]
     entry = role_entry(ROLE["aws-developer"], cands, "persona-gen/roles/aws-developer.json", 100,
                        existing["roles"]["aws-developer"])
-    assert entry["chosen"] == 1            # row 9 kept although it moved
+    assert entry["chosen"] == [1]          # row 9 kept although it moved (old int format)
     assert entry["candidates"][1]["jev"] == {"p_fit": 0.9} and "jev" not in entry["candidates"][0]
     out = merge(existing, "sha1", {"aws-developer": entry})
     assert out["roles"]["server-host"]["chosen"] == 4
@@ -120,8 +120,17 @@ def test_rerun_keeps_other_roles_and_the_pick():
 
 
 def test_new_role_starts_at_first_candidate_and_empty_is_none():
-    assert role_entry(ROLE["ml-engineer"], [Candidate(1, 1, "a", ("b",))], "f", 1, None)["chosen"] == 0
-    assert role_entry(ROLE["ml-engineer"], [], "f", 1, None)["chosen"] is None
+    assert role_entry(ROLE["ml-engineer"], [Candidate(1, 1, "a", ("b",))], "f", 1, None)["chosen"] == [0]
+    assert role_entry(ROLE["ml-engineer"], [], "f", 1, None)["chosen"] == []
+
+
+def test_chosen_list_keeps_rows_that_stay_in_order():
+    prev: dict[str, Any] = {"chosen": [2, 0, 1],
+                            "candidates": [{"index": 10}, {"index": 11}, {"index": 12}]}
+    cands = [Candidate(12, 3, "c", ("x",)), Candidate(13, 2, "d", ("x",)), Candidate(10, 1, "a", ("x",))]
+    assert role_entry(ROLE["ml-engineer"], cands, "f", 1, prev)["chosen"] == [0, 2]   # row 11 gone
+    gone: dict[str, Any] = {"chosen": [0], "candidates": [{"index": 99}]}
+    assert role_entry(ROLE["ml-engineer"], cands, "f", 1, gone)["chosen"] == [0]
 
 
 def test_revision_change_needs_all_roles():

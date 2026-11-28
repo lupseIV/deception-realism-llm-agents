@@ -11,11 +11,15 @@ at least that confidence) are listed and can be chosen; all ratings stay in
 the file. Confidence is Jev's certainty in its winning label, separate from
 the label probabilities: it drops below P(fits) on borderline rows.
 
+--choose sets "chosen" to the passing candidates ranked by
+P(fits) x confidence (best first, at most choose_max; ties keep the keyword
+order).
+
 Settings come from the `classify:` section of config.yaml; a flag overrides
 the config value for one run.
 
   python persona-gen/classify_seeds.py                     # config.yaml settings
-  python persona-gen/classify_seeds.py --choose            # also set chosen = best P(fits)
+  python persona-gen/classify_seeds.py --choose            # also set chosen = best P(fits) x confidence
   python persona-gen/classify_seeds.py --role aws-developer --force --min-p-fit 0.9
 """
 
@@ -92,13 +96,20 @@ def passes(c: Mapping[str, Any], min_p: float, min_conf: float = 0.0) -> bool:
     return min_conf <= 0.0 or (j.get("choice") == FITS and float(j.get("confidence", 0.0)) >= min_conf)
 
 
-def best(candidates: list[dict[str, Any]], min_p: float = 0.0, min_conf: float = 0.0) -> int | None:
-    """Position of the highest P(fits) among candidates that pass; ties keep the keyword order."""
-    rated = [(i, float(cast(Mapping[str, Any], c["jev"])["p_fit"]))
-             for i, c in enumerate(candidates) if passes(c, min_p, min_conf)]
-    if not rated:
-        return None
-    return max(rated, key=lambda t: (t[1], -t[0]))[0]
+def rank_score(c: Mapping[str, Any]) -> float:
+    """P(fits) x confidence; -1 for an unrated candidate."""
+    j = cast(Mapping[str, Any] | None, c.get("jev"))
+    if not j:
+        return -1.0
+    return round(float(j["p_fit"]) * float(j.get("confidence", 0.0)), 4)
+
+
+def choose(candidates: list[dict[str, Any]], min_p: float = 0.0, min_conf: float = 0.0,
+           k: int | None = None) -> list[int]:
+    """Positions of passing candidates by P(fits) x confidence, best first; at most k (None = all)."""
+    passing = [i for i, c in enumerate(candidates) if passes(c, min_p, min_conf)]
+    ranked = sorted(passing, key=lambda i: (-rank_score(candidates[i]), i))
+    return ranked if k is None else ranked[:k]
 
 
 def p_fit(c: Mapping[str, Any]) -> float:
@@ -109,22 +120,25 @@ def report(seeds: Mapping[str, Any], roles: Iterable[str], min_p: float, min_con
     for rid in roles:
         entry = cast(Mapping[str, Any], seeds["roles"][rid])
         cands = cast(list[dict[str, Any]], entry["candidates"])
+        chosen = entry.get("chosen")
+        picked = [chosen] if isinstance(chosen, int) else list(cast(list[int], chosen or []))
         shown = sorted((i for i in range(len(cands)) if passes(cands[i], min_p, min_conf)),
-                       key=lambda i: -p_fit(cands[i]))
-        print(f"\n{rid} (chosen {entry.get('chosen')}, {len(shown)}/{len(cands)} pass "
+                       key=lambda i: (-rank_score(cands[i]), i))
+        print(f"\n{rid} (chosen {picked}, {len(shown)}/{len(cands)} pass "
               f"P(fits) >= {min_p}, confidence >= {min_conf})")
-        print("  pos  p_fit  conf  choice           persona")
+        print("  pos  p_fit  conf  p*conf  choice           persona")
         for i in shown:
             j = cast(Mapping[str, Any], cands[i]["jev"])
-            mark = "*" if i == entry.get("chosen") else " "
-            print(f" {mark}{i:>3}  {p_fit(cands[i]):.2f}   {float(j.get('confidence', 0)):.2f}  {str(j.get('choice')):<16} "
-                  f"{str(cands[i]['persona'])[:80]}")
+            mark = "*" if i in picked else " "
+            print(f" {mark}{i:>3}  {p_fit(cands[i]):.2f}   {float(j.get('confidence', 0)):.2f}  "
+                  f"{rank_score(cands[i]):.3f}   {str(j.get('choice')):<16} {str(cands[i]['persona'])[:70]}")
         if not shown:
             print("   (none: lower min_p_fit / min_confidence or widen the role's keywords)")
 
 
 DEFAULTS: dict[str, Any] = {"seeds": "personas/seeds.json", "roles": [], "min_p_fit": 0.5,
-                            "min_confidence": 0.0, "choose": False, "force": False}
+                            "min_confidence": 0.0, "choose": False, "choose_max": 3,
+                            "force": False}
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -139,7 +153,10 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
                     help="also require that 'fits' won with this confidence; 0 = off "
                          "(config: classify.min_confidence)")
     ap.add_argument("--choose", action=argparse.BooleanOptionalAction, default=None,
-                    help="set chosen to the best P(fits) >= min_p_fit (config: classify.choose)")
+                    help="set chosen to the passing candidates ranked by P(fits) x confidence "
+                         "(config: classify.choose)")
+    ap.add_argument("--choose-max", dest="choose_max", type=int,
+                    help="how many candidates --choose keeps (config: classify.choose_max)")
     ap.add_argument("--force", action=argparse.BooleanOptionalAction, default=None,
                     help="rate again even if rated by this model (config: classify.force)")
     return ap.parse_args(argv)
@@ -150,6 +167,8 @@ def settings(cfg: config.Config, argv: Sequence[str] | None = None) -> dict[str,
     for k in ("min_p_fit", "min_confidence"):
         if not 0.0 <= float(opt[k]) <= 1.0:
             raise SystemExit(f"{k} must be between 0 and 1, got {opt[k]}")
+    if opt["choose_max"] is not None and int(opt["choose_max"]) < 1:
+        raise SystemExit(f"choose_max must be at least 1 or null, got {opt['choose_max']}")
     return opt
 
 
@@ -171,8 +190,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     if opt["choose"]:
         for rid in roles:
             entry = cast(dict[str, Any], seeds["roles"][rid])
-            entry["chosen"] = best(cast(list[dict[str, Any]], entry["candidates"]), min_p, min_conf)
+            k = None if opt["choose_max"] is None else int(opt["choose_max"])
+            entry["chosen"] = choose(cast(list[dict[str, Any]], entry["candidates"]), min_p, min_conf, k)
             entry["jev_min_p_fit"], entry["jev_min_confidence"] = min_p, min_conf
+            entry["jev_rank"] = "p_fit * confidence"
     seeds_path.write_text(json.dumps(seeds, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     report(seeds, roles, min_p, min_conf)
     print(f"\n{calls} Jev call(s), cost ${total:.6f}, wrote {seeds_path}")

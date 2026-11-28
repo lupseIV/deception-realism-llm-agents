@@ -47,7 +47,7 @@ def test_classify_stores_result_and_best_picks_highest_fit():
     cands = s["roles"]["aws-developer"]["candidates"]
     assert calls == 2 and total == pytest.approx(0.00002)
     assert cands[1]["jev"] == {"model": MODEL, "choice": "fits", "p_fit": 0.9, "confidence": 0.9}
-    assert cs.best(cands) == 1
+    assert cs.choose(cands) == [1, 0]
     assert s["roles"]["aws-developer"]["jev_model"] == MODEL
 
 
@@ -66,10 +66,16 @@ def test_refusal_counts_as_no_fit():
     assert cs.parse({}, MODEL)["p_fit"] == 0.0
 
 
-def test_best_ties_keep_keyword_order_and_unrated_is_none():
-    cands: list[dict[str, Any]] = [{"jev": {"p_fit": 0.8}}, {"jev": {"p_fit": 0.8}}, {}]
-    assert cs.best(cands) == 0
-    assert cs.best([{}]) is None
+def test_choose_ranks_by_p_times_confidence_ties_keep_keyword_order():
+    cands: list[dict[str, Any]] = [
+        {"jev": {"p_fit": 0.9, "confidence": 0.5}},    # 0.45
+        {"jev": {"p_fit": 0.8, "confidence": 0.8}},    # 0.64
+        {"jev": {"p_fit": 0.8, "confidence": 0.8}},    # 0.64, tie: keyword order
+        {},
+    ]
+    assert cs.choose(cands) == [1, 2, 0]
+    assert cs.choose(cands, k=2) == [1, 2]
+    assert cs.choose([{}]) == []
 
 
 def test_decision_request_from_config(tmp_path: Path):
@@ -85,10 +91,11 @@ def test_decision_request_from_config(tmp_path: Path):
         config.decision_request(config.load(no_dec), "t", {})
 
 
-def test_best_respects_threshold():
-    cands: list[dict[str, Any]] = [{"jev": {"p_fit": 0.7}}, {"jev": {"p_fit": 0.85}}]
-    assert cs.best(cands, 0.8) == 1
-    assert cs.best(cands, 0.9) is None
+def test_choose_respects_threshold():
+    cands: list[dict[str, Any]] = [{"jev": {"p_fit": 0.7, "confidence": 0.7}},
+                                   {"jev": {"p_fit": 0.85, "confidence": 0.8}}]
+    assert cs.choose(cands, 0.8) == [1]
+    assert cs.choose(cands, 0.9) == []
 
 
 def test_classify_settings_config_then_cli():
@@ -112,5 +119,8 @@ def test_confidence_filter_needs_fits_answer_and_confidence():
     assert [cs.passes(c, 0.5) for c in cands] == [True, True, False]
     assert [cs.passes(c, 0.5, 0.8) for c in cands] == [True, False, False]
     assert [cs.passes(c, 0.0, 0.8) for c in cands] == [True, False, False]   # other_role never passes
-    assert cs.best(cands, 0.5, 0.9) is None
+    assert cs.choose(cands, 0.5, 0.9) == []
     assert cs.settings(config.load(), ["--min-confidence", "0.7"])["min_confidence"] == 0.7
+    assert cs.settings(config.load(), ["--choose-max", "5"])["choose_max"] == 5
+    with pytest.raises(SystemExit):
+        cs.settings(config.load(), ["--choose-max", "0"])
