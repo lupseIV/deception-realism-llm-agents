@@ -22,6 +22,7 @@ Persona Hub "persona" subset
 | `classify_seeds.py` | Rates every shortlisted candidate with Jev (OpenRouter Decisions API); `--choose` sets `chosen` to the best P(fits) |
 | `config.yaml` | OpenRouter endpoint, API key variable, model profiles, Jev, and the settings of both scripts |
 | `config.py` | Loads `config.yaml`, resolves the key, sends one chat request |
+| `templates.py` | Chosen seeds -> one merged persona XML prompt, and the XSD-error retry prompt (Persona Hub style) |
 | `tests/` | Offline tests (no network, no key) |
 
 ## Setup
@@ -81,17 +82,23 @@ This folder uses data from and adapts the method of Persona Hub:
 - Paper: T. Ge, X. Chan, X. Wang, D. Yu, H. Mi, and D. Yu, "Scaling synthetic
   data creation with 1,000,000,000 personas," arXiv:2406.20094, 2024.
   Cited in the paper as [16].
-- Code: https://github.com/tencent-ailab/persona-hub (Tencent AI Lab), MIT
-  License. The persona-driven template approach (a prompt template with a
-  persona slot, one model call per persona) follows the repo's synthesis code
-  and `code/prompt_templates.py`. When code from that repo is copied or
-  adapted here, copy its `LICENSE` file to `persona-gen/LICENSE-persona-hub`
-  and keep its copyright notice, as the MIT License requires.
+- Code: https://github.com/tencent-ailab/persona-hub (Tencent AI Lab). The
+  README badge says MIT, but the repo has no LICENSE file and
+  `code/prompt_templates.py` has no copyright header (checked 2026-11-29).
+  `templates.py` follows only the method (a prompt with a `{persona}` slot,
+  one model call per persona, a fixed opening for the response); its wording
+  is written here and no code or template text is copied, so no upstream
+  license file is included. If text is ever copied, add the MIT license text
+  with the upstream copyright line as `persona-gen/LICENSE-persona-hub`.
 - Data: https://huggingface.co/datasets/proj-persona/PersonaHub, `persona`
   subset, CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike).
   `personas/seeds.json` contains persona descriptions from this dataset and is
   therefore shared under CC BY-NC-SA 4.0 with attribution to the authors
-  above. It is used for non-commercial research only.
+  above. The persona XML that `generate.py` writes from a seed
+  (`personas/<id>.xml`) is an adaptation of the chosen rows of its role and is
+  shared under the same license; each file records its seed rows. Both are used for
+  non-commercial research only. `personas/LICENSE.md` holds the attribution,
+  the license link and the list of changes that CC BY-NC-SA 4.0 requires.
 - The upstream authors state that Persona Hub is for research purposes, may
   contain inaccuracies or biases, and that use of generated data must also
   follow the licenses of the models that produced it. The same applies to the

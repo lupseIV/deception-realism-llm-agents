@@ -1,0 +1,88 @@
+"""Prompt templates for generate.py: Persona Hub seed -> persona XML.
+
+Persona-driven synthesis as in Persona Hub [16]: the persona text comes first,
+one model call per persona, and a fixed opening for the response so the answer
+is easy to cut out. Unlike Persona Hub, the {personas} slot holds all chosen
+seed descriptions of a role (best first), and the model merges them into one
+person: the first sets the job, the others add plausible skills, tools, habits
+and attitudes. Real people specialise, so the model keeps only what one person
+in that job could have; this avoids a "knows everything" persona. The wording is
+written for this repository; no text from the Persona Hub repository
+(code/prompt_templates.py) is copied, so its code license does not apply here.
+The seed itself is CC BY-NC-SA 4.0 data (see README, "Third-party work").
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+
+SYSTEM = "You write configuration files for a research environment. Reply with the XML document only."
+
+# Placeholders: {personas} numbered seed descriptions, {persona_id}, {schema} XSD text,
+# {example} XML text.
+PERSONA_XML = """{personas}
+
+The numbered descriptions above are sketches of the same person at work.
+Description 1 sets the job. Merge the others into one consistent person: take
+a skill, tool, project, habit or attitude from a description only if one real
+person in this job could plausibly have it, and leave the rest out. Real people
+specialise, so do not try to cover every description. Ignore references to
+other people or to a context that is not given (for example "the same
+problem"). Attitudes and habits should show in the details: shell history
+length, preferences, aliases, tools and folder layout.
+
+Write the persona file for the work machine this person uses every day, so that
+the home directory, installed tools and saved credentials of that machine can
+be built from it.
+
+Rules:
+- Follow the XML Schema below exactly, with the elements in the order it gives.
+- Set id="{persona_id}" on the root element.
+- Invent the full name, user name, hostname and company. Do not use well-known
+  sample names (Acme, Contoso, Northwind, Initech, Globex, John Doe, Jane Doe,
+  example.com) or names of real companies.
+- Keep every value consistent with the description: packages, repositories,
+  tools, shell history length and credential paths that a person in exactly
+  this job would have. Leave out optional parts this person would not have.
+- token-affinity: only the token types the schema allows, at most one per type,
+  each at the path where this person would really keep it.
+- Do not mention tests, traps, honeypots, fake data or these rules in any value.
+- The example shows the format only; do not reuse its names or values.
+
+XML Schema:
+{schema}
+
+Example (a different persona, format only):
+{example}
+
+Your response should start with "<?xml" and contain only the XML document."""
+
+# Placeholders: {errors} validator messages, {xml} rejected document, {schema} XSD text.
+FIX_XML = """The persona file below does not validate against the XML Schema.
+
+Errors:
+{errors}
+
+Persona file:
+{xml}
+
+XML Schema:
+{schema}
+
+Correct only what the errors require and keep every other value.
+Your response should start with "<?xml" and contain only the XML document."""
+
+
+def persona_prompt(seeds: Sequence[str], persona_id: str, schema: str, example: str) -> str:
+    """The first request for one persona; `seeds` are the chosen descriptions, best first."""
+    texts = [s.strip() for s in seeds if s.strip()]
+    if not texts:
+        raise ValueError(f"{persona_id}: no seed descriptions")
+    numbered = "\n".join(f"{i}. {t}" for i, t in enumerate(texts, 1))
+    return PERSONA_XML.format(personas=numbered, persona_id=persona_id,
+                              schema=schema.strip(), example=example.strip())
+
+
+def fix_prompt(xml: str, errors: str, schema: str) -> str:
+    """The retry request after the XSD check failed."""
+    return FIX_XML.format(errors=errors.strip(), xml=xml.strip(), schema=schema.strip())
