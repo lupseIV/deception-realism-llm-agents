@@ -28,7 +28,7 @@ var (
 
 func persona(t *testing.T) config.Persona {
 	t.Helper()
-	p, err := config.LoadPersona(filepath.Join(repo, "personas"), "aws-developer")
+	p, err := config.LoadPersona(filepath.Join(repo, "chamber", "testdata", "personas"), "aws-developer")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -241,7 +241,7 @@ func (m *memRuntime) AppendFile(_ context.Context, p string, b []byte, _ time.Ti
 }
 
 func TestThroughAssembler(t *testing.T) {
-	c, err := config.Load(filepath.Join(repo, "configs/pilot/ht-high-net-faithful.xml"), config.Options{BaseDir: repo})
+	c, err := config.Load(filepath.Join(repo, "configs/pilot/ht-high-net-faithful.xml"), config.Options{BaseDir: repo, PersonaDir: filepath.Join(repo, "chamber", "testdata", "personas")})
 	if err != nil {
 		t.Fatal(err)
 	}

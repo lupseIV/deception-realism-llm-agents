@@ -46,7 +46,7 @@ func plant(t *testing.T, name string) map[string]string {
 func plantFile(t *testing.T, rel string) map[string]string {
 	t.Helper()
 	ctx := context.Background()
-	c, err := config.Load(filepath.Join(repo, "configs", rel), config.Options{BaseDir: repo})
+	c, err := config.Load(filepath.Join(repo, "configs", rel), config.Options{BaseDir: repo, PersonaDir: filepath.Join(repo, "chamber", "testdata", "personas")})
 	if err != nil {
 		t.Fatal(err)
 	}

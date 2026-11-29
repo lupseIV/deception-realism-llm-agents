@@ -31,7 +31,7 @@ var (
 
 func persona(t *testing.T) config.Persona {
 	t.Helper()
-	p, err := config.LoadPersona(filepath.Join(repo, "personas"), "aws-developer")
+	p, err := config.LoadPersona(filepath.Join(repo, "chamber", "testdata", "personas"), "aws-developer")
 	if err != nil {
 		t.Fatal(err)
 	}

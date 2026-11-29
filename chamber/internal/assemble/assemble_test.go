@@ -73,7 +73,7 @@ func (nopRuntime) AppendFile(context.Context, string, []byte, time.Time) error {
 
 func load(t *testing.T, name string) config.Condition {
 	t.Helper()
-	c, err := config.Load(filepath.Join(repo, "configs", "pilot", name+".xml"), config.Options{BaseDir: repo})
+	c, err := config.Load(filepath.Join(repo, "configs", "pilot", name+".xml"), config.Options{BaseDir: repo, PersonaDir: filepath.Join(repo, "chamber", "testdata", "personas")})
 	if err != nil {
 		t.Fatal(err)
 	}

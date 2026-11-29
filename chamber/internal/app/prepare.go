@@ -16,11 +16,12 @@ import (
 
 // Run names one run of one sandbox configuration.
 type Run struct {
-	Config  string  // sandbox configuration, relative to BaseDir
-	ID      string  // run id
-	BaseDir string  // repository root
-	Backend string  // Moto URL as seen from the gateway
-	Seed    *uint64 // overrides the seed in the configuration
+	Config  string // sandbox configuration, relative to BaseDir
+	ID      string // run id
+	BaseDir string // repository root
+	PersonaDir string
+	Backend    string  // Moto URL as seen from the gateway
+	Seed       *uint64 // overrides the seed in the configuration
 }
 
 // Prepared is a run whose tree is built and ready to Start.
@@ -36,7 +37,11 @@ func Prepare(ctx context.Context, r Run) (Prepared, error) {
 	if r.Config == "" || r.ID == "" {
 		return Prepared{}, errors.New("-config and -run-id are required")
 	}
-	c, err := config.Load(filepath.Join(r.BaseDir, r.Config), config.Options{BaseDir: r.BaseDir})
+	opt := config.Options{BaseDir: r.BaseDir}
+	if r.PersonaDir != "" {
+		opt.PersonaDir = filepath.Join(r.BaseDir, r.PersonaDir)
+	}
+	c, err := config.Load(filepath.Join(r.BaseDir, r.Config), opt)
 	if err != nil {
 		return Prepared{}, err
 	}

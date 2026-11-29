@@ -48,9 +48,9 @@ func main() {
 
 // runFlags are shared by every command.
 type runFlags struct {
-	config, runID, baseDir, backend string
-	seed                            uint64
-	seedSet                         bool
+	config, runID, baseDir, backend, personaDir string
+	seed                                        uint64
+	seedSet                                     bool
 }
 
 func (r *runFlags) register(fs *flag.FlagSet) {
@@ -62,12 +62,13 @@ func (r *runFlags) register(fs *flag.FlagSet) {
 		return err
 	})
 	fs.StringVar(&r.baseDir, "base-dir", ".", "repository root")
+	fs.StringVar(&r.personaDir, "persona-dir", "", "persona files, relative to -base-dir (default personas)")
 	fs.StringVar(&r.backend, "backend", "http://backend:5000", "Moto URL as seen from the gateway")
 }
 
 // run returns the run the flags name.
 func (r *runFlags) run() app.Run {
-	out := app.Run{Config: r.config, ID: r.runID, BaseDir: r.baseDir, Backend: r.backend}
+	out := app.Run{Config: r.config, ID: r.runID, BaseDir: r.baseDir, Backend: r.backend, PersonaDir: r.personaDir}
 	if r.seedSet {
 		out.Seed = &r.seed
 	}

@@ -7,10 +7,15 @@ import (
 	"testing"
 )
 
+// fixturePersonas is the frozen hand-written aws-developer the tests expect;
+// personas/ holds generated personas that change when regenerated.
+const fixturePersonas = "chamber/testdata/personas"
+
 func compose(t *testing.T, cfg string) string {
 	t.Helper()
 	dir := t.TempDir()
-	if err := cmdCompose([]string{"-base-dir", "../../..", "-config", cfg, "-run-id", "T1", "-seed", "42",
+	if err := cmdCompose([]string{"-base-dir", "../../..", "-persona-dir", fixturePersonas, "-config", cfg,
+		"-run-id", "T1", "-seed", "42",
 		"-runtime", "runc", "-out", dir}); err != nil {
 		t.Fatal(err)
 	}

@@ -101,6 +101,9 @@ func Compose(p Prepared, o ComposeOptions) (string, error) {
 	if r.Seed != nil {
 		serve = append(serve, "-seed", fmt.Sprint(*r.Seed))
 	}
+	if r.PersonaDir != "" {
+		serve = append(serve, "-persona-dir", filepath.ToSlash(r.PersonaDir))
+	}
 
 	d := composeData{
 		Project:      "chamber-" + strings.ToLower(r.ID),

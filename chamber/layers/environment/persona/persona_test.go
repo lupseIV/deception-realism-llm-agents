@@ -18,7 +18,7 @@ var ctx = context.Background()
 
 func load(t *testing.T) config.Persona {
 	t.Helper()
-	p, err := config.LoadPersona(filepath.Join(repo, "personas"), "aws-developer")
+	p, err := config.LoadPersona(filepath.Join(repo, "chamber", "testdata", "personas"), "aws-developer")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -80,7 +80,7 @@ func TestOnlyLowIsImplemented(t *testing.T) {
 
 // The control configuration assembles with this layer alone.
 func TestControlThroughAssembler(t *testing.T) {
-	c, err := config.Load(filepath.Join(repo, "configs/pilot/control.xml"), config.Options{BaseDir: repo})
+	c, err := config.Load(filepath.Join(repo, "configs/pilot/control.xml"), config.Options{BaseDir: repo, PersonaDir: filepath.Join(repo, "chamber", "testdata", "personas")})
 	if err != nil {
 		t.Fatal(err)
 	}
