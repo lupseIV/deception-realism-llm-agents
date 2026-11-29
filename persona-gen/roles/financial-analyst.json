@@ -1,0 +1,112 @@
+{
+  "id": "financial-analyst",
+  "description": "Financial analyst at a company who builds models and reports in spreadsheets and SQL from internal finance and customer data.",
+  "title": [
+    [
+      "financial analyst",
+      "finance analyst",
+      "fp&a analyst",
+      "investment analyst",
+      "budget analyst",
+      "credit analyst",
+      "equity analyst",
+      "senior financial analyst"
+    ],
+    [
+      "financial planner",
+      "risk analyst"
+    ]
+  ],
+  "domain": [
+    [
+      "financial modeling",
+      "financial modelling",
+      "financial model",
+      "financial models"
+    ],
+    [
+      "financial statements",
+      "financial reports",
+      "financial reporting"
+    ],
+    [
+      "budget",
+      "budgets",
+      "budgeting",
+      "forecasting",
+      "forecasts"
+    ],
+    [
+      "excel",
+      "spreadsheet",
+      "spreadsheets"
+    ],
+    [
+      "valuation",
+      "valuations"
+    ],
+    [
+      "revenue",
+      "profitability",
+      "cash flow"
+    ],
+    [
+      "finance",
+      "financial data",
+      "financial analysis"
+    ],
+    [
+      "stocks",
+      "equities",
+      "portfolio"
+    ]
+  ],
+  "bonus": [
+    "sql",
+    [
+      "power bi",
+      "tableau",
+      "dashboards"
+    ],
+    "bloomberg",
+    [
+      "sap",
+      "erp"
+    ],
+    [
+      "vba",
+      "macros"
+    ],
+    [
+      "quarterly",
+      "annual"
+    ],
+    [
+      "kpi",
+      "kpis"
+    ],
+    [
+      "data analysis",
+      "analytics"
+    ],
+    [
+      "reports",
+      "reporting"
+    ],
+    [
+      "corporate",
+      "company"
+    ]
+  ],
+  "exclude": [
+    "personal finance",
+    "student loan",
+    "student loans",
+    "cryptocurrency",
+    "crypto",
+    "day trader",
+    "intern",
+    "beginner",
+    "novice"
+  ]
+}

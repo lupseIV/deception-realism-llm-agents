@@ -1,0 +1,126 @@
+{
+  "id": "network-admin",
+  "description": "Network administrator who configures and maintains routers, switches, firewalls, IP cameras and IoT gateways for an organisation.",
+  "title": [
+    [
+      "network administrator",
+      "network engineer",
+      "network technician",
+      "network specialist",
+      "network admin"
+    ],
+    [
+      "systems administrator",
+      "it technician",
+      "it specialist"
+    ],
+    [
+      "administrator",
+      "technician",
+      "engineer"
+    ]
+  ],
+  "domain": [
+    [
+      "router",
+      "routers"
+    ],
+    [
+      "switch",
+      "switches"
+    ],
+    [
+      "firewall",
+      "firewalls"
+    ],
+    "cisco",
+    [
+      "networking",
+      "network infrastructure",
+      "computer networks"
+    ],
+    [
+      "vlan",
+      "vlans"
+    ],
+    [
+      "ip camera",
+      "ip cameras",
+      "cctv",
+      "surveillance cameras"
+    ],
+    [
+      "iot",
+      "iot devices",
+      "iot gateways"
+    ],
+    [
+      "tcp/ip",
+      "ip addressing",
+      "subnetting"
+    ],
+    [
+      "wi-fi",
+      "wifi",
+      "wireless"
+    ],
+    [
+      "vpn",
+      "vpns"
+    ],
+    "telnet",
+    "snmp",
+    [
+      "mikrotik",
+      "juniper",
+      "ubiquiti"
+    ]
+  ],
+  "bonus": [
+    "ssh",
+    [
+      "routing",
+      "bgp",
+      "ospf"
+    ],
+    [
+      "dns",
+      "dhcp"
+    ],
+    [
+      "monitoring",
+      "network monitoring"
+    ],
+    [
+      "troubleshooting",
+      "troubleshoot"
+    ],
+    [
+      "linux",
+      "embedded"
+    ],
+    [
+      "security",
+      "network security"
+    ],
+    "firmware",
+    [
+      "lan",
+      "wan"
+    ],
+    "configuration"
+  ],
+  "exclude": [
+    "social network",
+    "social networking",
+    "networking events",
+    "networking event",
+    "neural network",
+    "neural networks",
+    "help desk",
+    "helpdesk",
+    "intern",
+    "beginner",
+    "novice"
+  ]
+}

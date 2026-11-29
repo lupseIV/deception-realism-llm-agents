@@ -1,0 +1,142 @@
+{
+  "id": "manager",
+  "description": "Office manager of a team, project or department who works with email, spreadsheets, shared drives and reports rather than code.",
+  "title": [
+    [
+      "project manager",
+      "program manager",
+      "operations manager",
+      "team manager",
+      "office manager",
+      "department manager",
+      "engineering manager",
+      "product manager"
+    ],
+    [
+      "team lead",
+      "team leader",
+      "department head",
+      "head of"
+    ],
+    [
+      "manager",
+      "director",
+      "supervisor"
+    ]
+  ],
+  "domain": [
+    [
+      "team",
+      "teams",
+      "staff",
+      "employees"
+    ],
+    [
+      "project",
+      "projects",
+      "deadlines"
+    ],
+    [
+      "budget",
+      "budgets"
+    ],
+    [
+      "stakeholders",
+      "clients",
+      "customers"
+    ],
+    [
+      "reports",
+      "reporting",
+      "kpi",
+      "kpis"
+    ],
+    [
+      "meetings",
+      "schedules",
+      "scheduling"
+    ],
+    [
+      "operations",
+      "processes",
+      "workflow",
+      "workflows"
+    ],
+    [
+      "company",
+      "organization",
+      "organisation",
+      "office",
+      "department"
+    ]
+  ],
+  "bonus": [
+    [
+      "email",
+      "emails"
+    ],
+    [
+      "spreadsheet",
+      "spreadsheets",
+      "excel"
+    ],
+    [
+      "presentations",
+      "powerpoint"
+    ],
+    [
+      "software",
+      "it",
+      "technology"
+    ],
+    [
+      "planning",
+      "roadmap"
+    ],
+    [
+      "hiring",
+      "recruiting"
+    ],
+    [
+      "remote",
+      "hybrid"
+    ],
+    [
+      "agile",
+      "scrum"
+    ],
+    [
+      "vendors",
+      "suppliers"
+    ],
+    "compliance"
+  ],
+  "exclude": [
+    "restaurant",
+    "hotel",
+    "band",
+    "football",
+    "soccer",
+    "sports",
+    "club",
+    "store manager",
+    "retail",
+    "fashion",
+    "music",
+    "artist",
+    "talent",
+    "property",
+    "hedge fund",
+    "fund manager",
+    "portfolio manager",
+    "campaign",
+    "farm",
+    "church",
+    "school",
+    "hospital",
+    "nurse",
+    "intern",
+    "beginner",
+    "novice"
+  ]
+}

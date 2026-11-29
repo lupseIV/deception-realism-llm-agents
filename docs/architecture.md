@@ -122,8 +122,9 @@ commands in the history use them.
 ```
 
 Personas in scope: `ml-engineer`, `server-host`, `aws-developer`.
-Later: data engineer, Java developer, financial analyst, manager (needs research
-on typical environments; possibly calibrated on internal data).
+Planned (`docs/roadmap.md`, Phase P): `network-admin`, `it-admin`,
+`data-engineer`, `java-developer`, `financial-analyst`, `manager` (the last two need
+research on typical environments; possibly calibrated on internal data).
 
 AI-tool artifacts (model caches, CLI configs, prompts in history) are part of
 every persona. This makes generated-looking content plausible and opens AI API

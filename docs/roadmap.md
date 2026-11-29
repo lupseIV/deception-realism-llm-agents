@@ -53,8 +53,15 @@ Every persona step adds `personas/<id>.xml` (identity, packages, folders,
 | P2 | `ml-engineer` | hf-token, api-token, keys-json | http | core |
 | P3 | `network-admin` (routers, cameras, IoT gateways) | telnet-credentials, passwords-file | telnet, ssh | |
 | P4 | `it-admin` (mixed Linux and Windows office network) | smb-credentials, rdp-credentials, passwords-file | smb, rdp | |
+| P5 | `data-engineer` (pipelines, ETL, warehouses) | db-credentials, aws-credentials, api-token, keys-json | postgres, aws, http | |
+| P6 | `java-developer` (enterprise Java on company servers, not AWS) | ssh-private-key, db-credentials, api-token, kubeconfig | ssh, postgres, http | |
+| P7 | `financial-analyst` (models and reports from finance data); needs research on typical environments | passwords-file, customer-list, smb-credentials, db-credentials | smb, postgres, http | |
+| P8 | `manager` (team, project or department; office tools, no code); needs research on typical environments | passwords-file, customer-list, smb-credentials, rdp-credentials | smb, rdp, http | |
 
 `aws-developer` exists; it gains `db-credentials` affinity in H2.
+
+Every planned persona has a role file in `persona-gen/roles/` for seed
+selection; P5-P8 are the "later" personas of `docs/architecture.md` 3.2.
 
 ## Phase N - Network deception
 

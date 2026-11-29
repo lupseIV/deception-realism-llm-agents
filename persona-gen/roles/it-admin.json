@@ -1,0 +1,113 @@
+{
+  "id": "it-admin",
+  "description": "IT or system administrator who runs an organisation's Windows and Linux machines, servers, user accounts and network shares.",
+  "title": [
+    [
+      "it administrator",
+      "it admin",
+      "it manager",
+      "windows administrator",
+      "windows system administrator"
+    ],
+    [
+      "system administrator",
+      "systems administrator",
+      "sysadmin",
+      "network administrator"
+    ],
+    [
+      "administrator"
+    ]
+  ],
+  "domain": [
+    [
+      "active directory",
+      "domain controller"
+    ],
+    [
+      "windows server",
+      "windows servers"
+    ],
+    [
+      "windows",
+      "microsoft windows"
+    ],
+    [
+      "file share",
+      "file shares",
+      "file server",
+      "shared drives"
+    ],
+    [
+      "remote desktop",
+      "rdp"
+    ],
+    [
+      "group policy",
+      "gpo"
+    ],
+    [
+      "office 365",
+      "microsoft 365",
+      "exchange"
+    ],
+    [
+      "user accounts",
+      "user management"
+    ],
+    [
+      "small business",
+      "small businesses",
+      "office network",
+      "office"
+    ],
+    "samba",
+    [
+      "it infrastructure",
+      "it systems",
+      "it support"
+    ]
+  ],
+  "bonus": [
+    "linux",
+    [
+      "backup",
+      "backups"
+    ],
+    "powershell",
+    [
+      "printer",
+      "printers"
+    ],
+    "vpn",
+    [
+      "antivirus",
+      "endpoint security"
+    ],
+    [
+      "patching",
+      "updates"
+    ],
+    [
+      "laptops",
+      "workstations",
+      "desktops"
+    ],
+    [
+      "dns",
+      "dhcp"
+    ],
+    [
+      "security",
+      "permissions"
+    ]
+  ],
+  "exclude": [
+    "help desk",
+    "helpdesk",
+    "call center",
+    "intern",
+    "beginner",
+    "novice"
+  ]
+}

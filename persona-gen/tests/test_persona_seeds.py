@@ -51,7 +51,28 @@ ACCEPT = {
 
 
 def test_shipped_role_files_load():
-    assert set(ROLE) == {"ml-engineer", "server-host", "aws-developer"}
+    assert set(ROLE) == {"ml-engineer", "server-host", "aws-developer",               # in scope
+                         "network-admin", "it-admin",                                  # roadmap P3, P4
+                         "data-engineer", "java-developer", "financial-analyst", "manager"}  # later
+
+
+# One plausible row per new role, plus near misses that must go elsewhere or nowhere.
+ROUTING: dict[str, set[str]] = {
+    "A network engineer who configures Cisco routers and VLANs for a hospital chain": {"network-admin"},
+    "An IT administrator managing Active Directory and file shares for a small law office": {"it-admin"},
+    "A data engineer building ETL pipelines with Spark and Airflow": {"data-engineer"},
+    "A Java developer maintaining Spring Boot services and Hibernate mappings": {"java-developer"},
+    "A Java developer deploying Spring Boot apps on AWS Lambda": {"aws-developer"},
+    "A financial analyst who builds forecasting models in Excel for quarterly reports": {"financial-analyst"},
+    "A project manager coordinating deadlines and budgets for a software team": {"manager"},
+    "A restaurant manager who schedules staff and tracks budgets": set(),
+    "A network engineer who loves networking events and Cisco routers": set(),
+}
+
+
+def test_new_roles_route_rows_to_one_role():
+    for text, want in ROUTING.items():
+        assert {r.id for r in ROLES if r.matches(text)} == want, text
 
 
 def test_rejects_bad_rows():

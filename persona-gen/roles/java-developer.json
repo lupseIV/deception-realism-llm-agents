@@ -1,0 +1,103 @@
+{
+  "id": "java-developer",
+  "description": "Java backend developer who builds and maintains server-side applications in Java, for example with Spring, Maven or Gradle and relational databases.",
+  "title": [
+    [
+      "java developer",
+      "java engineer",
+      "java programmer",
+      "java software engineer",
+      "spring developer",
+      "spring boot developer",
+      "jvm developer"
+    ],
+    [
+      "backend developer",
+      "back-end developer",
+      "backend engineer",
+      "software engineer",
+      "software developer"
+    ]
+  ],
+  "domain": [
+    "java",
+    [
+      "spring",
+      "spring boot",
+      "spring framework"
+    ],
+    [
+      "maven",
+      "gradle"
+    ],
+    "jvm",
+    [
+      "hibernate",
+      "jpa"
+    ],
+    [
+      "j2ee",
+      "java ee",
+      "jakarta ee"
+    ],
+    [
+      "tomcat",
+      "jboss",
+      "wildfly"
+    ],
+    "kotlin"
+  ],
+  "bonus": [
+    "microservices",
+    [
+      "rest",
+      "restful",
+      "api",
+      "apis"
+    ],
+    [
+      "sql",
+      "postgresql",
+      "mysql",
+      "oracle"
+    ],
+    [
+      "junit",
+      "unit testing",
+      "testing"
+    ],
+    [
+      "docker",
+      "kubernetes"
+    ],
+    [
+      "ci/cd",
+      "jenkins"
+    ],
+    [
+      "enterprise",
+      "enterprise applications"
+    ],
+    [
+      "multithreading",
+      "concurrency"
+    ],
+    [
+      "performance",
+      "optimization"
+    ],
+    "git"
+  ],
+  "exclude": [
+    "aws",
+    "amazon web services",
+    "android",
+    "mobile",
+    "minecraft",
+    "game",
+    "games",
+    "intern",
+    "beginner",
+    "novice"
+  ]
+}

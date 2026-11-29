@@ -68,6 +68,7 @@ run from the repo root. Extra flags go after `--`, e.g.
 | `classify:all:force` / `classify:force:choose` | re-rate every row (then choose) |
 | `classify:<role>` / `:choose` / `:force` | one role (force also chooses) |
 | `seeds:full` / `seeds:full:<role>` | shortlist, then rate and choose |
+| `seeds:planned:full` | the six planned roles (network-admin ... manager) in one dataset pass, then rate and choose |
 | `generate:all` / `generate:force` | persona XML for every role (skip / replace existing files) |
 | `generate:<role>` | regenerate one persona (replaces the file) |
 | `personas:all` | `seeds:full`, then `generate:force` |

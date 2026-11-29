@@ -1,0 +1,97 @@
+{
+  "id": "data-engineer",
+  "description": "Data engineer who builds and runs data pipelines, ETL jobs and warehouses (SQL, Spark, Airflow) on cloud or on-premises databases.",
+  "title": [
+    [
+      "data engineer",
+      "data platform engineer",
+      "etl developer",
+      "big data engineer",
+      "analytics engineer",
+      "data pipeline engineer"
+    ],
+    [
+      "database engineer",
+      "data architect"
+    ],
+    [
+      "software engineer",
+      "engineer",
+      "developer"
+    ]
+  ],
+  "domain": [
+    [
+      "etl",
+      "elt"
+    ],
+    [
+      "data pipeline",
+      "data pipelines"
+    ],
+    "spark",
+    [
+      "apache airflow",
+      "airflow"
+    ],
+    "kafka",
+    [
+      "data warehouse",
+      "data warehousing",
+      "data warehouses"
+    ],
+    [
+      "data lake",
+      "data lakes"
+    ],
+    "sql",
+    "snowflake",
+    "bigquery",
+    "redshift",
+    "dbt",
+    "hadoop",
+    "big data",
+    "databricks"
+  ],
+  "bonus": [
+    "python",
+    "scala",
+    [
+      "postgresql",
+      "mysql",
+      "databases"
+    ],
+    [
+      "aws",
+      "gcp",
+      "azure",
+      "cloud"
+    ],
+    [
+      "docker",
+      "kubernetes"
+    ],
+    [
+      "data quality",
+      "data modeling",
+      "data modelling"
+    ],
+    [
+      "batch",
+      "streaming",
+      "real-time"
+    ],
+    [
+      "scalable",
+      "scalability"
+    ],
+    "orchestration",
+    "production"
+  ],
+  "exclude": [
+    "intern",
+    "beginner",
+    "novice",
+    "mentorship"
+  ]
+}
