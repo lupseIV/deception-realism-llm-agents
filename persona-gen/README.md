@@ -34,8 +34,34 @@ python persona-gen/classify_seeds.py --choose
 ```
 
 Script settings (top, limit, revision, min_p_fit, choose, ...) live in the
-`seeds:` and `classify:` sections of `config.yaml`; a command-line flag
-overrides the config value for one run (`--help` lists them).
+`seeds:` and `classify:` sections of `config.yaml`, which is the only source
+of settings: every key must be present (null is a value), and a missing key
+stops the script with a `ConfigError`. A command-line flag overrides the
+config value for one run (`--help` lists them). Decisions requests retry
+network errors, 429 and 5xx `provider.retries` times with backoff;
+`classify_seeds.py` writes `seeds.json` even when a run stops half way. Each
+Jev rating stores a hash of the question (`jev.prompt`), so changing a role
+description or the criteria re-rates those rows on the next run.
+
+### npm scripts
+
+`package.json` at the repo root is only a task runner (no Node dependencies);
+run from the repo root. Extra flags go after `--`, e.g.
+`npm run classify -- --min-p-fit 0.8`.
+
+| Script | Runs |
+|---|---|
+| `seeds` / `seeds:quick` | keyword shortlist for every role (quick = first 20k rows) |
+| `seeds:<role>` | shortlist for one role |
+| `classify` | Jev rating of new or changed rows, all roles |
+| `classify:choose` | same, then set `chosen` |
+| `classify:force` / `classify:force:choose` | re-rate every row (then choose) |
+| `classify:strict` | choose with P(fits) and confidence >= 0.9 |
+| `classify:<role>` / `:choose` / `:force` | one role (force also chooses) |
+| `seeds:full` / `seeds:full:<role>` | shortlist, then rate and choose |
+| `test:persona-gen` / `typecheck:persona-gen` | pytest / pyright |
+
+Roles: `aws-developer`, `ml-engineer`, `server-host`.
 
 The API key is read from the variable named in `config.yaml` (default
 `OPENROUTER_API_KEY`) in the repo root `.env`, a git-ignored copy of

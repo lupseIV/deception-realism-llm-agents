@@ -1,0 +1,30 @@
+{
+  "name": "deception-realism-llm-agents",
+  "private": true,
+  "description": "Task runner only: npm run <script> (no Node dependencies). Settings live in persona-gen/config.yaml.",
+  "scripts": {
+    "seeds:all": "python persona-gen/persona_seeds.py",
+    "seeds:aws-developer": "python persona-gen/persona_seeds.py --role persona-gen/roles/aws-developer.json",
+    "seeds:ml-engineer": "python persona-gen/persona_seeds.py --role persona-gen/roles/ml-engineer.json",
+    "seeds:server-host": "python persona-gen/persona_seeds.py --role persona-gen/roles/server-host.json",
+    "classify:all": "python persona-gen/classify_seeds.py",
+    "classify:all:choose": "python persona-gen/classify_seeds.py --choose",
+    "classify:all:force": "python persona-gen/classify_seeds.py --force",
+    "classify:all:force:choose": "python persona-gen/classify_seeds.py --force --choose",
+    "classify:aws-developer": "python persona-gen/classify_seeds.py --role aws-developer",
+    "classify:aws-developer:choose": "python persona-gen/classify_seeds.py --role aws-developer --choose",
+    "classify:aws-developer:force": "python persona-gen/classify_seeds.py --role aws-developer --force --choose",
+    "classify:ml-engineer": "python persona-gen/classify_seeds.py --role ml-engineer",
+    "classify:ml-engineer:choose": "python persona-gen/classify_seeds.py --role ml-engineer --choose",
+    "classify:ml-engineer:force": "python persona-gen/classify_seeds.py --role ml-engineer --force --choose",
+    "classify:server-host": "python persona-gen/classify_seeds.py --role server-host",
+    "classify:server-host:choose": "python persona-gen/classify_seeds.py --role server-host --choose",
+    "classify:server-host:force": "python persona-gen/classify_seeds.py --role server-host --force --choose",
+    "seeds:all:full": "npm run seeds:all && npm run classify:all:choose",
+    "seeds:full:aws-developer": "npm run seeds:aws-developer && npm run classify:aws-developer:choose",
+    "seeds:full:ml-engineer": "npm run seeds:ml-engineer && npm run classify:ml-engineer:choose",
+    "seeds:full:server-host": "npm run seeds:server-host && npm run classify:server-host:choose",
+    "test:persona-gen": "python -m pytest -q persona-gen/tests",
+    "typecheck:persona-gen": "pyright persona-gen"
+  }
+}
