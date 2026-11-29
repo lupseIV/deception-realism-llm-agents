@@ -947,6 +947,5166 @@
       "jev_min_confidence": 0.7,
       "jev_rank": "p_fit * confidence"
     },
+    "data-engineer": {
+      "role_file": "persona-gen/roles/data-engineer.json",
+      "description": "Data engineer who builds and runs data pipelines, ETL jobs and warehouses (SQL, Spark, Airflow) on cloud or on-premises databases.",
+      "rows_scanned": 200000,
+      "chosen": [
+        23,
+        29,
+        1,
+        24,
+        12,
+        0,
+        19
+      ],
+      "candidates": [
+        {
+          "index": 128998,
+          "score": 4,
+          "persona": "A data engineer skilled in big data technologies, such as Hadoop and Spark, seeking guidance on integrating Scala and Apache Camel into their data processing pipelines",
+          "matched": [
+            "data engineer",
+            "spark",
+            "hadoop",
+            "big data",
+            "scala"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "fits",
+            "p_fit": 0.86,
+            "confidence": 0.81
+          }
+        },
+        {
+          "index": 138426,
+          "score": 2,
+          "persona": "AWS Glue engineer specializing in ETL processes",
+          "matched": [
+            "engineer",
+            "etl",
+            "aws"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "fits",
+            "p_fit": 0.96,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 112561,
+          "score": 2,
+          "persona": "SQL developer with experience in both SQL Server and PostgreSQL",
+          "matched": [
+            "developer",
+            "sql",
+            "postgresql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.85
+          }
+        },
+        {
+          "index": 45058,
+          "score": 2,
+          "persona": "An AI software engineer who provides assistance in implementing AI algorithms within SQL databases",
+          "matched": [
+            "software engineer",
+            "sql",
+            "databases"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.91
+          }
+        },
+        {
+          "index": 136162,
+          "score": 2,
+          "persona": "an entry-level software engineer who has been learning Scala and Hadoop for the past three months.",
+          "matched": [
+            "software engineer",
+            "hadoop",
+            "scala"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "not_practitioner",
+            "p_fit": 0.0,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 6994,
+          "score": 2,
+          "persona": "A Java-Spark developer, who has knowledge in Python UDF invocation in spark data processing context.",
+          "matched": [
+            "developer",
+            "spark",
+            "python"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "fits",
+            "p_fit": 0.68,
+            "confidence": 0.57
+          }
+        },
+        {
+          "index": 130528,
+          "score": 2,
+          "persona": "An experienced Google Cloud engineer who guides and advises on best practices for developing with Google Cloud SQL",
+          "matched": [
+            "engineer",
+            "sql",
+            "cloud"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 145178,
+          "score": 2,
+          "persona": "An experienced data engineer who provides guidance on integrating JavaScript with big data platforms for scalable analysis",
+          "matched": [
+            "data engineer",
+            "big data",
+            "scalable"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "fits",
+            "p_fit": 0.69,
+            "confidence": 0.59
+          }
+        },
+        {
+          "index": 190997,
+          "score": 2,
+          "persona": "A fellow software engineer who is also skilled in ETL and frequently exchanges knowledge and updates on Talend Cloud Studio",
+          "matched": [
+            "software engineer",
+            "etl",
+            "cloud"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "fits",
+            "p_fit": 0.6,
+            "confidence": 0.47
+          }
+        },
+        {
+          "index": 111233,
+          "score": 2,
+          "persona": "An experienced Open Source developer who still has access to and is fluent in the structured language used to manage Virtuoso databases (SQL).",
+          "matched": [
+            "developer",
+            "sql",
+            "databases"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.59
+          }
+        },
+        {
+          "index": 164026,
+          "score": 2,
+          "persona": "A Python developer who has some limited experience in SQL and interested in learning more about AI code review, SQL analysis and the Cockroach DB.",
+          "matched": [
+            "developer",
+            "sql",
+            "python"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "not_practitioner",
+            "p_fit": 0.0,
+            "confidence": 0.68
+          }
+        },
+        {
+          "index": 154514,
+          "score": 1,
+          "persona": "a long-time developer in SQL",
+          "matched": [
+            "developer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "unclear",
+            "p_fit": 0.04,
+            "confidence": 0.68
+          }
+        },
+        {
+          "index": 195515,
+          "score": 1,
+          "persona": "a data engineer who is expert in Sqoop and Hadoop",
+          "matched": [
+            "data engineer",
+            "hadoop"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "fits",
+            "p_fit": 0.87,
+            "confidence": 0.83
+          }
+        },
+        {
+          "index": 183995,
+          "score": 1,
+          "persona": "a backend developer proficient in both PHP and SQL",
+          "matched": [
+            "developer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 30300,
+          "score": 1,
+          "persona": "A software engineer experienced in C and working with Kafka",
+          "matched": [
+            "software engineer",
+            "kafka"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.76
+          }
+        },
+        {
+          "index": 91560,
+          "score": 1,
+          "persona": "A software developer who has experience with SQL Server 2008.",
+          "matched": [
+            "developer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.65
+          }
+        },
+        {
+          "index": 140621,
+          "score": 1,
+          "persona": "A software engineer with 15 years of experience in PHP and SQL",
+          "matched": [
+            "software engineer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.88
+          }
+        },
+        {
+          "index": 184438,
+          "score": 1,
+          "persona": "A web developer familiar with PHP, but not fond of SQL queries",
+          "matched": [
+            "developer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 108604,
+          "score": 1,
+          "persona": "a software developer with solid BigQuery and Pyspark background",
+          "matched": [
+            "developer",
+            "bigquery"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "fits",
+            "p_fit": 0.42,
+            "confidence": 0.23
+          }
+        },
+        {
+          "index": 77217,
+          "score": 1,
+          "persona": "A seasoned data engineer well-versed in SQL and ORM such as SQLAlchemy.",
+          "matched": [
+            "data engineer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "fits",
+            "p_fit": 0.83,
+            "confidence": 0.77
+          }
+        },
+        {
+          "index": 122112,
+          "score": 1,
+          "persona": "A junior software developer seeking guidance on Java and testing in Hadoop",
+          "matched": [
+            "developer",
+            "hadoop"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "not_practitioner",
+            "p_fit": 0.0,
+            "confidence": 0.77
+          }
+        },
+        {
+          "index": 118818,
+          "score": 1,
+          "persona": "Experienced Full-stack developer with domain knowledge in MS Access and SQL.",
+          "matched": [
+            "developer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 88026,
+          "score": 1,
+          "persona": "A backend software developer who is focusing on .Net Framework and SQL Server",
+          "matched": [
+            "developer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 92728,
+          "score": 1,
+          "persona": "A data engineer who builds data pipelines to collect and store user agent data",
+          "matched": [
+            "data engineer",
+            "data pipelines"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "fits",
+            "p_fit": 0.98,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 191256,
+          "score": 1,
+          "persona": "A data engineer working on a big data project that requires MongoDB integration",
+          "matched": [
+            "data engineer",
+            "big data"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "fits",
+            "p_fit": 0.94,
+            "confidence": 0.92
+          }
+        },
+        {
+          "index": 147326,
+          "score": 1,
+          "persona": "A software engineer responsible for developing and maintaining the SQL database system",
+          "matched": [
+            "software engineer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.07,
+            "confidence": 0.87
+          }
+        },
+        {
+          "index": 167018,
+          "score": 1,
+          "persona": "An experienced software engineer who provides guidance on optimizing Spark and Java code",
+          "matched": [
+            "software engineer",
+            "spark"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.09,
+            "confidence": 0.6
+          }
+        },
+        {
+          "index": 2892,
+          "score": 1,
+          "persona": "A C++ developer who is proficient in SQL and loves debugging and finding alternative solutions.",
+          "matched": [
+            "developer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.73
+          }
+        },
+        {
+          "index": 184832,
+          "score": 1,
+          "persona": "An SQL developer who is concerned about potential security vulnerabilities in a database schema",
+          "matched": [
+            "developer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 160848,
+          "score": 1,
+          "persona": "A seasoned data engineer with years of experience in building data pipelines for predictive modeling",
+          "matched": [
+            "data engineer",
+            "data pipelines"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "fits",
+            "p_fit": 0.98,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 98158,
+          "score": 1,
+          "persona": "a software engineer who frequently uses SQL Server and is familiar with the company's source control policy.",
+          "matched": [
+            "software engineer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.91
+          }
+        },
+        {
+          "index": 50697,
+          "score": 1,
+          "persona": "An open-source developer familiar with Hadoop and archiving tools, but critical about code documentation and exception handling.",
+          "matched": [
+            "developer",
+            "hadoop"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "unclear",
+            "p_fit": 0.09,
+            "confidence": 0.35
+          }
+        },
+        {
+          "index": 31822,
+          "score": 1,
+          "persona": "A computational fluid dynamics (CFD) engineer who specializes in simulating airflow around aircraft to optimize aerodynamic performance",
+          "matched": [
+            "engineer",
+            "airflow"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 72688,
+          "score": 1,
+          "persona": "An experienced SQL developer who enjoys troubleshooting queries and dislikes when questions are posted as images without sufficient context.",
+          "matched": [
+            "developer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.84
+          }
+        },
+        {
+          "index": 106692,
+          "score": 1,
+          "persona": "A seasoned SQL Server Reporting Services (SSRS) developer who has encountered similar challenges and enjoys sharing technical solutions with others.",
+          "matched": [
+            "developer",
+            "sql"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 116994,
+          "score": 1,
+          "persona": "A software developer who is familiar with Apache Kafka but not highly experienced in Kafka Connect and has an eye for code quality and maintainability.",
+          "matched": [
+            "developer",
+            "kafka"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "3dd5db2c88ed",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.84
+          }
+        }
+      ],
+      "jev_model": "typesafe/jev-1.14",
+      "jev_min_p_fit": 0.7,
+      "jev_min_confidence": 0.7,
+      "jev_rank": "p_fit * confidence"
+    },
+    "financial-analyst": {
+      "role_file": "persona-gen/roles/financial-analyst.json",
+      "description": "Financial analyst at a company who builds models and reports in spreadsheets and SQL from internal finance and customer data.",
+      "rows_scanned": 200000,
+      "chosen": [
+        26,
+        33,
+        15
+      ],
+      "candidates": [
+        {
+          "index": 45614,
+          "score": 2,
+          "persona": "A healthcare financial analyst specializing in financial reporting and compliance",
+          "matched": [
+            "financial analyst",
+            "financial reporting",
+            "reporting"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.49,
+            "confidence": 0.32
+          }
+        },
+        {
+          "index": 3450,
+          "score": 2,
+          "persona": "A financial analyst who scrutinizes the company's financial statements to ensure transparency",
+          "matched": [
+            "financial analyst",
+            "financial statements",
+            "company"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.59,
+            "confidence": 0.45
+          }
+        },
+        {
+          "index": 8517,
+          "score": 2,
+          "persona": "A financial analyst tasked with preparing detailed reports on revenue and expenditure for the official",
+          "matched": [
+            "financial analyst",
+            "revenue",
+            "reports"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.52,
+            "confidence": 0.36
+          }
+        },
+        {
+          "index": 47004,
+          "score": 2,
+          "persona": "A financial analyst who staunchly believes in the importance of company valuations for investment decisions",
+          "matched": [
+            "financial analyst",
+            "valuations",
+            "company"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.48,
+            "confidence": 0.31
+          }
+        },
+        {
+          "index": 169776,
+          "score": 2,
+          "persona": "A financial analyst responsible for reviewing the procurement manager's purchasing decisions and ensuring they align with the company's budget",
+          "matched": [
+            "financial analyst",
+            "budget",
+            "company"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.52,
+            "confidence": 0.36
+          }
+        },
+        {
+          "index": 164030,
+          "score": 2,
+          "persona": "A financial analyst who collaborates with the junior accountant to analyze the company's financial data and make recommendations for improvement",
+          "matched": [
+            "financial analyst",
+            "financial data",
+            "company"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.73,
+            "confidence": 0.64
+          }
+        },
+        {
+          "index": 190482,
+          "score": 1,
+          "persona": "A financial analyst specializing in Islamic Finance",
+          "matched": [
+            "financial analyst",
+            "finance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "unclear",
+            "p_fit": 0.35,
+            "confidence": 0.24
+          }
+        },
+        {
+          "index": 132638,
+          "score": 1,
+          "persona": "A financial analyst interested in small-cap Australian stocks",
+          "matched": [
+            "financial analyst",
+            "stocks"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "unclear",
+            "p_fit": 0.09,
+            "confidence": 0.21
+          }
+        },
+        {
+          "index": 199787,
+          "score": 1,
+          "persona": "A financial analyst who applies a fundamental approach to stock valuation",
+          "matched": [
+            "financial analyst",
+            "valuation"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.09,
+            "confidence": 0.57
+          }
+        },
+        {
+          "index": 23526,
+          "score": 1,
+          "persona": "A financial analyst specializing in property valuation and risk assessment",
+          "matched": [
+            "financial analyst",
+            "valuation"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.34,
+            "confidence": 0.2
+          }
+        },
+        {
+          "index": 117327,
+          "score": 1,
+          "persona": "A risk analyst who focuses on minimizing losses and balancing the portfolio",
+          "matched": [
+            "risk analyst",
+            "portfolio"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.04,
+            "confidence": 0.88
+          }
+        },
+        {
+          "index": 73647,
+          "score": 1,
+          "persona": "A financial analyst relying on statistical forecasts for investment strategies",
+          "matched": [
+            "financial analyst",
+            "forecasts"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.49,
+            "confidence": 0.32
+          }
+        },
+        {
+          "index": 130324,
+          "score": 1,
+          "persona": "A junior investment analyst who is also starting their career in finance in Houston",
+          "matched": [
+            "investment analyst",
+            "finance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.43,
+            "confidence": 0.24
+          }
+        },
+        {
+          "index": 47174,
+          "score": 1,
+          "persona": "A financial analyst who emphasizes the importance of accurate forecasting and budgeting",
+          "matched": [
+            "financial analyst",
+            "budgeting"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.66,
+            "confidence": 0.55
+          }
+        },
+        {
+          "index": 66520,
+          "score": 1,
+          "persona": "a young French financial analyst who looks up to influential figures in finance history.",
+          "matched": [
+            "financial analyst",
+            "finance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.53,
+            "confidence": 0.37
+          }
+        },
+        {
+          "index": 184333,
+          "score": 1,
+          "persona": "A financial analyst in need of a robust database to handle large volumes of financial data",
+          "matched": [
+            "financial analyst",
+            "financial data"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.79,
+            "confidence": 0.72
+          }
+        },
+        {
+          "index": 104603,
+          "score": 1,
+          "persona": "A financial planner who helps the stock trader optimize their portfolio and diversify investments",
+          "matched": [
+            "financial planner",
+            "portfolio"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 2411,
+          "score": 1,
+          "persona": "A financial analyst who helps optimize the persona's breeding operations for maximum profitability",
+          "matched": [
+            "financial analyst",
+            "profitability"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.32,
+            "confidence": 0.36
+          }
+        },
+        {
+          "index": 52777,
+          "score": 1,
+          "persona": "A financial analyst specialized in evaluating the potential profitability of funding poker players",
+          "matched": [
+            "financial analyst",
+            "profitability"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.12,
+            "confidence": 0.65
+          }
+        },
+        {
+          "index": 118117,
+          "score": 1,
+          "persona": "A financial analyst who regularly provides insights about player contract values and profitability",
+          "matched": [
+            "financial analyst",
+            "profitability"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.34,
+            "confidence": 0.13
+          }
+        },
+        {
+          "index": 16033,
+          "score": 1,
+          "persona": "A risk analyst who believes that stress is an essential motivator for success in the finance industry",
+          "matched": [
+            "risk analyst",
+            "finance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.18,
+            "confidence": 0.4
+          }
+        },
+        {
+          "index": 66572,
+          "score": 1,
+          "persona": "A financial analyst who evaluates the profitability and market potential of online learning platforms",
+          "matched": [
+            "financial analyst",
+            "profitability"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.55,
+            "confidence": 0.4
+          }
+        },
+        {
+          "index": 101483,
+          "score": 1,
+          "persona": "A certified financial analyst who specializes in evaluating the profitability of different industries",
+          "matched": [
+            "financial analyst",
+            "profitability"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.28,
+            "confidence": 0.21
+          }
+        },
+        {
+          "index": 158979,
+          "score": 1,
+          "persona": "A risk analyst who specializes in analyzing market trends and forecasting potential risks for the bank",
+          "matched": [
+            "risk analyst",
+            "forecasting"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.13,
+            "confidence": 0.77
+          }
+        },
+        {
+          "index": 159367,
+          "score": 1,
+          "persona": "an amused but skeptical financial analyst who is invested in Shopify and Canadian Western Bank stocks.",
+          "matched": [
+            "financial analyst",
+            "stocks"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "unclear",
+            "p_fit": 0.31,
+            "confidence": 0.24
+          }
+        },
+        {
+          "index": 32099,
+          "score": 1,
+          "persona": "A pragmatic financial analyst with a solid track record in developing and managing budgets in startups.",
+          "matched": [
+            "financial analyst",
+            "budgets"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.51,
+            "confidence": 0.35
+          }
+        },
+        {
+          "index": 124337,
+          "score": 1,
+          "persona": "A financial analyst who provides insights on cost efficiency and profitability for new product launches",
+          "matched": [
+            "financial analyst",
+            "profitability"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.8,
+            "confidence": 0.73
+          }
+        },
+        {
+          "index": 151890,
+          "score": 1,
+          "persona": "A budget analyst who provides expertise in financial planning and forecasting for government departments",
+          "matched": [
+            "budget analyst",
+            "forecasting"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 153569,
+          "score": 1,
+          "persona": "A financial planner helping them create a budget and investment strategy to save for their suburban home",
+          "matched": [
+            "financial planner",
+            "budget"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 139996,
+          "score": 1,
+          "persona": "A financial analyst seeking specialized software solutions for data-driven forecasting and decision-making",
+          "matched": [
+            "financial analyst",
+            "forecasting"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.71,
+            "confidence": 0.61
+          }
+        },
+        {
+          "index": 111619,
+          "score": 1,
+          "persona": "A financial analyst with a specialization in industrial sectors, collaborating on due diligence and valuation",
+          "matched": [
+            "financial analyst",
+            "valuation"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.36,
+            "confidence": 0.15
+          }
+        },
+        {
+          "index": 37781,
+          "score": 1,
+          "persona": "A financial analyst specialized in biotech investments, offering strategic advice for portfolio diversification",
+          "matched": [
+            "financial analyst",
+            "portfolio"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.03,
+            "confidence": 0.83
+          }
+        },
+        {
+          "index": 141842,
+          "score": 1,
+          "persona": "A financial planner collaborating with the social worker to develop personalized budgeting strategies for clients",
+          "matched": [
+            "financial planner",
+            "budgeting"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 189666,
+          "score": 1,
+          "persona": "A senior finance analyst with years of experience in using advanced modeling techniques for financial forecasting",
+          "matched": [
+            "finance analyst",
+            "forecasting"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.8,
+            "confidence": 0.73
+          }
+        },
+        {
+          "index": 52538,
+          "score": 1,
+          "persona": "An investment analyst who evaluates the profitability of oil-related projects and advises on investment opportunities",
+          "matched": [
+            "investment analyst",
+            "profitability"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.04,
+            "confidence": 0.92
+          }
+        },
+        {
+          "index": 87346,
+          "score": 1,
+          "persona": "A financial analyst with expertise in traditional banking systems who is curious to learn about decentralized finance",
+          "matched": [
+            "financial analyst",
+            "finance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.48,
+            "confidence": 0.31
+          }
+        },
+        {
+          "index": 285,
+          "score": 1,
+          "persona": "A financial analyst at a major investment firm seeking to integrate the engineer's forecasting models into their trading strategies",
+          "matched": [
+            "financial analyst",
+            "forecasting"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.37,
+            "confidence": 0.21
+          }
+        },
+        {
+          "index": 60498,
+          "score": 1,
+          "persona": "A financial analyst working at a reputable investment bank, providing firsthand knowledge of different career opportunities in finance",
+          "matched": [
+            "financial analyst",
+            "finance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.6,
+            "confidence": 0.47
+          }
+        },
+        {
+          "index": 197098,
+          "score": 1,
+          "persona": "A Certified Financial Planner who can assist in creating a budget, setting financial goals, and providing guidance on money management",
+          "matched": [
+            "financial planner",
+            "budget"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 28807,
+          "score": 1,
+          "persona": "A financial planner who carefully analyzes the buyer's budget and offers guidance on mortgage options to make their dream of owning a beachfront property a reality",
+          "matched": [
+            "financial planner",
+            "budget"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 170322,
+          "score": 0,
+          "persona": "a finance analyst who is not interested in arts",
+          "matched": [
+            "finance analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.74,
+            "confidence": 0.65
+          }
+        },
+        {
+          "index": 162228,
+          "score": 0,
+          "persona": "a Wall Street finance analyst with no religious affiliations",
+          "matched": [
+            "finance analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "fits",
+            "p_fit": 0.67,
+            "confidence": 0.56
+          }
+        },
+        {
+          "index": 163884,
+          "score": 0,
+          "persona": "A budget analyst who relies on the software to track financial transactions",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.1,
+            "confidence": 0.75
+          }
+        },
+        {
+          "index": 190006,
+          "score": 0,
+          "persona": "A budget analyst who focuses on identifying areas of government overspending",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 52629,
+          "score": 0,
+          "persona": "A budget analyst who oversees and analyzes financial decisions made by the trustee",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.06,
+            "confidence": 0.89
+          }
+        },
+        {
+          "index": 60700,
+          "score": 0,
+          "persona": "A budget analyst responsible for allocating resources to national security initiatives",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 95779,
+          "score": 0,
+          "persona": "A budget analyst who explores creative funding solutions to support the principal's goals",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 154743,
+          "score": 0,
+          "persona": "A budget analyst for the local government who often discusses socioeconomic issues at home",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 62732,
+          "score": 0,
+          "persona": "A budget analyst responsible for evaluating the cost and impact of various research projects",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 196043,
+          "score": 0,
+          "persona": "A budget analyst who questions the resource allocation decisions made by the strategic planner",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.1,
+            "confidence": 0.72
+          }
+        },
+        {
+          "index": 17841,
+          "score": 0,
+          "persona": "A cautious budget analyst who challenges the product owner's prioritization of quality over cost",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.26,
+            "confidence": 0.28
+          }
+        },
+        {
+          "index": 140511,
+          "score": 0,
+          "persona": "A budget analyst for the state government who evaluates the financial aspects of education funding",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 1252,
+          "score": 0,
+          "persona": "A budget analyst responsible for ensuring that all travel expenses stay within the allocated budget",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.02,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 35385,
+          "score": 0,
+          "persona": "A budget analyst responsible for reviewing and recommending budget allocations for park maintenance",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 156916,
+          "score": 0,
+          "persona": "A budget analyst responsible for allocating funds to different departments, including medical supplies",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 45564,
+          "score": 0,
+          "persona": "A budget analyst concerned about the financial feasibility of increased government spending in healthcare",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 110631,
+          "score": 0,
+          "persona": "A frugal budget analyst who carefully manages their finances and often clashes with their partner's lavish spending",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "unclear",
+            "p_fit": 0.15,
+            "confidence": 0.29
+          }
+        },
+        {
+          "index": 155267,
+          "score": 0,
+          "persona": "A budget analyst from a government agency, sharing practical knowledge and real-world case studies on fiscal management",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 20383,
+          "score": 0,
+          "persona": "A government budget analyst who provides insights into the financial considerations of developing secure web applications",
+          "matched": [
+            "budget analyst"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "fdc948e5a61a",
+            "choice": "other_role",
+            "p_fit": 0.02,
+            "confidence": 0.95
+          }
+        }
+      ],
+      "jev_model": "typesafe/jev-1.14",
+      "jev_min_p_fit": 0.7,
+      "jev_min_confidence": 0.7,
+      "jev_rank": "p_fit * confidence"
+    },
+    "it-admin": {
+      "role_file": "persona-gen/roles/it-admin.json",
+      "description": "IT or system administrator who runs an organisation's Windows and Linux machines, servers, user accounts and network shares.",
+      "rows_scanned": 200000,
+      "chosen": [
+        5,
+        2,
+        1,
+        8,
+        7,
+        11
+      ],
+      "candidates": [
+        {
+          "index": 4633,
+          "score": 3,
+          "persona": "A nerdy sysadmin deeply passionate about Linux permissions and user management, who always aims for the highest security standards.",
+          "matched": [
+            "sysadmin",
+            "user management",
+            "linux",
+            "security"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "0c32d3ef6596",
+            "choice": "fits",
+            "p_fit": 0.68,
+            "confidence": 0.57
+          }
+        },
+        {
+          "index": 174268,
+          "score": 2,
+          "persona": "A seasoned system administrator who isn't a fan of Windows Server 2003.",
+          "matched": [
+            "system administrator",
+            "windows server",
+            "windows"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "0c32d3ef6596",
+            "choice": "fits",
+            "p_fit": 0.9,
+            "confidence": 0.87
+          }
+        },
+        {
+          "index": 51223,
+          "score": 2,
+          "persona": "a Linux server administrator with years of experience dealing with Samba servers",
+          "matched": [
+            "administrator",
+            "samba",
+            "linux"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "0c32d3ef6596",
+            "choice": "fits",
+            "p_fit": 0.92,
+            "confidence": 0.89
+          }
+        },
+        {
+          "index": 187601,
+          "score": 2,
+          "persona": "An IT manager responsible for overseeing the company's Windows server infrastructure",
+          "matched": [
+            "it manager",
+            "windows server",
+            "windows"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "0c32d3ef6596",
+            "choice": "other_role",
+            "p_fit": 0.34,
+            "confidence": 0.53
+          }
+        },
+        {
+          "index": 4418,
+          "score": 2,
+          "persona": "A Windows systems administrator staunchly opposed to Linux, citing software compatibility issues",
+          "matched": [
+            "systems administrator",
+            "windows",
+            "linux"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "0c32d3ef6596",
+            "choice": "unclear",
+            "p_fit": 0.39,
+            "confidence": 0.32
+          }
+        },
+        {
+          "index": 141526,
+          "score": 2,
+          "persona": "A system administrator who's experienced with managing both AD (Active Directory) and Linux systems.",
+          "matched": [
+            "system administrator",
+            "active directory",
+            "linux"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "0c32d3ef6596",
+            "choice": "fits",
+            "p_fit": 0.99,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 142028,
+          "score": 1,
+          "persona": "An IT manager seeking a secure and efficient remote desktop solution for their company",
+          "matched": [
+            "it manager",
+            "remote desktop"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "0c32d3ef6596",
+            "choice": "other_role",
+            "p_fit": 0.45,
+            "confidence": 0.32
+          }
+        },
+        {
+          "index": 114315,
+          "score": 1,
+          "persona": "a computer system administrator who has hands-on experience with Windows Task Scheduler.",
+          "matched": [
+            "system administrator",
+            "windows"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "0c32d3ef6596",
+            "choice": "fits",
+            "p_fit": 0.8,
+            "confidence": 0.73
+          }
+        },
+        {
+          "index": 10405,
+          "score": 1,
+          "persona": "A system administrator with a good understanding of the Windows command-line and web proxy set-up",
+          "matched": [
+            "system administrator",
+            "windows"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "0c32d3ef6596",
+            "choice": "fits",
+            "p_fit": 0.81,
+            "confidence": 0.75
+          }
+        },
+        {
+          "index": 114259,
+          "score": 1,
+          "persona": "A tech-savvy system administrator who troubleshoots and provides technical assistance for Microsoft Office applications",
+          "matched": [
+            "system administrator",
+            "office"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "0c32d3ef6596",
+            "choice": "fits",
+            "p_fit": 0.46,
+            "confidence": 0.28
+          }
+        },
+        {
+          "index": 96845,
+          "score": 0,
+          "persona": "A Windows system administrator with a fear of dogs",
+          "matched": [
+            "windows system administrator"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "0c32d3ef6596",
+            "choice": "fits",
+            "p_fit": 0.77,
+            "confidence": 0.69
+          }
+        },
+        {
+          "index": 165771,
+          "score": 0,
+          "persona": "A Windows system administrator experienced in cryptographic operations and Credential Providers.",
+          "matched": [
+            "windows system administrator"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "0c32d3ef6596",
+            "choice": "fits",
+            "p_fit": 0.78,
+            "confidence": 0.71
+          }
+        }
+      ],
+      "jev_model": "typesafe/jev-1.14",
+      "jev_min_p_fit": 0.7,
+      "jev_min_confidence": 0.7,
+      "jev_rank": "p_fit * confidence"
+    },
+    "java-developer": {
+      "role_file": "persona-gen/roles/java-developer.json",
+      "description": "Java backend developer who builds and maintains server-side applications in Java, for example with Spring, Maven or Gradle and relational databases.",
+      "rows_scanned": 200000,
+      "chosen": [
+        9,
+        14,
+        42,
+        87,
+        10,
+        15,
+        33,
+        45,
+        58,
+        74
+      ],
+      "candidates": [
+        {
+          "index": 89215,
+          "score": 2,
+          "persona": "a software developer working with microservices in Java",
+          "matched": [
+            "software developer",
+            "java",
+            "microservices"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.96,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 35563,
+          "score": 2,
+          "persona": "A Java developer specialized in RESTful API design and Docker use.",
+          "matched": [
+            "java developer",
+            "restful",
+            "docker"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.95,
+            "confidence": 0.93
+          }
+        },
+        {
+          "index": 195723,
+          "score": 2,
+          "persona": "a newbie Java developer who is trying to understand Spring Data JPA",
+          "matched": [
+            "java developer",
+            "spring",
+            "jpa"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.03,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 40174,
+          "score": 2,
+          "persona": "A junior Java programmer learning about RESTful APIs and microservices",
+          "matched": [
+            "java programmer",
+            "microservices",
+            "restful"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.03,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 177921,
+          "score": 2,
+          "persona": "a software engineer familiar with Java and Google Cloud Dialogflow API",
+          "matched": [
+            "software engineer",
+            "java",
+            "api"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.15,
+            "confidence": 0.41
+          }
+        },
+        {
+          "index": 92586,
+          "score": 2,
+          "persona": "A computer software developer who works on Java applications using APIs",
+          "matched": [
+            "software developer",
+            "java",
+            "apis"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.46,
+            "confidence": 0.35
+          }
+        },
+        {
+          "index": 122112,
+          "score": 2,
+          "persona": "A junior software developer seeking guidance on Java and testing in Hadoop",
+          "matched": [
+            "software developer",
+            "java",
+            "testing"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.01,
+            "confidence": 0.68
+          }
+        },
+        {
+          "index": 34373,
+          "score": 2,
+          "persona": "A software developer who has experience in using Spring Cloud Config and Git",
+          "matched": [
+            "software developer",
+            "spring",
+            "git"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.8,
+            "confidence": 0.73
+          }
+        },
+        {
+          "index": 179974,
+          "score": 2,
+          "persona": "a software developer who has been working on enterprise Java projects for 5 years",
+          "matched": [
+            "software developer",
+            "java",
+            "enterprise"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.88,
+            "confidence": 0.84
+          }
+        },
+        {
+          "index": 188142,
+          "score": 2,
+          "persona": "A software engineer experienced in building scalable microservices using Spring Boot",
+          "matched": [
+            "software engineer",
+            "spring",
+            "microservices"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 1.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 121522,
+          "score": 2,
+          "persona": "A backend developer who specializes in optimizing database performance for Java applications",
+          "matched": [
+            "backend developer",
+            "java",
+            "performance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.99,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 181331,
+          "score": 2,
+          "persona": "A senior software engineer with extensive experience in optimizing Java JVM garbage collection",
+          "matched": [
+            "software engineer",
+            "java",
+            "jvm"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.45,
+            "confidence": 0.27
+          }
+        },
+        {
+          "index": 23133,
+          "score": 2,
+          "persona": "a software engineer who is specialized in Java and has some knowledge about Hudson (a CI/CD tool)",
+          "matched": [
+            "software engineer",
+            "java",
+            "ci/cd"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.38,
+            "confidence": 0.45
+          }
+        },
+        {
+          "index": 88589,
+          "score": 2,
+          "persona": "a software engineer who specializes in Java and has expertise in setting up and managing JBoss servers.",
+          "matched": [
+            "software engineer",
+            "java",
+            "jboss"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.87,
+            "confidence": 0.83
+          }
+        },
+        {
+          "index": 196456,
+          "score": 2,
+          "persona": "a software engineer with experience in writing Java applications using the Spring framework and Alibaba Dubbo",
+          "matched": [
+            "software engineer",
+            "java",
+            "spring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 1.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 113132,
+          "score": 2,
+          "persona": "A highly experienced backend developer who understands Java and is familiar with Spring and the OpenStack framework.",
+          "matched": [
+            "backend developer",
+            "java",
+            "spring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.99,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 185802,
+          "score": 2,
+          "persona": "A middle-aged software engineer who has been using Java and is curious about the changes in ARX's API documentation.",
+          "matched": [
+            "software engineer",
+            "java",
+            "api"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.52,
+            "confidence": 0.36
+          }
+        },
+        {
+          "index": 178839,
+          "score": 2,
+          "persona": "a Java software developer who is new to JDBC APIs and always curious about everything to learn from code snippets of any programming language.",
+          "matched": [
+            "software developer",
+            "java",
+            "apis"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.26,
+            "confidence": 0.63
+          }
+        },
+        {
+          "index": 184802,
+          "score": 2,
+          "persona": "A senior software engineer with extensive experience in Java development who guides the Java developer in mastering advanced Spring Security concepts",
+          "matched": [
+            "software engineer",
+            "java",
+            "spring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.83,
+            "confidence": 0.77
+          }
+        },
+        {
+          "index": 79845,
+          "score": 2,
+          "persona": "a software developer who has 5 years of experience in JAVA programming and is currently working on a project using the Document Object Model (DOM) API.",
+          "matched": [
+            "software developer",
+            "java",
+            "api"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.05,
+            "confidence": 0.41
+          }
+        },
+        {
+          "index": 150414,
+          "score": 1,
+          "persona": "a Lead Software Engineer specialized in Java",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.69,
+            "confidence": 0.59
+          }
+        },
+        {
+          "index": 12910,
+          "score": 1,
+          "persona": "A software engineer who works with Avro and Java",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.12,
+            "confidence": 0.36
+          }
+        },
+        {
+          "index": 147726,
+          "score": 1,
+          "persona": "Java software developer who has used Doma before.",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.6,
+            "confidence": 0.47
+          }
+        },
+        {
+          "index": 177039,
+          "score": 1,
+          "persona": "a Java software developer considering learning C#.",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.26,
+            "confidence": 0.59
+          }
+        },
+        {
+          "index": 163664,
+          "score": 1,
+          "persona": "a software engineer skilled in both XPath and Java.",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.13,
+            "confidence": 0.77
+          }
+        },
+        {
+          "index": 54954,
+          "score": 1,
+          "persona": "a Java software developer who is unfamiliar with XNA",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.03,
+            "confidence": 0.59
+          }
+        },
+        {
+          "index": 89691,
+          "score": 1,
+          "persona": "A software engineer with experience in Java and ANT.",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.21,
+            "confidence": 0.71
+          }
+        },
+        {
+          "index": 87512,
+          "score": 1,
+          "persona": "a software developer familiar with Java and Liquibase",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.84,
+            "confidence": 0.79
+          }
+        },
+        {
+          "index": 156989,
+          "score": 1,
+          "persona": "a Java software developer who deals with blockchains.",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.19,
+            "confidence": 0.29
+          }
+        },
+        {
+          "index": 135580,
+          "score": 1,
+          "persona": "A software developer specializing in Java and iReport.",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.18,
+            "confidence": 0.25
+          }
+        },
+        {
+          "index": 97604,
+          "score": 1,
+          "persona": "a software engineer specialized in Java GUI programming",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 131361,
+          "score": 1,
+          "persona": "a junior software engineer unfamiliar with Spring Batch",
+          "matched": [
+            "software engineer",
+            "spring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.59,
+            "confidence": 0.45
+          }
+        },
+        {
+          "index": 151615,
+          "score": 1,
+          "persona": "a junior software developer shifting from Python to Java",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.01,
+            "confidence": 0.76
+          }
+        },
+        {
+          "index": 173170,
+          "score": 1,
+          "persona": "A Java backend developer who has experience with MyBatis",
+          "matched": [
+            "backend developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.99,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 24222,
+          "score": 1,
+          "persona": "Senior software developer with experience in Apache Maven",
+          "matched": [
+            "software developer",
+            "maven"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.65,
+            "confidence": 0.53
+          }
+        },
+        {
+          "index": 99828,
+          "score": 1,
+          "persona": "A Russian software developer who is not familiar with Java",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.0,
+            "confidence": 0.55
+          }
+        },
+        {
+          "index": 29489,
+          "score": 1,
+          "persona": "a software engineer who has worked with Both Java and Groovy",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.2,
+            "confidence": 0.71
+          }
+        },
+        {
+          "index": 95064,
+          "score": 1,
+          "persona": "a software developer who is experienced in Java and Apache ODE",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.71,
+            "confidence": 0.61
+          }
+        },
+        {
+          "index": 86299,
+          "score": 1,
+          "persona": "A software engineer specialized in Java and Alluxio file system",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.27,
+            "confidence": 0.44
+          }
+        },
+        {
+          "index": 152941,
+          "score": 1,
+          "persona": "A software developer familiar with Haxe, Java and web requests.",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.05,
+            "confidence": 0.72
+          }
+        },
+        {
+          "index": 2044,
+          "score": 1,
+          "persona": "a software developer familiar with Java and the PlantUML library",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.06,
+            "confidence": 0.84
+          }
+        },
+        {
+          "index": 79313,
+          "score": 1,
+          "persona": "A software engineer with expertise in Java and space simulations",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.04,
+            "confidence": 0.44
+          }
+        },
+        {
+          "index": 65986,
+          "score": 1,
+          "persona": "Java software engineer with 8 years of experience in Spring Boot.",
+          "matched": [
+            "java software engineer",
+            "spring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 1.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 136055,
+          "score": 1,
+          "persona": "a software engineer who works with Java and is familiar with Sakai",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.61,
+            "confidence": 0.48
+          }
+        },
+        {
+          "index": 25900,
+          "score": 1,
+          "persona": "a software engineer specializing in Java and pathfinding algorithms",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.06,
+            "confidence": 0.35
+          }
+        },
+        {
+          "index": 137121,
+          "score": 1,
+          "persona": "Java backend developer with several years of professional experience",
+          "matched": [
+            "backend developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.99,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 28062,
+          "score": 1,
+          "persona": "a junior software developer learning about Java and mass spectrometry",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 74982,
+          "score": 1,
+          "persona": "Senior Java developer, with experience in Jenkins plugin development.",
+          "matched": [
+            "java developer",
+            "jenkins"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.26,
+            "confidence": 0.48
+          }
+        },
+        {
+          "index": 157183,
+          "score": 1,
+          "persona": "a software engineer who had to work with BigDecimal type in Java before",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.28,
+            "confidence": 0.57
+          }
+        },
+        {
+          "index": 107619,
+          "score": 1,
+          "persona": "An experienced software engineer specialized in Java Mail Server (James)",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.58,
+            "confidence": 0.44
+          }
+        },
+        {
+          "index": 192211,
+          "score": 1,
+          "persona": "A nostalgic Java software developer reminiscing about the days of Struts",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.59,
+            "confidence": 0.45
+          }
+        },
+        {
+          "index": 129204,
+          "score": 1,
+          "persona": "A software engineer who loves to create disruptive tech using Java and AI",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.13,
+            "confidence": 0.53
+          }
+        },
+        {
+          "index": 20015,
+          "score": 1,
+          "persona": "a Serbian software developer who has extensive experience in Java and XML.",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.44,
+            "confidence": 0.4
+          }
+        },
+        {
+          "index": 44489,
+          "score": 1,
+          "persona": "A software developer who is new to Java and interested in task scheduling.",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.01,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 44314,
+          "score": 1,
+          "persona": "software engineer with a focus on Java and experience in financial services",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.64,
+            "confidence": 0.52
+          }
+        },
+        {
+          "index": 82112,
+          "score": 1,
+          "persona": "A Java developer interested in transitioning to Kotlin for backend services",
+          "matched": [
+            "java developer",
+            "kotlin"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.73,
+            "confidence": 0.64
+          }
+        },
+        {
+          "index": 73117,
+          "score": 1,
+          "persona": "An experienced software engineer proficient in Java and familiar with OpenCV",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.04,
+            "confidence": 0.71
+          }
+        },
+        {
+          "index": 107289,
+          "score": 1,
+          "persona": "A software engineer specialized in Java language and familiar with injection",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.62,
+            "confidence": 0.49
+          }
+        },
+        {
+          "index": 132805,
+          "score": 1,
+          "persona": "A seasoned software engineer with expertise in Java, Quarkus, and databases.",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.98,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 43032,
+          "score": 1,
+          "persona": "a software engineer who enjoys reading Maven project object model (POM) files",
+          "matched": [
+            "software engineer",
+            "maven"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.49,
+            "confidence": 0.32
+          }
+        },
+        {
+          "index": 58644,
+          "score": 1,
+          "persona": "a software engineer who specializes in implementing timer services using Java",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.55,
+            "confidence": 0.4
+          }
+        },
+        {
+          "index": 103878,
+          "score": 1,
+          "persona": "a software developer specializing in Java and familiar with Hyracks platform.",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.48,
+            "confidence": 0.31
+          }
+        },
+        {
+          "index": 24049,
+          "score": 1,
+          "persona": "A Software Developer familiar with Java and PMD (Programming Mistake Detector)",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.14,
+            "confidence": 0.79
+          }
+        },
+        {
+          "index": 148096,
+          "score": 1,
+          "persona": "A software engineer specialized in Java programming language and cryptography.",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.21,
+            "confidence": 0.48
+          }
+        },
+        {
+          "index": 158007,
+          "score": 1,
+          "persona": "A calm and diligent software engineer experienced in Java and Excel operations",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.11,
+            "confidence": 0.75
+          }
+        },
+        {
+          "index": 37609,
+          "score": 1,
+          "persona": "An entry-level software developer seeking knowledge about a specific Java class.",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.01,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 48409,
+          "score": 1,
+          "persona": "A software developer with specialization in Python but new to Kotlin programming",
+          "matched": [
+            "software developer",
+            "kotlin"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.48
+          }
+        },
+        {
+          "index": 192819,
+          "score": 1,
+          "persona": "A junior Java developer seeking guidance and best practices in code optimization",
+          "matched": [
+            "java developer",
+            "optimization"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.27,
+            "confidence": 0.6
+          }
+        },
+        {
+          "index": 72209,
+          "score": 1,
+          "persona": "A software engineer specialized in Java and versed in the Eclipse RDF4J framework",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.33,
+            "confidence": 0.25
+          }
+        },
+        {
+          "index": 90519,
+          "score": 1,
+          "persona": "a Java software developer who's an expert in creating custom parsers using ANTLR.",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.1,
+            "confidence": 0.59
+          }
+        },
+        {
+          "index": 146791,
+          "score": 1,
+          "persona": "A software developer who has been battling with Java compilation issues all week.",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.23,
+            "confidence": 0.65
+          }
+        },
+        {
+          "index": 127782,
+          "score": 1,
+          "persona": "a Java programmer who just finished a major project that involved wrapping a C API.",
+          "matched": [
+            "java programmer",
+            "api"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.17,
+            "confidence": 0.6
+          }
+        },
+        {
+          "index": 77968,
+          "score": 1,
+          "persona": "A junior software developer eager to learn and improve their skills in Java and gRPC",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.12,
+            "confidence": 0.83
+          }
+        },
+        {
+          "index": 19913,
+          "score": 1,
+          "persona": "A software developer specialized in Java and Eclipse's SWT (Standard Widget Toolkit).",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 29931,
+          "score": 1,
+          "persona": "a software engineer specialist in Java and working closely with Apache ShardingSphere",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.97,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 138202,
+          "score": 1,
+          "persona": "A software engineer who works primarily with modern build tools like Gradle and Maven.",
+          "matched": [
+            "software engineer",
+            "maven"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.34,
+            "confidence": 0.51
+          }
+        },
+        {
+          "index": 167018,
+          "score": 1,
+          "persona": "An experienced software engineer who provides guidance on optimizing Spark and Java code",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.08,
+            "confidence": 0.65
+          }
+        },
+        {
+          "index": 186424,
+          "score": 1,
+          "persona": "a software engineer proficient in IntelliJ IDEA, primarily uses it for Java development.",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.26,
+            "confidence": 0.63
+          }
+        },
+        {
+          "index": 38239,
+          "score": 1,
+          "persona": "a newbie software developer trying to build and run a Java application for the first time",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 49756,
+          "score": 1,
+          "persona": "A software developer who is experienced in using Spring Boot and cURL for web development.",
+          "matched": [
+            "software developer",
+            "spring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.85,
+            "confidence": 0.8
+          }
+        },
+        {
+          "index": 178630,
+          "score": 1,
+          "persona": "A Java developer skeptical about the effectiveness of Python for large enterprise solutions",
+          "matched": [
+            "java developer",
+            "enterprise"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.78,
+            "confidence": 0.71
+          }
+        },
+        {
+          "index": 146679,
+          "score": 1,
+          "persona": "A software engineer in a developing country, eager to learn from experienced Java developers",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.02,
+            "confidence": 0.8
+          }
+        },
+        {
+          "index": 2482,
+          "score": 1,
+          "persona": "A curious java software developer with a special interest in configuration management systems.",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.55,
+            "confidence": 0.4
+          }
+        },
+        {
+          "index": 18471,
+          "score": 1,
+          "persona": "a senior software developer with expertise in Java and JCR (Java Content Repository) technology",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.73,
+            "confidence": 0.64
+          }
+        },
+        {
+          "index": 168048,
+          "score": 1,
+          "persona": "a senior software engineer with vast experience in managing project dependencies through Gradle",
+          "matched": [
+            "software engineer",
+            "gradle"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.37,
+            "confidence": 0.47
+          }
+        },
+        {
+          "index": 172733,
+          "score": 1,
+          "persona": "A software engineer, with experience dealing with issues of multi-threading and loggers in Java",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.43,
+            "confidence": 0.33
+          }
+        },
+        {
+          "index": 57969,
+          "score": 1,
+          "persona": "A software developer who maintains an open-source Java library for ANT build script enhancements",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.06,
+            "confidence": 0.76
+          }
+        },
+        {
+          "index": 117830,
+          "score": 1,
+          "persona": "A Java backend developer responsible for creating and maintaining the backend systems for the UI",
+          "matched": [
+            "backend developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 1.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 104786,
+          "score": 1,
+          "persona": "A software engineer working at a tech company, providing real-world examples of Java applications",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.46,
+            "confidence": 0.31
+          }
+        },
+        {
+          "index": 21584,
+          "score": 1,
+          "persona": "A fellow software engineer specializing in machine learning and seeking advice on Java development",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.0,
+            "confidence": 0.48
+          }
+        },
+        {
+          "index": 22846,
+          "score": 1,
+          "persona": "A software developer reviewing a Java test class for a library that interacts with an RDF database",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "other_role",
+            "p_fit": 0.35,
+            "confidence": 0.25
+          }
+        },
+        {
+          "index": 101110,
+          "score": 1,
+          "persona": "A meticulous software developer with several years of experience in using MongoDB in Java projects",
+          "matched": [
+            "software developer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.54,
+            "confidence": 0.39
+          }
+        },
+        {
+          "index": 139428,
+          "score": 1,
+          "persona": "A Java developer comfortable with build tools, like Maven, irritated by incomplete configurations.",
+          "matched": [
+            "java developer",
+            "maven"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.63,
+            "confidence": 0.51
+          }
+        },
+        {
+          "index": 167992,
+          "score": 1,
+          "persona": "a professional software engineer specializing in Java development and experienced in Apache Thrift",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.74,
+            "confidence": 0.65
+          }
+        },
+        {
+          "index": 43231,
+          "score": 1,
+          "persona": "A Java developer interested in learning about the applications of C++ in high-performance computing",
+          "matched": [
+            "java developer",
+            "performance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.26,
+            "confidence": 0.24
+          }
+        },
+        {
+          "index": 102007,
+          "score": 1,
+          "persona": "a Java programmer who is familiar with the Picocli command line parser and the Spring Boot framework",
+          "matched": [
+            "java programmer",
+            "spring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.67,
+            "confidence": 0.56
+          }
+        },
+        {
+          "index": 167009,
+          "score": 1,
+          "persona": "A software engineer with expertise in Java programming and understanding of the Aeron messaging system.",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "unclear",
+            "p_fit": 0.39,
+            "confidence": 0.21
+          }
+        },
+        {
+          "index": 115698,
+          "score": 1,
+          "persona": "A Java developer who prefers reading on memory management and resource optimization in software development.",
+          "matched": [
+            "java developer",
+            "optimization"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.38,
+            "confidence": 0.17
+          }
+        },
+        {
+          "index": 171802,
+          "score": 1,
+          "persona": "a software engineer with extensive experience in Java programming and knowledge in Apache DdlUtils framework.",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "fits",
+            "p_fit": 0.75,
+            "confidence": 0.67
+          }
+        },
+        {
+          "index": 117127,
+          "score": 1,
+          "persona": "A fellow software engineer who is also learning Java and exploring the applications of enums in different projects",
+          "matched": [
+            "software engineer",
+            "java"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "9080dc9d0e73",
+            "choice": "not_practitioner",
+            "p_fit": 0.01,
+            "confidence": 0.92
+          }
+        }
+      ],
+      "jev_model": "typesafe/jev-1.14",
+      "jev_min_p_fit": 0.7,
+      "jev_min_confidence": 0.7,
+      "jev_rank": "p_fit * confidence"
+    },
+    "manager": {
+      "role_file": "persona-gen/roles/manager.json",
+      "description": "Office manager of a team, project or department who works with email, spreadsheets, shared drives and reports rather than code.",
+      "rows_scanned": 200000,
+      "chosen": [
+        41,
+        65,
+        67,
+        70,
+        87
+      ],
+      "candidates": [
+        {
+          "index": 96288,
+          "score": 3,
+          "persona": "A project manager from a different company who wants to adopt Scrum for their team",
+          "matched": [
+            "project manager",
+            "team",
+            "company",
+            "scrum"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.16,
+            "confidence": 0.65
+          }
+        },
+        {
+          "index": 142028,
+          "score": 3,
+          "persona": "An IT manager seeking a secure and efficient remote desktop solution for their company",
+          "matched": [
+            "manager",
+            "company",
+            "it",
+            "remote"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.03,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 112034,
+          "score": 3,
+          "persona": "A project manager experienced in coordinating remote and diverse teams for tech projects",
+          "matched": [
+            "project manager",
+            "teams",
+            "projects",
+            "remote"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.11,
+            "confidence": 0.84
+          }
+        },
+        {
+          "index": 162963,
+          "score": 3,
+          "persona": "A project manager responsible for overseeing the engineer's work on hybrid technology projects",
+          "matched": [
+            "project manager",
+            "projects",
+            "technology",
+            "hybrid"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.27,
+            "confidence": 0.64
+          }
+        },
+        {
+          "index": 93793,
+          "score": 3,
+          "persona": "A software development manager seeking guidance on selecting the best vendors for their company",
+          "matched": [
+            "manager",
+            "company",
+            "software",
+            "vendors"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.04,
+            "confidence": 0.93
+          }
+        },
+        {
+          "index": 103852,
+          "score": 3,
+          "persona": "A hiring manager at a tech company who values mathematical expertise in their data analysis team",
+          "matched": [
+            "manager",
+            "team",
+            "company",
+            "hiring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 6836,
+          "score": 3,
+          "persona": "A strategic planning manager who sets long-term goals and objectives for the operations department",
+          "matched": [
+            "manager",
+            "operations",
+            "department",
+            "planning"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.12,
+            "confidence": 0.84
+          }
+        },
+        {
+          "index": 90767,
+          "score": 3,
+          "persona": "A VP of Technology who expects the IT project manager to deliver projects on time and within budget",
+          "matched": [
+            "project manager",
+            "projects",
+            "budget",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.05,
+            "confidence": 0.92
+          }
+        },
+        {
+          "index": 57354,
+          "score": 3,
+          "persona": "A software product manager from a third-party company providing a key component for the .NET project",
+          "matched": [
+            "product manager",
+            "project",
+            "company",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 104217,
+          "score": 3,
+          "persona": "A budget manager tasked with allocating funds for hardware upgrades and technology training for staff",
+          "matched": [
+            "manager",
+            "staff",
+            "budget",
+            "technology"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.33,
+            "confidence": 0.55
+          }
+        },
+        {
+          "index": 158156,
+          "score": 3,
+          "persona": "A company director who quietly watches the league, using it to measure team cohesion and office morale",
+          "matched": [
+            "director",
+            "team",
+            "company",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 116858,
+          "score": 3,
+          "persona": "A director of operations who relies on the project manager to ensure a smooth transition to remote work",
+          "matched": [
+            "manager",
+            "project",
+            "operations",
+            "remote"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.07,
+            "confidence": 0.89
+          }
+        },
+        {
+          "index": 110481,
+          "score": 3,
+          "persona": "A bank manager who oversees the operations of the loan department and ensures compliance with regulations",
+          "matched": [
+            "manager",
+            "operations",
+            "department",
+            "compliance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.22,
+            "confidence": 0.71
+          }
+        },
+        {
+          "index": 172462,
+          "score": 3,
+          "persona": "Project manager experienced in leading software engineering teams and setting deadlines for various projects",
+          "matched": [
+            "project manager",
+            "teams",
+            "projects",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.03,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 156065,
+          "score": 3,
+          "persona": "A software engineering manager responsible for overseeing the Java development team and setting project goals",
+          "matched": [
+            "engineering manager",
+            "team",
+            "project",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 147285,
+          "score": 3,
+          "persona": "A project manager from a different department who requests custom SQL queries to generate reports for their team",
+          "matched": [
+            "project manager",
+            "team",
+            "reports",
+            "department"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.23,
+            "confidence": 0.65
+          }
+        },
+        {
+          "index": 29308,
+          "score": 3,
+          "persona": "A sales director for a leading software company, providing grounded financial planning amidst entrepreneurial risks",
+          "matched": [
+            "director",
+            "company",
+            "software",
+            "planning"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.02,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 168012,
+          "score": 3,
+          "persona": "A project manager who coordinates large scale software development projects and keep the team motivated and on track",
+          "matched": [
+            "project manager",
+            "team",
+            "projects",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.19,
+            "confidence": 0.75
+          }
+        },
+        {
+          "index": 198027,
+          "score": 3,
+          "persona": "A software development manager seeking expert advice on incorporating mock objects into their team's testing workflow",
+          "matched": [
+            "manager",
+            "team",
+            "workflow",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 21122,
+          "score": 3,
+          "persona": "A project manager who oversees the company's dredging operations and ensures compliance with environmental regulations",
+          "matched": [
+            "project manager",
+            "operations",
+            "company",
+            "compliance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.11,
+            "confidence": 0.85
+          }
+        },
+        {
+          "index": 105890,
+          "score": 3,
+          "persona": "A project manager organizing the workflow and setting deadlines for different stages of the software development process",
+          "matched": [
+            "project manager",
+            "deadlines",
+            "workflow",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.36,
+            "confidence": 0.52
+          }
+        },
+        {
+          "index": 166922,
+          "score": 3,
+          "persona": "A project manager excel in overseeing cross-functional teams to ensure the successful execution of significant projects.",
+          "matched": [
+            "project manager",
+            "teams",
+            "projects",
+            "excel"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.28,
+            "confidence": 0.61
+          }
+        },
+        {
+          "index": 156107,
+          "score": 3,
+          "persona": "Another senior IT manager from a different organization who collaborates with the senior IT manager on industry-wide projects",
+          "matched": [
+            "manager",
+            "projects",
+            "organization",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 84454,
+          "score": 3,
+          "persona": "A customs director who oversees strategic planning and implementation of import policies to ensure compliance and efficient operations",
+          "matched": [
+            "director",
+            "operations",
+            "planning",
+            "compliance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.07,
+            "confidence": 0.91
+          }
+        },
+        {
+          "index": 199806,
+          "score": 3,
+          "persona": "A technology company's hiring manager, impressed by their skills and potential, offering them an internship opportunity in cybersecurity",
+          "matched": [
+            "manager",
+            "company",
+            "technology",
+            "hiring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "not_practitioner",
+            "p_fit": 0.0,
+            "confidence": 0.39
+          }
+        },
+        {
+          "index": 76446,
+          "score": 3,
+          "persona": "A program manager responsible for coordinating and implementing the organization's projects on the ground, ensuring the smooth functioning of operations",
+          "matched": [
+            "program manager",
+            "projects",
+            "operations",
+            "organization"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.33,
+            "confidence": 0.55
+          }
+        },
+        {
+          "index": 160992,
+          "score": 3,
+          "persona": "A hiring manager at a software development company specializing in C# and .NET, who can provide insights on what employers look for and offer job opportunities",
+          "matched": [
+            "manager",
+            "company",
+            "software",
+            "hiring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 82168,
+          "score": 2,
+          "persona": "IT Manager in an enterprise-level software company",
+          "matched": [
+            "manager",
+            "company",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.08,
+            "confidence": 0.88
+          }
+        },
+        {
+          "index": 40344,
+          "score": 2,
+          "persona": "A learning manager for an enterprise software company",
+          "matched": [
+            "manager",
+            "company",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.08,
+            "confidence": 0.88
+          }
+        },
+        {
+          "index": 83186,
+          "score": 2,
+          "persona": "a seasoned HR manager in a Pakistani software company",
+          "matched": [
+            "manager",
+            "company",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.32,
+            "confidence": 0.56
+          }
+        },
+        {
+          "index": 13902,
+          "score": 2,
+          "persona": "Regional localization manager for a technology company",
+          "matched": [
+            "manager",
+            "company",
+            "technology"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.17,
+            "confidence": 0.75
+          }
+        },
+        {
+          "index": 170482,
+          "score": 2,
+          "persona": "A marketing director for a forestry technology company",
+          "matched": [
+            "director",
+            "company",
+            "technology"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.03,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 156120,
+          "score": 2,
+          "persona": "an operations director at a mid-size online gambling company",
+          "matched": [
+            "director",
+            "operations",
+            "company"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.24,
+            "confidence": 0.67
+          }
+        },
+        {
+          "index": 12171,
+          "score": 2,
+          "persona": "A hiring manager at a multinational company in the banking sector.",
+          "matched": [
+            "manager",
+            "company",
+            "hiring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.06,
+            "confidence": 0.84
+          }
+        },
+        {
+          "index": 176171,
+          "score": 2,
+          "persona": "A marketing team leader at a timing and tracking software company.",
+          "matched": [
+            "team leader",
+            "company",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.24,
+            "confidence": 0.65
+          }
+        },
+        {
+          "index": 46636,
+          "score": 2,
+          "persona": "A junior manager eager to learn about effective remote team leadership",
+          "matched": [
+            "manager",
+            "team",
+            "remote"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.05,
+            "confidence": 0.49
+          }
+        },
+        {
+          "index": 150546,
+          "score": 2,
+          "persona": "An IT manager looking for memory-intensive solutions for new projects.",
+          "matched": [
+            "manager",
+            "projects",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 152463,
+          "score": 2,
+          "persona": "a middle manager who prefers to work alone and distrusts team projects",
+          "matched": [
+            "manager",
+            "team",
+            "projects"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.21,
+            "confidence": 0.55
+          }
+        },
+        {
+          "index": 190262,
+          "score": 2,
+          "persona": "A human resources manager responsible for hiring and evaluating employees",
+          "matched": [
+            "manager",
+            "employees",
+            "hiring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.07,
+            "confidence": 0.89
+          }
+        },
+        {
+          "index": 91671,
+          "score": 2,
+          "persona": "A product manager who appreciates the team's morale despite tight schedules",
+          "matched": [
+            "product manager",
+            "team",
+            "schedules"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 189256,
+          "score": 2,
+          "persona": "a software manager who tends to turn everything into project retrospectives",
+          "matched": [
+            "manager",
+            "project",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.03,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 175060,
+          "score": 2,
+          "persona": "An office manager responsible for managing the company's budget and expenses",
+          "matched": [
+            "office manager",
+            "budget",
+            "company"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "fits",
+            "p_fit": 0.99,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 8704,
+          "score": 2,
+          "persona": "A software project manager who relies on bug fixers to meet project deadlines",
+          "matched": [
+            "project manager",
+            "deadlines",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.11,
+            "confidence": 0.85
+          }
+        },
+        {
+          "index": 138446,
+          "score": 2,
+          "persona": "A department head seeking guidance on budget allocation for upcoming projects",
+          "matched": [
+            "department head",
+            "projects",
+            "budget"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.32,
+            "confidence": 0.48
+          }
+        },
+        {
+          "index": 10789,
+          "score": 2,
+          "persona": "An IT manager who's meticulous with the usage of Jenkins in managing projects.",
+          "matched": [
+            "manager",
+            "projects",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 191617,
+          "score": 2,
+          "persona": "A hiring manager seeking to fill a crucial leadership role in their department",
+          "matched": [
+            "manager",
+            "department",
+            "hiring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "unclear",
+            "p_fit": 0.07,
+            "confidence": 0.29
+          }
+        },
+        {
+          "index": 35484,
+          "score": 2,
+          "persona": "A department head relying on the IT manager to streamline technology operations",
+          "matched": [
+            "department head",
+            "operations",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.11,
+            "confidence": 0.79
+          }
+        },
+        {
+          "index": 116004,
+          "score": 2,
+          "persona": "A product manager responsible for defining the roadmap for NLP-related projects",
+          "matched": [
+            "product manager",
+            "projects",
+            "roadmap"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 48824,
+          "score": 2,
+          "persona": "a marketing manager for a rival event planning company based in Sydney, Australia",
+          "matched": [
+            "manager",
+            "company",
+            "planning"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.05,
+            "confidence": 0.92
+          }
+        },
+        {
+          "index": 14711,
+          "score": 2,
+          "persona": "An IT project manager experienced in successfully leading teams of Java developers",
+          "matched": [
+            "project manager",
+            "teams",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.11,
+            "confidence": 0.85
+          }
+        },
+        {
+          "index": 42827,
+          "score": 2,
+          "persona": "A CSR manager at a tech company looking for impactful educational projects to fund",
+          "matched": [
+            "manager",
+            "projects",
+            "company"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.04,
+            "confidence": 0.93
+          }
+        },
+        {
+          "index": 56146,
+          "score": 2,
+          "persona": "A skilled car finance manager who ensures smooth financing processes for customers",
+          "matched": [
+            "manager",
+            "customers",
+            "processes"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.02,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 56197,
+          "score": 2,
+          "persona": "A HR manager of a company that employs both contract workers and regular employees",
+          "matched": [
+            "manager",
+            "employees",
+            "company"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.18,
+            "confidence": 0.75
+          }
+        },
+        {
+          "index": 13443,
+          "score": 2,
+          "persona": "A marketing director who competes for the same budget allocation within the company",
+          "matched": [
+            "director",
+            "budget",
+            "company"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.02,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 109738,
+          "score": 2,
+          "persona": "A project manager who oversees the development of software projects using OxyEngine",
+          "matched": [
+            "project manager",
+            "projects",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.07,
+            "confidence": 0.91
+          }
+        },
+        {
+          "index": 125929,
+          "score": 2,
+          "persona": "A front-line supervisor who embraces technology to streamline day-to-day operations",
+          "matched": [
+            "supervisor",
+            "operations",
+            "technology"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.18,
+            "confidence": 0.68
+          }
+        },
+        {
+          "index": 187922,
+          "score": 2,
+          "persona": "A project manager overseeing the operations and budget of the SETI research project",
+          "matched": [
+            "project manager",
+            "budget",
+            "operations"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "fits",
+            "p_fit": 0.55,
+            "confidence": 0.4
+          }
+        },
+        {
+          "index": 195915,
+          "score": 2,
+          "persona": "A production planning manager who oversees scheduling and coordination of resources",
+          "matched": [
+            "manager",
+            "scheduling",
+            "planning"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.23,
+            "confidence": 0.69
+          }
+        },
+        {
+          "index": 182,
+          "score": 2,
+          "persona": "A department director with a strong track record in managing interdisciplinary teams",
+          "matched": [
+            "director",
+            "teams",
+            "department"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.22,
+            "confidence": 0.68
+          }
+        },
+        {
+          "index": 65122,
+          "score": 2,
+          "persona": "A marketing director of a multinational company expanding their operations in Brazil",
+          "matched": [
+            "director",
+            "operations",
+            "company"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.02,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 92497,
+          "score": 2,
+          "persona": "A sales manager who aligns the project goals with the company's financial objectives",
+          "matched": [
+            "manager",
+            "project",
+            "company"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.05,
+            "confidence": 0.92
+          }
+        },
+        {
+          "index": 142643,
+          "score": 2,
+          "persona": "An emergency department manager who oversees the operations and coordinates the team",
+          "matched": [
+            "department manager",
+            "team",
+            "operations"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.39,
+            "confidence": 0.48
+          }
+        },
+        {
+          "index": 187601,
+          "score": 2,
+          "persona": "An IT manager responsible for overseeing the company's Windows server infrastructure",
+          "matched": [
+            "manager",
+            "company",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 10874,
+          "score": 2,
+          "persona": "An operations manager of a manufacturing company interested in hiring skilled workers",
+          "matched": [
+            "operations manager",
+            "company",
+            "hiring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.03,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 41838,
+          "score": 2,
+          "persona": "A results-driven team leader who excels at project scheduling and resource allocation",
+          "matched": [
+            "team leader",
+            "project",
+            "scheduling"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "fits",
+            "p_fit": 0.62,
+            "confidence": 0.49
+          }
+        },
+        {
+          "index": 128077,
+          "score": 2,
+          "persona": "An administrative manager frustrated with frequent software crashes in her department",
+          "matched": [
+            "manager",
+            "department",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "fits",
+            "p_fit": 0.98,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 150518,
+          "score": 2,
+          "persona": "An account manager at a software company who specializes in digitization technologies",
+          "matched": [
+            "manager",
+            "company",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.02,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 106796,
+          "score": 2,
+          "persona": "A medical office manager who oversees the organization and compliance of patient files",
+          "matched": [
+            "office manager",
+            "organization",
+            "compliance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "fits",
+            "p_fit": 0.96,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 122386,
+          "score": 2,
+          "persona": "A frontline supervisor who acts as the liaison between employees and the HR department",
+          "matched": [
+            "supervisor",
+            "employees",
+            "department"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.12,
+            "confidence": 0.83
+          }
+        },
+        {
+          "index": 156349,
+          "score": 2,
+          "persona": "A software product manager who needs a Java developer to customize their company's CMS",
+          "matched": [
+            "product manager",
+            "company",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 184725,
+          "score": 2,
+          "persona": "An office operations manager aiming to reduce staff injuries and increase productivity",
+          "matched": [
+            "operations manager",
+            "staff",
+            "office"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "fits",
+            "p_fit": 0.92,
+            "confidence": 0.89
+          }
+        },
+        {
+          "index": 103906,
+          "score": 2,
+          "persona": "A project manager in a biomedical technology company who oversees technical development",
+          "matched": [
+            "project manager",
+            "company",
+            "technology"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.07,
+            "confidence": 0.91
+          }
+        },
+        {
+          "index": 158619,
+          "score": 2,
+          "persona": "An IT director looking to implement a Linux-based infrastructure for their organization",
+          "matched": [
+            "director",
+            "organization",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 164612,
+          "score": 2,
+          "persona": "A project manager who relies on the tech lead to ensure software quality and compliance",
+          "matched": [
+            "project manager",
+            "software",
+            "compliance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.1,
+            "confidence": 0.85
+          }
+        },
+        {
+          "index": 75562,
+          "score": 2,
+          "persona": "A digital marketing director who needs easy-to-use software for their team's daily tasks",
+          "matched": [
+            "director",
+            "team",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.11,
+            "confidence": 0.84
+          }
+        },
+        {
+          "index": 100894,
+          "score": 2,
+          "persona": "A human resources manager working in the IT industry, skilled at mediating team dynamics",
+          "matched": [
+            "manager",
+            "team",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.19,
+            "confidence": 0.73
+          }
+        },
+        {
+          "index": 7,
+          "score": 2,
+          "persona": "an IT project manager who adopted extreme programming (XP) methodologies on his own team.",
+          "matched": [
+            "project manager",
+            "team",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.05,
+            "confidence": 0.93
+          }
+        },
+        {
+          "index": 18062,
+          "score": 2,
+          "persona": "A plant manager looking to optimize their packaging operations with the latest technology",
+          "matched": [
+            "manager",
+            "operations",
+            "technology"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 26374,
+          "score": 2,
+          "persona": "A Hiring Manager at a tech company searching for someone experienced in Rights of Way Law",
+          "matched": [
+            "manager",
+            "company",
+            "hiring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.84
+          }
+        },
+        {
+          "index": 132363,
+          "score": 2,
+          "persona": "A technology director who oversees the data science team and supports their use of Golang",
+          "matched": [
+            "director",
+            "team",
+            "technology"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 17852,
+          "score": 2,
+          "persona": "A department head who ensures research projects are executed efficiently and within budget",
+          "matched": [
+            "department head",
+            "projects",
+            "budget"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.32,
+            "confidence": 0.56
+          }
+        },
+        {
+          "index": 32115,
+          "score": 2,
+          "persona": "A sales manager for database software who regularly pitches new products to database teams",
+          "matched": [
+            "manager",
+            "teams",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 61093,
+          "score": 2,
+          "persona": "A project manager in a private space company pushing boundaries in space travel technology",
+          "matched": [
+            "project manager",
+            "company",
+            "technology"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.08,
+            "confidence": 0.88
+          }
+        },
+        {
+          "index": 80928,
+          "score": 2,
+          "persona": "A project manager for an IT company who constantly needs data organization and structuring",
+          "matched": [
+            "project manager",
+            "company",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.42,
+            "confidence": 0.44
+          }
+        },
+        {
+          "index": 128336,
+          "score": 2,
+          "persona": "A business operations director responsible for overseeing the startup's compliance efforts",
+          "matched": [
+            "director",
+            "operations",
+            "compliance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.11,
+            "confidence": 0.84
+          }
+        },
+        {
+          "index": 147406,
+          "score": 2,
+          "persona": "A product manager in charge of developing rail vehicle technology at a competitive company",
+          "matched": [
+            "product manager",
+            "company",
+            "technology"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.99
+          }
+        },
+        {
+          "index": 73969,
+          "score": 2,
+          "persona": "A department director who oversees multiple program officers and manages budget allocations",
+          "matched": [
+            "director",
+            "budget",
+            "department"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.35,
+            "confidence": 0.53
+          }
+        },
+        {
+          "index": 95139,
+          "score": 2,
+          "persona": "A clinic manager responsible for overseeing the operations of the trauma therapy department",
+          "matched": [
+            "manager",
+            "operations",
+            "department"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "fits",
+            "p_fit": 0.82,
+            "confidence": 0.76
+          }
+        },
+        {
+          "index": 31697,
+          "score": 2,
+          "persona": "A mid-level manager responsible for ensuring compliance with company policies and procedures",
+          "matched": [
+            "manager",
+            "company",
+            "compliance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.36,
+            "confidence": 0.47
+          }
+        },
+        {
+          "index": 142699,
+          "score": 2,
+          "persona": "A zookeeper manager who oversees the daily operations and schedules of the animal caretakers",
+          "matched": [
+            "manager",
+            "schedules",
+            "operations"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.21,
+            "confidence": 0.72
+          }
+        },
+        {
+          "index": 115656,
+          "score": 2,
+          "persona": "A solution-oriented IT manager focused on team efficiency and despising bureaucratic red-tape",
+          "matched": [
+            "manager",
+            "team",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.14,
+            "confidence": 0.79
+          }
+        },
+        {
+          "index": 128713,
+          "score": 2,
+          "persona": "A senior manager who relies on the team lead's well-organized plans to track project progress",
+          "matched": [
+            "manager",
+            "team",
+            "project"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.09,
+            "confidence": 0.87
+          }
+        },
+        {
+          "index": 153183,
+          "score": 2,
+          "persona": "A project manager banking on real-time guidance to deliver projects on time and within budget",
+          "matched": [
+            "project manager",
+            "projects",
+            "budget"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.26,
+            "confidence": 0.64
+          }
+        },
+        {
+          "index": 173232,
+          "score": 2,
+          "persona": "An IT project manager always keen to ensure the projects are running smoothly and on schedule",
+          "matched": [
+            "project manager",
+            "projects",
+            "it"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.37,
+            "confidence": 0.49
+          }
+        },
+        {
+          "index": 6770,
+          "score": 2,
+          "persona": "A regulatory affairs manager overseeing multiple projects and providing guidance on compliance",
+          "matched": [
+            "manager",
+            "projects",
+            "compliance"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.06,
+            "confidence": 0.92
+          }
+        },
+        {
+          "index": 31002,
+          "score": 2,
+          "persona": "A business development manager at a software company specializing in risk management solutions",
+          "matched": [
+            "manager",
+            "company",
+            "software"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 40486,
+          "score": 2,
+          "persona": "A director of operations who believes in empowering employees and fostering a culture of trust",
+          "matched": [
+            "director",
+            "employees",
+            "operations"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.08,
+            "confidence": 0.85
+          }
+        },
+        {
+          "index": 141896,
+          "score": 2,
+          "persona": "A hiring manager at a top company who knows exactly what employers are looking for in a resume",
+          "matched": [
+            "manager",
+            "company",
+            "hiring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.01,
+            "confidence": 0.85
+          }
+        },
+        {
+          "index": 157529,
+          "score": 2,
+          "persona": "A fleet company manager who seeks to optimize operations and reduce costs through partnerships",
+          "matched": [
+            "manager",
+            "operations",
+            "company"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.09,
+            "confidence": 0.87
+          }
+        },
+        {
+          "index": 161376,
+          "score": 2,
+          "persona": "A project manager leading a team of data analysts in an international development organization",
+          "matched": [
+            "project manager",
+            "team",
+            "organization"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "5c58f71f35c1",
+            "choice": "other_role",
+            "p_fit": 0.26,
+            "confidence": 0.65
+          }
+        }
+      ],
+      "jev_model": "typesafe/jev-1.14",
+      "jev_min_p_fit": 0.7,
+      "jev_min_confidence": 0.7,
+      "jev_rank": "p_fit * confidence"
+    },
     "ml-engineer": {
       "role_file": "persona-gen/roles/ml-engineer.json",
       "description": "Machine learning engineer who trains and deploys models; local GPU tools and AI-tool artifacts on the machine.",
@@ -2585,6 +7745,688 @@
           "jev": {
             "model": "typesafe/jev-1.14",
             "prompt": "5d030b191a87",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        }
+      ],
+      "jev_model": "typesafe/jev-1.14",
+      "jev_min_p_fit": 0.7,
+      "jev_min_confidence": 0.7,
+      "jev_rank": "p_fit * confidence"
+    },
+    "network-admin": {
+      "role_file": "persona-gen/roles/network-admin.json",
+      "description": "Network administrator who configures and maintains routers, switches, firewalls, IP cameras and IoT gateways for an organisation.",
+      "rows_scanned": 200000,
+      "chosen": [
+        15,
+        0,
+        30,
+        31,
+        5,
+        28
+      ],
+      "candidates": [
+        {
+          "index": 94881,
+          "score": 3,
+          "persona": "A network engineer responsible for configuring and troubleshooting routers and switches",
+          "matched": [
+            "network engineer",
+            "routers",
+            "switches",
+            "troubleshooting"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.93,
+            "confidence": 0.91
+          }
+        },
+        {
+          "index": 103851,
+          "score": 2,
+          "persona": "An electrical engineer working on developing IoT devices for home security systems",
+          "matched": [
+            "engineer",
+            "iot",
+            "security"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 43335,
+          "score": 2,
+          "persona": "A network administrator who specializes in setting up and troubleshooting wireless networks",
+          "matched": [
+            "network administrator",
+            "wireless",
+            "troubleshooting"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.47,
+            "confidence": 0.29
+          }
+        },
+        {
+          "index": 152735,
+          "score": 2,
+          "persona": "A renowned medical device engineer who designs innovative IoT devices for monitoring health metrics",
+          "matched": [
+            "engineer",
+            "iot",
+            "monitoring"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 78276,
+          "score": 2,
+          "persona": "A network engineer with expertise in networking protocols and helps optimize Linux-based network setups",
+          "matched": [
+            "network engineer",
+            "networking",
+            "linux"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.62,
+            "confidence": 0.49
+          }
+        },
+        {
+          "index": 168597,
+          "score": 2,
+          "persona": "A network engineer with expertise in Cisco technologies, collaborating with the IT specialist to ensure a seamless integration of network infrastructure",
+          "matched": [
+            "network engineer",
+            "cisco",
+            "network infrastructure"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.79,
+            "confidence": 0.72
+          }
+        },
+        {
+          "index": 118155,
+          "score": 1,
+          "persona": "a networking and communications engineer",
+          "matched": [
+            "engineer",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.61,
+            "confidence": 0.48
+          }
+        },
+        {
+          "index": 18321,
+          "score": 1,
+          "persona": "A technical support engineer on a networking forum.",
+          "matched": [
+            "engineer",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "not_practitioner",
+            "p_fit": 0.05,
+            "confidence": 0.37
+          }
+        },
+        {
+          "index": 156297,
+          "score": 1,
+          "persona": "a software engineer familiar with AngularJS and UI-Router",
+          "matched": [
+            "engineer",
+            "router"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 50251,
+          "score": 1,
+          "persona": "a software engineer experienced in TestCafe and VPN usage.",
+          "matched": [
+            "engineer",
+            "vpn"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 148142,
+          "score": 1,
+          "persona": "an engineer who specializes in wireless communication systems design",
+          "matched": [
+            "engineer",
+            "wireless"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 82909,
+          "score": 1,
+          "persona": "an IT specialist focused on computer networks and communication systems.",
+          "matched": [
+            "it specialist",
+            "computer networks"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.61,
+            "confidence": 0.48
+          }
+        },
+        {
+          "index": 52378,
+          "score": 1,
+          "persona": "A networking engineer seeking expert advice on implementing new protocols",
+          "matched": [
+            "engineer",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.38,
+            "confidence": 0.17
+          }
+        },
+        {
+          "index": 170134,
+          "score": 1,
+          "persona": "A software engineer working on developing decentralized networking solutions",
+          "matched": [
+            "engineer",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 67206,
+          "score": 1,
+          "persona": "A data engineer responsible for collecting, cleaning, and storing the IoT data",
+          "matched": [
+            "engineer",
+            "iot"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 66769,
+          "score": 1,
+          "persona": "A network engineer responsible for maintaining the bank's network infrastructure",
+          "matched": [
+            "network engineer",
+            "network infrastructure"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.96,
+            "confidence": 0.95
+          }
+        },
+        {
+          "index": 109964,
+          "score": 1,
+          "persona": "An electrical engineer who designs high-speed networking solutions for data centers",
+          "matched": [
+            "engineer",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 110251,
+          "score": 1,
+          "persona": "A software engineer with expertise in Meteor's iron-router and reactive programming.",
+          "matched": [
+            "engineer",
+            "router"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 59953,
+          "score": 1,
+          "persona": "a skilled software engineer who has primarily worked on networking and server management",
+          "matched": [
+            "engineer",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.28,
+            "confidence": 0.43
+          }
+        },
+        {
+          "index": 113235,
+          "score": 1,
+          "persona": "A telecommunications engineer working on improving network infrastructure for 5G deployment",
+          "matched": [
+            "engineer",
+            "network infrastructure"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.02,
+            "confidence": 0.96
+          }
+        },
+        {
+          "index": 141914,
+          "score": 1,
+          "persona": "A software engineer with a passion for networking who moderates other sections of the forum",
+          "matched": [
+            "engineer",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.63
+          }
+        },
+        {
+          "index": 124453,
+          "score": 1,
+          "persona": "A LinkedIn algorithm engineer always tinkering with social media for professional networking",
+          "matched": [
+            "engineer",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 178560,
+          "score": 1,
+          "persona": "An introverted software engineer striving to improve his networking and communication skills",
+          "matched": [
+            "engineer",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 145538,
+          "score": 1,
+          "persona": "A telecommunications engineer specialized in designing and implementing public Wi-Fi networks",
+          "matched": [
+            "engineer",
+            "wi-fi"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.15,
+            "confidence": 0.77
+          }
+        },
+        {
+          "index": 83881,
+          "score": 1,
+          "persona": "A software engineer specialized in developing secure IoT platforms for healthcare applications",
+          "matched": [
+            "engineer",
+            "iot"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 188455,
+          "score": 1,
+          "persona": "A network engineer who specializes in implementing secure and efficient VPNs for remote access",
+          "matched": [
+            "network engineer",
+            "vpns"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.21,
+            "confidence": 0.65
+          }
+        },
+        {
+          "index": 155255,
+          "score": 1,
+          "persona": "A detail-oriented software engineer who develops firewall strategies to safeguard sensitive data",
+          "matched": [
+            "engineer",
+            "firewall"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.27,
+            "confidence": 0.57
+          }
+        },
+        {
+          "index": 121899,
+          "score": 1,
+          "persona": "An experienced network engineer who patiently explains complex networking concepts to the teenager",
+          "matched": [
+            "network engineer",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.45,
+            "confidence": 0.27
+          }
+        },
+        {
+          "index": 125213,
+          "score": 1,
+          "persona": "A network administrator in a small tech company seeking guidance on Ubuntu networking configurations",
+          "matched": [
+            "network administrator",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.78,
+            "confidence": 0.71
+          }
+        },
+        {
+          "index": 16561,
+          "score": 1,
+          "persona": "A senior engineer at a telecommunications company seeking guidance on implementing wireless technologies",
+          "matched": [
+            "engineer",
+            "wireless"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.02,
+            "confidence": 0.84
+          }
+        },
+        {
+          "index": 93895,
+          "score": 1,
+          "persona": "A system engineer responsible for maintaining and updating firewall configurations in a corporate setting",
+          "matched": [
+            "engineer",
+            "firewall"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.81,
+            "confidence": 0.75
+          }
+        },
+        {
+          "index": 94166,
+          "score": 1,
+          "persona": "A network administrator seeking guidance on implementing advanced firewall and intrusion detection systems",
+          "matched": [
+            "network administrator",
+            "firewall"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.81,
+            "confidence": 0.75
+          }
+        },
+        {
+          "index": 78423,
+          "score": 1,
+          "persona": "A software engineer who enjoys discussing the latest Nintendo Switch updates and game releases during lunch breaks",
+          "matched": [
+            "engineer",
+            "switch"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 139619,
+          "score": 1,
+          "persona": "A networking engineer with hands-on experience in implementing machine learning algorithms for network optimization",
+          "matched": [
+            "engineer",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.23,
+            "confidence": 0.61
+          }
+        },
+        {
+          "index": 62547,
+          "score": 1,
+          "persona": "An engineer who loves soccer and relishes the opportunity to switch from their analytical work and enjoy the teamwork",
+          "matched": [
+            "engineer",
+            "switch"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "unclear",
+            "p_fit": 0.0,
+            "confidence": 0.36
+          }
+        },
+        {
+          "index": 57370,
+          "score": 1,
+          "persona": "a software engineer who is a heavy user of command-line interfaces but doesn't want to switch from Emacs mode to Vim mode",
+          "matched": [
+            "engineer",
+            "switch"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 118761,
+          "score": 1,
+          "persona": "A software engineer who is proficient in multiple programming languages and can seamlessly switch between different projects",
+          "matched": [
+            "engineer",
+            "switch"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 1.0
+          }
+        },
+        {
+          "index": 173454,
+          "score": 1,
+          "persona": "A network administrator with a deep understanding of network bridging, virtual networking, Docker containers, and Open vSwitch",
+          "matched": [
+            "network administrator",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.68,
+            "confidence": 0.57
+          }
+        },
+        {
+          "index": 16453,
+          "score": 1,
+          "persona": "A passionate engineer who believes in the potential of electric vehicles and is determined to convince the CEO to make the switch",
+          "matched": [
+            "engineer",
+            "switch"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "other_role",
+            "p_fit": 0.0,
+            "confidence": 0.97
+          }
+        },
+        {
+          "index": 181703,
+          "score": 1,
+          "persona": "A network engineer with experience in both traditional and software-defined networking, and familiarity with visualization tools.",
+          "matched": [
+            "network engineer",
+            "networking"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
+            "choice": "fits",
+            "p_fit": 0.42,
+            "confidence": 0.23
+          }
+        },
+        {
+          "index": 117491,
+          "score": 1,
+          "persona": "A telecommunications engineer working for a major tech company, exploring the application of THz and mmWave technologies in wireless communication systems",
+          "matched": [
+            "engineer",
+            "wireless"
+          ],
+          "jev": {
+            "model": "typesafe/jev-1.14",
+            "prompt": "1aee42bf66c7",
             "choice": "other_role",
             "p_fit": 0.0,
             "confidence": 1.0
