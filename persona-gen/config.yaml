@@ -1,4 +1,6 @@
 # persona-gen settings. Edit `use:` or add a profile under `models:` to switch the generator model.
+# This file is the only source of settings: every key below must be present (null is a
+# value); a missing key stops the scripts with an error instead of using a code default.
 # The API key is NOT stored here: it is read from the variable named in
 # api_key_env in the repo root .env (copy of .env.example, git-ignored);
 # the environment is only a fallback.
@@ -6,6 +8,8 @@
 provider:
   base_url: https://openrouter.ai/api/v1
   api_key_env: OPENROUTER_API_KEY
+  retries: 4                  # extra attempts after a network error, 429 or 5xx (backoff 1, 2, 4, 8 s)
+  timeout: 180                 # seconds per request
 
 use: kimi-k31-pro             # generator for persona XML and wear text; not a family the agents are tested with
 

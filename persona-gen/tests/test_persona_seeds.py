@@ -141,12 +141,23 @@ def test_revision_change_needs_all_roles():
         check_revision(existing, "new", ["a"])
 
 
-def test_seed_settings_config_then_cli():
+def test_seed_settings_config_then_cli(tmp_path: Path):
+    import config
     import persona_seeds as ps
-    opt = ps.settings([])
+    seeds = ("seeds: {roles: [], roles_dir: persona-gen/roles, top: 20, limit: null,"
+             " revision: null, out: personas/seeds.json}\n")
+    p = tmp_path / "c.yaml"
+    p.write_text("provider: {base_url: u, api_key_env: K, retries: 0, timeout: 1}\n"
+                 "use: a\nmodels: {a: {id: x}}\n" + seeds, encoding="utf-8")
+    cfg = config.load(p)
+    opt = ps.settings(cfg, [])
     assert opt["top"] == 20 and opt["roles"] == [] and opt["out"] == "personas/seeds.json"
-    opt = ps.settings(["--top", "5", "--role", "a.json", "--role", "b.json"])
+    opt = ps.settings(cfg, ["--top", "5", "--role", "a.json", "--role", "b.json"])
     assert opt["top"] == 5 and opt["roles"] == ["a.json", "b.json"]
+    assert set(ps.settings(config.load(), [])) == set(ps.KEYS)       # shipped config has every key
+    p.write_text(p.read_text(encoding="utf-8").replace(" top: 20,", ""), encoding="utf-8")
+    with pytest.raises(config.ConfigError, match="missing top"):
+        ps.settings(config.load(p), [])
 
 
 def test_word_in_domain_and_bonus_counts_once():

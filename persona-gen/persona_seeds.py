@@ -18,8 +18,8 @@ Roles are JSON files (see roles/README.md), one per persona:
 An entry is a word/phrase or a list of synonyms that counts once.
 Descriptions in first person or longer than MAX_WORDS are dropped.
 
-Settings come from the `seeds:` section of config.yaml; a flag overrides
-the config value for one run.
+Settings come from the `seeds:` section of config.yaml (every key required);
+a flag overrides the config value for one run.
 
   pip install -r persona-gen/requirements.txt
   python persona-gen/persona_seeds.py                               # config.yaml settings
@@ -263,8 +263,7 @@ def stream_personas(revision: str, limit: int | None) -> Iterator[str]:
         yield str(row["persona"])
 
 
-DEFAULTS: dict[str, Any] = {"roles": [], "roles_dir": "persona-gen/roles", "top": 8,
-                            "limit": None, "revision": None, "out": "personas/seeds.json"}
+KEYS = ("roles", "roles_dir", "top", "limit", "revision", "out")  # all required in config.yaml [seeds]
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -280,16 +279,19 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     return ap.parse_args(argv)
 
 
-def settings(argv: Sequence[str] | None = None) -> dict[str, Any]:
+def settings(cfg: Any, argv: Sequence[str] | None = None) -> dict[str, Any]:
     import config
 
-    return config.options(config.load(), "seeds", DEFAULTS, vars(parse_args(argv)))
+    opt = config.options(cfg, "seeds", KEYS, vars(parse_args(argv)))
+    if int(opt["top"]) < 1:
+        raise config.ConfigError(f"seeds.top must be at least 1, got {opt['top']}")
+    return opt
 
 
 def main(argv: Sequence[str] | None = None) -> None:
     import config
 
-    opt = settings(argv)
+    opt = settings(config.load(), argv)
     out = config.repo_path(opt["out"])
     roles_dir = config.repo_path(opt["roles_dir"])
     paths = [config.repo_path(p) for p in opt["roles"]] or sorted(roles_dir.glob("*.json"))

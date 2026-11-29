@@ -46,7 +46,8 @@ def test_classify_stores_result_and_best_picks_highest_fit():
     calls, total = cs.classify(s, fake(REPLIES, seen), MODEL)
     cands = s["roles"]["aws-developer"]["candidates"]
     assert calls == 2 and total == pytest.approx(0.00002)
-    assert cands[1]["jev"] == {"model": MODEL, "choice": "fits", "p_fit": 0.9, "confidence": 0.9}
+    h = cs.prompt_hash("Backend developer on AWS.")
+    assert cands[1]["jev"] == {"model": MODEL, "prompt": h, "choice": "fits", "p_fit": 0.9, "confidence": 0.9}
     assert cs.choose(cands) == [1, 0]
     assert s["roles"]["aws-developer"]["jev_model"] == MODEL
 
@@ -60,10 +61,22 @@ def test_rerun_skips_rated_unless_forced_or_new_model():
     assert cs.classify(s, fake(REPLIES, seen), "typesafe/jev-2")[0] == 2
 
 
+def test_changed_description_or_missing_hash_rates_again():
+    s = seeds()
+    seen: list[str] = []
+    cs.classify(s, fake(REPLIES, seen), MODEL)
+    entry = s["roles"]["aws-developer"]
+    entry["description"] = "Backend developer on AWS. Uses Java."
+    assert cs.classify(s, fake(REPLIES, seen), MODEL)[0] == 2       # new question, new hash
+    del entry["candidates"][0]["jev"]["prompt"]                      # rated before hashes existed
+    assert cs.classify(s, fake(REPLIES, seen), MODEL)[0] == 1
+    assert cs.prompt_hash("a") != cs.prompt_hash("b") and len(cs.prompt_hash("a")) == 12
+
+
 def test_refusal_counts_as_no_fit():
-    r = cs.parse({"answers": {cs.KEY: {"type": "refusal"}}}, MODEL)
-    assert r["choice"] == "refusal" and r["p_fit"] == 0.0
-    assert cs.parse({}, MODEL)["p_fit"] == 0.0
+    r = cs.parse({"answers": {cs.KEY: {"type": "refusal"}}}, MODEL, "h")
+    assert r["choice"] == "refusal" and r["p_fit"] == 0.0 and r["prompt"] == "h"
+    assert cs.parse({}, MODEL, "h")["p_fit"] == 0.0
 
 
 def test_choose_ranks_by_p_times_confidence_ties_keep_keyword_order():
@@ -85,7 +98,8 @@ def test_decision_request_from_config(tmp_path: Path):
     assert body["model"] == cfg.decisions.model and body["state"] == "text"
     assert body["questions"][cs.KEY]["type"] == "choice"
     no_dec = tmp_path / "c.yaml"
-    no_dec.write_text("provider: {base_url: u, api_key_env: K}\nuse: a\nmodels: {a: {id: x}}\n",
+    no_dec.write_text("provider: {base_url: u, api_key_env: K, retries: 0, timeout: 1}\n"
+                      "use: a\nmodels: {a: {id: x}}\n",
                       encoding="utf-8")
     with pytest.raises(KeyError):
         config.decision_request(config.load(no_dec), "t", {})
@@ -101,12 +115,20 @@ def test_choose_respects_threshold():
 def test_classify_settings_config_then_cli():
     cfg = config.load()
     opt = cs.settings(cfg, [])
-    assert opt == {**cs.DEFAULTS, **cfg.sections["classify"]}       # config.yaml values
+    assert opt == cfg.sections["classify"]                          # config.yaml values only
     opt = cs.settings(cfg, ["--min-p-fit", "0.9", "--choose", "--role", "aws-developer"])
     assert opt["min_p_fit"] == 0.9 and opt["choose"] is True and opt["roles"] == ["aws-developer"]
     assert cs.settings(cfg, ["--no-force"])["force"] is False
     with pytest.raises(SystemExit):
         cs.settings(cfg, ["--min-p-fit", "1.5"])
+
+
+def test_classify_setting_missing_from_config_stops(tmp_path: Path):
+    text = config.CONFIG.read_text(encoding="utf-8").replace("  choose_max:", "  # choose_max:")
+    p = tmp_path / "c.yaml"
+    p.write_text(text, encoding="utf-8")
+    with pytest.raises(config.ConfigError, match="missing choose_max"):
+        cs.settings(config.load(p), [])
 
 
 def test_confidence_filter_needs_fits_answer_and_confidence():

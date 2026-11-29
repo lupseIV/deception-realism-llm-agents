@@ -1,5 +1,8 @@
+import io
 import sys
+import urllib.error
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -14,7 +17,7 @@ def write(tmp: Path, text: str) -> Path:
 
 
 TWO_PROFILES = """
-provider: {base_url: https://openrouter.ai/api/v1, api_key_env: OPENROUTER_API_KEY}
+provider: {base_url: https://openrouter.ai/api/v1, api_key_env: OPENROUTER_API_KEY, retries: 2, timeout: 5}
 use: a
 defaults: {temperature: 0.7, seed: 1234}
 models:
@@ -67,15 +70,81 @@ def test_request_has_routing_and_messages(tmp_path: Path):
     assert "extra_body" not in config.request(cfg, "hi")   # no routing on profile a
 
 
-def test_options_defaults_config_cli(tmp_path: Path):
+def test_options_config_then_cli_every_key_required(tmp_path: Path):
     cfg = config.load(write(tmp_path, TWO_PROFILES + "seeds: {top: 20, limit: null}\n"))
-    defaults = {"top": 8, "limit": None, "out": "x.json"}
-    assert config.options(cfg, "seeds", defaults, {"top": None}) == {"top": 20, "limit": None, "out": "x.json"}
-    assert config.options(cfg, "seeds", defaults, {"top": 5, "limit": 100})["top"] == 5
-    assert config.options(cfg, "classify", {"a": 1}, {}) == {"a": 1}          # missing section
-    bad = config.load(write(tmp_path, TWO_PROFILES + "seeds: {topp: 20}\n"))
-    with pytest.raises(ValueError):
-        config.options(bad, "seeds", defaults, {})
+    keys = ("top", "limit")
+    assert config.options(cfg, "seeds", keys, {"top": None}) == {"top": 20, "limit": None}
+    assert config.options(cfg, "seeds", keys, {"top": 5, "limit": 100}) == {"top": 5, "limit": 100}
+    with pytest.raises(config.ConfigError, match="missing out"):
+        config.options(cfg, "seeds", ("top", "limit", "out"), {})
+    with pytest.raises(config.ConfigError, match="no \\[classify\\]"):
+        config.options(cfg, "classify", ("a",), {})
+    bad = config.load(write(tmp_path, TWO_PROFILES + "seeds: {top: 20, limit: null, topp: 1}\n"))
+    with pytest.raises(config.ConfigError, match="unknown"):
+        config.options(bad, "seeds", keys, {})
+
+
+def test_any_extra_top_level_mapping_is_a_script_section(tmp_path: Path):
+    cfg = config.load(write(tmp_path, TWO_PROFILES + "generate: {out: personas}\n"))
+    assert cfg.sections == {"generate": {"out": "personas"}}
+    assert set(config.load().sections) >= {"seeds", "classify"}
+
+
+def test_missing_provider_setting_stops(tmp_path: Path):
+    with pytest.raises(config.ConfigError, match="missing retries"):
+        config.load(write(tmp_path, TWO_PROFILES.replace(" retries: 2,", "")))
+    with pytest.raises(config.ConfigError, match="missing use"):
+        config.load(write(tmp_path, TWO_PROFILES.replace("use: a\n", "")))
+
+
+DEC = TWO_PROFILES + "decisions: {url: https://x/decisions, model: typesafe/jev-1.14}\n"
+
+
+class Reply(io.BytesIO):
+    def __enter__(self) -> "Reply":
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.close()
+
+
+def opener(outcomes: list[Exception | str], calls: list[float]) -> Any:
+    def urlopen(req: object, timeout: float) -> Reply:
+        calls.append(timeout)
+        o = outcomes.pop(0)
+        if isinstance(o, Exception):
+            raise o
+        return Reply(o.encode("utf-8"))
+    return urlopen
+
+
+def http_error(code: int) -> urllib.error.HTTPError:
+    return urllib.error.HTTPError("https://x", code, "err", {}, io.BytesIO(b"detail"))  # type: ignore[arg-type]
+
+
+def test_decide_retries_network_errors_and_5xx(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-test")
+    monkeypatch.setattr(config, "DOTENV", tmp_path / "none.env")
+    cfg = config.load(write(tmp_path, DEC))
+    calls: list[float] = []
+    waits: list[float] = []
+    outs: list[Exception | str] = [urllib.error.URLError("dns"), http_error(503), '{"answers": {}}']
+    got = config.decide(cfg, "s", {}, opener=opener(outs, calls), sleep=waits.append)
+    assert got == {"answers": {}} and calls == [5.0, 5.0, 5.0] and waits == [1.0, 2.0]
+
+
+def test_decide_gives_up_after_retries_and_not_on_4xx(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-test")
+    monkeypatch.setattr(config, "DOTENV", tmp_path / "none.env")
+    cfg = config.load(write(tmp_path, DEC))
+    calls: list[float] = []
+    outs: list[Exception | str] = [TimeoutError(), ConnectionResetError(), TimeoutError()]
+    with pytest.raises(RuntimeError, match="unreachable after 3"):
+        config.decide(cfg, "s", {}, opener=opener(outs, calls), sleep=lambda _: None)
+    calls.clear()
+    with pytest.raises(RuntimeError, match="400"):
+        config.decide(cfg, "s", {}, opener=opener([http_error(400)], calls), sleep=lambda _: None)
+    assert len(calls) == 1
 
 
 def test_repo_path():

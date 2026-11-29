@@ -4,8 +4,10 @@ Second step after persona_seeds.py: the keyword rules make a shortlist, Jev
 (TypeSafe, OpenRouter Decisions API) judges whether each candidate is a
 working practitioner in the role described by the role file. One choice
 question per candidate; the answer, the probability of "fits" and the model
-are stored on the candidate under "jev". Candidates already rated by the same
-model are skipped, so a rerun only rates new rows. Only candidates with
+are stored on the candidate under "jev", with a hash of the question sent
+("prompt"). A candidate is skipped only if it was rated by the same model with
+the same question, so a rerun rates new rows and re-rates every row whose role
+description or criteria changed (or that has no hash yet). Only candidates with
 P(fits) >= min_p_fit (and, if min_confidence > 0, "fits" as Jev's answer with
 at least that confidence) are listed and can be chosen; all ratings stay in
 the file. Confidence is Jev's certainty in its winning label, separate from
@@ -15,8 +17,9 @@ the label probabilities: it drops below P(fits) on borderline rows.
 P(fits) x confidence (best first, at most choose_max; ties keep the keyword
 order).
 
-Settings come from the `classify:` section of config.yaml; a flag overrides
-the config value for one run.
+Settings come from the `classify:` section of config.yaml (every key required);
+a flag overrides the config value for one run. seeds.json is written even if
+the run stops half way (network error, Ctrl+C), so finished ratings are kept.
 
   python persona-gen/classify_seeds.py                     # config.yaml settings
   python persona-gen/classify_seeds.py --choose            # also set chosen = best P(fits) x confidence
@@ -26,6 +29,7 @@ the config value for one run.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any, cast
@@ -53,14 +57,20 @@ def questions(description: str) -> dict[str, Any]:
                   "criteria": CRITERIA}}
 
 
-def parse(resp: Mapping[str, Any], model: str) -> dict[str, Any]:
+def prompt_hash(description: str) -> str:
+    """Short hash of the question Jev gets; changes when the description or criteria change."""
+    text = json.dumps(questions(description), sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
+def parse(resp: Mapping[str, Any], model: str, prompt: str) -> dict[str, Any]:
     """Jev result for one candidate; a refusal or missing answer counts as P(fits) = 0."""
     answers = cast(Mapping[str, Any], resp.get("answers", {}))
     a = cast(Mapping[str, Any], answers.get(KEY, {}))
     if a.get("type") != "choice":
-        return {"model": model, "choice": "refusal", "p_fit": 0.0, "confidence": 0.0}
+        return {"model": model, "prompt": prompt, "choice": "refusal", "p_fit": 0.0, "confidence": 0.0}
     probs = cast(Mapping[str, float], a.get("probabilities", {}))
-    return {"model": model, "choice": str(a.get("choice")),
+    return {"model": model, "prompt": prompt, "choice": str(a.get("choice")),
             "p_fit": round(float(probs.get(FITS, 0.0)), 4),
             "confidence": round(float(a.get("confidence", 0.0)), 4)}
 
@@ -77,12 +87,13 @@ def classify(seeds: dict[str, Any], decide: Decide, model: str,
     for rid in (roles or all_roles):
         entry = all_roles[rid]
         desc = str(entry.get("description") or rid)
+        h = prompt_hash(desc)
         for c in cast(list[dict[str, Any]], entry["candidates"]):
             old = cast(Mapping[str, Any] | None, c.get("jev"))
-            if old and old.get("model") == model and not force:
+            if old and old.get("model") == model and old.get("prompt") == h and not force:
                 continue
             resp = decide(str(c["persona"]), questions(desc))
-            c["jev"] = parse(resp, model)
+            c["jev"] = parse(resp, model, h)
             calls, total = calls + 1, total + cost(resp)
         entry["jev_model"] = model
     return calls, total
@@ -136,9 +147,8 @@ def report(seeds: Mapping[str, Any], roles: Iterable[str], min_p: float, min_con
             print("   (none: lower min_p_fit / min_confidence or widen the role's keywords)")
 
 
-DEFAULTS: dict[str, Any] = {"seeds": "personas/seeds.json", "roles": [], "min_p_fit": 0.5,
-                            "min_confidence": 0.0, "choose": False, "choose_max": 3,
-                            "force": False}
+KEYS = ("seeds", "roles", "min_p_fit", "min_confidence", "choose", "choose_max",
+        "force")  # all required in config.yaml [classify]
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -163,7 +173,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 
 def settings(cfg: config.Config, argv: Sequence[str] | None = None) -> dict[str, Any]:
-    opt = config.options(cfg, "classify", DEFAULTS, vars(parse_args(argv)))
+    opt = config.options(cfg, "classify", KEYS, vars(parse_args(argv)))
     for k in ("min_p_fit", "min_confidence"):
         if not 0.0 <= float(opt[k]) <= 1.0:
             raise SystemExit(f"{k} must be between 0 and 1, got {opt[k]}")
@@ -185,8 +195,18 @@ def main(argv: Sequence[str] | None = None) -> None:
     if unknown:
         raise SystemExit(f"not in {seeds_path}: {sorted(unknown)}")
 
-    calls, total = classify(seeds, lambda s, q: config.decide(cfg, s, q),
-                            cfg.decisions.model, roles, bool(opt["force"]))
+    stats = [0, 0.0]
+
+    def counted(s: str, q: Mapping[str, Any]) -> Mapping[str, Any]:
+        resp = config.decide(cfg, s, q)
+        stats[0], stats[1] = stats[0] + 1, stats[1] + cost(resp)
+        return resp
+
+    try:
+        classify(seeds, counted, cfg.decisions.model, roles, bool(opt["force"]))
+    finally:  # keep the ratings already paid for, even if a request failed for good
+        seeds_path.write_text(json.dumps(seeds, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    calls, total = int(stats[0]), float(stats[1])
     if opt["choose"]:
         for rid in roles:
             entry = cast(dict[str, Any], seeds["roles"][rid])

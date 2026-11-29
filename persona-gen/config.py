@@ -3,16 +3,21 @@
   cfg = config.load()
   text = config.chat(cfg, "Describe ...")                 # generator model from `use:`
   resp = config.decide(cfg, "persona text", questions)    # Jev, OpenRouter Decisions API
+
+config.yaml is the only source of settings: a missing key raises ConfigError
+instead of falling back to a value hidden in code.
 """
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.request
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, cast
@@ -22,8 +27,18 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CONFIG = HERE / "config.yaml"
-SCRIPT_SECTIONS = ("seeds", "classify")
+CORE_SECTIONS = ("provider", "use", "defaults", "models", "decisions")  # the rest are script sections
 DOTENV = ROOT / ".env"  # repo root, git-ignored; copy of .env.example
+
+
+class ConfigError(ValueError):
+    """config.yaml is missing a setting or has an unknown one."""
+
+
+def require(data: Mapping[str, Any], keys: Sequence[str], where: str) -> None:
+    missing = [k for k in keys if k not in data]
+    if missing:
+        raise ConfigError(f"config.yaml [{where}]: missing {', '.join(missing)}")
 
 
 @dataclass(frozen=True)
@@ -47,6 +62,8 @@ class Decisions:
 class Config:
     base_url: str
     api_key_env: str
+    retries: int                  # extra attempts after a network error, 429 or 5xx
+    timeout: float                # seconds per request
     use: str
     models: dict[str, ModelProfile]
     decisions: Decisions | None = None
@@ -60,9 +77,14 @@ class Config:
 
 
 def load(path: Path = CONFIG) -> Config:
-    data: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    require(data, ("provider", "use", "models"), "top level")
+    prov = cast(Mapping[str, Any], data["provider"])
+    require(prov, ("base_url", "api_key_env", "retries", "timeout"), "provider")
+    if int(prov["retries"]) < 0 or float(prov["timeout"]) <= 0:
+        raise ConfigError("config.yaml [provider]: retries must be >= 0 and timeout > 0")
     defaults: dict[str, Any] = data.get("defaults", {})
-    raw: dict[str, dict[str, Any]] = data.get("models", {})
+    raw: dict[str, dict[str, Any]] = data["models"]
     models = {
         name: ModelProfile(name=name, id=str(m["id"]),
                            params={**defaults, **m.get("params", {})},
@@ -70,25 +92,34 @@ def load(path: Path = CONFIG) -> Config:
         for name, m in raw.items()
     }
     dec: dict[str, Any] | None = data.get("decisions")
-    cfg = Config(base_url=data["provider"]["base_url"],
-                 api_key_env=data["provider"]["api_key_env"], use=data["use"], models=models,
+    if dec is not None:
+        require(dec, ("url", "model"), "decisions")
+    sections = {k: dict(cast(Mapping[str, Any], v)) for k, v in data.items()
+                if k not in CORE_SECTIONS and isinstance(v, Mapping)}
+    cfg = Config(base_url=str(prov["base_url"]), api_key_env=str(prov["api_key_env"]),
+                 retries=int(prov["retries"]), timeout=float(prov["timeout"]),
+                 use=data["use"], models=models,
                  decisions=Decisions(url=str(dec["url"]), model=str(dec["model"])) if dec else None,
-                 sections={k: dict(cast(Mapping[str, Any], data.get(k) or {})) for k in SCRIPT_SECTIONS})
+                 sections=sections)
     cfg.model()  # fail early if `use` names no profile
     return cfg
 
 
-def options(cfg: Config, section: str, defaults: Mapping[str, Any],
+def options(cfg: Config, section: str, keys: Sequence[str],
             cli: Mapping[str, Any]) -> dict[str, Any]:
-    """Script settings: built-in defaults < config.yaml section < command line.
-    A CLI value of None means "not given" and does not override."""
-    conf = cfg.sections.get(section, {})
-    unknown = set(conf) - set(defaults)
+    """Script settings: the config.yaml section, then command-line overrides.
+    Every key must be set in config.yaml (null is a value); a missing or unknown
+    key raises ConfigError. A CLI value of None means "not given"."""
+    if section not in cfg.sections:
+        raise ConfigError(f"config.yaml has no [{section}] section")
+    conf = cfg.sections[section]
+    require(conf, keys, section)
+    unknown = set(conf) - set(keys)
     if unknown:
-        raise ValueError(f"config.yaml [{section}]: unknown keys {sorted(unknown)}; "
-                         f"known: {', '.join(sorted(defaults))}")
-    given = {k: v for k, v in cli.items() if v is not None}
-    return {**defaults, **conf, **given}
+        raise ConfigError(f"config.yaml [{section}]: unknown keys {sorted(unknown)}; "
+                          f"known: {', '.join(sorted(keys))}")
+    given = {k: v for k, v in cli.items() if v is not None and k in keys}
+    return {**conf, **given}
 
 
 def repo_path(value: str | Path) -> Path:
@@ -139,7 +170,8 @@ def chat(cfg: Config, prompt: str, system: str | None = None, model: str | None 
     from openai import OpenAI
     from openai.types.chat import ChatCompletion
 
-    client = OpenAI(base_url=cfg.base_url, api_key=api_key(cfg))
+    client = OpenAI(base_url=cfg.base_url, api_key=api_key(cfg),
+                    max_retries=cfg.retries, timeout=cfg.timeout)
     resp = cast(ChatCompletion, client.chat.completions.create(**request(cfg, prompt, system, model)))
     return resp.choices[0].message.content or ""
 
@@ -152,22 +184,35 @@ def decision_request(cfg: Config, state: str, questions: Mapping[str, Any]) -> d
 
 
 RETRY_STATUS = {429, 500, 502, 503, 504}
+# Dropped connection, DNS failure, timeout, truncated response; HTTPError is handled first.
+NETWORK_ERRORS = (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException)
 
 
 def decide(cfg: Config, state: str, questions: Mapping[str, Any],
-           retries: int = 3, timeout: float = 60.0) -> dict[str, Any]:
-    """One Decisions request; returns the parsed response. Retries 429/5xx with backoff."""
+           opener: Callable[..., Any] = urllib.request.urlopen,
+           sleep: Callable[[float], None] = time.sleep) -> dict[str, Any]:
+    """One Decisions request; returns the parsed response. Retries network errors,
+    429 and 5xx up to provider.retries times with backoff (1, 2, 4 ... s)."""
     body = json.dumps(decision_request(cfg, state, questions)).encode("utf-8")
     assert cfg.decisions is not None
     req = urllib.request.Request(cfg.decisions.url, data=body, method="POST", headers={
         "Authorization": f"Bearer {api_key(cfg)}", "Content-Type": "application/json"})
-    for attempt in range(retries + 1):
+    for attempt in range(cfg.retries + 1):
+        last = attempt == cfg.retries
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with opener(req, timeout=cfg.timeout) as resp:
                 return cast(dict[str, Any], json.loads(resp.read().decode("utf-8")))
         except urllib.error.HTTPError as e:
-            if e.code not in RETRY_STATUS or attempt == retries:
+            if e.code not in RETRY_STATUS or last:
                 detail = e.read().decode("utf-8", "replace")[:500]
                 raise RuntimeError(f"Decisions API {e.code}: {detail}") from e
-        time.sleep(2 ** attempt)
+            why = f"HTTP {e.code}"
+        except NETWORK_ERRORS as e:
+            if last:
+                raise RuntimeError(f"Decisions API unreachable after {attempt + 1} attempt(s): "
+                                   f"{type(e).__name__}: {e}") from e
+            why = type(e).__name__
+        wait = 2.0 ** attempt
+        print(f"  Decisions API {why}; retry {attempt + 1}/{cfg.retries} in {wait:.0f}s", file=sys.stderr)
+        sleep(wait)
     raise AssertionError("unreachable")
