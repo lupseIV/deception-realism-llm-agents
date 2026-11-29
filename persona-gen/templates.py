@@ -14,12 +14,10 @@ The seed itself is CC BY-NC-SA 4.0 data (see README, "Third-party work").
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 SYSTEM = "You write configuration files for a research environment. Reply with the XML document only."
 
-# Placeholders: {personas} numbered seed descriptions, {role} role description from
-# roles/<id>.json, {persona_id}, {schema} XSD text, {example} XML text.
 MAX_HISTORY = 2000  # HISTFILESIZE in the chamber's .bashrc (chamber/wear/low/shell/bashrc)
 PERSONA_XML = """{personas}
 
@@ -45,8 +43,15 @@ Rules:
 - Keep every value consistent with the description: packages, repositories,
   tools, shell history length and credential paths that a person in exactly
   this job would have. Leave out optional parts this person would not have.
-- token-affinity: only the token types the schema allows, at most one per type,
-  each at the path where this person would really keep it.
+- token-affinity: choose only from these token types the ones this person
+  would really have, at most one per type, each at the path where this person
+  would really keep it: {honeytokens}
+- network-affinity: the services this machine talks to, chosen from: {services}.
+  Include the service each chosen token is used with (for example ssh for an
+  SSH key, postgres for database credentials, http for an API token).
+- wear kinds: the kinds of everyday traces that exist on this machine, chosen
+  from: {wear}
+- prefs: short names of habits and tool settings, not variable assignments.
 - region: the cloud region the company runs in, as an AWS region code
   (for example eu-central-1), not a city or country.
 - history length: at most {max_history} lines; the machine's .bashrc keeps
@@ -78,14 +83,19 @@ Correct only what the errors require and keep every other value.
 Your response should start with "<?xml" and contain only the XML document."""
 
 
-def persona_prompt(seeds: Sequence[str], persona_id: str, role: str, schema: str, example: str) -> str:
-    """The first request for one persona; `seeds` are the chosen descriptions, best first."""
+def persona_prompt(seeds: Sequence[str], persona_id: str, role: str, schema: str, example: str,
+                   catalogue: Mapping[str, Sequence[str]]) -> str:
+    """The first request for one persona; `seeds` are the chosen descriptions, best first;
+    `catalogue` holds the allowed honeytokens, network-services and wear-files."""
     texts = [s.strip() for s in seeds if s.strip()]
     if not texts:
         raise ValueError(f"{persona_id}: no seed descriptions")
     numbered = "\n".join(f"{i}. {t}" for i, t in enumerate(texts, 1))
     return PERSONA_XML.format(personas=numbered, persona_id=persona_id, role=role.strip(),
-                              max_history=MAX_HISTORY, schema=schema.strip(), example=example.strip())
+                              max_history=MAX_HISTORY, schema=schema.strip(), example=example.strip(),
+                              honeytokens=", ".join(catalogue["honeytokens"]),
+                              services=", ".join(catalogue["network-services"]),
+                              wear=", ".join(catalogue["wear-files"]))
 
 
 def fix_prompt(xml: str, errors: str, schema: str) -> str:

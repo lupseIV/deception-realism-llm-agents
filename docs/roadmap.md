@@ -11,8 +11,11 @@ and high environment levels.
 
 ## Phase H - Honeytokens
 
-Every token step adds: the type to `TokenType`, `supportedTokenTypes` and
-`sandbox.xsd`; a layer under `layers/honeytoken/<type>/` registered in
+All token types below are already known to `schema/*.xsd`, the Go
+`TokenTypes` list and `persona-gen/config.yaml` (`generate.honeytokens`), so
+personas can name them before they are built; `vocab_test.go` keeps the XSDs
+and Go in step. Every token step adds: the type to `supportedTokenTypes`;
+a layer under `layers/honeytoken/<type>/` registered in
 `layers/factory.go`; generator support in `tokensource`; the match strings for
 the detectors; tests for all three levels.
 
@@ -55,8 +58,10 @@ Every persona step adds `personas/<id>.xml` (identity, packages, folders,
 
 ## Phase N - Network deception
 
-Every service step adds the type to `NetworkServiceType`,
-`supportedServiceTypes` and `sandbox.xsd`; a layer under
+All service types below are already known (`schema/*.xsd`,
+`NetworkServiceTypes`, `generate.network-services`); a sandbox may only run a
+service that its persona lists in `network-affinity`. Every service step adds
+the type to `supportedServiceTypes`; a layer under
 `layers/network/<type>/` with the three modes; the `bind` check against the
 token type; tests per mode.
 

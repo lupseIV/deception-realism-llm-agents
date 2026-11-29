@@ -3,8 +3,10 @@
 Third step after persona_seeds.py and classify_seeds.py. For each role, the
 chosen seed descriptions (best first, at most max_seeds) go into one prompt
 (templates.py) together with schema/persona.xsd and a fixed example persona.
-The reply is checked against the XSD and the root id; on errors the model gets
-them back up to fix_attempts times. A valid file is written with a header
+The prompt lists the token types, network services and wear kinds the persona
+may use (honeytokens, network-services, wear-files in config.yaml, taken from
+docs/roadmap.md). The reply is checked against the XSD, the root id and these
+lists; on errors the model gets them back up to fix_attempts times. A valid file is written with a header
 comment that records the model, the seed rows and the CC BY-NC-SA 4.0
 attribution (personas/LICENSE.md). A reply that never validates is saved to
 logs/persona-gen/<id>.rejected.xml and the run stops.
@@ -31,8 +33,11 @@ import templates
 
 LICENSE_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
 REJECTED_DIR = "logs/persona-gen"  # git-ignored
-KEYS = ("seeds", "schema", "example", "out_dir", "roles", "max_seeds", "fix_attempts",
-        "force")  # all required in config.yaml [generate]
+KEYS = ("honeytokens", "network-services", "wear-files", "seeds", "schema", "example", "out_dir",
+        "roles", "max_seeds", "fix_attempts", "force")  # all required in config.yaml [generate]
+# catalogue key in config.yaml -> named simpleType in schema/persona.xsd
+CATALOGUE = {"honeytokens": "TokenType", "network-services": "ServiceType", "wear-files": "WearKind"}
+Catalogue = Mapping[str, Sequence[str]]
 
 Chat = Callable[[str], str]  # prompt -> reply text
 
@@ -48,8 +53,48 @@ def extract_xml(reply: str) -> str:
     return reply[start:end + len("</persona>")] + "\n"
 
 
-def check(xml: str, schema: Any, persona_id: str) -> list[str]:
-    """XSD errors plus a wrong root id; [] if the file is usable."""
+def xsd_enum(schema: Any, name: str) -> list[str]:
+    """Values of a named simpleType in the schema."""
+    return [str(v) for v in cast(list[Any], schema.types[name].enumeration or [])]
+
+
+def catalogue_of(opt: Mapping[str, Any], schema: Any) -> dict[str, list[str]]:
+    """The allowed types from config.yaml; each must be known to the XSD."""
+    out: dict[str, list[str]] = {}
+    for key, xsd_type in CATALOGUE.items():
+        values = [str(v) for v in cast(Sequence[Any], opt[key] or [])]
+        known = xsd_enum(schema, xsd_type)
+        unknown = [v for v in values if v not in known]
+        if unknown:
+            raise config.ConfigError(f"generate.{key}: {unknown} not in {xsd_type} of the persona schema; "
+                                     f"known: {', '.join(known)}")
+        if not values and key == "honeytokens":
+            raise config.ConfigError("generate.honeytokens is empty; a persona needs at least one token type")
+        out[key] = values
+    return out
+
+
+def outside_catalogue(xml: str, cat: Catalogue) -> list[str]:
+    """Token types, services and wear kinds the file uses but the catalogue does not allow."""
+    errors: list[str] = []
+    used = {
+        "honeytokens": re.findall(r'<token\b[^>]*\btype="([^"]+)"', xml),
+        "network-services": re.findall(r'<service\b[^>]*\btype="([^"]+)"', xml),
+        "wear-files": (re.findall(r'<wear\b[^>]*\bkinds="([^"]*)"', xml) or [""])[0].split(),
+    }
+    for key, values in used.items():
+        bad = [v for v in values if v not in cat[key]]
+        if bad:
+            errors.append(f"{key}: {bad} not allowed; choose from {', '.join(cat[key])}")
+    for element, key in (("network-affinity", "network-services"), ("wear", "wear-files")):
+        if cat[key] and f"<{element}" not in xml:
+            errors.append(f"missing <{element}>; choose from {', '.join(cat[key])}")
+    return errors
+
+
+def check(xml: str, schema: Any, persona_id: str, cat: Catalogue | None = None) -> list[str]:
+    """XSD errors, a wrong root id or image, a too long history and, with a catalogue,
+    types outside it; [] if the file is usable."""
     from xml.etree.ElementTree import ParseError
 
     try:
@@ -67,6 +112,8 @@ def check(xml: str, schema: Any, persona_id: str) -> list[str]:
         image = attrs.get("image")
         if image is not None and not image.startswith(f"chamber/persona-{persona_id}:"):
             errors.append(f'image must be "chamber/persona-{persona_id}:<version>", got {image!r}')
+        if cat is not None:
+            errors += outside_catalogue(xml, cat)
     return errors
 
 
@@ -88,9 +135,10 @@ def with_header(xml: str, head: str) -> str:
 
 
 def generate_one(persona_id: str, seeds: Sequence[str], role: str, schema: Any, schema_text: str,
-                 example: str, chat: Chat, fix_attempts: int) -> tuple[str | None, str, list[str]]:
+                 example: str, cat: Catalogue, chat: Chat,
+                 fix_attempts: int) -> tuple[str | None, str, list[str]]:
     """(valid xml or None, last reply, last errors) after the first try and the fixes."""
-    reply = chat(templates.persona_prompt(seeds, persona_id, role, schema_text, example))
+    reply = chat(templates.persona_prompt(seeds, persona_id, role, schema_text, example, cat))
     errors: list[str] = []
     for attempt in range(fix_attempts + 1):
         try:
@@ -98,7 +146,7 @@ def generate_one(persona_id: str, seeds: Sequence[str], role: str, schema: Any, 
         except ValueError as e:
             xml, errors = reply, [str(e)]
         else:
-            errors = check(xml, schema, persona_id)
+            errors = check(xml, schema, persona_id, cat)
         if not errors:
             return xml, reply, []
         if attempt < fix_attempts:
@@ -149,6 +197,7 @@ def run(cfg: config.Config, opt: Mapping[str, Any], chat: Chat, day: str) -> lis
         raise SystemExit(f"not in {opt['seeds']}: {sorted(unknown)}")
     schema_path = config.repo_path(opt["schema"])
     schema = xmlschema.XMLSchema(str(schema_path))
+    cat = catalogue_of(opt, schema)
     schema_text = schema_path.read_text(encoding="utf-8")
     example = config.repo_path(opt["example"]).read_text(encoding="utf-8")
     revision = str(cast(Mapping[str, Any], seeds_doc["source"])["revision"])
@@ -164,7 +213,7 @@ def run(cfg: config.Config, opt: Mapping[str, Any], chat: Chat, day: str) -> lis
             raise SystemExit(f"{rid}: no chosen seeds; run classify_seeds.py --choose")
         print(f"{rid}: {len(seeds)} seed(s) -> {cfg.model().id}")
         role = str(all_roles[rid].get("description") or rid)
-        xml, reply, errors = generate_one(rid, seeds, role, schema, schema_text, example, chat,
+        xml, reply, errors = generate_one(rid, seeds, role, schema, schema_text, example, cat, chat,
                                           int(opt["fix_attempts"]))
         if xml is None:
             bad = config.repo_path(REJECTED_DIR) / f"{rid}.rejected.xml"

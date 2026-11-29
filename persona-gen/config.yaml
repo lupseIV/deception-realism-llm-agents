@@ -55,6 +55,12 @@ classify:                     # classify_seeds.py
   force: false                 # rate again even if rated by the same model           (--force / --no-force)
 
 generate:                     # generate.py
+  honeytokens: [aws-credentials, ssh-private-key, db-credentials, ftp-credentials,
+                telnet-credentials, api-token, hf-token, smb-credentials, rdp-credentials,
+                kubeconfig, keys-json, passwords-file, backup-archive, customer-list]
+  network-services: [aws, dns, ssh, sftp, ftp, telnet, http, postgres, smb, rdp, ntp]
+  wear-files: [shell, git, project, editor, repl, ssh, downloads, caches, cron, tmux,
+               docker, system-logs, ai-tools, trash]
   seeds: personas/seeds.json
   schema: schema/persona.xsd
   example: persona-gen/example-persona.xml   # fixed format example (hand-written aws-developer)

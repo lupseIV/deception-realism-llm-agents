@@ -36,6 +36,13 @@ python persona-gen/persona_seeds.py
 python persona-gen/classify_seeds.py --choose
 ```
 
+`generate.honeytokens`, `generate.network-services` and `generate.wear-files`
+in `config.yaml` list what a generated persona may contain (token-affinity,
+network-affinity, wear kinds), taken from `docs/roadmap.md`. Every value must
+be a type in `schema/persona.xsd`, checked at start; `generate.py` rejects a
+reply that uses anything else or leaves out network-affinity or wear. The
+chamber plants only the types that have a layer.
+
 Script settings (top, limit, revision, min_p_fit, choose, ...) live in the
 `seeds:` and `classify:` sections of `config.yaml`, which is the only source
 of settings: every key must be present (null is a value), and a missing key

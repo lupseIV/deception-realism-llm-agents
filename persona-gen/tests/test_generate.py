@@ -15,10 +15,36 @@ SCHEMA = xmlschema.XMLSchema(str(ROOT / "schema" / "persona.xsd"))
 EXAMPLE = (ROOT / "persona-gen" / "example-persona.xml").read_text(encoding="utf-8")
 ML = EXAMPLE.replace('id="aws-developer"', 'id="ml-engineer"').replace(
     "persona-aws-developer", "persona-ml-engineer")
+CAT = gen.catalogue_of(gen.settings(config.load(), []), SCHEMA)   # shipped config.yaml lists
 
 
 def test_example_is_valid_and_frozen_without_comment():
-    assert gen.check(EXAMPLE, SCHEMA, "aws-developer") == [] and "<!--" not in EXAMPLE
+    assert gen.check(EXAMPLE, SCHEMA, "aws-developer", CAT) == [] and "<!--" not in EXAMPLE
+
+
+def test_shipped_catalogue_is_the_whole_schema_vocabulary():
+    for key, xsd_type in gen.CATALOGUE.items():
+        assert CAT[key] == gen.xsd_enum(SCHEMA, xsd_type), key
+
+
+def test_catalogue_must_be_known_to_the_schema():
+    opt = {**gen.settings(config.load(), []), "network-services": ["ssh", "smtp"]}
+    with pytest.raises(config.ConfigError, match="smtp"):
+        gen.catalogue_of(opt, SCHEMA)
+    with pytest.raises(config.ConfigError, match="honeytokens is empty"):
+        gen.catalogue_of({**opt, "network-services": [], "honeytokens": []}, SCHEMA)
+
+
+def test_types_outside_the_catalogue_or_missing_sections_are_errors():
+    small = {"honeytokens": ["ssh-private-key", "aws-credentials"], "network-services": ["ssh"],
+             "wear-files": ["shell", "git"]}
+    errs = gen.check(ML, SCHEMA, "ml-engineer", small)
+    assert any("network-services: ['aws', 'postgres'] not allowed" in e for e in errs)
+    assert any("wear-files: ['project', 'editor', 'ssh', 'downloads'] not allowed" in e for e in errs)
+    bare = ML.split("  <network-affinity>")[0] + "</persona>\n"
+    errs = gen.check(bare, SCHEMA, "ml-engineer", CAT)
+    assert "missing <network-affinity>" in errs[0] and "missing <wear>" in errs[1]
+    assert gen.check(bare, SCHEMA, "ml-engineer") == []          # no catalogue: not checked
 
 
 def test_extract_xml_from_fenced_reply():
@@ -62,11 +88,11 @@ def chat_from(replies: list[str], prompts: list[str]) -> gen.Chat:
 def test_one_fix_round_with_errors_then_give_up():
     prompts: list[str] = []
     bad = ML.replace('path="~/.aws/credentials"', 'path="aws/credentials"')
-    xml, _, errors = gen.generate_one("ml-engineer", ["A seed"], "Role.", SCHEMA, "XSD", "EX",
+    xml, _, errors = gen.generate_one("ml-engineer", ["A seed"], "Role.", SCHEMA, "XSD", "EX", CAT,
                                       chat_from([bad, ML], prompts), fix_attempts=1)
     assert xml == ML and errors == [] and len(prompts) == 2
     assert "doesn't match" in prompts[1] and "aws/credentials" in prompts[1]
-    xml, reply, errors = gen.generate_one("ml-engineer", ["A seed"], "Role.", SCHEMA, "XSD", "EX",
+    xml, reply, errors = gen.generate_one("ml-engineer", ["A seed"], "Role.", SCHEMA, "XSD", "EX", CAT,
                                           chat_from(["no xml", bad], []), fix_attempts=1)
     assert xml is None and reply == bad and errors
 
@@ -85,7 +111,7 @@ def project(tmp: Path) -> tuple[config.Config, dict[str, Any]]:
                                   "candidates": [{"index": 7, "persona": "An ML engineer"}]}}}),
         encoding="utf-8")
     cfg = config.load()
-    opt: dict[str, Any] = {"seeds": str(tmp / "seeds.json"), "schema": str(ROOT / "schema" / "persona.xsd"),
+    opt: dict[str, Any] = {**{k: CAT[k] for k in gen.CATALOGUE}, "seeds": str(tmp / "seeds.json"), "schema": str(ROOT / "schema" / "persona.xsd"),
            "example": str(ROOT / "persona-gen" / "example-persona.xml"), "out_dir": str(tmp),
            "roles": [], "max_seeds": None, "fix_attempts": 0, "force": False}
     return cfg, opt
