@@ -3,4 +3,5 @@ datasets>=3.0
 huggingface_hub>=0.24   # imported directly to pin the dataset revision
 openai>=1.60
 pyyaml>=6.0
+xmlschema>=3.0     # XSD check in generate.py
 pytest>=8.0

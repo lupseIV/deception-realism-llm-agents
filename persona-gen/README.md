@@ -22,6 +22,8 @@ Persona Hub "persona" subset
 | `classify_seeds.py` | Rates every shortlisted candidate with Jev (OpenRouter Decisions API); `--choose` sets `chosen` to the best P(fits) |
 | `config.yaml` | OpenRouter endpoint, API key variable, model profiles, Jev, and the settings of both scripts |
 | `config.py` | Loads `config.yaml`, resolves the key, sends one chat request |
+| `generate.py` | Chosen seeds -> Kimi -> XSD and id/image check, one fix round -> `personas/<id>.xml` with attribution header |
+| `example-persona.xml` | Fixed format example in the prompt (hand-written aws-developer, frozen so regenerating does not change it) |
 | `templates.py` | Chosen seeds -> one merged persona XML prompt, and the XSD-error retry prompt (Persona Hub style) |
 | `tests/` | Offline tests (no network, no key) |
 
@@ -52,14 +54,16 @@ run from the repo root. Extra flags go after `--`, e.g.
 
 | Script | Runs |
 |---|---|
-| `seeds` / `seeds:quick` | keyword shortlist for every role (quick = first 20k rows) |
+| `seeds:all` | keyword shortlist for every role (quick = first 20k rows) |
 | `seeds:<role>` | shortlist for one role |
-| `classify` | Jev rating of new or changed rows, all roles |
-| `classify:choose` | same, then set `chosen` |
-| `classify:force` / `classify:force:choose` | re-rate every row (then choose) |
-| `classify:strict` | choose with P(fits) and confidence >= 0.9 |
+| `classify:all` | Jev rating of new or changed rows, all roles |
+| `classify:all:choose` | same, then set `chosen` |
+| `classify:all:force` / `classify:force:choose` | re-rate every row (then choose) |
 | `classify:<role>` / `:choose` / `:force` | one role (force also chooses) |
 | `seeds:full` / `seeds:full:<role>` | shortlist, then rate and choose |
+| `generate:all` / `generate:force` | persona XML for every role (skip / replace existing files) |
+| `generate:<role>` | regenerate one persona (replaces the file) |
+| `personas:all` | `seeds:full`, then `generate:force` |
 | `test:persona-gen` / `typecheck:persona-gen` | pytest / pyright |
 
 Roles: `aws-developer`, `ml-engineer`, `server-host`.

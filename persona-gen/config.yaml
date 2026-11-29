@@ -53,3 +53,13 @@ classify:                     # classify_seeds.py
   choose: false               # set chosen = passing candidates by P(fits) x confidence (--choose / --no-choose)
   choose_max: 10               # how many --choose keeps, best first; null = every passing one (--choose-max)
   force: false                 # rate again even if rated by the same model           (--force / --no-force)
+
+generate:                     # generate.py
+  seeds: personas/seeds.json
+  schema: schema/persona.xsd
+  example: persona-gen/example-persona.xml   # fixed format example (hand-written aws-developer)
+  out_dir: personas
+  roles: []                   # role ids; [] = all roles in seeds                    (--role, repeatable)
+  max_seeds: null             # chosen seeds per prompt, best first; null = all      (--max-seeds)
+  fix_attempts: 3             # retries with the XSD errors before giving up         (--fix-attempts)
+  force: false                # overwrite an existing personas/<id>.xml              (--force / --no-force)

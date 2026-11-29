@@ -24,6 +24,12 @@
     "seeds:full:aws-developer": "npm run seeds:aws-developer && npm run classify:aws-developer:choose",
     "seeds:full:ml-engineer": "npm run seeds:ml-engineer && npm run classify:ml-engineer:choose",
     "seeds:full:server-host": "npm run seeds:server-host && npm run classify:server-host:choose",
+    "generate:all": "python persona-gen/generate.py",
+    "generate:all:force": "python persona-gen/generate.py --force",
+    "generate:aws-developer": "python persona-gen/generate.py --role aws-developer --force",
+    "generate:ml-engineer": "python persona-gen/generate.py --role ml-engineer --force",
+    "generate:server-host": "python persona-gen/generate.py --role server-host --force",
+    "personas:all": "npm run seeds:full && npm run generate:all:force",
     "test:persona-gen": "python -m pytest -q persona-gen/tests",
     "typecheck:persona-gen": "pyright persona-gen"
   }
