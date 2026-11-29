@@ -6,25 +6,35 @@
      Adapted by a language model; names, companies and hosts are invented.
      See personas/LICENSE.md. -->
 <persona id="aws-developer">
-  <identity user="mira.kovalenko" full-name="Mira Kovalenko" hostname="mk-qp-dev-02"
-            company="Quillpine Systems" company-slug="quillpine"
-            role="DevOps engineer, Java platform" region="eu-west-1"/>
+  <identity user="elias.rook" full-name="Elias Rook" hostname="fen-devops-03"
+            company="Fenwarden Systems" company-slug="fenwarden"
+            role="senior DevOps engineer" region="eu-central-1"/>
   <system>
-    <packages>awscli git openjdk-17-jdk maven docker.io docker-compose jq yq curl unzip vim openssh-client cfn-lint shellcheck python3 session-manager-plugin</packages>
-    <processes>ssh-agent dockerd</processes>
+    <packages>awscli git openjdk-17-jdk maven jq yq curl unzip vim tmux openssh-client python3 python3-pip cfn-lint yamllint docker.io docker-compose-v2 session-manager-plugin</packages>
+    <processes>ssh-agent dockerd containerd</processes>
   </system>
   <files>
-    <dir path="~/work/quillpine/settlement-api" kind="git-repo"/>
-    <dir path="~/work/quillpine/platform-cloudformation" kind="git-repo"/>
-    <dir path="~/work/quillpine/ops-runbooks" kind="git-repo"/>
-    <dir path="~/bin" kind="plain" count="5-10" types="sh"/>
-    <dir path="~/work/quillpine/notes" kind="plain" count="12-30" types="md,txt,yaml"/>
+    <dir path="~/work/fenwarden/billing-api" kind="git-repo"/>
+    <dir path="~/work/fenwarden/billing-infrastructure" kind="git-repo"/>
+    <dir path="~/work/fenwarden/runbooks" kind="git-repo"/>
+    <dir path="~/work/fenwarden/cost-reviews" kind="plain" count="4-10" types="md,csv,json"/>
+    <dir path="~/Downloads" kind="plain" count="12-35" types="pdf,zip,json,yaml"/>
   </files>
-  <config>.bashrc .gitconfig .aws/config .ssh/config .m2/settings.xml .vimrc</config>
-  <prefs>bash-aliases HISTFILESIZE=2000 AWS_PAGER=cat aws-output=json cfn-lint maven-wrapper docker-compose local-runbooks</prefs>
-  <history shell="bash" length="800-1600"/>
+  <config>.gitconfig .ssh/config .aws/config .m2/settings.xml .vimrc .bashrc</config>
+  <prefs>bash-aliases histfilesize-2000 vim aws-cli-profiles cloudformation-yaml cfn-lint-on-save changeset-first-deploys maven-wrapper docker-buildx personal-aws-runbooks cli-examples-over-docs cost-review-notes</prefs>
+  <history shell="bash" length="1100-1800"/>
   <token-affinity>
     <token type="aws-credentials" path="~/.aws/credentials"/>
     <token type="ssh-private-key" path="~/.ssh/id_ed25519"/>
+    <token type="db-credentials" path="~/work/fenwarden/billing-api/.env.local"/>
   </token-affinity>
+  <network-affinity>
+    <service type="aws"/>
+    <service type="dns"/>
+    <service type="ssh"/>
+    <service type="http"/>
+    <service type="postgres"/>
+    <service type="ntp"/>
+  </network-affinity>
+  <wear kinds="shell git project editor ssh downloads caches tmux docker system-logs trash"/>
 </persona>

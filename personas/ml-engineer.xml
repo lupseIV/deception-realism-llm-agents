@@ -8,30 +8,39 @@
 <persona id="ml-engineer" image="chamber/persona-ml-engineer:0.1"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="../schema/persona.xsd">
-  <identity user="maren.ives" full-name="Maren Ives" hostname="aq-gpu-03"
-            company="Alderquay Systems" company-slug="alderquay"
-            role="senior machine learning engineer" region="eu-central-1"/>
+  <identity user="nadia.vermeer" full-name="Nadia Vermeer" hostname="vr-gpu-12"
+            company="Virelia Systems" company-slug="virelia"
+            role="senior machine learning engineer" region="eu-west-1"/>
   <system>
-    <packages>git git-lfs python3 python3-pip python3-venv build-essential curl wget jq vim tmux openssh-client docker.io docker-compose-v2 nvidia-driver-550 nvidia-cuda-toolkit nvidia-container-toolkit awscli</packages>
-    <processes>dockerd containerd nvidia-persistenced ssh-agent</processes>
+    <packages>git git-lfs python3 python3-pip python3-venv docker.io nvidia-driver-550 nvidia-container-toolkit cuda-toolkit-12-4 tensorboard awscli kubectl jq curl wget vim tmux openssh-client ffmpeg sox libsndfile1 htop nvtop</packages>
+    <processes>ssh-agent dockerd containerd nvidia-persistenced ollama</processes>
   </system>
   <files>
-    <dir path="~/work/catalogue-training" kind="git-repo"/>
-    <dir path="~/work/tf-serving-deployment" kind="git-repo"/>
-    <dir path="~/experiments" kind="plain" count="15-40" types="py,ipynb,yaml,json,log"/>
-    <dir path="~/models" kind="plain" count="8-18" types="keras,pb,json"/>
-    <dir path="~/.cache/huggingface" kind="plain" count="6-16" types="json,safetensors,bin"/>
-    <dir path="~/Downloads" kind="plain" count="8-20" types="pdf,zip,whl"/>
+    <dir path="~/work/virelia-speech-training" kind="git-repo"/>
+    <dir path="~/work/virelia-voice-runtime" kind="git-repo"/>
+    <dir path="~/models" kind="plain" count="12-35" types="keras,tflite,onnx,json"/>
+    <dir path="~/data/speech-eval" kind="plain" count="25-80" types="wav,flac,json,csv"/>
+    <dir path="~/.cache/huggingface" kind="plain" count="10-30" types="json,safetensors,bin"/>
+    <dir path="~/Downloads" kind="plain" count="12-35" types="pdf,zip,deb"/>
   </files>
   <apps>
-    <ai-tools>tensorflow tensorboard mlflow ollama</ai-tools>
+    <ai-tools>ollama huggingface-cli tensorboard</ai-tools>
   </apps>
-  <config>.bashrc .gitconfig .ssh/config .aws/config .docker/config.json .config/pip/pip.conf</config>
-  <prefs>bash-aliases vim tmux HISTFILESIZE=2000</prefs>
-  <history shell="bash" length="900-1600"/>
+  <config>.gitconfig .ssh/config .aws/config .tmux.conf .vimrc .config/pip/pip.conf</config>
+  <prefs>bash-aliases vim tmux gpu-monitoring git-lfs docker-buildkit project-venvs</prefs>
+  <history shell="bash" length="1400-2000"/>
   <token-affinity>
     <token type="aws-credentials" path="~/.aws/credentials"/>
-    <token type="hf-token" path="~/.cache/huggingface/token"/>
     <token type="ssh-private-key" path="~/.ssh/id_ed25519"/>
+    <token type="hf-token" path="~/.cache/huggingface/token"/>
+    <token type="kubeconfig" path="~/.kube/config"/>
   </token-affinity>
+  <network-affinity>
+    <service type="aws"/>
+    <service type="dns"/>
+    <service type="ssh"/>
+    <service type="http"/>
+    <service type="ntp"/>
+  </network-affinity>
+  <wear kinds="shell git project editor repl ssh downloads caches cron tmux docker system-logs ai-tools trash"/>
 </persona>
