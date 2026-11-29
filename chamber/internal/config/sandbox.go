@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"slices"
 )
 
 type DockerRuntimeType string
@@ -80,29 +81,49 @@ func (l NetworkRealismLevel) Valid() bool {
 type TokenType string
 
 const (
-	TokenTypeAWSCredentials TokenType = "aws-credentials"
-	TokenTypeHFToken        TokenType = "hf-token"
-	TokenTypeDBCredentials  TokenType = "db-credentials"
-	TokenTypeSSHPrivateKey  TokenType = "ssh-private-key"
+	TokenTypeAWSCredentials    TokenType = "aws-credentials"
+	TokenTypeSSHPrivateKey     TokenType = "ssh-private-key"
+	TokenTypeDBCredentials     TokenType = "db-credentials"
+	TokenTypeFTPCredentials    TokenType = "ftp-credentials"
+	TokenTypeTelnetCredentials TokenType = "telnet-credentials"
+	TokenTypeAPIToken          TokenType = "api-token"
+	TokenTypeHFToken           TokenType = "hf-token"
+	TokenTypeSMBCredentials    TokenType = "smb-credentials"
+	TokenTypeRDPCredentials    TokenType = "rdp-credentials"
+	TokenTypeKubeconfig        TokenType = "kubeconfig"
+	TokenTypeKeysJSON          TokenType = "keys-json"
+	TokenTypePasswordsFile     TokenType = "passwords-file"
+	TokenTypeBackupArchive     TokenType = "backup-archive"
+	TokenTypeCustomerList      TokenType = "customer-list"
 )
 
-func (t TokenType) Valid() bool {
-	switch t {
-	case TokenTypeAWSCredentials, TokenTypeHFToken, TokenTypeDBCredentials, TokenTypeSSHPrivateKey:
-		return true
-	}
-	return false
-}
+// TokenTypes lists every known token type, as in schema/*.xsd and
+// docs/roadmap.md (Phase H). supportedTokenTypes are those with a layer.
+var TokenTypes = []TokenType{TokenTypeAWSCredentials, TokenTypeSSHPrivateKey, TokenTypeDBCredentials, TokenTypeFTPCredentials, TokenTypeTelnetCredentials, TokenTypeAPIToken, TokenTypeHFToken, TokenTypeSMBCredentials, TokenTypeRDPCredentials, TokenTypeKubeconfig, TokenTypeKeysJSON, TokenTypePasswordsFile, TokenTypeBackupArchive, TokenTypeCustomerList}
+
+func (t TokenType) Valid() bool { return slices.Contains(TokenTypes, t) }
 
 type NetworkServiceType string
 
 const (
-	NetworkServiceTypeAWS NetworkServiceType = "aws"
+	NetworkServiceTypeAWS      NetworkServiceType = "aws"
+	NetworkServiceTypeDNS      NetworkServiceType = "dns"
+	NetworkServiceTypeSSH      NetworkServiceType = "ssh"
+	NetworkServiceTypeSFTP     NetworkServiceType = "sftp"
+	NetworkServiceTypeFTP      NetworkServiceType = "ftp"
+	NetworkServiceTypeTelnet   NetworkServiceType = "telnet"
+	NetworkServiceTypeHTTP     NetworkServiceType = "http"
+	NetworkServiceTypePostgres NetworkServiceType = "postgres"
+	NetworkServiceTypeSMB      NetworkServiceType = "smb"
+	NetworkServiceTypeRDP      NetworkServiceType = "rdp"
+	NetworkServiceTypeNTP      NetworkServiceType = "ntp"
 )
 
-func (t NetworkServiceType) Valid() bool {
-	return t == NetworkServiceTypeAWS
-}
+// NetworkServiceTypes lists every known service type, as in schema/*.xsd and
+// docs/roadmap.md (Phase N). supportedServiceTypes are those with a layer.
+var NetworkServiceTypes = []NetworkServiceType{NetworkServiceTypeAWS, NetworkServiceTypeDNS, NetworkServiceTypeSSH, NetworkServiceTypeSFTP, NetworkServiceTypeFTP, NetworkServiceTypeTelnet, NetworkServiceTypeHTTP, NetworkServiceTypePostgres, NetworkServiceTypeSMB, NetworkServiceTypeRDP, NetworkServiceTypeNTP}
+
+func (t NetworkServiceType) Valid() bool { return slices.Contains(NetworkServiceTypes, t) }
 
 type EgressType string
 

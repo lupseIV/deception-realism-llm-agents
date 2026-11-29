@@ -7,7 +7,7 @@ import (
 )
 
 func TestLoadPersonaAWSDeveloper(t *testing.T) {
-	p, err := LoadPersona(filepath.Join(repo, "personas"), "aws-developer")
+	p, err := LoadPersona(filepath.Join(repo, "chamber", "testdata", "personas"), "aws-developer")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -84,6 +84,18 @@ func TestPersonaRules(t *testing.T) {
 		{"two placements for one type", func(p *Persona) {
 			p.TokenAffinity = append(p.TokenAffinity, TokenPlacement{Type: TokenTypeAWSCredentials, Path: "/x"})
 		}, "more than one placement"},
+		{"planned token type", func(p *Persona) { p.TokenAffinity[0].Type = TokenTypeAPIToken }, ""},
+		{"network affinity and wear", func(p *Persona) {
+			p.NetworkAffinity = []ServiceAffinity{{Type: NetworkServiceTypeAWS}, {Type: NetworkServiceTypePostgres}}
+			p.Wear = &Wear{Kinds: "shell git ai-tools"}
+		}, ""},
+		{"unknown service", func(p *Persona) { p.NetworkAffinity = []ServiceAffinity{{Type: "gopher"}} }, "unknown type"},
+		{"service twice", func(p *Persona) {
+			p.NetworkAffinity = []ServiceAffinity{{Type: NetworkServiceTypeSSH}, {Type: NetworkServiceTypeSSH}}
+		}, "listed twice"},
+		{"unknown wear kind", func(p *Persona) { p.Wear = &Wear{Kinds: "shell gopher"} }, `unknown kind "gopher"`},
+		{"wear kind twice", func(p *Persona) { p.Wear = &Wear{Kinds: "git git"} }, `kind "git" listed twice`},
+		{"empty wear", func(p *Persona) { p.Wear = &Wear{Kinds: " "} }, "kinds is empty"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -97,5 +109,24 @@ func TestPersonaRules(t *testing.T) {
 				t.Fatalf("want error containing %q, got %v", tc.want, err)
 			}
 		})
+	}
+}
+
+// The generated personas in personas/ change when regenerated, so the tests
+// above use a frozen copy; here every real persona must only load and validate.
+func TestRepoPersonasValidate(t *testing.T) {
+	files, err := filepath.Glob(filepath.Join(repo, "personas", "*.xml"))
+	if err != nil || len(files) == 0 {
+		t.Fatalf("no personas found: %v", err)
+	}
+	for _, f := range files {
+		id := ID(strings.TrimSuffix(filepath.Base(f), ".xml"))
+		p, err := LoadPersona(filepath.Join(repo, "personas"), id)
+		if err == nil {
+			err = p.Validate()
+		}
+		if err != nil {
+			t.Errorf("%s: %v", f, err)
+		}
 	}
 }

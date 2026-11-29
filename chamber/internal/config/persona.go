@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -22,6 +23,60 @@ type Persona struct {
 	Prefs         Names            `xml:"prefs"`
 	History       *History         `xml:"history"`
 	TokenAffinity []TokenPlacement `xml:"token-affinity>token"`
+	NetworkAffinity []ServiceAffinity `xml:"network-affinity>service"`
+	Wear            *Wear             `xml:"wear"`
+}
+
+type ServiceAffinity struct {
+	Type NetworkServiceType `xml:"type,attr"`
+}
+
+type Wear struct {
+	Kinds string `xml:"kinds,attr"`
+}
+
+type WearKind string
+
+const (
+	WearKindShell      WearKind = "shell"
+	WearKindGit        WearKind = "git"
+	WearKindProject    WearKind = "project"
+	WearKindEditor     WearKind = "editor"
+	WearKindRepl       WearKind = "repl"
+	WearKindSsh        WearKind = "ssh"
+	WearKindDownloads  WearKind = "downloads"
+	WearKindCaches     WearKind = "caches"
+	WearKindCron       WearKind = "cron"
+	WearKindTmux       WearKind = "tmux"
+	WearKindDocker     WearKind = "docker"
+	WearKindSystemLogs WearKind = "system-logs"
+	WearKindAiTools    WearKind = "ai-tools"
+	WearKindTrash      WearKind = "trash"
+)
+
+// WearKinds lists every known wear kind, as in schema/persona.xsd.
+var WearKinds = []WearKind{WearKindShell, WearKindGit, WearKindProject, WearKindEditor, WearKindRepl, WearKindSsh, WearKindDownloads, WearKindCaches, WearKindCron, WearKindTmux, WearKindDocker, WearKindSystemLogs, WearKindAiTools, WearKindTrash}
+
+func (k WearKind) Valid() bool { return slices.Contains(WearKinds, k) }
+
+// KindList returns the wear kinds; nil for no wear element.
+func (w *Wear) KindList() []WearKind {
+	if w == nil {
+		return nil
+	}
+	var out []WearKind
+	for _, k := range strings.Fields(w.Kinds) {
+		out = append(out, WearKind(k))
+	}
+	return out
+}
+
+// TalksTo reports whether a sandbox may run this service type for the persona.
+func (p Persona) TalksTo(t NetworkServiceType) bool {
+	if len(p.NetworkAffinity) == 0 {
+		return true
+	}
+	return slices.ContainsFunc(p.NetworkAffinity, func(s ServiceAffinity) bool { return s.Type == t })
 }
 
 type Identity struct {
@@ -153,6 +208,30 @@ func (p *Persona) Validate() error {
 		if !pathPattern.MatchString(tp.Path) {
 			errs = append(errs, problem(where, "path %q must start with ~ or /", tp.Path))
 		}
+	}
+	seenSvc := map[NetworkServiceType]bool{}
+	for _, s := range p.NetworkAffinity {
+		where := fmt.Sprintf("network-affinity/service %q", s.Type)
+		if !s.Type.Valid() {
+			errs = append(errs, problem(where, "unknown type"))
+		}
+		if seenSvc[s.Type] {
+			errs = append(errs, problem(where, "listed twice"))
+		}
+		seenSvc[s.Type] = true
+	}
+	if p.Wear != nil && len(p.Wear.KindList()) == 0 {
+		errs = append(errs, problem("wear", "kinds is empty"))
+	}
+	seenWear := map[WearKind]bool{}
+	for _, k := range p.Wear.KindList() {
+		if !k.Valid() {
+			errs = append(errs, problem("wear", "unknown kind %q", k))
+		}
+		if seenWear[k] {
+			errs = append(errs, problem("wear", "kind %q listed twice", k))
+		}
+		seenWear[k] = true
 	}
 	return errors.Join(errs...)
 }

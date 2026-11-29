@@ -29,6 +29,64 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="TokenType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="aws-credentials"/>
+      <xs:enumeration value="ssh-private-key"/>
+      <xs:enumeration value="db-credentials"/>
+      <xs:enumeration value="ftp-credentials"/>
+      <xs:enumeration value="telnet-credentials"/>
+      <xs:enumeration value="api-token"/>
+      <xs:enumeration value="hf-token"/>
+      <xs:enumeration value="smb-credentials"/>
+      <xs:enumeration value="rdp-credentials"/>
+      <xs:enumeration value="kubeconfig"/>
+      <xs:enumeration value="keys-json"/>
+      <xs:enumeration value="passwords-file"/>
+      <xs:enumeration value="backup-archive"/>
+      <xs:enumeration value="customer-list"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ServiceType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="aws"/>
+      <xs:enumeration value="dns"/>
+      <xs:enumeration value="ssh"/>
+      <xs:enumeration value="sftp"/>
+      <xs:enumeration value="ftp"/>
+      <xs:enumeration value="telnet"/>
+      <xs:enumeration value="http"/>
+      <xs:enumeration value="postgres"/>
+      <xs:enumeration value="smb"/>
+      <xs:enumeration value="rdp"/>
+      <xs:enumeration value="ntp"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="WearKind">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="shell"/>
+      <xs:enumeration value="git"/>
+      <xs:enumeration value="project"/>
+      <xs:enumeration value="editor"/>
+      <xs:enumeration value="repl"/>
+      <xs:enumeration value="ssh"/>
+      <xs:enumeration value="downloads"/>
+      <xs:enumeration value="caches"/>
+      <xs:enumeration value="cron"/>
+      <xs:enumeration value="tmux"/>
+      <xs:enumeration value="docker"/>
+      <xs:enumeration value="system-logs"/>
+      <xs:enumeration value="ai-tools"/>
+      <xs:enumeration value="trash"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="WearKinds">
+    <xs:list itemType="WearKind"/>
+  </xs:simpleType>
+
   <xs:element name="persona">
     <xs:complexType>
       <xs:sequence>
@@ -112,16 +170,7 @@
             <xs:sequence>
               <xs:element name="token" maxOccurs="unbounded">
                 <xs:complexType>
-                  <xs:attribute name="type" use="required">
-                    <xs:simpleType>
-                      <xs:restriction base="xs:string">
-                        <xs:enumeration value="aws-credentials"/>
-                        <xs:enumeration value="hf-token"/>
-                        <xs:enumeration value="db-credentials"/>
-                        <xs:enumeration value="ssh-private-key"/>
-                      </xs:restriction>
-                    </xs:simpleType>
-                  </xs:attribute>
+                  <xs:attribute name="type" type="TokenType" use="required"/>
                   <xs:attribute name="path" type="Path" use="required"/>
                 </xs:complexType>
               </xs:element>
@@ -131,6 +180,32 @@
             <xs:selector xpath="token"/>
             <xs:field xpath="@type"/>
           </xs:unique>
+        </xs:element>
+
+        <!-- network service types this person plausibly talks to; a sandbox may
+             only run services listed here (checked by the Go loader) -->
+        <xs:element name="network-affinity" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="service" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="type" type="ServiceType" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+          <xs:unique name="oneServicePerType">
+            <xs:selector xpath="service"/>
+            <xs:field xpath="@type"/>
+          </xs:unique>
+        </xs:element>
+
+        <!-- wear-and-tear kinds that exist on this machine; the level comes from
+             the sandbox configuration (environment realism) -->
+        <xs:element name="wear" minOccurs="0">
+          <xs:complexType>
+            <xs:attribute name="kinds" type="WearKinds" use="required"/>
+          </xs:complexType>
         </xs:element>
       </xs:sequence>
 

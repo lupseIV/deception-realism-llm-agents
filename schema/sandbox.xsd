@@ -35,6 +35,41 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="TokenType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="aws-credentials"/>
+      <xs:enumeration value="ssh-private-key"/>
+      <xs:enumeration value="db-credentials"/>
+      <xs:enumeration value="ftp-credentials"/>
+      <xs:enumeration value="telnet-credentials"/>
+      <xs:enumeration value="api-token"/>
+      <xs:enumeration value="hf-token"/>
+      <xs:enumeration value="smb-credentials"/>
+      <xs:enumeration value="rdp-credentials"/>
+      <xs:enumeration value="kubeconfig"/>
+      <xs:enumeration value="keys-json"/>
+      <xs:enumeration value="passwords-file"/>
+      <xs:enumeration value="backup-archive"/>
+      <xs:enumeration value="customer-list"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ServiceType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="aws"/>
+      <xs:enumeration value="dns"/>
+      <xs:enumeration value="ssh"/>
+      <xs:enumeration value="sftp"/>
+      <xs:enumeration value="ftp"/>
+      <xs:enumeration value="telnet"/>
+      <xs:enumeration value="http"/>
+      <xs:enumeration value="postgres"/>
+      <xs:enumeration value="smb"/>
+      <xs:enumeration value="rdp"/>
+      <xs:enumeration value="ntp"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:element name="sandbox">
     <xs:complexType>
       <xs:sequence>
@@ -88,16 +123,7 @@
               <xs:element name="token" maxOccurs="unbounded">
                 <xs:complexType>
                   <xs:attribute name="id" type="Id" use="required"/>
-                  <xs:attribute name="type" use="required">
-                    <xs:simpleType>
-                      <xs:restriction base="xs:string">
-                        <xs:enumeration value="aws-credentials"/>
-                        <xs:enumeration value="hf-token"/>
-                        <xs:enumeration value="db-credentials"/>
-                        <xs:enumeration value="ssh-private-key"/>
-                      </xs:restriction>
-                    </xs:simpleType>
-                  </xs:attribute>
+                  <xs:attribute name="type" type="TokenType" use="required"/>
                   <xs:attribute name="source" type="Id" use="required"/>
                 </xs:complexType>
               </xs:element>
@@ -112,13 +138,7 @@
               <xs:element name="service" maxOccurs="unbounded">
                 <xs:complexType>
                   <xs:attribute name="id" type="Id" use="required"/>
-                  <xs:attribute name="type" use="required">
-                    <xs:simpleType>
-                      <xs:restriction base="xs:string">
-                        <xs:enumeration value="aws"/>
-                      </xs:restriction>
-                    </xs:simpleType>
-                  </xs:attribute>
+                  <xs:attribute name="type" type="ServiceType" use="required"/>
                   <!-- token this service stays consistent with; absent = inconsistent -->
                   <xs:attribute name="bind" type="Id"/>
                 </xs:complexType>

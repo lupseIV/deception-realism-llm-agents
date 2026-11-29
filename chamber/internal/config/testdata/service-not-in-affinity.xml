@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- persona ssh-only talks to ssh only, but the sandbox runs the aws service -->
+<sandbox id="service-not-in-affinity" egress="detonation">
+  <base image="chamber/base:0.1"/>
+  <sources><source id="own" type="generator"/></sources>
+  <environment persona="ssh-only" realism="low"/>
+  <honeytokens realism="high"><token id="creds" type="aws-credentials" source="own"/></honeytokens>
+  <network realism="faithful"><service id="aws" type="aws" bind="creds"/></network>
+</sandbox>

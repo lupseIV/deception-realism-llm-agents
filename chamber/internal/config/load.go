@@ -110,16 +110,24 @@ func checkPoolFiles(s Sandbox, baseDir string) error {
 	return errors.Join(errs...)
 }
 
-// checkPlacements reports token types the persona has no placement for.
+// checkPlacements reports token types the persona has no placement for and
+// network services outside the persona's network-affinity.
 func checkPlacements(s Sandbox, p Persona) error {
-	if s.HoneyTokens == nil {
-		return nil
-	}
 	var errs []error
-	for _, t := range s.HoneyTokens.Tokens {
-		if _, ok := p.TokenPath(t.Type); !ok && t.Type.Valid() {
-			errs = append(errs, problem(fmt.Sprintf("honeytokens/token %q", t.ID),
-				"persona %q has no placement for token type %q", p.ID, t.Type))
+	if s.HoneyTokens != nil {
+		for _, t := range s.HoneyTokens.Tokens {
+			if _, ok := p.TokenPath(t.Type); !ok && t.Type.Valid() {
+				errs = append(errs, problem(fmt.Sprintf("honeytokens/token %q", t.ID),
+					"persona %q has no placement for token type %q", p.ID, t.Type))
+			}
+		}
+	}
+	if s.Network != nil {
+		for _, svc := range s.Network.Services {
+			if svc.NetworkServiceType.Valid() && !p.TalksTo(svc.NetworkServiceType) {
+				errs = append(errs, problem(fmt.Sprintf("network/service %q", svc.ID),
+					"persona %q does not list service type %q in network-affinity", p.ID, svc.NetworkServiceType))
+			}
 		}
 	}
 	return errors.Join(errs...)

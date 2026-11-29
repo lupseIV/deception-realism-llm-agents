@@ -58,6 +58,7 @@ func TestLoadErrors(t *testing.T) {
 		{"unknown-persona.xml", opts, []string{`persona "nobody"`}},
 		{"persona-wrong-id.xml", testOpts, []string{`persona id "other" does not match the file name "wrong-id"`}},
 		{"no-placement.xml", testOpts, []string{`persona "db-only" has no placement for token type "aws-credentials"`}},
+		{"service-not-in-affinity.xml", testOpts, []string{`persona "ssh-only" does not list service type "aws" in network-affinity`}},
 		{"two-mistakes.xml", opts, []string{"two-mistakes.xml: base: missing image", `two-mistakes.xml: network/service "aws": bind "missing"`}},
 	}
 	for _, tc := range cases {
@@ -94,14 +95,14 @@ func TestLoadPoolFileExists(t *testing.T) {
 		t.Fatal(err)
 	}
 	// Pool file resolves against BaseDir, personas come from the repo.
-	if _, err := Load(cfg, Options{BaseDir: dir, PersonaDir: filepath.Join(repo, "personas")}); err != nil {
+	if _, err := Load(cfg, Options{BaseDir: dir, PersonaDir: filepath.Join(repo, "chamber", "testdata", "personas")}); err != nil {
 		t.Fatal(err)
 	}
 }
 
 func TestLoadRejectsWrongDocuments(t *testing.T) {
 	// A persona file is not a sandbox.
-	if _, err := LoadSandbox(filepath.Join(repo, "personas", "aws-developer.xml")); err == nil ||
+	if _, err := LoadSandbox(filepath.Join(repo, "chamber", "testdata", "personas", "aws-developer.xml")); err == nil ||
 		!strings.Contains(err.Error(), "expected element type <sandbox>") {
 		t.Errorf("want root element error, got %v", err)
 	}
