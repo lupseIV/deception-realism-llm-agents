@@ -9,6 +9,7 @@ import (
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/facts"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/helpers"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/openssh"
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/realism"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/tokensource/awskey"
 )
 
@@ -26,10 +27,8 @@ type Generator struct {
 
 func (g Generator) Name() string { return "generator" }
 
-func (g Generator) Supports(t string) bool { return t == AWSCredentials || t == SSHPrivateKey }
-
 func (g Generator) Issue(_ context.Context, req TokenRequest) (Material, error) {
-	level, err := awskey.ParseLevel(req.Level)
+	level, err := realism.Parse(req.Level)
 	if err != nil {
 		return Material{}, err
 	}
@@ -37,12 +36,14 @@ func (g Generator) Issue(_ context.Context, req TokenRequest) (Material, error) 
 	case AWSCredentials:
 		return g.aws(req, level), nil
 	case SSHPrivateKey:
-		return g.ssh(req, level == awskey.Low)
+		return g.ssh(req, level)
+	case DBCredentials:
+		return g.db(req, level), nil
 	}
 	return Material{}, fmt.Errorf("unsupported type %q", req.Type)
 }
 
-func (g Generator) aws(req TokenRequest, level awskey.Level) Material {
+func (g Generator) aws(req TokenRequest, level realism.Level) Material {
 	now := time.Now
 	if g.Now != nil {
 		now = g.Now
@@ -58,9 +59,9 @@ func (g Generator) aws(req TokenRequest, level awskey.Level) Material {
 
 // ssh issues an ed25519 key: the RFC 8032 example key at low realism, a key
 // derived from the run seed and token id otherwise.
-func (g Generator) ssh(req TokenRequest, low bool) (Material, error) {
+func (g Generator) ssh(req TokenRequest, level realism.Level) (Material, error) {
 	seed, _ := hex.DecodeString(ExampleSSHSeed)
-	if !low {
+	if level != realism.Low {
 		seed = helpers.Bytes(helpers.NewRand(helpers.Salt(req.Seed, "ssh/"+req.TokenID)), len(seed))
 	}
 	k, err := openssh.FromSeed(seed)
@@ -77,4 +78,30 @@ func (g Generator) ssh(req TokenRequest, low bool) (Material, error) {
 		Match:  []string{k.PublicBase64(), k.Fingerprint()},
 		Source: g.Name(),
 	}, nil
+}
+
+// ExampleDBPassword is the password of the official postgres image examples
+// and countless tutorials: the low-realism database password.
+const ExampleDBPassword = "postgres"
+
+// db issues a database password: the tutorial default at low realism, 24
+// random letters and digits derived from the run seed and token id otherwise.
+// User, database and host are chosen by the honeytoken layer.
+func (g Generator) db(req TokenRequest, level realism.Level) Material {
+	pw := ExampleDBPassword
+	if level != realism.Low {
+		const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+		r := helpers.NewRand(helpers.Salt(req.Seed, "db/"+req.TokenID))
+		b := make([]byte, 24)
+		for i := range b {
+			b[i] = chars[r.IntN(len(chars))]
+		}
+		pw = string(b)
+	}
+	return Material{
+		Fields: map[string]string{"password": pw},
+		Facts:  facts.Facts{},
+		Match:  []string{pw},
+		Source: g.Name(),
+	}
 }

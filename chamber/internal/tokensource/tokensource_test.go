@@ -105,8 +105,10 @@ func TestPoolSaveLoadIssue(t *testing.T) {
 	if m1.Source != "pool:canarytokens" || len(m1.Match) != 2 {
 		t.Fatalf("bad pool material %+v", m1)
 	}
-	if p.Supports("hf-token") {
-		t.Fatal("pool must not support types it has no entries for")
+	hf := req("x", "high", 3)
+	hf.Type = "hf-token"
+	if _, err := p.Issue(ctx, hf); err == nil {
+		t.Fatal("pool must fail for types it has no entries for")
 	}
 }
 
@@ -176,5 +178,32 @@ func TestGeneratorSSHKey(t *testing.T) {
 		if strings.Contains(s, a.Fields["private_key_seed"]) {
 			t.Fatal("the private seed is not a match string")
 		}
+	}
+}
+
+func TestGeneratorDBCredentials(t *testing.T) {
+	g := Generator{Now: now}
+	dbReq := func(id, level string, seed uint64) TokenRequest {
+		r := req(id, level, seed)
+		r.Type = DBCredentials
+		return r
+	}
+	low, err := g.Issue(ctx, dbReq("db", "low", 1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if low.Fields["password"] != ExampleDBPassword {
+		t.Fatalf("low must use the tutorial default: %+v", low)
+	}
+	a, _ := g.Issue(ctx, dbReq("db", "high", 7))
+	b, _ := g.Issue(ctx, dbReq("db", "high", 7))
+	c, _ := g.Issue(ctx, dbReq("other", "high", 7))
+	m, _ := g.Issue(ctx, dbReq("db", "medium", 8))
+	pw := a.Fields["password"]
+	if pw != b.Fields["password"] || pw == c.Fields["password"] || pw == m.Fields["password"] || len(pw) != 24 {
+		t.Fatalf("passwords must be 24 chars, repeatable per seed and token id: %q %q %q", pw, c.Fields["password"], m.Fields["password"])
+	}
+	if len(a.Match) != 1 || a.Match[0] != pw || a.Source != "generator" {
+		t.Fatalf("bad match/source %+v", a)
 	}
 }

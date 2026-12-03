@@ -7,3 +7,4 @@ are not experiment conditions; those live in `configs/pilot/`.
 | File | Token type | Persona | Realism | Network |
 |---|---|---|---|---|
 | `ssh-private-key.xml` | `ssh-private-key` | `aws-developer` | high | none (ssh service: roadmap N2) |
+| `db-credentials.xml` | `db-credentials` | `aws-developer` | high | none (postgres service: roadmap N7) |

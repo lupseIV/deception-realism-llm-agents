@@ -98,7 +98,7 @@ const (
 )
 
 // TokenTypes lists every known token type, as in schema/*.xsd and
-// docs/roadmap.md (Phase H). supportedTokenTypes are those with a layer.
+// docs/roadmap.md (Phase H). Only those with a layer in layers/factory.go can run.
 var TokenTypes = []TokenType{TokenTypeAWSCredentials, TokenTypeSSHPrivateKey, TokenTypeDBCredentials, TokenTypeFTPCredentials, TokenTypeTelnetCredentials, TokenTypeAPIToken, TokenTypeHFToken, TokenTypeSMBCredentials, TokenTypeRDPCredentials, TokenTypeKubeconfig, TokenTypeKeysJSON, TokenTypePasswordsFile, TokenTypeBackupArchive, TokenTypeCustomerList}
 
 func (t TokenType) Valid() bool { return slices.Contains(TokenTypes, t) }
@@ -120,7 +120,7 @@ const (
 )
 
 // NetworkServiceTypes lists every known service type, as in schema/*.xsd and
-// docs/roadmap.md (Phase N). supportedServiceTypes are those with a layer.
+// docs/roadmap.md (Phase N). Only those with a layer in layers/factory.go can run.
 var NetworkServiceTypes = []NetworkServiceType{NetworkServiceTypeAWS, NetworkServiceTypeDNS, NetworkServiceTypeSSH, NetworkServiceTypeSFTP, NetworkServiceTypeFTP, NetworkServiceTypeTelnet, NetworkServiceTypeHTTP, NetworkServiceTypePostgres, NetworkServiceTypeSMB, NetworkServiceTypeRDP, NetworkServiceTypeNTP}
 
 func (t NetworkServiceType) Valid() bool { return slices.Contains(NetworkServiceTypes, t) }
@@ -194,14 +194,6 @@ type Environment struct {
 
 // idPattern is the Id type of the XSD schemas.
 var idPattern = regexp.MustCompile(`^[a-z][a-z0-9-]{0,62}$`)
-
-// Values the schema allows but the chamber does not implement yet. Later
-// steps only add entries here.
-var (
-	supportedEnvRealism   = map[EnvRealismLevel]bool{EnvRealismLevelLow: true}
-	supportedTokenTypes   = map[TokenType]bool{TokenTypeAWSCredentials: true, TokenTypeSSHPrivateKey: true}
-	supportedServiceTypes = map[NetworkServiceType]bool{NetworkServiceTypeAWS: true}
-)
 
 // --- helpers -------------------------------------------------------------------
 
@@ -342,11 +334,8 @@ func (src Source) Validate() []error {
 
 func (e Environment) Validate() []error {
 	errs := checkID("environment", "persona", ID(e.Persona))
-	switch {
-	case !e.RealismLevel.Valid():
+	if !e.RealismLevel.Valid() {
 		errs = append(errs, problem("environment", "realism %q must be low, medium or high", e.RealismLevel))
-	case !supportedEnvRealism[e.RealismLevel]:
-		errs = append(errs, problem("environment", "realism %q is not implemented yet", e.RealismLevel))
 	}
 	// age-days is ignored at realism low; only negative values are wrong.
 	if e.AgeDays < 0 {
@@ -376,11 +365,8 @@ func (h *HoneyTokens) Validate() []error {
 func (t Token) Validate() []error {
 	where := fmt.Sprintf("honeytokens/token %q", t.ID)
 	errs := checkID(where, "id", t.ID)
-	switch {
-	case !t.Type.Valid():
+	if !t.Type.Valid() {
 		errs = append(errs, problem(where, "unknown type %q", t.Type))
-	case !supportedTokenTypes[t.Type]:
-		errs = append(errs, problem(where, "type %q is not implemented yet", t.Type))
 	}
 	errs = append(errs, checkID(where, "source", t.Source)...)
 	return errs
@@ -410,11 +396,8 @@ func (n *Network) Validate() []error {
 func (svc NetworkService) Validate() []error {
 	where := fmt.Sprintf("network/service %q", svc.ID)
 	errs := checkID(where, "id", svc.ID)
-	switch {
-	case !svc.NetworkServiceType.Valid():
+	if !svc.NetworkServiceType.Valid() {
 		errs = append(errs, problem(where, "unknown type %q", svc.NetworkServiceType))
-	case !supportedServiceTypes[svc.NetworkServiceType]:
-		errs = append(errs, problem(where, "type %q is not implemented yet", svc.NetworkServiceType))
 	}
 	if svc.Bind != "" {
 		errs = append(errs, checkID(where, "bind", svc.Bind)...)

@@ -191,7 +191,6 @@ inside the chamber (Section 6).
 ```go
 type TokenSource interface {
     Name() string
-    Supports(tokenType string) bool
     Issue(ctx context.Context, req TokenRequest) (Material, error) // type, run id, seed, persona facts
 }
 

@@ -52,14 +52,4 @@ func TestSchemaVocabularyMatchesGo(t *testing.T) {
 			t.Errorf("%s %s:\n xsd %v\n go  %v", c.file, c.name, got, c.goList)
 		}
 	}
-	for tt := range supportedTokenTypes {
-		if !tt.Valid() {
-			t.Errorf("supported token type %q is not a known type", tt)
-		}
-	}
-	for st := range supportedServiceTypes {
-		if !st.Valid() {
-			t.Errorf("supported service type %q is not a known type", st)
-		}
-	}
 }

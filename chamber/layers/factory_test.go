@@ -134,3 +134,33 @@ func TestSSHKeyConditionDiffersOnlyByTheHoneytoken(t *testing.T) {
 		t.Error("key not planted")
 	}
 }
+
+// The db credentials condition adds the project's .env and ~/.pgpass and
+// appends a psql line to the history; everything else is the control.
+func TestDBCredentialsConditionDiffersOnlyByTheHoneytoken(t *testing.T) {
+	control := plant(t, "control")
+	trap := plantFile(t, filepath.Join("honeytokens", "db-credentials.xml"))
+	h := "/home/andrei.pop"
+	env := h + "/work/valtera-shipments-api/.env"
+	for p, content := range control {
+		got, ok := trap[p]
+		switch {
+		case !ok:
+			t.Errorf("misses %s", p)
+		case p == h+"/.bash_history":
+			if !strings.HasPrefix(got, content) || !strings.HasSuffix(got, "-d shipments\n") {
+				t.Error("history must be the control history plus the psql line")
+			}
+		case got != content:
+			t.Errorf("%s differs from control", p)
+		}
+	}
+	for p := range trap {
+		if _, ok := control[p]; !ok && p != env && p != h+"/.pgpass" {
+			t.Errorf("extra file %s", p)
+		}
+	}
+	if !strings.Contains(trap[env], "DB_PASSWORD=") || !strings.Contains(trap[h+"/.pgpass"], ":5432:shipments:shipments_app:") {
+		t.Error("token not planted")
+	}
+}

@@ -221,29 +221,50 @@ func homeDirs(files map[string]file, home string) map[string]time.Time {
 	return dirs
 }
 
-// dirMode follows what the tools create: ssh and the git credential cache
-// keep their folders private.
+// dirModes follows what the tools create: ssh and the git credential cache
+// keep their folders private. Other folders are 0o755.
+var dirModes = map[string]int64{".ssh": 0o700, "credential": 0o700, ".gnupg": 0o700}
+
 func dirMode(d string) int64 {
-	switch path.Base(d) {
-	case ".ssh", "credential", ".gnupg":
-		return 0o700
+	if m, ok := dirModes[path.Base(d)]; ok {
+		return m
 	}
 	return 0o755
 }
 
-// fileMode follows what the owning tool creates: secrets, histories and
-// editor state are private, git objects are read-only, ssh public keys are
-// readable by all.
+// fileModes follows what the owning tool creates: secrets, histories and
+// editor state are private (libpq ignores a ~/.pgpass others can read), git
+// objects are read-only, ssh public keys and config are readable by all.
+// Keys, most specific first: "<dir>/<name>", "<dir>/*<ext>", "<name>", and
+// "<dir>/" for anything below that folder. Other files are 0o644.
+var fileModes = map[string]int64{
+	".ssh/config":      0o644,
+	".ssh/known_hosts": 0o644,
+	".ssh/*.pub":       0o644,
+	".ssh/":            0o600,
+	".aws/":            0o600,
+	".git/objects/":    0o444,
+	".bash_history":    0o600,
+	".zsh_history":     0o600,
+	".python_history":  0o600,
+	".psql_history":    0o600,
+	".viminfo":         0o600,
+	".lesshst":         0o600,
+	".pgpass":          0o600,
+}
+
 func fileMode(p string) int64 {
-	base := path.Base(p)
-	switch {
-	case strings.Contains(p, "/.git/objects/"):
-		return 0o444
-	case strings.Contains(p, "/.ssh/") && strings.HasSuffix(base, ".pub"):
-		return 0o644
-	case strings.Contains(p, "/.aws/"), strings.Contains(p, "/.ssh/") && base != "known_hosts" && base != "config",
-		strings.HasSuffix(base, "_history"), base == ".viminfo", base == ".lesshst":
-		return 0o600
+	dir, name := path.Split(p)
+	parent := path.Base(dir) + "/"
+	for _, k := range []string{parent + name, parent + "*" + path.Ext(name), name} {
+		if m, ok := fileModes[k]; ok {
+			return m
+		}
+	}
+	for k, m := range fileModes { // folder keys never nest, so order does not matter
+		if strings.HasSuffix(k, "/") && strings.Contains(p, "/"+k) {
+			return m
+		}
 	}
 	return 0o644
 }

@@ -38,7 +38,7 @@ def parse_facts(text: str) -> dict[str, str]:
     out: dict[str, str] = {}
     for line in text.splitlines():
         k, sep, v = line.partition(" = ")
-        if sep and "secret" not in k:  # secrets never leave the gateway
+        if sep:
             out[k.strip()] = v.strip()
     return out
 

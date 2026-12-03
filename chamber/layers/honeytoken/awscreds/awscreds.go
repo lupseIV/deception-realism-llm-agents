@@ -126,14 +126,14 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 
 	id := l.spec.ID
 	out := facts.Facts{
-		facts.TokenKey(id, facts.TokenType):            string(config.TokenTypeAWSCredentials),
-		facts.TokenKey(id, facts.TokenSource):          m.Source,
-		facts.TokenKey(id, facts.TokenPath):            pc.credsPath,
-		facts.TokenKey(id, facts.TokenAccessKeyID):     pc.keyID,
-		facts.TokenKey(id, facts.TokenSecretAccessKey): pc.secret,
-		facts.TokenKey(id, facts.TokenProfile):         profile,
-		facts.TokenKey(id, facts.TokenRegion):          pc.region,
+		facts.TokenKey(id, facts.TokenType):        string(config.TokenTypeAWSCredentials),
+		facts.TokenKey(id, facts.TokenSource):      m.Source,
+		facts.TokenKey(id, facts.TokenPath):        pc.credsPath,
+		facts.TokenKey(id, facts.TokenAccessKeyID): pc.keyID,
+		facts.TokenKey(id, facts.TokenProfile):     profile,
+		facts.TokenKey(id, facts.TokenRegion):      pc.region,
 	}
+	out.Secret(facts.TokenKey(id, facts.TokenSecretAccessKey), pc.secret)
 	if bucket != "" {
 		out[facts.TokenKey(id, facts.TokenBucket)] = bucket
 	}

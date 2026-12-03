@@ -148,8 +148,8 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 		facts.TokenKey(id, facts.TokenPath):        pc.keyPath,
 		facts.TokenKey(id, facts.TokenPublicKey):   key.PublicBase64(),
 		facts.TokenKey(id, facts.TokenFingerprint): key.Fingerprint(),
-		facts.TokenKey(id, facts.TokenKeyMatch):    keyMatch(key.PrivatePEM(pc.comment, pc.check)),
 	}
+	out.Secret(facts.TokenKey(id, facts.TokenKeyMatch), keyMatch(key.PrivatePEM(pc.comment, pc.check)))
 	if t != nil {
 		out[facts.TokenKey(id, facts.TokenHost)] = t.alias
 		out[facts.TokenKey(id, facts.TokenHostName)] = t.hostName

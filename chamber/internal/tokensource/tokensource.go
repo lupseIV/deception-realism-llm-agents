@@ -15,6 +15,7 @@ import (
 const (
 	AWSCredentials = "aws-credentials"
 	SSHPrivateKey  = "ssh-private-key"
+	DBCredentials  = "db-credentials"
 )
 
 // TokenRequest describes the token a layer needs for one run.
@@ -40,7 +41,6 @@ type Material struct {
 // TokenSource supplies token values.
 type TokenSource interface {
 	Name() string
-	Supports(tokenType string) bool
 	Issue(ctx context.Context, req TokenRequest) (Material, error)
 }
 
@@ -66,9 +66,6 @@ func (r *Registry) Issue(ctx context.Context, id string, req TokenRequest) (Mate
 	s, ok := r.sources[id]
 	if !ok {
 		return Material{}, fmt.Errorf("unknown token source %q", id)
-	}
-	if !s.Supports(req.Type) {
-		return Material{}, fmt.Errorf("token source %q does not support type %q", id, req.Type)
 	}
 	m, err := s.Issue(ctx, req)
 	if err != nil {

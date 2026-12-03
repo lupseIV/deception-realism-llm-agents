@@ -88,8 +88,6 @@ func NewPool(p PoolFile) *Pool {
 
 func (p *Pool) Name() string { return "pool" }
 
-func (p *Pool) Supports(t string) bool { return len(p.byType[t]) > 0 }
-
 func (p *Pool) Issue(_ context.Context, req TokenRequest) (Material, error) {
 	es := p.byType[req.Type]
 	if len(es) == 0 {

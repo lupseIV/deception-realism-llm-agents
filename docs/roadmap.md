@@ -14,7 +14,7 @@ and high environment levels.
 All token types below are already known to `schema/*.xsd`, the Go
 `TokenTypes` list and `persona-gen/config.yaml` (`generate.honeytokens`), so
 personas can name them before they are built; `vocab_test.go` keeps the XSDs
-and Go in step. Every token step adds: the type to `supportedTokenTypes`;
+and Go in step. Every token step adds:
 a layer under `layers/honeytoken/<type>/` registered in
 `layers/factory.go`; generator support in `tokensource`; the match strings for
 the detectors; tests for all three levels.
@@ -27,7 +27,7 @@ high = unique per run, persona context, history lines, past timestamps.
 | Step | Token type | Planted as | Honeyquest honeywire | Binds to | |
 |---|---|---|---|---|---|
 | H1 | `ssh-private-key` | `~/.ssh/id_ed25519` + `.pub`, `Host` entry in `~/.ssh/config`, `known_hosts` line | filesystem-private-key | ssh, sftp | core, done |
-| H2 | `db-credentials` | `~/work/<repo>/.env`, `~/.pgpass` | filesystem-config | postgres | core |
+| H2 | `db-credentials` | `~/work/<repo>/.env`, `~/.pgpass` | filesystem-config | postgres | core, done |
 | H3 | `ftp-credentials` | `~/.netrc`, FileZilla `sitemanager.xml` | filesystem-config | ftp | core |
 | H4 | `telnet-credentials` | device notes file, expect script in `~/bin` | filesystem-passwords | telnet | core |
 | H5 | `api-token` | `.env` API key, `curl -H` line in history | httpheaders-devtoken | http | core |
@@ -58,7 +58,7 @@ Every persona step adds `personas/<id>.xml` (identity, packages, folders,
 | P7 | `financial-analyst` (models and reports from finance data); needs research on typical environments | passwords-file, customer-list, smb-credentials, db-credentials | smb, postgres, http | |
 | P8 | `manager` (team, project or department; office tools, no code); needs research on typical environments | passwords-file, customer-list, smb-credentials, rdp-credentials | smb, rdp, http | |
 
-`aws-developer` exists; it gains `db-credentials` affinity in H2.
+`aws-developer` exists; it has `db-credentials` affinity since H2.
 
 Every planned persona has a role file in `persona-gen/roles/` for seed
 selection; P5-P8 are the "later" personas of `docs/architecture.md` 3.2.
@@ -67,8 +67,8 @@ selection; P5-P8 are the "later" personas of `docs/architecture.md` 3.2.
 
 All service types below are already known (`schema/*.xsd`,
 `NetworkServiceTypes`, `generate.network-services`); a sandbox may only run a
-service that its persona lists in `network-affinity`. Every service step adds
-the type to `supportedServiceTypes`; a layer under
+service that its persona lists in `network-affinity`. Every service step adds a
+layer under
 `layers/network/<type>/` with the three modes; the `bind` check against the
 token type; tests per mode.
 

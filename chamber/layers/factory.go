@@ -6,6 +6,7 @@ import (
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/master"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/environment/persona"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/awscreds"
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/dbcreds"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/sshkey"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/aws"
 )
@@ -22,6 +23,9 @@ func Factory(backend string) assemble.Factory {
 		},
 		sshkey.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return sshkey.New(s)
+		},
+		dbcreds.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return dbcreds.New(s)
 		},
 		aws.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return aws.New(s, aws.WithBackend(backend))

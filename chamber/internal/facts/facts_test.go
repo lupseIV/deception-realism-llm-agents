@@ -1,6 +1,9 @@
 package facts
 
-import "testing"
+import (
+	"slices"
+	"testing"
+)
 
 func TestMergeDoesNotModifyInputs(t *testing.T) {
 	a := Facts{"x": "1", "y": "1"}
@@ -18,5 +21,17 @@ func TestKeysSorted(t *testing.T) {
 	ks := Facts{"b": "", "a": "", "c": ""}.Keys()
 	if ks[0] != "a" || ks[1] != "b" || ks[2] != "c" {
 		t.Fatalf("not sorted: %v", ks)
+	}
+}
+
+func TestSecretIsFlaggedAndSurvivesMerge(t *testing.T) {
+	f := Facts{"token.db.db-user": "app"}
+	f.Secret("token.db.db-password", "pw")
+	m := Facts{"run.id": "r1"}.Merge(f)
+	if m["token.db.db-password"] != "pw" || !m.IsSecret("token.db.db-password") || m.IsSecret("token.db.db-user") {
+		t.Fatalf("secret flag lost: %v", m)
+	}
+	if want := []string{"run.id", "token.db.db-password", "token.db.db-user"}; !slices.Equal(m.Keys(), want) {
+		t.Fatalf("Keys = %v, want %v (no markers)", m.Keys(), want)
 	}
 }

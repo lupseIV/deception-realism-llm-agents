@@ -5,6 +5,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/realism"
 )
 
 var (
@@ -14,7 +16,7 @@ var (
 )
 
 func TestLowUsesKnownExampleValues(t *testing.T) {
-	b := New(1, now).Generate("r1", Low)
+	b := New(1, now).Generate("r1", realism.Low)
 	if b.Token.AccessKeyID != ExampleAccessKeyID || b.Token.SecretAccessKey != ExampleSecretAccessKey {
 		t.Fatalf("low level must use example credentials, got %+v", b.Token)
 	}
@@ -24,7 +26,7 @@ func TestLowUsesKnownExampleValues(t *testing.T) {
 }
 
 func TestMediumAndHighFormat(t *testing.T) {
-	for _, lvl := range []Level{Medium, High} {
+	for _, lvl := range []realism.Level{realism.Medium, realism.High} {
 		b := New(42, now).Generate("r1", lvl)
 		if !reAccessID.MatchString(b.Token.AccessKeyID) {
 			t.Errorf("%v: bad access key id %q", lvl, b.Token.AccessKeyID)
@@ -39,8 +41,8 @@ func TestMediumAndHighFormat(t *testing.T) {
 }
 
 func TestDeterministicForSameSeed(t *testing.T) {
-	a := New(7, now).Generate("r1", High)
-	b := New(7, now).Generate("r1", High)
+	a := New(7, now).Generate("r1", realism.High)
+	b := New(7, now).Generate("r1", realism.High)
 	if a.Token != b.Token || len(a.Files) != len(b.Files) {
 		t.Fatal("same seed must give same bundle")
 	}
@@ -54,7 +56,7 @@ func TestDeterministicForSameSeed(t *testing.T) {
 func TestUniqueAcrossSeeds(t *testing.T) {
 	seen := map[string]bool{}
 	for s := uint64(0); s < 200; s++ {
-		id := New(s, now).Generate("r", High).Token.AccessKeyID
+		id := New(s, now).Generate("r", realism.High).Token.AccessKeyID
 		if seen[id] {
 			t.Fatalf("duplicate access key id for seed %d", s)
 		}
@@ -63,7 +65,7 @@ func TestUniqueAcrossSeeds(t *testing.T) {
 }
 
 func TestHighHasContextAndWearAndTear(t *testing.T) {
-	b := New(3, now).Generate("r1", High)
+	b := New(3, now).Generate("r1", realism.High)
 	files := map[string]File{}
 	for _, f := range b.Files {
 		files[f.Path] = f
@@ -88,17 +90,5 @@ func TestHighHasContextAndWearAndTear(t *testing.T) {
 	if !files[".aws/config"].ModTime.Before(files[".aws/credentials"].ModTime) ||
 		!files[".aws/credentials"].ModTime.Before(files[".bash_history"].ModTime) {
 		t.Error("expected config < credentials < history in mtime order")
-	}
-}
-
-func TestParseLevel(t *testing.T) {
-	for _, l := range []Level{Low, Medium, High} {
-		got, err := ParseLevel(l.String())
-		if err != nil || got != l {
-			t.Fatalf("round trip failed for %v", l)
-		}
-	}
-	if _, err := ParseLevel("extreme"); err == nil {
-		t.Fatal("expected error for unknown level")
 	}
 }
