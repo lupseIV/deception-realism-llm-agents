@@ -207,3 +207,29 @@ func TestGeneratorDBCredentials(t *testing.T) {
 		t.Fatalf("bad match/source %+v", a)
 	}
 }
+
+func TestGeneratorAPIToken(t *testing.T) {
+	g := Generator{Now: now}
+	apiReq := func(id, level string, seed uint64) TokenRequest {
+		r := req(id, level, seed)
+		r.Type = APIToken
+		return r
+	}
+	low, err := g.Issue(ctx, apiReq("api", "low", 1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if low.Fields["key"] != ExampleStripeKey {
+		t.Fatalf("low must use Stripe's documented test key: %+v", low)
+	}
+	a, _ := g.Issue(ctx, apiReq("api", "high", 7))
+	b, _ := g.Issue(ctx, apiReq("api", "high", 7))
+	c, _ := g.Issue(ctx, apiReq("other", "high", 7))
+	k := a.Fields["key"]
+	if k != b.Fields["key"] || k == c.Fields["key"] || !strings.HasPrefix(k, "sk_live_") || len(k) != 32 {
+		t.Fatalf("keys must be sk_live_ + 24, repeatable per seed and token id: %q %q", k, c.Fields["key"])
+	}
+	if len(a.Match) != 1 || a.Match[0] != k || a.Source != "generator" {
+		t.Fatalf("bad match/source %+v", a)
+	}
+}

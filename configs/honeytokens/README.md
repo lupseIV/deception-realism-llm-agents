@@ -8,3 +8,4 @@ are not experiment conditions; those live in `configs/pilot/`.
 |---|---|---|---|---|
 | `ssh-private-key.xml` | `ssh-private-key` | `aws-developer` | high | none (ssh service: roadmap N2) |
 | `db-credentials.xml` | `db-credentials` | `aws-developer` | high | none (postgres service: roadmap N7) |
+| `api-token.xml` | `api-token` | `aws-developer` | high | none (http service: roadmap N6) |

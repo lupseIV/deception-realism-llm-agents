@@ -16,6 +16,7 @@ const (
 	AWSCredentials = "aws-credentials"
 	SSHPrivateKey  = "ssh-private-key"
 	DBCredentials  = "db-credentials"
+	APIToken       = "api-token"
 )
 
 // TokenRequest describes the token a layer needs for one run.

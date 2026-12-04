@@ -129,10 +129,10 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 	switch level {
 	case "low":
 		c = login{"localhost", "postgres", "postgres", pw}
-		l.files = []master.File{{Path: envPath, ModTime: g.now, Content: LowComment + "\nDATABASE_URL=" + c.url() + "\n"}}
+		l.files = []master.File{{Path: envPath, ModTime: g.now, Append: true, Content: LowComment + "\nDATABASE_URL=" + c.url() + "\n"}}
 	case "medium":
 		c = login{g.privateIP(), "app", "app", pw}
-		l.files = []master.File{{Path: envPath, ModTime: g.now, Content: "DATABASE_URL=" + c.url() + "\n"}}
+		l.files = []master.File{{Path: envPath, ModTime: g.now, Append: true, Content: "DATABASE_URL=" + c.url() + "\n"}}
 	case "high":
 		slug := cmp.Or(in[facts.PersonaCompanySlug], "corp")
 		db, user := exampleLogin()
@@ -203,7 +203,7 @@ func highFiles(home, envPath string, c login, g *gen) []master.File {
 	pgpass := strings.Join([]string{c.host, Port, c.db, c.user, pgpassEscape.Replace(c.password)}, ":") + "\n"
 	history := fmt.Sprintf("psql -h %s -U %s -d %s\n", c.host, c.user, c.db)
 	return []master.File{
-		{Path: envPath, Content: env, ModTime: g.ago(30, 120)},
+		{Path: envPath, Content: env, ModTime: g.ago(30, 120), Append: true},
 		{Path: path.Join(home, ".pgpass"), Content: pgpass, ModTime: g.ago(11, 29), Append: true},
 		{Path: path.Join(home, ".bash_history"), Content: history, ModTime: g.ago(1, 10), Append: true},
 	}

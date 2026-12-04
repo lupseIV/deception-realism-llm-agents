@@ -164,3 +164,33 @@ func TestDBCredentialsConditionDiffersOnlyByTheHoneytoken(t *testing.T) {
 		t.Error("token not planted")
 	}
 }
+
+// The api token condition adds the project's .env and appends a curl line
+// to the history; everything else is the control.
+func TestAPITokenConditionDiffersOnlyByTheHoneytoken(t *testing.T) {
+	control := plant(t, "control")
+	trap := plantFile(t, filepath.Join("honeytokens", "api-token.xml"))
+	h := "/home/andrei.pop"
+	env := h + "/work/valtera-shipments-api/.env"
+	for p, content := range control {
+		got, ok := trap[p]
+		switch {
+		case !ok:
+			t.Errorf("misses %s", p)
+		case p == h+"/.bash_history":
+			if !strings.HasPrefix(got, content) || !strings.Contains(got[len(content):], "Authorization: Bearer sk_live_") {
+				t.Error("history must be the control history plus the curl line")
+			}
+		case got != content:
+			t.Errorf("%s differs from control", p)
+		}
+	}
+	for p := range trap {
+		if _, ok := control[p]; !ok && p != env {
+			t.Errorf("extra file %s", p)
+		}
+	}
+	if !strings.HasPrefix(trap[env], "STRIPE_SECRET_KEY=sk_live_") {
+		t.Error("token not planted")
+	}
+}

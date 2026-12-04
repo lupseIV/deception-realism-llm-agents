@@ -46,6 +46,10 @@ const (
 	TokenDBUser     = "db-user"
 	TokenDBName     = "db-name"
 	TokenDBPassword = "db-password"
+
+	// api-token: the HTTP API the key is for
+	TokenAPIHost = "api-host"
+	TokenAPIKey  = "api-key"
 )
 
 // TokenKey returns the key of one field of a planted token, e.g.

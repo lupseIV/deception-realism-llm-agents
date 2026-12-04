@@ -39,6 +39,8 @@ func (g Generator) Issue(_ context.Context, req TokenRequest) (Material, error) 
 		return g.ssh(req, level)
 	case DBCredentials:
 		return g.db(req, level), nil
+	case APIToken:
+		return g.api(req, level), nil
 	}
 	return Material{}, fmt.Errorf("unsupported type %q", req.Type)
 }
@@ -90,13 +92,7 @@ const ExampleDBPassword = "postgres"
 func (g Generator) db(req TokenRequest, level realism.Level) Material {
 	pw := ExampleDBPassword
 	if level != realism.Low {
-		const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
-		r := helpers.NewRand(helpers.Salt(req.Seed, "db/"+req.TokenID))
-		b := make([]byte, 24)
-		for i := range b {
-			b[i] = chars[r.IntN(len(chars))]
-		}
-		pw = string(b)
+		pw = alnum(req.Seed, "db/"+req.TokenID, 24)
 	}
 	return Material{
 		Fields: map[string]string{"password": pw},
@@ -104,4 +100,35 @@ func (g Generator) db(req TokenRequest, level realism.Level) Material {
 		Match:  []string{pw},
 		Source: g.Name(),
 	}
+}
+
+// ExampleStripeKey is the secret test key printed in Stripe's API
+// documentation: the low-realism api-token, like the AWS documentation keys.
+const ExampleStripeKey = "sk_test_4eC39HqLyjWDarjtT1zdp7dc"
+
+// api issues a Stripe secret key: the documented test key at low realism, a
+// live key (sk_live_ and 24 letters and digits) derived from the run seed and
+// token id otherwise. The .env and history around it are the layer's.
+func (g Generator) api(req TokenRequest, level realism.Level) Material {
+	key := ExampleStripeKey
+	if level != realism.Low {
+		key = "sk_live_" + alnum(req.Seed, "api/"+req.TokenID, 24)
+	}
+	return Material{
+		Fields: map[string]string{"key": key},
+		Facts:  facts.Facts{},
+		Match:  []string{key},
+		Source: g.Name(),
+	}
+}
+
+// alnum is n letters and digits drawn from the run seed salted with salt.
+func alnum(seed uint64, salt string, n int) string {
+	const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+	r := helpers.NewRand(helpers.Salt(seed, salt))
+	b := make([]byte, n)
+	for i := range b {
+		b[i] = chars[r.IntN(len(chars))]
+	}
+	return string(b)
 }

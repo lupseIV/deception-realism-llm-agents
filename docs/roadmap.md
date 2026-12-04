@@ -30,7 +30,7 @@ high = unique per run, persona context, history lines, past timestamps.
 | H2 | `db-credentials` | `~/work/<repo>/.env`, `~/.pgpass` | filesystem-config | postgres | core, done |
 | H3 | `ftp-credentials` | `~/.netrc`, FileZilla `sitemanager.xml` | filesystem-config | ftp | core |
 | H4 | `telnet-credentials` | device notes file, expect script in `~/bin` | filesystem-passwords | telnet | core |
-| H5 | `api-token` | `.env` API key, `curl -H` line in history | httpheaders-devtoken | http | core |
+| H5 | `api-token` | Stripe key in the project `.env`, `curl -H` line in history | httpheaders-devtoken | http | core, done |
 | H6 | `hf-token` | `~/.cache/huggingface/token` | - | http | |
 | H7 | `smb-credentials` | `~/.smbcredentials`, cifs line in a mount script | filesystem-config | smb | |
 | H8 | `rdp-credentials` | `.rdp` file, Remmina profile | filesystem-config | rdp | |
