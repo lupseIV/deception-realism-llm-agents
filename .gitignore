@@ -23,6 +23,12 @@ runs/
 *.eval
 *.jsonl
 
+# graphify: machine-local state (the graph itself is committed)
+graphify-out/cache/
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/20*/
+
 # OS / editors
 .DS_Store
 Thumbs.db

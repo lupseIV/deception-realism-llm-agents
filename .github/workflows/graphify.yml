@@ -1,0 +1,35 @@
+name: graphify
+
+# Rebuild the code part of the knowledge graph after every push to main.
+# AST only (no LLM, no secrets); doc changes still need a local `/graphify --update`.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: graphify
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install graphifyy==0.9.126
+      - run: graphify update .
+      - name: Commit graph
+        run: |
+          git add graphify-out
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(graphify): update graph [skip ci]"
+          git pull --rebase
+          git push
