@@ -54,16 +54,16 @@ func build(t *testing.T, level, seed, shell string) (map[string]master.File, fac
 	return fs, out
 }
 
-func key(out facts.Facts) string { return out[facts.TokenKey("api", facts.TokenAPIKey)] }
+func key(out facts.Facts) string { return out[facts.TokenKey("api", facts.TokenHTTPSecret)] }
 
 func checkExported(t *testing.T, fs map[string]master.File, out facts.Facts) {
 	t.Helper()
 	k := func(f string) string { return out[facts.TokenKey("api", f)] }
 	if k(facts.TokenType) != "api-token" || k(facts.TokenSource) != "generator" ||
-		k(facts.TokenPath) != envPath || k(facts.TokenAPIHost) != Host {
+		k(facts.TokenPath) != envPath || k(facts.TokenHTTPHost) != Host {
 		t.Errorf("exported facts: %v", out)
 	}
-	if !out.IsSecret(facts.TokenKey("api", facts.TokenAPIKey)) || !strings.Contains(fs[envPath].Content, key(out)) {
+	if !out.IsSecret(facts.TokenKey("api", facts.TokenHTTPSecret)) || !strings.Contains(fs[envPath].Content, key(out)) {
 		t.Errorf("key %q not secret or not in .env", key(out))
 	}
 }

@@ -4,15 +4,12 @@ import (
 	"archive/tar"
 	"bytes"
 	"context"
-	"crypto/tls"
 	"io"
 	"net"
 	"net/http"
 	"strings"
 	"testing"
 	"time"
-
-	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/tlsca"
 )
 
 var ctx = context.Background()
@@ -106,21 +103,6 @@ func TestServeBundleOnce(t *testing.T) {
 	}
 	if _, err := http.Get("http://" + addr + "/bundle.tar"); err == nil {
 		t.Error("bundle must not be served twice")
-	}
-}
-
-func TestListenOnlyOnce(t *testing.T) {
-	ca, _ := tlsca.NewCA("Valtera Logistics", time.Now())
-	leaf, _ := ca.Leaf(tlsca.CertNames("eu-central-1", nil), time.Now())
-	r := New(&tls.Config{Certificates: []tls.Certificate{leaf}})
-	r.ListenAddr = "127.0.0.1:0"
-	ln, err := r.Listen(ctx, "aws")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer ln.Close()
-	if _, err := r.Listen(ctx, "aws2"); err == nil || !strings.Contains(err.Error(), "already taken") {
-		t.Fatalf("want error for a second service, got %v", err)
 	}
 }
 

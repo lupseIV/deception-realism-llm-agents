@@ -13,7 +13,7 @@ design and `docs/roadmap.md` for the planned layers.
 | `internal/helpers` | Seeded randomness, timestamps, `~` paths shared by the layers |
 | `internal/facts` | Facts passed between layers, and their key names |
 | `internal/gateway` | Runtime: planted files, file modes, listener, setup bundle |
-| `internal/tlsca` | CA and certificates for the fake TLS services |
+| `internal/network` | names redirected to the gateway, the CA and certificate for them, and the port 443 listener shared by SNI |
 | `internal/openssh` | OpenSSH key files, fingerprints, hashed known_hosts lines |
 | `internal/tokensource` | Token values: generator, pool, credentials importer |
 | `internal/tokensource/awskey` | AWS key pair generation used by the generator |

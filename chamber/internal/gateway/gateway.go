@@ -1,7 +1,7 @@
 // Package gateway is the runtime of the chamber container ("gateway" in the
 // compose project). Layers write files into a bundle; the agent container
 // fetches the bundle once at start-up over the internal network and installs
-// it. Network layers get a TLS listener on port 443 for the AWS host names.
+// it. Network layers share a TLS listener on port 443, split by host name.
 //
 // The gateway has no access to the Docker socket; it only talks to the agent
 // container over the network.
@@ -20,6 +20,9 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/network"
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/traplog"
 )
 
 // Staging is where the bundle unpacks inside the agent container before the
@@ -28,12 +31,13 @@ const Staging = "/tmp/.chamber"
 
 // Runtime collects planted files and hands out the TLS listener.
 type Runtime struct {
-	TLS        *tls.Config // server certificate for the AWS names
-	ListenAddr string      // default ":443"
+	TLS        *tls.Config         // server certificate for the AWS names
+	ListenAddr string              // default ":443"
+	Emit       func(traplog.Event) // logs connections no service claimed; nil = drop them
 
-	mu       sync.Mutex
-	files    map[string]file
-	listened bool
+	mu    sync.Mutex
+	files map[string]file
+	mux   *network.Mux
 }
 
 type file struct {
@@ -81,23 +85,32 @@ func (r *Runtime) AppendFile(_ context.Context, p string, data []byte, mtime tim
 	return nil
 }
 
-// Listen returns the TLS listener for the network layer. Only one network
-// service can listen, because all AWS names resolve to the gateway.
-func (r *Runtime) Listen(_ context.Context, serviceID string) (net.Listener, error) {
+// Listen returns the TLS listener of a network service. All services share
+// port 443 (network.Mux): a connection goes to the service that claimed the
+// name the client asked for. Any other connection is logged as a connect
+// from the gateway and closed.
+func (r *Runtime) Listen(_ context.Context, serviceID string, hosts []string) (net.Listener, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	if r.listened {
-		return nil, fmt.Errorf("service %q: port %s is already taken by another network service", serviceID, r.ListenAddr)
-	}
 	if r.TLS == nil {
 		return nil, fmt.Errorf("service %q: no TLS configuration", serviceID)
 	}
-	ln, err := tls.Listen("tcp", r.ListenAddr, r.TLS)
-	if err != nil {
-		return nil, err
+	if r.mux == nil {
+		m, err := network.Listen(r.ListenAddr, r.TLS, r.unrouted)
+		if err != nil {
+			return nil, err
+		}
+		r.mux = m
 	}
-	r.listened = true
-	return ln, nil
+	return r.mux.Add(serviceID, hosts)
+}
+
+// unrouted logs a connection to the gateway that no service claimed: the
+// client asked for an unknown name, or none (it dialled the gateway's IP).
+func (r *Runtime) unrouted(host, remote string) {
+	if r.Emit != nil {
+		r.Emit(traplog.Event{Kind: traplog.Connect, Source: "gateway", Host: host, Remote: remote})
+	}
 }
 
 // Paths returns the recorded file paths, sorted.

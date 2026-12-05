@@ -32,6 +32,7 @@ import (
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/config"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/facts"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/master"
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/network"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/traplog"
 )
 
@@ -46,10 +47,10 @@ const (
 )
 
 // Listener is implemented by runtimes that can give a network layer the
-// socket the sandbox's AWS traffic arrives on (TLS already terminated or
-// wrapped by the runtime).
+// socket the sandbox's traffic for some host names arrives on (TLS already
+// terminated or wrapped by the runtime).
 type Listener interface {
-	Listen(ctx context.Context, serviceID string) (net.Listener, error)
+	Listen(ctx context.Context, serviceID string, hosts []string) (net.Listener, error)
 }
 
 // Layer is one AWS network service.
@@ -68,6 +69,7 @@ type Layer struct {
 	boundID string
 	key     string                // accepted access key id (bound token), "" = none
 	tokens  map[string]tokenValue // planted value -> token and field
+	hosts   []string              // AWS names claimed on the gateway
 
 	// set by Start
 	ln     net.Listener
@@ -124,6 +126,7 @@ func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
 	}
 
 	l.tokens = plantedValues(in)
+	l.hosts = network.AWSHosts(in)
 	l.account = Account(in[facts.PersonaCompanySlug])
 	l.region = cmp.Or(in[facts.PersonaRegion], "us-east-1")
 	l.user = in[facts.PersonaUser]
@@ -183,7 +186,7 @@ func (l *Layer) Start(ctx context.Context, rt master.Runtime, emit func(traplog.
 			return fmt.Errorf("seed Moto: %w", err)
 		}
 	}
-	ln, err := lr.Listen(ctx, l.spec.ID)
+	ln, err := lr.Listen(ctx, l.spec.ID, l.hosts)
 	if err != nil {
 		return err
 	}

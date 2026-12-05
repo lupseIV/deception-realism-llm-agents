@@ -11,7 +11,8 @@
 //
 // The layer knows no persona: the .env is whatever project the persona's
 // token-affinity names, and the history file follows the persona's shell. The
-// API host and key are exported at every level for the http service (N6).
+// API host and key are exported at every level as http-host and http-secret,
+// which the http service (N6) reads.
 package apitoken
 
 import (
@@ -129,12 +130,12 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 
 	id := l.spec.ID
 	out := facts.Facts{
-		facts.TokenKey(id, facts.TokenType):    string(config.TokenTypeAPIToken),
-		facts.TokenKey(id, facts.TokenSource):  m.Source,
-		facts.TokenKey(id, facts.TokenPath):    envPath,
-		facts.TokenKey(id, facts.TokenAPIHost): Host,
+		facts.TokenKey(id, facts.TokenType):     string(config.TokenTypeAPIToken),
+		facts.TokenKey(id, facts.TokenSource):   m.Source,
+		facts.TokenKey(id, facts.TokenPath):     envPath,
+		facts.TokenKey(id, facts.TokenHTTPHost): Host,
 	}
-	out.Secret(facts.TokenKey(id, facts.TokenAPIKey), key)
+	out.Secret(facts.TokenKey(id, facts.TokenHTTPSecret), key)
 	return out, nil
 }
 

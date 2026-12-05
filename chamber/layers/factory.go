@@ -5,11 +5,14 @@ import (
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/assemble"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/master"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/environment/persona"
-	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/apitoken"
-	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/awscreds"
-	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/dbcreds"
-	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/sshkey"
-	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/aws"
+
+	apitokenHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/apitoken"
+	awscredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/awscreds"
+	dbcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/dbcreds"
+	sshkeyHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/sshkey"
+
+	awsNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/aws"
+	httpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/http"
 )
 
 // Factory returns the factory with all implemented layers. backend is the
@@ -19,20 +22,27 @@ func Factory(backend string) assemble.Factory {
 		persona.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return persona.New(s)
 		},
-		awscreds.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
-			return awscreds.New(s)
+
+		// honeytokens: plant the bait
+		awscredsHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return awscredsHoneyToken.New(s)
 		},
-		sshkey.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
-			return sshkey.New(s)
+		sshkeyHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return sshkeyHoneyToken.New(s)
 		},
-		dbcreds.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
-			return dbcreds.New(s)
+		dbcredsHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return dbcredsHoneyToken.New(s)
 		},
-		apitoken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
-			return apitoken.New(s)
+		apitokenHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return apitokenHoneyToken.New(s)
 		},
-		aws.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
-			return aws.New(s, aws.WithBackend(backend))
+
+		// network mocks: answer when the bait is used
+		awsNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return awsNetwork.New(s, awsNetwork.WithBackend(backend))
+		},
+		httpNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return httpNetwork.New(s)
 		},
 	}
 }

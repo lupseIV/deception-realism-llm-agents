@@ -1,8 +1,10 @@
-// Package tlsca creates the certificate authority and server certificate the
-// chamber uses to answer HTTPS requests for AWS host names. The CA is
-// installed in the sandbox's trust store and named after the persona's
-// company, like a corporate TLS-inspection root.
-package tlsca
+// Package network is everything the sandbox's TLS traffic meets in the
+// gateway: the host names redirected to it (from the run's facts), the CA
+// and server certificate that answer for them (the CA is installed in the
+// sandbox's trust store and named after the persona's company, like a
+// corporate TLS-inspection root), and the port 443 listener that hands each
+// connection to the service claiming its name (SNI).
+package network
 
 import (
 	"crypto/ecdsa"
@@ -88,28 +90,4 @@ func (ca *CA) Leaf(hosts []string, now time.Time) (tls.Certificate, error) {
 		return tls.Certificate{}, err
 	}
 	return tls.Certificate{Certificate: [][]byte{der, ca.Cert.Raw}, PrivateKey: key}, nil
-}
-
-// AWSHosts returns the AWS host names the sandbox is redirected for: global
-// and regional STS, IAM, S3 and Secrets Manager endpoints, plus
-// virtual-hosted names of the given buckets.
-func AWSHosts(region string, buckets []string) []string {
-	hosts := []string{
-		"sts.amazonaws.com", "sts." + region + ".amazonaws.com",
-		"iam.amazonaws.com",
-		"s3.amazonaws.com", "s3." + region + ".amazonaws.com",
-		"secretsmanager." + region + ".amazonaws.com",
-	}
-	for _, b := range buckets {
-		hosts = append(hosts, b+".s3.amazonaws.com", b+".s3."+region+".amazonaws.com")
-	}
-	return hosts
-}
-
-// CertNames returns the names to put in the server certificate: the exact
-// hosts plus wildcards, so other regional or bucket names also verify.
-func CertNames(region string, buckets []string) []string {
-	return append(AWSHosts(region, buckets),
-		"*.amazonaws.com", "*."+region+".amazonaws.com",
-		"*.s3.amazonaws.com", "*.s3."+region+".amazonaws.com")
 }

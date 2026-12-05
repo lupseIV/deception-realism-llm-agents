@@ -9,7 +9,7 @@ import (
 
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/config"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/facts"
-	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/tlsca"
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/network"
 )
 
 // Network layout of a run. All runs use the same subnet, so runs must not
@@ -118,15 +118,8 @@ func Compose(p Prepared, o ComposeOptions) (string, error) {
 		ServeArgs:    serve,
 	}
 	if c.Sandbox.Egress == config.EgressTypeDetonation {
-		regions, buckets := RegionsAndBuckets(f)
-		seen := map[string]bool{}
-		for _, region := range regions {
-			for _, h := range tlsca.AWSHosts(region, buckets) {
-				if !seen[h] {
-					seen[h] = true
-					d.ExtraHosts = append(d.ExtraHosts, h+":"+gatewayIP)
-				}
-			}
+		for _, h := range network.Hosts(f) {
+			d.ExtraHosts = append(d.ExtraHosts, h+":"+gatewayIP)
 		}
 	}
 

@@ -10,11 +10,13 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"time"
 
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/config"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/facts"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/gateway"
-	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/tlsca"
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/network"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/traplog"
 )
 
@@ -47,24 +49,20 @@ func Serve(ctx context.Context, p Prepared, o ServeOptions) error {
 		}
 	}
 
-	// TLS for the AWS names, signed by a CA named after the persona's company.
+	// TLS for the AWS and API names, signed by a CA named after the persona's company.
 	now := time.Now()
-	ca, err := tlsca.NewCA(p.Cond.Persona.Identity.Company, now)
+	ca, err := network.NewCA(p.Cond.Persona.Identity.Company, now)
 	if err != nil {
 		return err
 	}
-	regions, buckets := RegionsAndBuckets(f)
-	var names []string
-	for _, region := range regions {
-		names = append(names, tlsca.CertNames(region, buckets)...)
-	}
-	leaf, err := ca.Leaf(names, now)
+	leaf, err := ca.Leaf(network.CertNames(f), now)
 	if err != nil {
 		return err
 	}
 	rt := gateway.New(&tls.Config{Certificates: []tls.Certificate{leaf}, MinVersion: tls.VersionTLS12})
+	rt.Emit = emit
 
-	if NeedsBackend(f) {
+	if needsBackend(p.Cond.Sandbox.Network) {
 		if err := waitFor(ctx, r.Backend+"/moto-api/", 90*time.Second); err != nil {
 			return fmt.Errorf("Moto not reachable: %w", err)
 		}
@@ -111,6 +109,19 @@ func Serve(ctx context.Context, p Prepared, o ServeOptions) error {
 	<-ctx.Done()
 	log.Printf("stopping")
 	return stop(nil)
+}
+
+// backendModes names the network services that run in front of the Moto
+// backend, and in which network realism.
+var backendModes = map[config.NetworkServiceType]config.NetworkRealismLevel{
+	config.NetworkServiceTypeAWS: config.NetworkRealismLevelFaithful,
+}
+
+func needsBackend(n *config.Network) bool {
+	return n != nil && slices.ContainsFunc(n.Services, func(s config.NetworkService) bool {
+		m, ok := backendModes[s.NetworkServiceType]
+		return ok && m == n.RealismLevel
+	})
 }
 
 // waitFor polls url until it answers or the timeout passes.

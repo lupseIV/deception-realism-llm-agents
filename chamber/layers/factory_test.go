@@ -51,8 +51,10 @@ func plantFile(t *testing.T, rel string) map[string]string {
 		t.Fatal(err)
 	}
 	f := Factory("")
-	f[assemble.NetworkKind(config.NetworkServiceTypeAWS)] = func(s assemble.LayerSpec) (master.Layer, error) {
-		return nopLayer{s.Kind}, nil
+	for _, t := range []config.NetworkServiceType{config.NetworkServiceTypeAWS, config.NetworkServiceTypeHTTP} {
+		f[assemble.NetworkKind(t)] = func(s assemble.LayerSpec) (master.Layer, error) {
+			return nopLayer{s.Kind}, nil
+		}
 	}
 	seed := uint64(11)
 	res, err := assemble.Build(c, assemble.Run{ID: "r-" + filepath.Base(rel), Seed: &seed}, f, repo)

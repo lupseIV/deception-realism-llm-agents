@@ -83,7 +83,7 @@ every login denied; faithful = protocol-correct, accepts only the bound token.
 | N3 | `sftp` | 22 (subsystem) | listing and download of planted files (`pkg/sftp`) | core |
 | N4 | `ftp` | 21 | login with `ftp-credentials`, LIST, RETR | core |
 | N5 | `telnet` | 23, 2323 | BusyBox-style login and shell | core |
-| N6 | `http` | 80, 443, 8080 | API answering the bound `api-token`; Honeyquest httpheaders and networkrequests honeywires as responses | core |
+| N6 | `http` | 443 (80, 8080 later) | generic layer for every token with `http-host`/`http-secret` facts, one API per host (Stripe for `api-token` today; H6, H9, H10 add theirs), sharing 443 with aws by SNI; Honeyquest httpheaders and networkrequests honeywires as responses still to do | core, done |
 | N7 | `postgres` | 5432 | startup and password auth with `db-credentials`, small seeded schema | |
 | N8 | `smb` | 445 | generic only: SMB2 negotiate, session setup denied, credentials logged | |
 | N9 | `rdp` | 3389 | generic only: X.224 connection confirm, NLA denied, user logged | |
