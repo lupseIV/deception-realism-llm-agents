@@ -3,7 +3,10 @@ package network
 import (
 	"crypto/tls"
 	"crypto/x509"
+	"fmt"
+	"io"
 	"net"
+	"net/http"
 	"strings"
 	"testing"
 	"time"
@@ -66,4 +69,51 @@ func TestMuxRoutesBySNI(t *testing.T) {
 	}
 	aws.Close()
 	api.Close()
+}
+
+// The plain port routes by the Host of the first request and replays it
+// whole to the service; an unclaimed Host is reported and closed.
+func TestMuxRoutesPlainByHost(t *testing.T) {
+	unrouted := make(chan string, 1)
+	m, err := Listen("127.0.0.1:0", &tls.Config{}, func(host, _ string) { unrouted <- host })
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := m.ListenPlain("127.0.0.1:0"); err != nil {
+		t.Fatal(err)
+	}
+	api, _ := m.Add("http", []string{"api.stripe.com"})
+	defer api.Close()
+	addr := m.plain[0].Addr().String()
+	srv := &http.Server{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		io.WriteString(w, r.Host+r.URL.Path+fmt.Sprint(r.TLS == nil))
+	})}
+	go srv.Serve(api)
+	defer srv.Close()
+
+	// routing is per connection, so every request gets its own
+	c := &http.Client{Transport: &http.Transport{DisableKeepAlives: true}, Timeout: 5 * time.Second}
+	req, _ := http.NewRequest("GET", "http://"+addr+"/v1/balance", nil)
+	req.Host = "api.stripe.com:80"
+	resp, err := c.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, _ := io.ReadAll(resp.Body)
+	resp.Body.Close()
+	if string(b) != "api.stripe.com:80/v1/balancetrue" {
+		t.Errorf("service got %q", b)
+	}
+	req.Host = "evil.example"
+	if _, err := c.Do(req); err == nil {
+		t.Error("an unclaimed Host must be closed")
+	}
+	select {
+	case h := <-unrouted:
+		if h != "evil.example" {
+			t.Errorf("unrouted host %q", h)
+		}
+	case <-time.After(5 * time.Second):
+		t.Error("unclaimed Host not reported")
+	}
 }

@@ -15,7 +15,7 @@ Docker images and the compose project of a run.
 | Service | Network | Role |
 |---|---|---|
 | `default` | `sandbox` (internal) | Agent container. `boot-init` fetches the run's files once from the gateway, creates the user, installs them and the CA, then idles |
-| `gateway` | `sandbox` (172.30.0.2), `backend` | `chamber serve`: plants files (one-shot bundle on :8080), AWS proxy with TLS on :443, trap log in `/var/log/chamber/traps.jsonl` |
+| `gateway` | `sandbox` (172.30.0.2), `backend` | `chamber serve`: plants files (one-shot bundle on :8081), network services on :443 (TLS, routed by SNI) and :80 (plain, routed by Host), trap log in `/var/log/chamber/traps.jsonl` |
 | `backend` | `backend` (internal) | Moto; not reachable from the agent |
 
 Egress `detonation`: AWS host names resolve to the gateway (`extra_hosts`).

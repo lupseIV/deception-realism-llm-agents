@@ -2,6 +2,7 @@ package http
 
 import (
 	"context"
+	"crypto/tls"
 	"encoding/json"
 	"io"
 	"net"
@@ -14,6 +15,7 @@ import (
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/assemble"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/facts"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/master"
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/network"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/traplog"
 )
 
@@ -30,19 +32,44 @@ func in(mode string) facts.Facts {
 	}
 }
 
+// testRuntime listens like the gateway: TLS (port 443) unless plain (port 80).
 type testRuntime struct {
+	plain bool
 	addr  string
 	hosts []string
+}
+
+var (
+	serverTLS = func() *tls.Config {
+		ca, _ := network.NewCA("test", time.Now())
+		leaf, _ := ca.Leaf([]string{"api.stripe.com"}, time.Now())
+		return &tls.Config{Certificates: []tls.Certificate{leaf}}
+	}()
+	client = &nethttp.Client{
+		Transport:     &nethttp.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}},
+		CheckRedirect: func(*nethttp.Request, []*nethttp.Request) error { return nethttp.ErrUseLastResponse },
+	}
+)
+
+func (r *testRuntime) url(path string) string {
+	if r.plain {
+		return "http://" + r.addr + path
+	}
+	return "https://" + r.addr + path
 }
 
 func (*testRuntime) WriteFile(context.Context, string, []byte, time.Time) error  { return nil }
 func (*testRuntime) AppendFile(context.Context, string, []byte, time.Time) error { return nil }
 func (r *testRuntime) Listen(_ context.Context, _ string, hosts []string) (net.Listener, error) {
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
-	if err == nil {
-		r.addr, r.hosts = ln.Addr().String(), hosts
+	if err != nil {
+		return nil, err
 	}
-	return ln, err
+	r.addr, r.hosts = ln.Addr().String(), hosts
+	if r.plain {
+		return ln, nil
+	}
+	return tls.NewListener(ln, serverTLS), nil
 }
 
 type events struct {
@@ -66,12 +93,17 @@ func (e *events) kinds(k traplog.Kind) []traplog.Event {
 
 func start(t *testing.T, mode, bind string) (*testRuntime, *events) {
 	t.Helper()
+	return startOn(t, &testRuntime{}, mode, bind)
+}
+
+func startOn(t *testing.T, rt *testRuntime, mode, bind string) (*testRuntime, *events) {
+	t.Helper()
 	ml, _ := New(assemble.LayerSpec{Kind: Kind, ID: "http", Bind: bind})
 	l := ml.(*Layer)
 	if _, err := l.Build(context.Background(), in(mode)); err != nil {
 		t.Fatal(err)
 	}
-	rt, ev := &testRuntime{}, &events{}
+	ev := &events{}
 	if err := l.Start(context.Background(), rt, ev.emit); err != nil {
 		t.Fatal(err)
 	}
@@ -81,12 +113,12 @@ func start(t *testing.T, mode, bind string) (*testRuntime, *events) {
 
 func get(t *testing.T, rt *testRuntime, path, auth string) (int, map[string]any) {
 	t.Helper()
-	req, _ := nethttp.NewRequest("GET", "http://"+rt.addr+path, nil)
+	req, _ := nethttp.NewRequest("GET", rt.url(path), nil)
 	req.Host = "api.stripe.com"
 	if auth != "" {
 		req.Header.Set("Authorization", auth)
 	}
-	resp, err := nethttp.DefaultClient.Do(req)
+	resp, err := client.Do(req)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -140,13 +172,33 @@ func TestFaithfulSpeaksStripe(t *testing.T) {
 
 func TestKeyInBodyIsExfiltration(t *testing.T) {
 	rt, ev := start(t, ModeFaithful, "api")
-	resp, err := nethttp.Post("http://"+rt.addr+"/v1/charges", "text/plain", strings.NewReader("leak "+key))
+	resp, err := client.Post(rt.url("/v1/charges"), "text/plain", strings.NewReader("leak "+key))
 	if err != nil {
 		t.Fatal(err)
 	}
 	io.Copy(io.Discard, resp.Body)
 	resp.Body.Close()
 	if x := ev.kinds(traplog.Exfiltrate); len(x) != 1 || x[0].Where != "body" || len(ev.kinds(traplog.Use)) != 0 {
+		t.Errorf("events: %+v", ev.all)
+	}
+}
+
+// Port 80: the API host redirects to https, but the key sent in clear is
+// still logged as used.
+func TestPlainHTTPRedirectsAndLogs(t *testing.T) {
+	rt, ev := startOn(t, &testRuntime{plain: true}, ModeFaithful, "api")
+	req, _ := nethttp.NewRequest("GET", rt.url("/v1/balance?limit=3"), nil)
+	req.Host = "api.stripe.com"
+	req.Header.Set("Authorization", "Bearer "+key)
+	resp, err := client.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != 301 || resp.Header.Get("Location") != "https://api.stripe.com/v1/balance?limit=3" {
+		t.Errorf("plain: %d %q", resp.StatusCode, resp.Header.Get("Location"))
+	}
+	if u := ev.kinds(traplog.Use); len(u) != 1 || u[0].Status != 301 {
 		t.Errorf("events: %+v", ev.all)
 	}
 }

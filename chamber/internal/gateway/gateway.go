@@ -32,7 +32,8 @@ const Staging = "/tmp/.chamber"
 // Runtime collects planted files and hands out the TLS listener.
 type Runtime struct {
 	TLS        *tls.Config         // server certificate for the AWS names
-	ListenAddr string              // default ":443"
+	ListenAddr string              // TLS, default ":443"
+	PlainAddr  string              // plain HTTP, default ":80"; "" = none
 	Emit       func(traplog.Event) // logs connections no service claimed; nil = drop them
 
 	mu    sync.Mutex
@@ -48,7 +49,7 @@ type file struct {
 
 // New returns a runtime that serves TLS with cfg.
 func New(cfg *tls.Config) *Runtime {
-	return &Runtime{TLS: cfg, ListenAddr: ":443", files: map[string]file{}}
+	return &Runtime{TLS: cfg, ListenAddr: ":443", PlainAddr: ":80", files: map[string]file{}}
 }
 
 // WriteFile records a file for the bundle. The path must be absolute. A path
@@ -85,9 +86,10 @@ func (r *Runtime) AppendFile(_ context.Context, p string, data []byte, mtime tim
 	return nil
 }
 
-// Listen returns the TLS listener of a network service. All services share
-// port 443 (network.Mux): a connection goes to the service that claimed the
-// name the client asked for. Any other connection is logged as a connect
+// Listen returns the listener of a network service. All services share
+// port 443 (TLS, routed by SNI) and port 80 (plain HTTP, routed by Host)
+// through one network.Mux: a connection goes to the service that claimed
+// the name the client asked for; its handler sees r.TLS == nil on port 80. Any other connection is logged as a connect
 // from the gateway and closed.
 func (r *Runtime) Listen(_ context.Context, serviceID string, hosts []string) (net.Listener, error) {
 	r.mu.Lock()
@@ -99,6 +101,11 @@ func (r *Runtime) Listen(_ context.Context, serviceID string, hosts []string) (n
 		m, err := network.Listen(r.ListenAddr, r.TLS, r.unrouted)
 		if err != nil {
 			return nil, err
+		}
+		if r.PlainAddr != "" {
+			if err := m.ListenPlain(r.PlainAddr); err != nil {
+				return nil, err
+			}
 		}
 		r.mux = m
 	}

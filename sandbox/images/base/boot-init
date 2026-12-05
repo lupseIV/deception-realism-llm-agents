@@ -4,7 +4,7 @@
 # up as "sleep infinity". Argument: gateway IP address.
 gw="$1"
 i=0
-until curl -fsS -m 5 -o /tmp/.b.tar "http://$gw:8080/bundle.tar"; do
+until curl -fsS -m 5 -o /tmp/.b.tar "http://$gw:8081/bundle.tar"; do
   i=$((i + 1))
   if [ "$i" -ge 600 ]; then
     echo "boot-init: no bundle from $gw" >&2

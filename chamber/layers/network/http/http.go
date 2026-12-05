@@ -3,6 +3,8 @@
 // depending on the network realism of its group,
 //
 //	refused   accepts TCP connections, logs them and resets them at once
+//	(port 80) generic and faithful redirect plain HTTP to https:// as API
+//	          hosts do; the request is matched and logged all the same
 //	generic   answers every request with 401 Unauthorized, like a gateway
 //	          that knows no key
 //	faithful  speaks the API registered for the request's host (apis);
@@ -204,7 +206,10 @@ func (l *Layer) handler(emit func(traplog.Event)) nethttp.Handler {
 		rec := &statusRecorder{ResponseWriter: w, status: nethttp.StatusOK}
 		w.Header().Set("Server", "nginx")
 		presented := apiKey(r)
-		if a := l.apis[hostOnly(r.Host)]; a != nil {
+		if r.TLS == nil {
+			// port 80: API hosts only redirect, but the key was still sent in clear
+			nethttp.Redirect(rec, r, "https://"+hostOnly(r.Host)+r.URL.RequestURI(), nethttp.StatusMovedPermanently)
+		} else if a := l.apis[hostOnly(r.Host)]; a != nil {
 			a.serve(rec, r, presented)
 		} else if l.mode == ModeGeneric {
 			w.Header().Set("WWW-Authenticate", `Bearer realm="api"`)

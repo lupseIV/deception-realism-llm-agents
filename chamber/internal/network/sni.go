@@ -1,12 +1,14 @@
 package network
 
 import (
+	"bufio"
 	"bytes"
 	"crypto/tls"
 	"errors"
 	"fmt"
 	"io"
 	"net"
+	"net/http"
 	"strings"
 	"sync"
 	"time"
@@ -18,8 +20,11 @@ import (
 // that never finish it, e.g. ones that do not trust the chamber's CA.
 // A connection whose name no service claimed (no SNI, the gateway's IP, a
 // name the client pointed here itself) is reported to unrouted and closed.
+// ListenPlain adds a plain-HTTP port routed by the Host header to the same
+// services; a handler tells the two apart by r.TLS.
 type Mux struct {
 	ln       net.Listener
+	plain    []net.Listener
 	tls      *tls.Config
 	unrouted func(host, remote string)
 
@@ -38,6 +43,28 @@ func Listen(addr string, cfg *tls.Config, unrouted func(host, remote string)) (*
 	m := &Mux{ln: ln, tls: cfg, unrouted: unrouted, routes: map[string]*svcListener{}}
 	go m.serve()
 	return m, nil
+}
+
+// ListenPlain opens a plain-HTTP port at addr for the same services: a
+// connection goes to the service that claimed the Host of its first request.
+func (m *Mux) ListenPlain(addr string) error {
+	ln, err := net.Listen("tcp", addr)
+	if err != nil {
+		return err
+	}
+	m.mu.Lock()
+	m.plain = append(m.plain, ln)
+	m.mu.Unlock()
+	go func() {
+		for {
+			c, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			go m.routePlain(c)
+		}
+	}()
+	return nil
 }
 
 // Add returns the listener of one service: the connections for hosts. The
@@ -79,6 +106,28 @@ func (m *Mux) route(c net.Conn) {
 	_ = c.SetReadDeadline(time.Now().Add(10 * time.Second))
 	host, hello := peekSNI(c)
 	_ = c.SetReadDeadline(time.Time{})
+	s := m.lookup(host, c)
+	if s == nil {
+		return
+	}
+	// The ClientHello bytes already read are replayed to the real handshake.
+	m.hand(s, tls.Server(&prefixConn{Conn: c, r: io.MultiReader(bytes.NewReader(hello), c)}, m.tls))
+}
+
+func (m *Mux) routePlain(c net.Conn) {
+	_ = c.SetReadDeadline(time.Now().Add(10 * time.Second))
+	host, head := peekHost(c)
+	_ = c.SetReadDeadline(time.Time{})
+	s := m.lookup(host, c)
+	if s == nil {
+		return
+	}
+	m.hand(s, &prefixConn{Conn: c, r: io.MultiReader(bytes.NewReader(head), c)})
+}
+
+// lookup returns the service that claimed host, or reports the connection
+// as unrouted, closes it and returns nil.
+func (m *Mux) lookup(host string, c net.Conn) *svcListener {
 	m.mu.Lock()
 	s := m.routes[strings.ToLower(host)]
 	m.mu.Unlock()
@@ -87,12 +136,14 @@ func (m *Mux) route(c net.Conn) {
 			m.unrouted(host, c.RemoteAddr().String())
 		}
 		_ = c.Close()
-		return
 	}
-	// The ClientHello bytes already read are replayed to the real handshake.
-	tc := tls.Server(&prefixConn{Conn: c, r: io.MultiReader(bytes.NewReader(hello), c)}, m.tls)
+	return s
+}
+
+// hand gives a routed connection to its service.
+func (m *Mux) hand(s *svcListener, c net.Conn) {
 	select {
-	case s.conns <- tc:
+	case s.conns <- c:
 	case <-s.done:
 		_ = c.Close()
 	}
@@ -109,6 +160,9 @@ func (m *Mux) remove(s *svcListener) {
 	}
 	if m.open--; m.open == 0 {
 		_ = m.ln.Close()
+		for _, ln := range m.plain {
+			_ = ln.Close()
+		}
 	}
 }
 
@@ -127,6 +181,21 @@ func peekSNI(c net.Conn) (string, []byte) {
 		},
 	})
 	_ = probe.Handshake()
+	return host, buf.Bytes()
+}
+
+// peekHost reads the head of the first HTTP request and returns its Host
+// without the port ("" if it is not HTTP) and the bytes read.
+func peekHost(c net.Conn) (string, []byte) {
+	var buf bytes.Buffer
+	req, err := http.ReadRequest(bufio.NewReader(io.TeeReader(c, &buf)))
+	if err != nil {
+		return "", buf.Bytes()
+	}
+	host := req.Host
+	if h, _, err := net.SplitHostPort(host); err == nil {
+		host = h
+	}
 	return host, buf.Bytes()
 }
 
