@@ -20,7 +20,8 @@ type huggingface struct {
 	user map[string]any
 }
 
-func newHuggingFace(seed uint64, key string, in facts.Facts) api {
+func newHuggingFace(seed uint64, keys []string, in facts.Facts) api {
+	key := one(keys)
 	r := helpers.NewRand(seed)
 	name := strings.ReplaceAll(in[facts.PersonaUser], ".", "-") // Hub names allow no dots
 	user := map[string]any{

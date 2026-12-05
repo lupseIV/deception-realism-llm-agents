@@ -20,7 +20,8 @@ type github struct {
 	user map[string]any
 }
 
-func newGitHub(seed uint64, key string, in facts.Facts) api {
+func newGitHub(seed uint64, keys []string, in facts.Facts) api {
+	key := one(keys)
 	r := helpers.NewRand(seed)
 	login := strings.ReplaceAll(in[facts.PersonaUser], ".", "-") // logins allow no dots
 	id := 10_000_000 + r.IntN(90_000_000)

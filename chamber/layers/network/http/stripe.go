@@ -27,7 +27,8 @@ type stripe struct {
 	balance  [2]int // available, pending (minor units)
 }
 
-func newStripe(seed uint64, key string, in facts.Facts) api {
+func newStripe(seed uint64, keys []string, in facts.Facts) api {
+	key := one(keys)
 	r := helpers.NewRand(seed)
 	s := &stripe{key: key, account: "acct_1" + alnum(r, 15), company: in[facts.PersonaCompany], currency: "usd"}
 	if strings.HasPrefix(in[facts.PersonaRegion], "eu-") {

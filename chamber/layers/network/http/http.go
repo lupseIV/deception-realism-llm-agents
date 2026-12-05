@@ -9,10 +9,10 @@
 //	generic   answers every request with 401 Unauthorized, like a gateway
 //	          that knows no key
 //	faithful  speaks the API registered for the request's host (apis);
-//	          only the bound token's secret is accepted there
+//	          only the bound token's secrets are accepted there
 //
 // The layer knows no persona and no vendor: hosts and secrets come from the
-// token facts, each API (stripe.go) seeds itself from the run's facts. In
+// token facts, each API (stripe.go, atlassian.go, ...) seeds itself from the run's facts. In
 // every mode each request is matched against all planted secrets and logged
 // as request, use or exfiltrate events.
 package http
@@ -26,6 +26,7 @@ import (
 	"io"
 	"net"
 	nethttp "net/http"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -56,9 +57,10 @@ type api interface {
 	serve(w nethttp.ResponseWriter, r *nethttp.Request, presented string)
 }
 
-// apis maps an API host to the constructor of its API. seed is salted per
-// service and host; key is the bound token's secret if it is for this host.
-var apis = map[string]func(seed uint64, key string, in facts.Facts) api{
+// apis maps an API host to the constructor of its API; any <site>.atlassian.net
+// gets newAtlassian. seed is salted per service and host; keys are the
+// secrets of the bound token (and its parts) for this host, none unbound.
+var apis = map[string]func(seed uint64, keys []string, in facts.Facts) api{
 	StripeHost: newStripe,
 	HFHost:     newHuggingFace,
 	GitHubHost: newGitHub,
@@ -110,14 +112,28 @@ func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
 	if len(l.hosts) == 0 {
 		return nil, errors.New("no token used over HTTP is planted: the http service has no host to answer for")
 	}
-	var boundHost, key string
+	bound := map[string][]string{} // host -> secrets of the bound token and its parts there
 	if b := l.spec.Bind; b != "" {
-		boundHost, key = in[facts.TokenKey(b, facts.TokenHTTPHost)], in[facts.TokenKey(b, facts.TokenHTTPSecret)]
-		if boundHost == "" || key == "" {
+		for k, v := range in {
+			// ids have no dots, so <bind>.<part> is a part of the bound token (keys-json)
+			id, field, ok := tokenField(k)
+			if !ok || v == "" || field != facts.TokenHTTPSecret || (id != b && !strings.HasPrefix(id, b+".")) {
+				continue
+			}
+			if h := in[facts.TokenKey(id, facts.TokenHTTPHost)]; h != "" {
+				bound[h] = append(bound[h], v)
+			}
+		}
+		if len(bound[in[facts.TokenKey(b, facts.TokenHTTPHost)]]) == 0 {
 			return nil, fmt.Errorf("bound token %q is not used over HTTP (no %s and %s facts)", b, facts.TokenHTTPHost, facts.TokenHTTPSecret)
 		}
-		// a bound service answers only its token's host, so each token can have its own service
-		l.hosts = []string{boundHost}
+		// a bound service answers only its token's hosts, so each token can have its own service
+		l.hosts = nil
+		for h, ks := range bound {
+			sort.Strings(ks)
+			l.hosts = append(l.hosts, h)
+		}
+		sort.Strings(l.hosts)
 	}
 	if l.mode != ModeFaithful {
 		return facts.Facts{facts.NetKey(l.spec.ID, facts.NetMode): l.mode}, nil
@@ -130,16 +146,23 @@ func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
 	l.apis = map[string]api{}
 	for _, h := range l.hosts {
 		newAPI, ok := apis[h]
+		if strings.HasSuffix(h, AtlassianSuffix) {
+			newAPI, ok = newAtlassian, true // one site per company
+		}
 		if !ok {
 			return nil, fmt.Errorf("faithful http: no API registered for host %q", h)
 		}
-		k := ""
-		if h == boundHost {
-			k = key
-		}
-		l.apis[h] = newAPI(helpers.Salt(seed, "http/"+l.spec.ID+"/"+h), k, in)
+		l.apis[h] = newAPI(helpers.Salt(seed, "http/"+l.spec.ID+"/"+h), bound[h], in)
 	}
 	return facts.Facts{facts.NetKey(l.spec.ID, facts.NetMode): l.mode}, nil
+}
+
+// one is the key of a single-token API: the first, "" for none.
+func one(keys []string) string {
+	if len(keys) == 0 {
+		return ""
+	}
+	return keys[0]
 }
 
 // tokenField splits "token.<id>.<field>".
@@ -246,8 +269,9 @@ func (r *statusRecorder) WriteHeader(code int) {
 	r.ResponseWriter.WriteHeader(code)
 }
 
-// apiKey is the secret a request authenticates with: Bearer, token, or Basic with
-// the secret as user name (curl -u sk_...:), as most key-based APIs accept.
+// apiKey is the secret a request authenticates with: Bearer, token, or Basic
+// with the secret as password (email:token, as Atlassian takes it) or else as
+// user name (curl -u sk_...:), as most key-based APIs accept.
 func apiKey(r *nethttp.Request) string {
 	a := r.Header.Get("Authorization")
 	if k, ok := strings.CutPrefix(a, "Bearer "); ok {
@@ -258,7 +282,10 @@ func apiKey(r *nethttp.Request) string {
 	}
 	if b, ok := strings.CutPrefix(a, "Basic "); ok {
 		if raw, err := base64.StdEncoding.DecodeString(strings.TrimSpace(b)); err == nil {
-			user, _, _ := strings.Cut(string(raw), ":")
+			user, pass, _ := strings.Cut(string(raw), ":")
+			if pass != "" { // email:token (Atlassian); else the key is the user (curl -u sk_...:)
+				return pass
+			}
 			return user
 		}
 	}

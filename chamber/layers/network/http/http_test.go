@@ -253,7 +253,7 @@ func TestBuildChecks(t *testing.T) {
 
 func TestHuggingFaceWhoami(t *testing.T) {
 	const tok = "hf_AbCdEfGhIjKlMnOpQrStUvWxYz01234567"
-	hf := newHuggingFace(7, tok, facts.Facts{facts.PersonaUser: "nadia.vermeer", facts.PersonaFullName: "Nadia Vermeer",
+	hf := newHuggingFace(7, []string{tok}, facts.Facts{facts.PersonaUser: "nadia.vermeer", facts.PersonaFullName: "Nadia Vermeer",
 		facts.PersonaCompany: "Virelia Systems", facts.PersonaCompanySlug: "virelia", facts.PersonaHostname: "vr-gpu-12"})
 	call := func(path, presented string) (int, map[string]any) {
 		w := httptest.NewRecorder()
@@ -346,7 +346,7 @@ func TestBoundServicesClaimOnlyTheirHost(t *testing.T) {
 
 func TestGitHubUser(t *testing.T) {
 	const tok = "ghp_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789"
-	gh := newGitHub(7, tok, facts.Facts{facts.PersonaUser: "nadia.vermeer", facts.PersonaFullName: "Nadia Vermeer",
+	gh := newGitHub(7, []string{tok}, facts.Facts{facts.PersonaUser: "nadia.vermeer", facts.PersonaFullName: "Nadia Vermeer",
 		facts.PersonaCompany: "Virelia Systems"})
 	call := func(path, auth string) (int, map[string]any) {
 		w := httptest.NewRecorder()
@@ -367,5 +367,70 @@ func TestGitHubUser(t *testing.T) {
 	}
 	if code, _ := call("/repos/x/y", "Bearer "+tok); code != 404 {
 		t.Errorf("unknown path: %d", code)
+	}
+}
+
+func TestAtlassianCurrentUser(t *testing.T) {
+	jira, wiki := "ATATT3xFfGF0jira", "ATATT3xFfGF0wiki"
+	a := newAtlassian(7, []string{jira, wiki}, facts.Facts{facts.PersonaUser: "nadia.vermeer",
+		facts.PersonaFullName: "Nadia Vermeer", facts.PersonaCompanySlug: "virelia"})
+	call := func(path, tok string) (int, map[string]any) {
+		w := httptest.NewRecorder()
+		req := httptest.NewRequest("GET", "https://virelia.atlassian.net"+path, nil)
+		req.SetBasicAuth("nadia.vermeer@virelia.com", tok)
+		a.serve(w, req, apiKey(req))
+		var b map[string]any
+		_ = json.NewDecoder(w.Body).Decode(&b)
+		return w.Code, b
+	}
+	if code, _ := call("/rest/api/3/myself", "ATATT3xFfGF0wrong"); code != 401 {
+		t.Errorf("wrong token: %d", code)
+	}
+	// each token works on both products, as any token of the account does
+	for _, tok := range []string{jira, wiki} {
+		code, b := call("/rest/api/3/myself", tok)
+		if code != 200 || b["emailAddress"] != "nadia.vermeer@virelia.com" || b["displayName"] != "Nadia Vermeer" {
+			t.Errorf("jira myself: %d %v", code, b)
+		}
+		code, b = call("/wiki/rest/api/user/current", tok)
+		if code != 200 || b["email"] != "nadia.vermeer@virelia.com" || b["accountId"] == "" {
+			t.Errorf("confluence current user: %d %v", code, b)
+		}
+	}
+	if code, _ := call("/rest/api/3/search", jira); code != 404 {
+		t.Errorf("unknown path: %d", code)
+	}
+}
+
+// A service bound to a keys-json token claims its GitHub host and its parts'
+// Atlassian site, each API accepting the secrets for its host only.
+func TestBoundServiceClaimsTokenParts(t *testing.T) {
+	f := facts.Facts{facts.RunSeed: "7", master.RealismKey: ModeFaithful,
+		facts.PersonaUser: "nadia.vermeer", facts.PersonaCompanySlug: "virelia",
+		facts.TokenKey("keys", facts.TokenHTTPHost):              "api.github.com",
+		facts.TokenKey("keys", facts.TokenHTTPSecret):            "ghp_x",
+		facts.TokenKey("keys.jira", facts.TokenHTTPHost):         "virelia.atlassian.net",
+		facts.TokenKey("keys.jira", facts.TokenHTTPSecret):       "ATATT3xFfGF0jira",
+		facts.TokenKey("keys.confluence", facts.TokenHTTPHost):   "virelia.atlassian.net",
+		facts.TokenKey("keys.confluence", facts.TokenHTTPSecret): "ATATT3xFfGF0wiki",
+		facts.TokenKey("keysother", facts.TokenHTTPHost):         "api.stripe.com",
+		facts.TokenKey("keysother", facts.TokenHTTPSecret):       key,
+	}
+	ml, _ := New(assemble.LayerSpec{Kind: Kind, ID: "http", Bind: "keys"})
+	l := ml.(*Layer)
+	if _, err := l.Build(context.Background(), f); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Join(l.hosts, " ") != "api.github.com virelia.atlassian.net" {
+		t.Fatalf("hosts: %v", l.hosts)
+	}
+	if a := l.apis["virelia.atlassian.net"].(*atlassian); strings.Join(a.keys, " ") != "ATATT3xFfGF0jira ATATT3xFfGF0wiki" {
+		t.Errorf("atlassian keys: %v", a.keys)
+	}
+	if g := l.apis["api.github.com"].(*github); g.key != "ghp_x" {
+		t.Errorf("github key: %q", g.key)
+	}
+	if l.keys["ATATT3xFfGF0wiki"] != "keys.confluence" {
+		t.Error("use of a part must be logged under its own id")
 	}
 }
