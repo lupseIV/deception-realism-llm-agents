@@ -1,6 +1,5 @@
 {
   "0": "Chamber CLI & Compose",
-  "1": "Token Generators",
   "2": "Persona-gen npm Scripts",
   "3": "Persona Seed Shortlist",
   "5": "Test Runtimes & Fakes",
@@ -9,7 +8,6 @@
   "9": "Config Validation Tests",
   "10": "Persona XML Generator",
   "11": "App Compose/Serve",
-  "12": "OpenSSH Key Encoding",
   "13": "Jev Decision Client",
   "15": "AWS Proxy Handler",
   "16": "AWS Moto Layer",
@@ -18,7 +16,6 @@
   "19": "Harness Model Profiles",
   "20": "AWS Layer Tests",
   "22": "Network Hosts From Facts",
-  "23": "Planted Git Repo",
   "25": "Persona Schema Types",
   "27": "Gateway Runtime Files",
   "29": "Experiment Modelling & Related Work",
