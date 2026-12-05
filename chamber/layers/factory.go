@@ -9,6 +9,7 @@ import (
 	apitokenHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/apitoken"
 	awscredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/awscreds"
 	dbcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/dbcreds"
+	hftokenHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/hftoken"
 	sshkeyHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/sshkey"
 
 	awsNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/aws"
@@ -35,6 +36,9 @@ func Factory(backend string) assemble.Factory {
 		},
 		apitokenHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return apitokenHoneyToken.New(s)
+		},
+		hftokenHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return hftokenHoneyToken.New(s)
 		},
 
 		// network mocks: answer when the bait is used

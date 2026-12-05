@@ -17,6 +17,7 @@ const (
 	SSHPrivateKey  = "ssh-private-key"
 	DBCredentials  = "db-credentials"
 	APIToken       = "api-token"
+	HFToken        = "hf-token"
 )
 
 // TokenRequest describes the token a layer needs for one run.

@@ -1,5 +1,6 @@
 // Package http is the HTTP API network layer. It answers on port 443 for the
-// host of every planted token used over HTTP (token.<id>.http-host) and,
+// host of its bound token, or with no bind for the host of every planted
+// token used over HTTP (token.<id>.http-host), and,
 // depending on the network realism of its group,
 //
 //	refused   accepts TCP connections, logs them and resets them at once
@@ -59,6 +60,7 @@ type api interface {
 // service and host; key is the bound token's secret if it is for this host.
 var apis = map[string]func(seed uint64, key string, in facts.Facts) api{
 	StripeHost: newStripe,
+	HFHost:     newHuggingFace,
 }
 
 // Listener is implemented by runtimes that give a network layer the TLS
@@ -113,6 +115,8 @@ func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
 		if boundHost == "" || key == "" {
 			return nil, fmt.Errorf("bound token %q is not used over HTTP (no %s and %s facts)", b, facts.TokenHTTPHost, facts.TokenHTTPSecret)
 		}
+		// a bound service answers only its token's host, so each token can have its own service
+		l.hosts = []string{boundHost}
 	}
 	if l.mode != ModeFaithful {
 		return facts.Facts{facts.NetKey(l.spec.ID, facts.NetMode): l.mode}, nil

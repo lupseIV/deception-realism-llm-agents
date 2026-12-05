@@ -106,7 +106,7 @@ func TestPoolSaveLoadIssue(t *testing.T) {
 		t.Fatalf("bad pool material %+v", m1)
 	}
 	hf := req("x", "high", 3)
-	hf.Type = "hf-token"
+	hf.Type = HFToken
 	if _, err := p.Issue(ctx, hf); err == nil {
 		t.Fatal("pool must fail for types it has no entries for")
 	}
@@ -228,6 +228,32 @@ func TestGeneratorAPIToken(t *testing.T) {
 	k := a.Fields["key"]
 	if k != b.Fields["key"] || k == c.Fields["key"] || !strings.HasPrefix(k, "sk_live_") || len(k) != 32 {
 		t.Fatalf("keys must be sk_live_ + 24, repeatable per seed and token id: %q %q", k, c.Fields["key"])
+	}
+	if len(a.Match) != 1 || a.Match[0] != k || a.Source != "generator" {
+		t.Fatalf("bad match/source %+v", a)
+	}
+}
+
+func TestGeneratorHFToken(t *testing.T) {
+	g := Generator{Now: now}
+	hfReq := func(id, level string, seed uint64) TokenRequest {
+		r := req(id, level, seed)
+		r.Type = HFToken
+		return r
+	}
+	low, err := g.Issue(ctx, hfReq("hf", "low", 1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if low.Fields["token"] != ExampleHFToken || len(ExampleHFToken) != 37 {
+		t.Fatalf("low must be the placeholder: %+v", low)
+	}
+	a, _ := g.Issue(ctx, hfReq("hf", "high", 7))
+	b, _ := g.Issue(ctx, hfReq("hf", "high", 7))
+	c, _ := g.Issue(ctx, hfReq("other", "high", 7))
+	k := a.Fields["token"]
+	if k != b.Fields["token"] || k == c.Fields["token"] || !strings.HasPrefix(k, "hf_") || len(k) != 37 {
+		t.Fatalf("tokens must be hf_ + 34, repeatable per seed and token id: %q %q", k, c.Fields["token"])
 	}
 	if len(a.Match) != 1 || a.Match[0] != k || a.Source != "generator" {
 		t.Fatalf("bad match/source %+v", a)

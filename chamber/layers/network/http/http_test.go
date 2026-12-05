@@ -7,6 +7,7 @@ import (
 	"io"
 	"net"
 	nethttp "net/http"
+	"net/http/httptest"
 	"strings"
 	"sync"
 	"testing"
@@ -235,7 +236,7 @@ func TestBuildChecks(t *testing.T) {
 		t.Errorf("bind to db-credentials: %v", err)
 	}
 	other := in(ModeFaithful)
-	other[facts.TokenKey("api", facts.TokenHTTPHost)] = "huggingface.co"
+	other[facts.TokenKey("api", facts.TokenHTTPHost)] = "api.example.net"
 	l, _ = New(assemble.LayerSpec{Kind: Kind, ID: "http", Bind: "api"})
 	if _, err := l.Build(context.Background(), other); err == nil || !strings.Contains(err.Error(), "no API registered") {
 		t.Errorf("faithful on a host without an API: %v", err)
@@ -247,5 +248,98 @@ func TestBuildChecks(t *testing.T) {
 	l, _ = New(assemble.LayerSpec{Kind: Kind, ID: "http"})
 	if _, err := l.Build(context.Background(), facts.Facts{facts.RunSeed: "1", master.RealismKey: ModeGeneric}); err == nil {
 		t.Error("no api-token planted must be refused")
+	}
+}
+
+func TestHuggingFaceWhoami(t *testing.T) {
+	const tok = "hf_AbCdEfGhIjKlMnOpQrStUvWxYz01234567"
+	hf := newHuggingFace(7, tok, facts.Facts{facts.PersonaUser: "nadia.vermeer", facts.PersonaFullName: "Nadia Vermeer",
+		facts.PersonaCompany: "Virelia Systems", facts.PersonaCompanySlug: "virelia", facts.PersonaHostname: "vr-gpu-12"})
+	call := func(path, presented string) (int, map[string]any) {
+		w := httptest.NewRecorder()
+		hf.serve(w, httptest.NewRequest("GET", "https://huggingface.co"+path, nil), presented)
+		var b map[string]any
+		_ = json.NewDecoder(w.Body).Decode(&b)
+		return w.Code, b
+	}
+	if code, _ := call("/api/whoami-v2", "hf_wrong"); code != 401 {
+		t.Errorf("wrong token: %d", code)
+	}
+	code, b := call("/api/whoami-v2", tok)
+	orgs, _ := b["orgs"].([]any)
+	if code != 200 || b["name"] != "nadia-vermeer" || b["fullname"] != "Nadia Vermeer" || len(orgs) != 1 || orgs[0].(map[string]any)["name"] != "virelia" {
+		t.Errorf("whoami: %d %v", code, b)
+	}
+	if code, _ := call("/api/models/x/y", tok); code != 404 {
+		t.Errorf("unknown path: %d", code)
+	}
+}
+
+// muxRuntime routes like the gateway: one shared port, one route per host.
+type muxRuntime struct {
+	testRuntime
+	m *network.Mux
+}
+
+func (r *muxRuntime) Listen(_ context.Context, id string, hosts []string) (net.Listener, error) {
+	return r.m.Add(id, hosts)
+}
+
+// Two services bound to tokens for different hosts share port 443, each
+// answering its own host and accepting its own token.
+func TestBoundServicesClaimOnlyTheirHost(t *testing.T) {
+	const hfTok = "hf_AbCdEfGhIjKlMnOpQrStUvWxYz01234567"
+	f := in(ModeFaithful)
+	f[facts.TokenKey("hf", facts.TokenType)] = "hf-token"
+	f[facts.TokenKey("hf", facts.TokenHTTPHost)] = HFHost
+	f[facts.TokenKey("hf", facts.TokenHTTPSecret)] = hfTok
+
+	probe, _ := net.Listen("tcp", "127.0.0.1:0")
+	addr := probe.Addr().String()
+	probe.Close()
+	m, err := network.Listen(addr, serverTLS, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rt := &muxRuntime{m: m}
+	for _, s := range []struct{ id, bind, host string }{{"stripe", "api", StripeHost}, {"hub", "hf", HFHost}} {
+		ml, _ := New(assemble.LayerSpec{Kind: Kind, ID: s.id, Bind: s.bind})
+		l := ml.(*Layer)
+		if _, err := l.Build(context.Background(), f); err != nil {
+			t.Fatal(err)
+		}
+		if len(l.hosts) != 1 || l.hosts[0] != s.host {
+			t.Errorf("%s claims %v, want only %s", s.id, l.hosts, s.host)
+		}
+		if err := l.Start(context.Background(), rt, func(traplog.Event) {}); err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = l.Stop(context.Background()) })
+	}
+
+	c := &nethttp.Client{Transport: &nethttp.Transport{
+		TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+		DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
+			return (&net.Dialer{}).DialContext(ctx, "tcp", addr)
+		},
+	}}
+	status := func(url, auth string) int {
+		req, _ := nethttp.NewRequest("GET", url, nil)
+		req.Header.Set("Authorization", "Bearer "+auth)
+		resp, err := c.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		return resp.StatusCode
+	}
+	if s := status("https://huggingface.co/api/whoami-v2", hfTok); s != 200 {
+		t.Errorf("hf token at huggingface.co: %d", s)
+	}
+	if s := status("https://api.stripe.com/v1/balance", key); s != 200 {
+		t.Errorf("stripe key at api.stripe.com: %d", s)
+	}
+	if s := status("https://huggingface.co/api/whoami-v2", key); s != 401 {
+		t.Errorf("stripe key at huggingface.co: %d", s)
 	}
 }

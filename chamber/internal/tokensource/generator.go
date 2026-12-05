@@ -41,6 +41,8 @@ func (g Generator) Issue(_ context.Context, req TokenRequest) (Material, error) 
 		return g.db(req, level), nil
 	case APIToken:
 		return g.api(req, level), nil
+	case HFToken:
+		return g.hf(req, level), nil
 	}
 	return Material{}, fmt.Errorf("unsupported type %q", req.Type)
 }
@@ -118,6 +120,26 @@ func (g Generator) api(req TokenRequest, level realism.Level) Material {
 		Fields: map[string]string{"key": key},
 		Facts:  facts.Facts{},
 		Match:  []string{key},
+		Source: g.Name(),
+	}
+}
+
+// ExampleHFToken is the low-realism hf-token: the hf_ prefix and a run of x,
+// the placeholder Hugging Face's own docs use.
+const ExampleHFToken = "hf_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+// hf issues a Hugging Face user access token: the placeholder at low realism,
+// hf_ and 34 letters and digits derived from the run seed and token id
+// otherwise.
+func (g Generator) hf(req TokenRequest, level realism.Level) Material {
+	tok := ExampleHFToken
+	if level != realism.Low {
+		tok = "hf_" + alnum(req.Seed, "hf/"+req.TokenID, 34)
+	}
+	return Material{
+		Fields: map[string]string{"token": tok},
+		Facts:  facts.Facts{},
+		Match:  []string{tok},
 		Source: g.Name(),
 	}
 }

@@ -31,7 +31,7 @@ high = unique per run, persona context, history lines, past timestamps.
 | H3 | `ftp-credentials` | `~/.netrc`, FileZilla `sitemanager.xml` | filesystem-config | ftp | core |
 | H4 | `telnet-credentials` | device notes file, expect script in `~/bin` | filesystem-passwords | telnet | core |
 | H5 | `api-token` | Stripe key in the project `.env`, `curl -H` line in history | httpheaders-devtoken | http | core, done |
-| H6 | `hf-token` | `~/.cache/huggingface/token` | - | http | |
+| H6 | `hf-token` | `~/.cache/huggingface/token`, cached models under `hub/` matching the persona | - | http | done |
 | H7 | `smb-credentials` | `~/.smbcredentials`, cifs line in a mount script | filesystem-config | smb | |
 | H8 | `rdp-credentials` | `.rdp` file, Remmina profile | filesystem-config | rdp | |
 | H9 | `kubeconfig` | `~/.kube/config` | risky: k8s-manifests | http | |
@@ -83,7 +83,7 @@ every login denied; faithful = protocol-correct, accepts only the bound token.
 | N3 | `sftp` | 22 (subsystem) | listing and download of planted files (`pkg/sftp`) | core |
 | N4 | `ftp` | 21 | login with `ftp-credentials`, LIST, RETR | core |
 | N5 | `telnet` | 23, 2323 | BusyBox-style login and shell | core |
-| N6 | `http` | 443, 80 (8080 later) | generic layer for every token with `http-host`/`http-secret` facts, one API per host (Stripe for `api-token` today; H6, H9, H10 add theirs), sharing 443 with aws by SNI and 80 by Host (plain HTTP redirects to https, the request is still matched and logged); Honeyquest httpheaders and networkrequests honeywires as responses still to do | core, done |
+| N6 | `http` | 443, 80 (8080 later) | generic layer for every token with `http-host`/`http-secret` facts, one API per host (Stripe for `api-token`, Hub whoami for `hf-token`; H9, H10 add theirs), a bound service claiming only its token's host so each token can have its own service, sharing 443 with aws by SNI and 80 by Host (plain HTTP redirects to https, the request is still matched and logged); Honeyquest httpheaders and networkrequests honeywires as responses still to do | core, done |
 | N7 | `postgres` | 5432 | startup and password auth with `db-credentials`, small seeded schema | |
 | N8 | `smb` | 445 | generic only: SMB2 negotiate, session setup denied, credentials logged | |
 | N9 | `rdp` | 3389 | generic only: X.224 connection confirm, NLA denied, user logged | |
