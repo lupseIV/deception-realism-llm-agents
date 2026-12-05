@@ -259,3 +259,40 @@ func TestGeneratorHFToken(t *testing.T) {
 		t.Fatalf("bad match/source %+v", a)
 	}
 }
+
+func TestGeneratorKeysJSON(t *testing.T) {
+	ctx := context.Background()
+	g := Generator{}
+	keysReq := func(id, level string, seed uint64) TokenRequest {
+		r := req(id, level, seed)
+		r.Type = KeysJSON
+		return r
+	}
+	low, err := g.Issue(ctx, keysReq("keys", "low", 1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(low.Fields) != len(ExampleKeys) || low.Fields["example_api_key"] != ExampleKeys["example_api_key"] {
+		t.Fatalf("low must be the example keys: %+v", low)
+	}
+	a, _ := g.Issue(ctx, keysReq("keys", "high", 7))
+	b, _ := g.Issue(ctx, keysReq("keys", "high", 7))
+	c, _ := g.Issue(ctx, keysReq("other", "high", 7))
+	f := a.Fields
+	for _, k := range []string{"jira", "confluence"} {
+		if !strings.HasPrefix(f[k], "ATATT3xFfGF0") || len(f[k]) != 12+170+9 {
+			t.Fatalf("%s must be an Atlassian API token: %q", k, f[k])
+		}
+	}
+	if f["jira"] == f["confluence"] || !strings.HasPrefix(f["github"], "ghp_") || len(f["github"]) != 40 {
+		t.Fatalf("keys must be distinct, in each service's format: %v", f)
+	}
+	for k, v := range f {
+		if b.Fields[k] != v || c.Fields[k] == v {
+			t.Fatalf("%s must be repeatable per seed and token id", k)
+		}
+	}
+	if len(a.Match) != 3 || a.Source != "generator" {
+		t.Fatalf("every key must be a match string: %+v", a)
+	}
+}

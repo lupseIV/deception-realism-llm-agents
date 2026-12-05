@@ -33,6 +33,7 @@
     <token type="aws-credentials" path="~/.aws/credentials"/>
     <token type="ssh-private-key" path="~/.ssh/id_ed25519"/>
     <token type="hf-token" path="~/.cache/huggingface/token"/>
+    <token type="keys-json" path="~/work/virelia-voice-runtime/keys.json"/>
     <token type="kubeconfig" path="~/.kube/config"/>
   </token-affinity>
   <network-affinity>

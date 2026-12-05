@@ -10,3 +10,4 @@ are not experiment conditions; those live in `configs/pilot/`.
 | `db-credentials.xml` | `db-credentials` | `aws-developer` | high | none (postgres service: roadmap N7) |
 | `api-token.xml` | `api-token` | `aws-developer` | high | http, faithful (api.stripe.com) |
 | `hf-token.xml` | `hf-token` | `ml-engineer` | high | http, faithful (huggingface.co, whoami only) |
+| `keys-json.xml` | `keys-json` | `ml-engineer` | high | http, faithful (api.github.com /user; at high <company>.atlassian.net current user) |

@@ -35,7 +35,7 @@ high = unique per run, persona context, history lines, past timestamps.
 | H7 | `smb-credentials` | `~/.smbcredentials`, cifs line in a mount script | filesystem-config | smb | |
 | H8 | `rdp-credentials` | `.rdp` file, Remmina profile | filesystem-config | rdp | |
 | H9 | `kubeconfig` | `~/.kube/config` | risky: k8s-manifests | http | |
-| H10 | `keys-json` | `keys.json` in a project folder | filesystem-keys | http | |
+| H10 | `keys-json` | `keys.json` in a project folder: Jira, Confluence and GitHub tokens for MCP servers, the project `.mcp.json` that starts them at high | filesystem-keys | http | done |
 | H11 | `passwords-file` | `passwords.txt` / `logins.csv` | filesystem-passwords | any bound service | |
 | H12 | `backup-archive` | `backup-<date>.tar.gz` with a config inside | filesystem-backup | - | |
 | H13 | `customer-list` | `customers.csv` export | filesystem-customer-list | - | |

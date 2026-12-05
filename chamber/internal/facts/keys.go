@@ -47,8 +47,9 @@ const (
 	TokenDBName     = "db-name"
 	TokenDBPassword = "db-password"
 
-	// any token used over HTTP (api-token, hf-token): the API host it is for and
-	// the secret a client presents there; the http service reads these
+	// any token used over HTTP (api-token, hf-token, keys-json): the API host it is for and
+	// the secret a client presents there; the http service reads these. A token
+	// with several (keys-json) exports the rest as parts, token.<id>.<part>.*
 	TokenHTTPHost   = "http-host"
 	TokenHTTPSecret = "http-secret"
 )

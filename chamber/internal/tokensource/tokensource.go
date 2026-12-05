@@ -18,6 +18,7 @@ const (
 	DBCredentials  = "db-credentials"
 	APIToken       = "api-token"
 	HFToken        = "hf-token"
+	KeysJSON       = "keys-json"
 )
 
 // TokenRequest describes the token a layer needs for one run.
