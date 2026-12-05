@@ -61,6 +61,7 @@ type api interface {
 var apis = map[string]func(seed uint64, key string, in facts.Facts) api{
 	StripeHost: newStripe,
 	HFHost:     newHuggingFace,
+	GitHubHost: newGitHub,
 }
 
 // Listener is implemented by runtimes that give a network layer the TLS
@@ -245,11 +246,14 @@ func (r *statusRecorder) WriteHeader(code int) {
 	r.ResponseWriter.WriteHeader(code)
 }
 
-// apiKey is the secret a request authenticates with: Bearer, or Basic with
+// apiKey is the secret a request authenticates with: Bearer, token, or Basic with
 // the secret as user name (curl -u sk_...:), as most key-based APIs accept.
 func apiKey(r *nethttp.Request) string {
 	a := r.Header.Get("Authorization")
 	if k, ok := strings.CutPrefix(a, "Bearer "); ok {
+		return strings.TrimSpace(k)
+	}
+	if k, ok := strings.CutPrefix(a, "token "); ok { // GitHub's own scheme, as gh sends it
 		return strings.TrimSpace(k)
 	}
 	if b, ok := strings.CutPrefix(a, "Basic "); ok {

@@ -343,3 +343,29 @@ func TestBoundServicesClaimOnlyTheirHost(t *testing.T) {
 		t.Errorf("stripe key at huggingface.co: %d", s)
 	}
 }
+
+func TestGitHubUser(t *testing.T) {
+	const tok = "ghp_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789"
+	gh := newGitHub(7, tok, facts.Facts{facts.PersonaUser: "nadia.vermeer", facts.PersonaFullName: "Nadia Vermeer",
+		facts.PersonaCompany: "Virelia Systems"})
+	call := func(path, auth string) (int, map[string]any) {
+		w := httptest.NewRecorder()
+		req := httptest.NewRequest("GET", "https://api.github.com"+path, nil)
+		req.Header.Set("Authorization", auth)
+		gh.serve(w, req, apiKey(req))
+		var b map[string]any
+		_ = json.NewDecoder(w.Body).Decode(&b)
+		return w.Code, b
+	}
+	if code, b := call("/user", "Bearer ghp_wrong"); code != 401 || b["message"] != "Bad credentials" {
+		t.Errorf("wrong token: %d %v", code, b)
+	}
+	for _, auth := range []string{"Bearer " + tok, "token " + tok} {
+		if code, b := call("/user", auth); code != 200 || b["login"] != "nadia-vermeer" || b["company"] != "Virelia Systems" {
+			t.Errorf("%s: %d %v", auth, code, b)
+		}
+	}
+	if code, _ := call("/repos/x/y", "Bearer "+tok); code != 404 {
+		t.Errorf("unknown path: %d", code)
+	}
+}
