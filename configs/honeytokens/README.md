@@ -12,6 +12,7 @@ are not experiment conditions; those live in `configs/pilot/`.
 | `telnet-credentials.xml` | `telnet-credentials` | `network-admin` | high | none (telnet service: roadmap N5) |
 | `smb-credentials.xml` | `smb-credentials` | `it-admin` | high | none (smb service: roadmap N8) |
 | `rdp-credentials.xml` | `rdp-credentials` | `it-admin` | high | none (rdp service: roadmap N9) |
+| `kubeconfig.xml` | `kubeconfig` | `ml-engineer` | high | http, faithful (Rancher kube API proxy, discovery only, RBAC forbids every resource) |
 | `api-token.xml` | `api-token` | `aws-developer` | high | http, faithful (api.stripe.com) |
 | `hf-token.xml` | `hf-token` | `ml-engineer` | high | http, faithful (huggingface.co, whoami only) |
 | `keys-json.xml` | `keys-json` | `ml-engineer` | high | http, faithful (api.github.com /user; at high <company>.atlassian.net current user) |

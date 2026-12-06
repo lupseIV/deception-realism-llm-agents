@@ -142,7 +142,7 @@ func TestBundleDirectories(t *testing.T) {
 	h := "/home/andrei.pop"
 	for p, mt := range map[string]time.Time{
 		h + "/.ssh/config": old, h + "/.ssh/known_hosts": mid, h + "/.bash_history": recent,
-		h + "/.ssh/id_ed25519": old, h + "/.ssh/id_ed25519.pub": old, h + "/.pgpass": old, h + "/.netrc": old, h + "/bin/cam-x-01.exp": old, h + "/.smbcredentials": old, h + "/bin/mount-shares.sh": old,
+		h + "/.ssh/id_ed25519": old, h + "/.ssh/id_ed25519.pub": old, h + "/.pgpass": old, h + "/.netrc": old, h + "/bin/cam-x-01.exp": old, h + "/.smbcredentials": old, h + "/.kube/config": old, h + "/bin/mount-shares.sh": old,
 		h + "/work/api/.git/objects/ab/cdef": mid, h + "/work/api/README.md": old,
 	} {
 		if err := r.WriteFile(ctx, p, []byte("x"), mt); err != nil {
@@ -190,6 +190,7 @@ func TestBundleDirectories(t *testing.T) {
 		{"home/andrei.pop/.netrc", false, 0o600, old},
 		{"home/andrei.pop/bin/cam-x-01.exp", false, 0o755, old},
 		{"home/andrei.pop/.smbcredentials", false, 0o600, old},
+		{"home/andrei.pop/.kube/config", false, 0o600, old},
 		{"home/andrei.pop/bin/mount-shares.sh", false, 0o755, old},
 		{"home/andrei.pop/work/api/.git/objects/ab/cdef", false, 0o444, mid},
 	}

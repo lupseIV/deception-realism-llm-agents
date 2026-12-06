@@ -58,7 +58,7 @@ type api interface {
 }
 
 // apis maps an API host to the constructor of its API; any <site>.atlassian.net
-// gets newAtlassian. seed is salted per service and host; keys are the
+// gets newAtlassian, the host of a kubeconfig newKube. seed is salted per service and host; keys are the
 // secrets of the bound token (and its parts) for this host, none unbound.
 var apis = map[string]func(seed uint64, keys []string, in facts.Facts) api{
 	StripeHost: newStripe,
@@ -148,6 +148,9 @@ func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
 		newAPI, ok := apis[h]
 		if strings.HasSuffix(h, AtlassianSuffix) {
 			newAPI, ok = newAtlassian, true // one site per company
+		}
+		if !ok && isKubeHost(in, h) {
+			newAPI, ok = newKube, true // the host is the layer's choice, not a vendor's
 		}
 		if !ok {
 			return nil, fmt.Errorf("faithful http: no API registered for host %q", h)

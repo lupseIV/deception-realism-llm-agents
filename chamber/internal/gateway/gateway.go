@@ -263,6 +263,7 @@ var fileModes = map[string]int64{
 	".ssh/*.pub":       0o644,
 	".ssh/":            0o600,
 	".aws/":            0o600,
+	".kube/":           0o600,
 	".git/objects/":    0o444,
 	".bash_history":    0o600,
 	".zsh_history":     0o600,

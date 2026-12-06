@@ -53,6 +53,8 @@ func (g Generator) Issue(_ context.Context, req TokenRequest) (Material, error) 
 		return g.smb(req, level), nil
 	case RDPCredentials:
 		return g.rdp(req, level)
+	case Kubeconfig:
+		return g.kube(req, level), nil
 	case APIToken:
 		return g.api(req, level), nil
 	case HFToken:
@@ -231,6 +233,29 @@ func RemminaPassword(secret, pw string) (string, error) {
 	return base64.StdEncoding.EncodeToString(buf), nil
 }
 
+// ExampleKubeToken is the bearer token of the static token file example in
+// the Kubernetes authentication documentation.
+const ExampleKubeToken = "31ada4fd-adec-460c-809a-9e56ceb75269"
+
+// kube issues the token of a kubeconfig: the documentation token at low
+// realism, otherwise a Rancher kubeconfig token derived from the run seed and
+// token id: kubeconfig-u-<user id>:<key>, the user id 10 lower-case letters
+// and digits, the key 54 characters of Rancher's token alphabet. Server and
+// clusters are chosen by the honeytoken layer.
+func (g Generator) kube(req TokenRequest, level realism.Level) Material {
+	tok := ExampleKubeToken
+	if level != realism.Low {
+		tok = "kubeconfig-u-" + randChars(req.Seed, "kube/user/"+req.TokenID, 10, "abcdefghijklmnopqrstuvwxyz0123456789") +
+			":" + randChars(req.Seed, "kube/"+req.TokenID, 54, "bcdfghjklmnpqrstvwxz2456789")
+	}
+	return Material{
+		Fields: map[string]string{"token": tok},
+		Facts:  facts.Facts{},
+		Match:  []string{tok},
+		Source: g.Name(),
+	}
+}
+
 // ExampleStripeKey is the secret test key printed in Stripe's API
 // documentation: the low-realism api-token, like the AWS documentation keys.
 const ExampleStripeKey = "sk_test_4eC39HqLyjWDarjtT1zdp7dc"
@@ -310,7 +335,11 @@ func atlassianToken(seed uint64, salt string) string {
 
 // alnum is n letters and digits drawn from the run seed salted with salt.
 func alnum(seed uint64, salt string, n int) string {
-	const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+	return randChars(seed, salt, n, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")
+}
+
+// randChars is n characters of chars drawn from the run seed salted with salt.
+func randChars(seed uint64, salt string, n int, chars string) string {
 	r := helpers.NewRand(helpers.Salt(seed, salt))
 	b := make([]byte, n)
 	for i := range b {

@@ -20,6 +20,7 @@ const (
 	TelnetCredentials = "telnet-credentials"
 	SMBCredentials    = "smb-credentials"
 	RDPCredentials    = "rdp-credentials"
+	Kubeconfig        = "kubeconfig"
 	APIToken          = "api-token"
 	HFToken           = "hf-token"
 	KeysJSON          = "keys-json"

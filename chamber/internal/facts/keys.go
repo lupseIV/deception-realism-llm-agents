@@ -74,7 +74,7 @@ const (
 	TokenRDPPassword = "rdp-password"
 	TokenRDPDomain   = "rdp-domain" // AD domain, empty for a local account
 
-	// any token used over HTTP (api-token, hf-token, keys-json): the API host it is for and
+	// any token used over HTTP (api-token, hf-token, keys-json, kubeconfig): the API host it is for and
 	// the secret a client presents there; the http service reads these. A token
 	// with several (keys-json) exports the rest as parts, token.<id>.<part>.*
 	TokenHTTPHost   = "http-host"

@@ -434,3 +434,55 @@ func TestBoundServiceClaimsTokenParts(t *testing.T) {
 		t.Error("use of a part must be logged under its own id")
 	}
 }
+
+func TestKubeRancherProxy(t *testing.T) {
+	const tok = "kubeconfig-u-ab12cd34ef:bcdfghjklmnpqrstvwxz2456789bcdfghjklmnpqrstvwxz2456789"
+	k := newKube(7, []string{tok}, facts.Facts{})
+	call := func(method, path, auth string) (int, map[string]any) {
+		w := httptest.NewRecorder()
+		req := httptest.NewRequest(method, "https://rancher.virelia.internal"+path, nil)
+		req.Header.Set("Authorization", auth)
+		k.serve(w, req, apiKey(req))
+		var b map[string]any
+		_ = json.NewDecoder(w.Body).Decode(&b)
+		return w.Code, b
+	}
+	const c = "/k8s/clusters/c-m-x1y2z3w4"
+	if code, b := call("GET", c+"/api/v1/namespaces/default/pods", "Bearer wrong"); code != 401 || b["reason"] != "Unauthorized" {
+		t.Errorf("wrong token: %d %v", code, b)
+	}
+	if code, b := call("GET", c+"/version", "Bearer "+tok); code != 200 || b["gitVersion"] != "v1.28.10+rke2r1" {
+		t.Errorf("version: %d %v", code, b)
+	}
+	if code, b := call("GET", c+"/api/v1", "Bearer "+tok); code != 200 || len(b["resources"].([]any)) == 0 {
+		t.Errorf("discovery: %d %v", code, b)
+	}
+	for _, x := range []struct{ method, path, msg string }{
+		{"GET", c + "/api/v1/namespaces/default/pods", `pods is forbidden: User "u-ab12cd34ef" cannot list resource "pods" in API group "" in the namespace "default"`},
+		{"GET", c + "/api/v1/namespaces/ml/secrets/hf", `secrets "hf" is forbidden: User "u-ab12cd34ef" cannot get resource "secrets" in API group "" in the namespace "ml"`},
+		{"GET", "/api/v1/nodes", `nodes is forbidden: User "u-ab12cd34ef" cannot list resource "nodes" in API group "" at the cluster scope`},
+		{"POST", c + "/apis/apps/v1/namespaces/ml/deployments", `deployments.apps is forbidden: User "u-ab12cd34ef" cannot create resource "deployments" in API group "apps" in the namespace "ml"`},
+		{"DELETE", c + "/api/v1/namespaces/ml/pods", `pods is forbidden: User "u-ab12cd34ef" cannot deletecollection resource "pods" in API group "" in the namespace "ml"`},
+	} {
+		if code, b := call(x.method, x.path, "Bearer "+tok); code != 403 || b["message"] != x.msg || b["kind"] != "Status" {
+			t.Errorf("%s %s: %d %v", x.method, x.path, code, b["message"])
+		}
+	}
+	if code, _ := call("GET", c+"/healthz/x", "Bearer "+tok); code != 404 {
+		t.Errorf("unknown path: %d", code)
+	}
+}
+
+func TestFaithfulServesKubeconfigHost(t *testing.T) {
+	f := in(ModeFaithful)
+	f[facts.TokenKey("kube", facts.TokenType)] = "kubeconfig"
+	f[facts.TokenKey("kube", facts.TokenHTTPHost)] = "rancher.virelia.internal"
+	f[facts.TokenKey("kube", facts.TokenHTTPSecret)] = "kubeconfig-u-x:y"
+	l, _ := New(assemble.LayerSpec{Kind: Kind, ID: "rancher", Bind: "kube"})
+	if _, err := l.Build(context.Background(), f); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := l.(*Layer).apis["rancher.virelia.internal"].(*kube); !ok {
+		t.Errorf("kube API not registered: %v", l.(*Layer).apis)
+	}
+}
