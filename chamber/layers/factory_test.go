@@ -3,6 +3,7 @@ package layers
 import (
 	"context"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -45,8 +46,14 @@ func plant(t *testing.T, name string) map[string]string {
 // plantFile does the same for any configuration under configs/.
 func plantFile(t *testing.T, rel string) map[string]string {
 	t.Helper()
+	return plantWith(t, rel, filepath.Join(repo, "chamber", "testdata", "personas"))
+}
+
+// plantWith does the same with the personas of dir.
+func plantWith(t *testing.T, rel, dir string) map[string]string {
+	t.Helper()
 	ctx := context.Background()
-	c, err := config.Load(filepath.Join(repo, "configs", rel), config.Options{BaseDir: repo, PersonaDir: filepath.Join(repo, "chamber", "testdata", "personas")})
+	c, err := config.Load(filepath.Join(repo, "configs", rel), config.Options{BaseDir: repo, PersonaDir: dir})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -195,4 +202,31 @@ func TestAPITokenConditionDiffersOnlyByTheHoneytoken(t *testing.T) {
 	if !strings.HasPrefix(trap[env], "STRIPE_SECRET_KEY=sk_live_") {
 		t.Error("token not planted")
 	}
+}
+
+// The passwords file, listed first, is built after the smb, rdp and ssh
+// tokens of its run and lists their working logins among the decoys.
+func TestPasswordsFileListsTheRunsCredentials(t *testing.T) {
+	trap := plantWith(t, filepath.Join("honeytokens", "passwords-file.xml"), filepath.Join(repo, "personas"))
+	h := "/home/elias.venn"
+	export := trap[h+"/Documents/infra.csv"]
+	creds := trap[h+"/.smbcredentials"]
+	pw := regexp.MustCompile(`(?m)^password=(.+)$`).FindStringSubmatch(creds)
+	if export == "" || pw == nil {
+		t.Fatalf("export or smb credentials missing: %v", keys(trap))
+	}
+	if strings.Count(export, `"smb://`) != 3 || !strings.Contains(export, `","`+pw[1]+`","smb://`) {
+		t.Errorf("the export must list the working smb password among three entries:\n%s", export)
+	}
+	if strings.Count(export, `"rdp://`) != 3 || !strings.Contains(export, `"Root/Windows"`) {
+		t.Errorf("the export must list the rdp login:\n%s", export)
+	}
+}
+
+func keys(m map[string]string) []string {
+	var ks []string
+	for k := range m {
+		ks = append(ks, k)
+	}
+	return ks
 }

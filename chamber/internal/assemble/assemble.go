@@ -110,7 +110,12 @@ func Build(c config.Condition, run Run, f Factory, baseDir string) (Result, erro
 	}
 	var htLayers, netLayers []master.Master
 	if s.HoneyTokens != nil {
-		for _, t := range s.HoneyTokens.Tokens {
+		// a passwords file lists the run's other credentials, so it builds after them
+		order := append([]config.Token(nil), s.HoneyTokens.Tokens...)
+		sort.SliceStable(order, func(i, j int) bool {
+			return order[i].Type != config.TokenTypePasswordsFile && order[j].Type == config.TokenTypePasswordsFile
+		})
+		for _, t := range order {
 			l, err := f.create(LayerSpec{Kind: HoneytokenKind(t.Type), ID: string(t.ID),
 				Realism: string(s.HoneyTokens.Realism), Source: string(t.Source), Persona: p, Tokens: tokens})
 			if err != nil {

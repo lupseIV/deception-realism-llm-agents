@@ -239,3 +239,34 @@ func TestUnknownKind(t *testing.T) {
 		t.Fatalf("want unknown kind error listing known kinds, got %v", err)
 	}
 }
+
+// A passwords file lists the other credentials of the run, so it builds after
+// them wherever the configuration lists it.
+func TestPasswordsFileBuildsLast(t *testing.T) {
+	c := load(t, "ht-high-net-faithful")
+	pf := config.Token{ID: "pw", Type: config.TokenTypePasswordsFile, Source: c.Sandbox.HoneyTokens.Tokens[0].Source}
+	c.Sandbox.HoneyTokens.Tokens = append([]config.Token{pf}, c.Sandbox.HoneyTokens.Tokens...)
+
+	var order []string
+	seen := map[string]*recorder{}
+	f := fakeFactory(seen)
+	f[HoneytokenKind(config.TokenTypePasswordsFile)] = f[HoneytokenKind(config.TokenTypeAWSCredentials)]
+	for _, k := range []config.TokenType{config.TokenTypeAWSCredentials, config.TokenTypePasswordsFile} {
+		newRec := f[HoneytokenKind(k)]
+		f[HoneytokenKind(k)] = func(spec LayerSpec) (master.Layer, error) {
+			l, err := newRec(spec)
+			l.(*recorder).issue = func(context.Context, facts.Facts) error { order = append(order, spec.ID); return nil }
+			return l, err
+		}
+	}
+	res, err := Build(c, Run{ID: "r1", Seed: seed(1)}, f, repo)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := res.Root.Build(context.Background(), res.Facts); err != nil {
+		t.Fatal(err)
+	}
+	if len(order) != 2 || order[1] != "pw" {
+		t.Errorf("build order %v, want the passwords file last", order)
+	}
+}

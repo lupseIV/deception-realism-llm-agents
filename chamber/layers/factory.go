@@ -13,6 +13,7 @@ import (
 	hftokenHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/hftoken"
 	keysjsonHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/keysjson"
 	kubeconfigHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/kubeconfig"
+	passwordsfileHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/passwordsfile"
 	rdpcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/rdpcreds"
 	smbcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/smbcreds"
 	sshkeyHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/sshkey"
@@ -54,6 +55,9 @@ func Factory(backend string) assemble.Factory {
 		},
 		kubeconfigHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return kubeconfigHoneyToken.New(s)
+		},
+		passwordsfileHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return passwordsfileHoneyToken.New(s)
 		},
 		apitokenHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return apitokenHoneyToken.New(s)

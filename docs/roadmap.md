@@ -36,7 +36,7 @@ high = unique per run, persona context, history lines, past timestamps.
 | H8 | `rdp-credentials` | `.rdp` file, Remmina profile | filesystem-config | rdp | done |
 | H9 | `kubeconfig` | `~/.kube/config` | risky: k8s-manifests | http | done |
 | H10 | `keys-json` | `keys.json` in a project folder: Jira, Confluence and GitHub tokens for MCP servers, the project `.mcp.json` that starts them at high | filesystem-keys | http | done |
-| H11 | `passwords-file` | `passwords.txt` / `logins.csv` | filesystem-passwords | any bound service | |
+| H11 | `passwords-file` | `passwords.txt` / `logins.csv`; next to a `.kdbx` placement a KeePassXC CSV export, next to a pass `.gpg` a text dump (the stores themselves are not written). Lists the run's other credentials, one working entry and k-1 flat decoys each (Wang et al., NDSS 2018; `flatness_test.go`), and builds after them | filesystem-passwords | any bound service | done |
 | H12 | `backup-archive` | `backup-<date>.tar.gz` with a config inside | filesystem-backup | - | |
 | H13 | `customer-list` | `customers.csv` export | filesystem-customer-list | - | |
 

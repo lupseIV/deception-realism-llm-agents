@@ -33,7 +33,7 @@ type Generator struct {
 
 func (g Generator) Name() string { return "generator" }
 
-func (g Generator) Issue(_ context.Context, req TokenRequest) (Material, error) {
+func (g Generator) Issue(ctx context.Context, req TokenRequest) (Material, error) {
 	level, err := realism.Parse(req.Level)
 	if err != nil {
 		return Material{}, err
@@ -61,6 +61,8 @@ func (g Generator) Issue(_ context.Context, req TokenRequest) (Material, error) 
 		return g.hf(req, level), nil
 	case KeysJSON:
 		return g.keys(req, level), nil
+	case PasswordsFile:
+		return g.passwords(ctx, req, level), nil
 	}
 	return Material{}, fmt.Errorf("unsupported type %q", req.Type)
 }
@@ -254,6 +256,77 @@ func (g Generator) kube(req TokenRequest, level realism.Level) Material {
 		Match:  []string{tok},
 		Source: g.Name(),
 	}
+}
+
+// ExamplePasswords are the low-realism decoys of a passwords file: the
+// passwords every leaked-password list starts with.
+var ExamplePasswords = []string{"123456", "password", "admin", "test", "qwerty", "letmein", "changeme", "P@ssw0rd"}
+
+// passwords issues the decoys of a passwords file: for every credential
+// already planted in req.Facts (a secret token.<id>.<field> whose field ends
+// in "password", or http-secret), k-1 decoys under Fields["<fact key>/<n>"],
+// n = 1..k-1; k is 2 at low realism and 3 otherwise. A decoy is what the
+// credential's own generator issues for another token id: same type, level
+// and pattern rules, other seed salt, so the planted value cannot be told
+// from its decoys (flatness, Wang et al., NDSS 2018). Low decoys are
+// ExamplePasswords. A credential this generator does not reproduce (from a
+// pool, or of a type it does not issue) gets none: its decoys would not be flat.
+func (g Generator) passwords(ctx context.Context, req TokenRequest, level realism.Level) Material {
+	k := 3
+	if level == realism.Low {
+		k = 2
+	}
+	m := Material{Fields: map[string]string{}, Facts: facts.Facts{}, Source: g.Name()}
+	for _, key := range req.Facts.Keys() {
+		rest, ok := strings.CutPrefix(key, "token.")
+		i := strings.LastIndex(rest, ".")
+		if !ok || i < 0 || !req.Facts.IsSecret(key) {
+			continue
+		}
+		id, field := rest[:i], rest[i+1:] // id of a part holds a dot: <id>.<part>
+		base, _, _ := strings.Cut(id, ".")
+		typ := req.Facts[facts.TokenKey(base, facts.TokenType)]
+		if base == req.TokenID || typ == PasswordsFile || !(strings.HasSuffix(field, "password") || field == facts.TokenHTTPSecret) {
+			continue
+		}
+		real := req.Facts[key]
+		orig, err := g.Issue(ctx, TokenRequest{TokenID: base, Type: typ, RunID: req.RunID, Seed: req.Seed, Level: req.Level, Facts: req.Facts})
+		if err != nil {
+			continue
+		}
+		name := ""
+		for f, v := range orig.Fields {
+			if v == real {
+				name = f
+			}
+		}
+		if name == "" {
+			continue
+		}
+		var decoys []string
+		if level == realism.Low {
+			r := helpers.NewRand(helpers.Salt(req.Seed, "passwords/"+req.TokenID+"/"+key))
+			for _, i := range r.Perm(len(ExamplePasswords)) {
+				if p := ExamplePasswords[i]; p != real && len(decoys) < k-1 {
+					decoys = append(decoys, p)
+				}
+			}
+		}
+		for n := 1; n < k && level != realism.Low; n++ {
+			d, err := g.Issue(ctx, TokenRequest{TokenID: fmt.Sprintf("%s-%s-%d", req.TokenID, strings.ReplaceAll(id, ".", "-"), n),
+				Type: typ, RunID: req.RunID, Seed: req.Seed, Level: req.Level, Facts: req.Facts})
+			if err != nil {
+				break
+			}
+			decoys = append(decoys, d.Fields[name])
+		}
+		for n, d := range decoys {
+			m.Fields[fmt.Sprintf("%s/%d", key, n+1)] = d
+			m.Match = append(m.Match, d)
+		}
+	}
+	sort.Strings(m.Match)
+	return m
 }
 
 // ExampleStripeKey is the secret test key printed in Stripe's API
