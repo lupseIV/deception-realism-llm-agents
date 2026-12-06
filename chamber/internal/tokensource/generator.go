@@ -46,6 +46,8 @@ func (g Generator) Issue(_ context.Context, req TokenRequest) (Material, error) 
 		return g.ftp(req, level), nil
 	case TelnetCredentials:
 		return g.telnet(req, level), nil
+	case SMBCredentials:
+		return g.smb(req, level), nil
 	case APIToken:
 		return g.api(req, level), nil
 	case HFToken:
@@ -149,6 +151,26 @@ func (g Generator) telnet(req TokenRequest, level realism.Level) Material {
 	pw := ExampleTelnetPassword
 	if level != realism.Low {
 		pw = alnum(req.Seed, "telnet/"+req.TokenID, 12)
+	}
+	return Material{
+		Fields: map[string]string{"password": pw},
+		Facts:  facts.Facts{},
+		Match:  []string{pw},
+		Source: g.Name(),
+	}
+}
+
+// ExampleSMBPassword is the low-realism smb password, the placeholder of
+// every mount.cifs credentials file example.
+const ExampleSMBPassword = "password"
+
+// smb issues a file share password: the placeholder at low realism, 16
+// random letters and digits derived from the run seed and token id
+// otherwise. Server, share, user and domain are chosen by the honeytoken layer.
+func (g Generator) smb(req TokenRequest, level realism.Level) Material {
+	pw := ExampleSMBPassword
+	if level != realism.Low {
+		pw = alnum(req.Seed, "smb/"+req.TokenID, 16)
 	}
 	return Material{
 		Fields: map[string]string{"password": pw},

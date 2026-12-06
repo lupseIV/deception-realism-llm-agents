@@ -59,6 +59,14 @@ const (
 	TokenTelnetUser     = "telnet-user"
 	TokenTelnetPassword = "telnet-password"
 
+	// smb-credentials: the file server and the login a bound smb service logs
+	TokenSambaHost     = "samba-host" // file server address
+	TokenSambaPort     = "samba-port" // decimal, 445
+	TokenSambaUser     = "samba-user"
+	TokenSambaPassword = "samba-password"
+	TokenSambaDomain   = "samba-domain" // workgroup or AD domain
+	TokenSambaShare    = "samba-share"  // share the mount script mounts
+
 	// any token used over HTTP (api-token, hf-token, keys-json): the API host it is for and
 	// the secret a client presents there; the http service reads these. A token
 	// with several (keys-json) exports the rest as parts, token.<id>.<part>.*

@@ -18,6 +18,7 @@ const (
 	DBCredentials     = "db-credentials"
 	FTPCredentials    = "ftp-credentials"
 	TelnetCredentials = "telnet-credentials"
+	SMBCredentials    = "smb-credentials"
 	APIToken          = "api-token"
 	HFToken           = "hf-token"
 	KeysJSON          = "keys-json"
