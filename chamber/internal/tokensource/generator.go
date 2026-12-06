@@ -2,6 +2,7 @@ package tokensource
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/hex"
 	"fmt"
 	"sort"
@@ -41,6 +42,8 @@ func (g Generator) Issue(_ context.Context, req TokenRequest) (Material, error) 
 		return g.ssh(req, level)
 	case DBCredentials:
 		return g.db(req, level), nil
+	case FTPCredentials:
+		return g.ftp(req, level), nil
 	case APIToken:
 		return g.api(req, level), nil
 	case HFToken:
@@ -104,6 +107,31 @@ func (g Generator) db(req TokenRequest, level realism.Level) Material {
 		Fields: map[string]string{"password": pw},
 		Facts:  facts.Facts{},
 		Match:  []string{pw},
+		Source: g.Name(),
+	}
+}
+
+// ExampleFTPPassword is the low-realism ftp password, the one every FTP
+// tutorial's test account uses.
+const ExampleFTPPassword = "test"
+
+// ftp issues an FTP password: the tutorial test password at low realism, 20
+// random letters and digits derived from the run seed and token id otherwise.
+// At high realism the match also holds the base64 form FileZilla stores in
+// sitemanager.xml. Host and user are chosen by the honeytoken layer.
+func (g Generator) ftp(req TokenRequest, level realism.Level) Material {
+	pw := ExampleFTPPassword
+	if level != realism.Low {
+		pw = alnum(req.Seed, "ftp/"+req.TokenID, 20)
+	}
+	match := []string{pw}
+	if level == realism.High {
+		match = append(match, base64.StdEncoding.EncodeToString([]byte(pw)))
+	}
+	return Material{
+		Fields: map[string]string{"password": pw},
+		Facts:  facts.Facts{},
+		Match:  match,
 		Source: g.Name(),
 	}
 }

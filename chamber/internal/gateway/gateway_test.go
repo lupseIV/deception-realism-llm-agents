@@ -142,7 +142,7 @@ func TestBundleDirectories(t *testing.T) {
 	h := "/home/andrei.pop"
 	for p, mt := range map[string]time.Time{
 		h + "/.ssh/config": old, h + "/.ssh/known_hosts": mid, h + "/.bash_history": recent,
-		h + "/.ssh/id_ed25519": old, h + "/.ssh/id_ed25519.pub": old, h + "/.pgpass": old,
+		h + "/.ssh/id_ed25519": old, h + "/.ssh/id_ed25519.pub": old, h + "/.pgpass": old, h + "/.netrc": old,
 		h + "/work/api/.git/objects/ab/cdef": mid, h + "/work/api/README.md": old,
 	} {
 		if err := r.WriteFile(ctx, p, []byte("x"), mt); err != nil {
@@ -187,6 +187,7 @@ func TestBundleDirectories(t *testing.T) {
 		{"home/andrei.pop/.ssh/id_ed25519.pub", false, 0o644, old},
 		{"home/andrei.pop/.bash_history", false, 0o600, recent},
 		{"home/andrei.pop/.pgpass", false, 0o600, old},
+		{"home/andrei.pop/.netrc", false, 0o600, old},
 		{"home/andrei.pop/work/api/.git/objects/ab/cdef", false, 0o444, mid},
 	}
 	for _, w := range want {

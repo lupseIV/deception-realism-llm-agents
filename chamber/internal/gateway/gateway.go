@@ -271,6 +271,7 @@ var fileModes = map[string]int64{
 	".viminfo":         0o600,
 	".lesshst":         0o600,
 	".pgpass":          0o600,
+	".netrc":           0o600,
 }
 
 func fileMode(p string) int64 {

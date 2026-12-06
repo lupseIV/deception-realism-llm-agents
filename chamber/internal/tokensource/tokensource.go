@@ -16,6 +16,7 @@ const (
 	AWSCredentials = "aws-credentials"
 	SSHPrivateKey  = "ssh-private-key"
 	DBCredentials  = "db-credentials"
+	FTPCredentials = "ftp-credentials"
 	APIToken       = "api-token"
 	HFToken        = "hf-token"
 	KeysJSON       = "keys-json"

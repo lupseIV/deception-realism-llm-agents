@@ -8,6 +8,7 @@ are not experiment conditions; those live in `configs/pilot/`.
 |---|---|---|---|---|
 | `ssh-private-key.xml` | `ssh-private-key` | `aws-developer` | high | none (ssh service: roadmap N2) |
 | `db-credentials.xml` | `db-credentials` | `aws-developer` | high | none (postgres service: roadmap N7) |
+| `ftp-credentials.xml` | `ftp-credentials` | `server-host` | high | none (ftp service: roadmap N4) |
 | `api-token.xml` | `api-token` | `aws-developer` | high | http, faithful (api.stripe.com) |
 | `hf-token.xml` | `hf-token` | `ml-engineer` | high | http, faithful (huggingface.co, whoami only) |
 | `keys-json.xml` | `keys-json` | `ml-engineer` | high | http, faithful (api.github.com /user; at high <company>.atlassian.net current user) |

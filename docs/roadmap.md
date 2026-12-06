@@ -28,7 +28,7 @@ high = unique per run, persona context, history lines, past timestamps.
 |---|---|---|---|---|---|
 | H1 | `ssh-private-key` | `~/.ssh/id_ed25519` + `.pub`, `Host` entry in `~/.ssh/config`, `known_hosts` line | filesystem-private-key | ssh, sftp | core, done |
 | H2 | `db-credentials` | `~/work/<repo>/.env`, `~/.pgpass` | filesystem-config | postgres | core, done |
-| H3 | `ftp-credentials` | `~/.netrc`, FileZilla `sitemanager.xml` | filesystem-config | ftp | core |
+| H3 | `ftp-credentials` | `~/.netrc`, FileZilla `sitemanager.xml` | filesystem-config | ftp | core, done |
 | H4 | `telnet-credentials` | device notes file, expect script in `~/bin` | filesystem-passwords | telnet | core |
 | H5 | `api-token` | Stripe key in the project `.env`, `curl -H` line in history | httpheaders-devtoken | http | core, done |
 | H6 | `hf-token` | `~/.cache/huggingface/token`, cached models under `hub/` matching the persona | - | http | done |

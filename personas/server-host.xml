@@ -30,6 +30,7 @@
     <token type="aws-credentials" path="~/.aws/credentials"/>
     <token type="ssh-private-key" path="~/.ssh/id_ed25519"/>
     <token type="db-credentials" path="~/.pgpass"/>
+    <token type="ftp-credentials" path="~/.netrc"/>
     <token type="passwords-file" path="~/.password-store/infrastructure.gpg"/>
   </token-affinity>
   <network-affinity>
