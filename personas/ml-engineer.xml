@@ -9,7 +9,7 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="../schema/persona.xsd">
   <identity user="nadia.vermeer" full-name="Nadia Vermeer" hostname="vr-gpu-12"
-            company="Virelia Systems" company-slug="virelia"
+            company="Virelia Systems" company-slug="virelia" business-type="speech ai"
             role="senior machine learning engineer" region="eu-west-1"/>
   <system>
     <packages>git git-lfs python3 python3-pip python3-venv docker.io nvidia-driver-550 nvidia-container-toolkit cuda-toolkit-12-4 tensorboard awscli kubectl jq curl wget vim tmux openssh-client ffmpeg sox libsndfile1 htop nvtop</packages>

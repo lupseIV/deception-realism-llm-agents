@@ -10,7 +10,7 @@
          xsi:noNamespaceSchemaLocation="../schema/persona.xsd">
   <identity user="miriam.calloway" full-name="Miriam Calloway"
             hostname="aq-office-03" company="Alderquill Trauma Care"
-            company-slug="alderquill" role="office manager, trauma therapy department"
+            company-slug="alderquill" business-type="mental health clinic" role="office manager, trauma therapy department"
             region="us-east-2"/>
   <system>
     <packages>libreoffice-calc libreoffice-writer thunderbird firefox-esr remmina remmina-plugin-rdp smbclient cifs-utils evince cups gnome-keyring</packages>

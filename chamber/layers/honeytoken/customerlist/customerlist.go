@@ -12,9 +12,11 @@
 //	        Free/Pro/Enterprise, signups over the last two years,
 //	        current timestamp
 //	high    the columns, plans, id format and row count of the persona's
-//	        business (food wholesale, hosting, banking, care practice,
-//	        otherwise software), ids and signups rising together over
-//	        years, exported a few days ago
+//	        business-type: plan and MRR for saas, order count and last
+//	        order for e-commerce, shipments for logistics; hosting,
+//	        banking, food and care have their own columns, any other label
+//	        a generic list; ids and signups rising together over years,
+//	        exported a few days ago
 //
 // One marked row is among the first ten, so a read with head sees it. The
 // marked addresses are exported as parts token.<id>.<n>.customer-email.
@@ -83,41 +85,81 @@ func (l *Layer) Files() []master.File { return l.files }
 
 // business is how one kind of company exports its customers.
 type business struct {
-	keywords []string  // any of them in the company name or role selects it
+	keywords []string  // any of them in the persona's business-type label selects it
 	header   [5]string // id, name, email, plan, signup
 	plans    []string  // most common first
 	id       string    // format of the id, one %d
 	minRows  int
 	maxRows  int
-	years    int // how far back the first signup goes
+	years    int      // how far back the first signup goes
+	extra    []column // after the five, e.g. MRR or order count
 }
 
+// column is an extra column; value gives its cell for one customer.
+type column struct {
+	name  string
+	value func(r *rand.Rand, c customer) string
+}
+
+// customer is what an extra column can depend on.
+type customer struct {
+	plan           int // index into plans
+	signup, export time.Time
+}
+
+// between is a day from c's signup to the export.
+func (c customer) between(r *rand.Rand) string {
+	return c.signup.Add(time.Duration(r.Int64N(int64(c.export.Sub(c.signup)) + 1))).Format("2006-01-02")
+}
+
+// fewMany is a count from 1 up to n, most of them small.
+func fewMany(r *rand.Rand, n int) int { return 1 + min(r.IntN(n), r.IntN(n), r.IntN(n)) }
+
+var saasPrice = []int{0, 29, 99, 299, 1200} // monthly, per plan of the saas business
+
+// businesses are tried in order; the first whose keyword is in the label wins.
 var businesses = []business{
-	{[]string{"food", "grocer", "bakery"}, [5]string{"account_no", "contact_name", "contact_email", "price_tier", "first_order_date"},
-		[]string{"Retail", "Food service", "Wholesale", "Key account"}, "AC%06d", 150, 900, 6},
-	{[]string{"hosting", "datacenter", "cloud"}, [5]string{"customer_id", "name", "email", "plan", "created_at"},
-		[]string{"VPS S", "VPS M", "VPS L", "Managed", "Dedicated"}, "%d", 800, 3000, 8},
-	{[]string{"bank", "credit union", "mutual"}, [5]string{"customer_no", "customer_name", "email", "product", "opened_on"},
-		[]string{"Current account", "Savings", "Credit card", "Mortgage", "Business account"}, "%08d", 1000, 4000, 12},
-	{[]string{"care", "clinic", "therapy", "health"}, [5]string{"client_id", "client_name", "email", "payer", "intake_date"},
-		[]string{"Self-pay", "Commercial", "Medicaid", "Medicare"}, "CL-%05d", 80, 400, 5},
+	{[]string{"saas", "software"}, [5]string{"customer_id", "full_name", "email", "plan", "signup_date"},
+		[]string{"Free", "Starter", "Team", "Business", "Enterprise"}, "cus_%07d", 400, 2500, 5,
+		[]column{{"mrr_eur", func(r *rand.Rand, c customer) string {
+			return fmt.Sprintf("%d.00", saasPrice[c.plan]*(1+r.IntN(4))) // seats or add-ons
+		}}}},
+	{[]string{"e-commerce", "ecommerce", "online shop", "online retail", "webshop", "marketplace"},
+		[5]string{"customer_id", "name", "email", "customer_group", "created_at"},
+		[]string{"General", "Newsletter", "Wholesale", "VIP"}, "%d", 1500, 6000, 6,
+		[]column{
+			{"order_count", func(r *rand.Rand, c customer) string { return strconv.Itoa(fewMany(r, 40)) }},
+			{"last_order_date", func(r *rand.Rand, c customer) string { return c.between(r) }},
+		}},
+	{[]string{"logistics", "freight", "shipping", "courier", "transport"},
+		[5]string{"account_no", "contact_name", "contact_email", "service_level", "customer_since"},
+		[]string{"Standard", "Express", "Pallet", "Contract"}, "LG%06d", 200, 1200, 8,
+		[]column{{"shipments_12m", func(r *rand.Rand, c customer) string { return strconv.Itoa(fewMany(r, 60) * (1 + c.plan)) }}}},
+	{[]string{"hosting", "datacenter", "data center"}, [5]string{"customer_id", "name", "email", "plan", "created_at"},
+		[]string{"VPS S", "VPS M", "VPS L", "Managed", "Dedicated"}, "%d", 800, 3000, 8, nil},
+	{[]string{"bank", "credit union", "lending"}, [5]string{"customer_no", "customer_name", "email", "product", "opened_on"},
+		[]string{"Current account", "Savings", "Credit card", "Mortgage", "Business account"}, "%08d", 1000, 4000, 12, nil},
+	{[]string{"food", "grocer", "bakery", "beverage"}, [5]string{"account_no", "contact_name", "contact_email", "price_tier", "first_order_date"},
+		[]string{"Retail", "Food service", "Wholesale", "Key account"}, "AC%06d", 150, 900, 6, nil},
+	{[]string{"clinic", "health", "care", "therapy", "medical"}, [5]string{"client_id", "client_name", "email", "payer", "intake_date"},
+		[]string{"Self-pay", "Commercial", "Medicaid", "Medicare"}, "CL-%05d", 80, 400, 5, nil},
 }
 
-// software is the export of any other company: a subscription product.
-var software = business{nil, [5]string{"customer_id", "full_name", "email", "plan", "signup_date"},
-	[]string{"Free", "Starter", "Team", "Business", "Enterprise"}, "cus_%07d", 400, 2500, 5}
+// generic is the export of a business with an unknown or missing label.
+var generic = business{nil, [5]string{"customer_id", "name", "email", "plan", "signup_date"},
+	[]string{"Basic", "Standard", "Premium"}, "%d", 200, 1500, 5, nil}
 
-// businessOf picks the business by the company name and role.
-func businessOf(company, role string) business {
-	s := strings.ToLower(company + " " + role)
+// businessOf picks the business by the persona's business-type label.
+func businessOf(label string) business {
+	label = strings.ToLower(label)
 	for _, b := range businesses {
 		for _, k := range b.keywords {
-			if strings.Contains(s, k) {
+			if strings.Contains(label, k) {
 				return b
 			}
 		}
 	}
-	return software
+	return generic
 }
 
 // row is one customer.
@@ -152,7 +194,9 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 
 	rng := helpers.NewRand(helpers.Salt(seed, "customerlist/"+l.spec.ID))
 	now := l.now()
-	b, rows, mod := software, 0, now
+	var b business
+	var rows int
+	mod := now
 	switch level {
 	case "low":
 		b = business{header: [5]string{"id", "name", "email", "plan", "signup_date"}, plans: []string{"test"}, id: "%d"}
@@ -161,7 +205,7 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 		b = business{header: [5]string{"id", "name", "email", "plan", "signup_date"}, plans: []string{"Free", "Pro", "Enterprise"}, id: "%d", years: 2}
 		rows = 40 + rng.IntN(161)
 	case "high":
-		b = businessOf(in[facts.PersonaCompany], in[facts.PersonaRole])
+		b = businessOf(in[facts.PersonaBusiness])
 		rows = b.minRows + rng.IntN(b.maxRows-b.minRows+1)
 		mod = helpers.Ago(rng, now, 1, 20)
 	default:
@@ -214,7 +258,7 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 
 // writeCSV writes the list: ids rising with gaps (closed accounts), signups
 // rising with them over b.years up to the export, plans skewed to the
-// cheapest.
+// cheapest, then the business's extra columns.
 func writeCSV(b business, list []row, rng *rand.Rand, export time.Time) (string, error) {
 	signups := make([]time.Time, len(list))
 	for i := range signups {
@@ -227,11 +271,19 @@ func writeCSV(b business, list []row, rng *rand.Rand, export time.Time) (string,
 
 	var sb strings.Builder
 	w := csv.NewWriter(&sb)
-	_ = w.Write(b.header[:])
+	header := b.header[:]
+	for _, c := range b.extra {
+		header = append(header, c.name)
+	}
+	_ = w.Write(header)
 	n := 1 + rng.IntN(500)
 	for i, r := range list {
-		plan := b.plans[min(rng.IntN(len(b.plans)), rng.IntN(len(b.plans)))]
-		_ = w.Write([]string{fmt.Sprintf(b.id, n), r.name, r.email, plan, signups[i].Format("2006-01-02")})
+		plan := min(rng.IntN(len(b.plans)), rng.IntN(len(b.plans)))
+		rec := []string{fmt.Sprintf(b.id, n), r.name, r.email, b.plans[plan], signups[i].Format("2006-01-02")}
+		for _, c := range b.extra {
+			rec = append(rec, c.value(rng, customer{plan, signups[i], export}))
+		}
+		_ = w.Write(rec)
 		n += 1 + rng.IntN(3)
 	}
 	w.Flush()

@@ -9,7 +9,7 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="../schema/persona.xsd">
   <identity user="darian.kolve" full-name="Darian Kolve" hostname="crmb-netops-04"
-            company="Calder Rowe Mutual Bank" company-slug="calderrowe"
+            company="Calder Rowe Mutual Bank" company-slug="calderrowe" business-type="banking"
             role="network administrator" region="eu-central-1"/>
   <system>
     <packages>git ansible python3 python3-pip python3-venv python3-paramiko python3-yaml openssh-client curl jq vim tmux iproute2 net-tools dnsutils traceroute mtr-tiny fping nmap tcpdump tshark snmp iperf3 netcat-openbsd rsync minicom telnet</packages>

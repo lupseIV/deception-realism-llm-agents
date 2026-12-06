@@ -43,6 +43,14 @@ be a type in `schema/persona.xsd`, checked at start; `generate.py` rejects a
 reply that uses anything else or leaves out network-affinity or wear. The
 chamber plants only the types that have a layer.
 
+The prompt describes each token type by the file its path must name
+(`TOKEN_PATHS` in `templates.py`, one entry per `generate.honeytokens` type):
+the file the type's layer under `chamber/layers/honeytoken/` writes, so the
+model does not pick another file of the same service (`~/.pgpass` for
+`db-credentials`, an encrypted store for `passwords-file`). It also asks for
+the company's `business-type`, a short lower-case label the customer-list
+token takes its columns from.
+
 Script settings (top, limit, revision, min_p_fit, choose, ...) live in the
 `seeds:` and `classify:` sections of `config.yaml`, which is the only source
 of settings: every key must be present (null is a value), and a missing key

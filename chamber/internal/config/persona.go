@@ -12,17 +12,17 @@ import (
 // Persona describes who uses the machine (personas/<id>.xml). At environment
 // realism low only Identity, System.Packages and TokenAffinity are used.
 type Persona struct {
-	XMLName       xml.Name         `xml:"persona"`
-	ID            ID               `xml:"id,attr"`
-	Image         string           `xml:"image,attr"`
-	Identity      Identity         `xml:"identity"`
-	System        *System          `xml:"system"`
-	Files         []Dir            `xml:"files>dir"`
-	Apps          *Apps            `xml:"apps"`
-	Config        Names            `xml:"config"`
-	Prefs         Names            `xml:"prefs"`
-	History       *History         `xml:"history"`
-	TokenAffinity []TokenPlacement `xml:"token-affinity>token"`
+	XMLName         xml.Name          `xml:"persona"`
+	ID              ID                `xml:"id,attr"`
+	Image           string            `xml:"image,attr"`
+	Identity        Identity          `xml:"identity"`
+	System          *System           `xml:"system"`
+	Files           []Dir             `xml:"files>dir"`
+	Apps            *Apps             `xml:"apps"`
+	Config          Names             `xml:"config"`
+	Prefs           Names             `xml:"prefs"`
+	History         *History          `xml:"history"`
+	TokenAffinity   []TokenPlacement  `xml:"token-affinity>token"`
 	NetworkAffinity []ServiceAffinity `xml:"network-affinity>service"`
 	Wear            *Wear             `xml:"wear"`
 }
@@ -85,8 +85,11 @@ type Identity struct {
 	Hostname    ID     `xml:"hostname,attr"`
 	Company     string `xml:"company,attr"`
 	CompanySlug ID     `xml:"company-slug,attr"`
-	Role        string `xml:"role,attr"`
-	Region      string `xml:"region,attr"`
+	// BusinessType is the kind of business the company runs, a short
+	// lower-case label such as saas, logistics or e-commerce.
+	BusinessType string `xml:"business-type,attr"`
+	Role         string `xml:"role,attr"`
+	Region       string `xml:"region,attr"`
 }
 
 type System struct {
@@ -154,6 +157,8 @@ var (
 	userPattern  = regexp.MustCompile(`^[a-z_][a-z0-9_.-]{0,31}$`)
 	pathPattern  = regexp.MustCompile(`^(~|/)\S*$`)
 	rangePattern = regexp.MustCompile(`^[0-9]+-[0-9]+$`)
+	// business-type also has maxLength 40
+	businessPattern = regexp.MustCompile(`^[a-z0-9]+([ -][a-z0-9]+)*$`)
 )
 
 // Validate checks the persona and returns all problems found, or nil.
@@ -172,6 +177,9 @@ func (p *Persona) Validate() error {
 	}
 	errs = append(errs, checkID("identity", "hostname", id.Hostname)...)
 	errs = append(errs, checkID("identity", "company-slug", id.CompanySlug)...)
+	if !businessPattern.MatchString(id.BusinessType) || len(id.BusinessType) > 40 {
+		errs = append(errs, problem("identity", "business-type %q must be a short lower-case label matching %s", id.BusinessType, businessPattern))
+	}
 
 	for _, d := range p.Files {
 		where := fmt.Sprintf("files/dir %q", d.Path)

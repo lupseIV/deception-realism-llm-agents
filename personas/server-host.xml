@@ -9,7 +9,7 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="../schema/persona.xsd">
   <identity user="marek.dvorak" full-name="Marek Dvorak" hostname="calder-ops-04"
-            company="Calderwick Hosting" company-slug="calderwick"
+            company="Calderwick Hosting" company-slug="calderwick" business-type="web hosting"
             role="senior Linux systems administrator" region="eu-central-1"/>
   <system>
     <packages>bash git curl jq rsync openssh-client vim tmux puppet-agent puppet-lint shellcheck libvirt-clients virtinst qemu-utils borgbackup awscli postgresql-client dnsutils tcpdump strace lsof htop iotop ncdu gnupg pass etckeeper ca-certificates python3</packages>

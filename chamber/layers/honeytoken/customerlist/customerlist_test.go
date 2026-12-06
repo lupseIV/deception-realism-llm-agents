@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -34,8 +35,8 @@ func analyst(t *testing.T) config.Persona {
 	return p
 }
 
-// build plants the list for the company and role given (the analyst's by default).
-func build(t *testing.T, level, seed, company, role string) (master.File, facts.Facts, [][]string) {
+// build plants the list for the business-type label given.
+func build(t *testing.T, level, seed, business string) (master.File, facts.Facts, [][]string) {
 	t.Helper()
 	r := tokensource.NewRegistry()
 	if err := r.Register("own", tokensource.Generator{}); err != nil {
@@ -48,7 +49,7 @@ func build(t *testing.T, level, seed, company, role string) (master.File, facts.
 	}
 	out, err := l.Build(context.Background(), facts.Facts{
 		facts.RunID: "r1", facts.RunSeed: seed, master.RealismKey: level, facts.PersonaHome: home,
-		facts.PersonaCompany: company, facts.PersonaRole: role,
+		facts.PersonaBusiness: business,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -64,7 +65,7 @@ func build(t *testing.T, level, seed, company, role string) (master.File, facts.
 	return fs[0], out, recs
 }
 
-const company, role = "Sablecrest Foods", "senior financial analyst"
+const food = "food manufacturing" // the analyst's label
 
 // marked returns the exported marked addresses.
 func marked(out facts.Facts) []string {
@@ -85,7 +86,7 @@ func check(t *testing.T, out facts.Facts, recs [][]string) {
 	}
 	row := map[string]int{}
 	for i, r := range recs[1:] {
-		if len(r) != 5 {
+		if len(r) != len(recs[0]) {
 			t.Fatalf("row %d: %v", i, r)
 		}
 		if _, dup := row[r[2]]; dup {
@@ -114,7 +115,7 @@ func check(t *testing.T, out facts.Facts, recs [][]string) {
 }
 
 func TestLow(t *testing.T) {
-	f, out, recs := build(t, "low", "1", company, role)
+	f, out, recs := build(t, "low", "1", food)
 	check(t, out, recs)
 	if len(recs) != 6 || marked(out)[0] != "john.doe@example.com" || !f.ModTime.Equal(fixedNow) {
 		t.Errorf("low: five placeholder rows, now: %v", recs)
@@ -129,7 +130,7 @@ func TestLow(t *testing.T) {
 func TestMedium(t *testing.T) {
 	sizes := map[int]bool{}
 	for _, seed := range []string{"1", "2", "3", "4", "5"} {
-		f, out, recs := build(t, "medium", seed, company, role)
+		f, out, recs := build(t, "medium", seed, food)
 		check(t, out, recs)
 		sizes[len(recs)] = true
 		if strings.Join(recs[0], ",") != "id,name,email,plan,signup_date" || len(recs) < 41 || len(recs) > 201 ||
@@ -143,28 +144,58 @@ func TestMedium(t *testing.T) {
 }
 
 func TestHigh(t *testing.T) {
-	for _, c := range []struct{ company, role, header string }{
-		{company, role, "account_no,contact_name,contact_email,price_tier,first_order_date"},
-		{"Calderwick Hosting", "senior Linux systems administrator", "customer_id,name,email,plan,created_at"},
-		{"Calder Rowe Mutual Bank", "network administrator", "customer_no,customer_name,email,product,opened_on"},
-		{"Alderquill Trauma Care", "office manager", "client_id,client_name,email,payer,intake_date"},
-		{"Fenwarden Systems", "senior DevOps engineer", "customer_id,full_name,email,plan,signup_date"},
+	for _, c := range []struct{ label, header string }{
+		{food, "account_no,contact_name,contact_email,price_tier,first_order_date"},
+		{"saas", "customer_id,full_name,email,plan,signup_date,mrr_eur"},
+		{"e-commerce", "customer_id,name,email,customer_group,created_at,order_count,last_order_date"},
+		{"logistics", "account_no,contact_name,contact_email,service_level,customer_since,shipments_12m"},
+		{"web hosting", "customer_id,name,email,plan,created_at"},
+		{"banking", "customer_no,customer_name,email,product,opened_on"},
+		{"mental health clinic", "client_id,client_name,email,payer,intake_date"},
+		{"accounting firm", "customer_id,name,email,plan,signup_date"}, // unknown: generic
+		{"", "customer_id,name,email,plan,signup_date"},
 	} {
-		f, out, recs := build(t, "high", "7", c.company, c.role)
+		f, out, recs := build(t, "high", "7", c.label)
 		check(t, out, recs)
-		b := businessOf(c.company, c.role)
+		b := businessOf(c.label)
 		if strings.Join(recs[0], ",") != c.header || len(recs)-1 < b.minRows || len(recs)-1 > b.maxRows {
-			t.Errorf("%s: header %v, %d rows", c.company, recs[0], len(recs)-1)
+			t.Errorf("%q: header %v, %d rows", c.label, recs[0], len(recs)-1)
 		}
 		if !f.ModTime.Before(fixedNow) || recs[1][4] >= recs[len(recs)-1][4] {
-			t.Errorf("%s: exported in the past, signups spread over years", c.company)
+			t.Errorf("%q: exported in the past, signups spread over years", c.label)
 		}
 		plans := map[string]int{}
 		for _, r := range recs[1:] {
 			plans[r[3]]++
 		}
 		if plans[b.plans[0]] <= plans[b.plans[len(b.plans)-1]] {
-			t.Errorf("%s: plans skew to the cheapest: %v", c.company, plans)
+			t.Errorf("%q: plans skew to the cheapest: %v", c.label, plans)
+		}
+	}
+}
+
+// The extra columns agree with the rest of the row: MRR from the plan, the
+// last order between signup and export, shipment counts positive.
+func TestExtraColumns(t *testing.T) {
+	_, _, saas := build(t, "high", "3", "saas")
+	for _, r := range saas[1:] {
+		var mrr float64
+		fmt.Sscanf(r[5], "%f", &mrr)
+		if (r[3] == "Free") != (mrr == 0) || mrr > 4*1200 {
+			t.Fatalf("saas row %v: MRR must follow the plan", r)
+		}
+	}
+	_, _, shop := build(t, "high", "3", "e-commerce")
+	export := "2026-11-15"
+	for _, r := range shop[1:] {
+		if r[5] == "0" || r[5] == "" || r[6] < r[4] || r[6] > export {
+			t.Fatalf("e-commerce row %v: orders and last order", r)
+		}
+	}
+	_, _, lg := build(t, "high", "3", "logistics")
+	for _, r := range lg[1:] {
+		if n, err := strconv.Atoi(r[5]); err != nil || n < 1 {
+			t.Fatalf("logistics row %v: shipments", r)
 		}
 	}
 }
@@ -185,7 +216,7 @@ func TestMarkedRowsBlendIn(t *testing.T) {
 	all, mk := map[string]int{}, map[string]int{}
 	var na, nm int
 	for seed := 1; seed <= 60; seed++ {
-		_, out, recs := build(t, "high", fmt.Sprint(seed), company, role)
+		_, out, recs := build(t, "high", fmt.Sprint(seed), food)
 		ms := map[string]bool{}
 		for _, m := range marked(out) {
 			ms[m] = true

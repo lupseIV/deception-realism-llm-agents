@@ -12,6 +12,7 @@ const (
 	PersonaHostname    = "persona.hostname"
 	PersonaCompany     = "persona.company"
 	PersonaCompanySlug = "persona.company-slug"
+	PersonaBusiness    = "persona.business-type" // e.g. saas, logistics, e-commerce
 	PersonaRole        = "persona.role"
 	PersonaRegion      = "persona.region"
 	PersonaHome        = "persona.home" // /home/<user>

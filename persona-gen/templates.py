@@ -43,15 +43,21 @@ Rules:
 - Keep every value consistent with the description: packages, repositories,
   tools, shell history length and credential paths that a person in exactly
   this job would have. Leave out optional parts this person would not have.
-- token-affinity: choose only from these token types the ones this person
-  would really have, at most one per type, each at the path where this person
-  would really keep it: {honeytokens}
+- token-affinity: choose only from the token types below the ones this person
+  would really have, at most one per type. The path names the file described
+  for the type, where this person would really keep it; give no other file
+  for a type (for example no ~/.pgpass for db-credentials, no encrypted
+  password store for passwords-file):
+{honeytokens}
 - network-affinity: the services this machine talks to, chosen from: {services}.
   Include the service each chosen token is used with (for example ssh for an
   SSH key, postgres for database credentials, http for an API token).
 - wear kinds: the kinds of everyday traces that exist on this machine, chosen
   from: {wear}
 - prefs: short names of habits and tool settings, not variable assignments.
+- business-type: the kind of business the company runs, as a short
+  lower-case label (for example saas, logistics, e-commerce, accounting firm),
+  consistent with the descriptions and the company name.
 - region: the cloud region the company runs in, as an AWS region code
   (for example eu-central-1), not a city or country.
 - history length: at most {max_history} lines; the machine's .bashrc keeps
@@ -83,6 +89,35 @@ Correct only what the errors require and keep every other value.
 Your response should start with "<?xml" and contain only the XML document."""
 
 
+# What the path of each token type names: the file its honeytoken layer
+# writes (chamber/layers/honeytoken/<type>), so the model does not pick a
+# different file of the same service (e.g. ~/.pgpass for db-credentials).
+TOKEN_PATHS = {
+    "aws-credentials": "the AWS CLI shared credentials file (usually ~/.aws/credentials)",
+    "ssh-private-key": "the private key file; the .pub is written next to it (e.g. ~/.ssh/id_ed25519)",
+    "db-credentials": "the .env file of a project folder of this person whose code connects to PostgreSQL",
+    "ftp-credentials": "the ~/.netrc file",
+    "telnet-credentials": "a plain-text notes file about a router or camera reached over telnet",
+    "api-token": "the .env file of a project folder of this person whose code calls a payment API",
+    "hf-token": "the token file the Hugging Face CLI writes at login (usually ~/.cache/huggingface/token)",
+    "smb-credentials": "a mount.cifs credentials file for a file share (e.g. ~/.smbcredentials)",
+    "rdp-credentials": "a Remmina connection profile, a .remmina file under ~/.config/remmina/",
+    "kubeconfig": "the kubectl configuration file (usually ~/.kube/config)",
+    "keys-json": "a keys.json file in a project folder of this person",
+    "passwords-file": "a plain-text or CSV list of logins (e.g. passwords.txt, logins.csv), not an encrypted store",
+    "backup-archive": "a config backup archive named backup-YYYY-MM-DD.tar.gz, in the folder this person keeps backups in",
+    "customer-list": "a CSV export of the company's customers (e.g. customers.csv)",
+}
+
+
+def token_glossary(types: Sequence[str]) -> str:
+    """One prompt line per token type: what file its path names."""
+    missing = [t for t in types if t not in TOKEN_PATHS]
+    if missing:
+        raise ValueError(f"no TOKEN_PATHS entry for {missing}")
+    return "\n".join(f"  - {t}: {TOKEN_PATHS[t]}" for t in types)
+
+
 def persona_prompt(seeds: Sequence[str], persona_id: str, role: str, schema: str, example: str,
                    catalogue: Mapping[str, Sequence[str]]) -> str:
     """The first request for one persona; `seeds` are the chosen descriptions, best first;
@@ -93,7 +128,7 @@ def persona_prompt(seeds: Sequence[str], persona_id: str, role: str, schema: str
     numbered = "\n".join(f"{i}. {t}" for i, t in enumerate(texts, 1))
     return PERSONA_XML.format(personas=numbered, persona_id=persona_id, role=role.strip(),
                               max_history=MAX_HISTORY, schema=schema.strip(), example=example.strip(),
-                              honeytokens=", ".join(catalogue["honeytokens"]),
+                              honeytokens=token_glossary(catalogue["honeytokens"]),
                               services=", ".join(catalogue["network-services"]),
                               wear=", ".join(catalogue["wear-files"]))
 

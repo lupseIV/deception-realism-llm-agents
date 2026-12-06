@@ -7,7 +7,7 @@
      See personas/LICENSE.md. -->
 <persona id="it-admin">
   <identity user="elias.venn" full-name="Elias Venn" hostname="tm-adm-04"
-            company="Tarnmoor Components" company-slug="tarnmoor"
+            company="Tarnmoor Components" company-slug="tarnmoor" business-type="manufacturing"
             role="senior systems administrator" region="eu-central-1"/>
   <system>
     <packages>git vim tmux curl jq rsync python3 ansible openssh-client dnsutils tcpdump krb5-user ldap-utils adcli sssd sssd-tools smbclient cifs-utils remmina remmina-plugin-rdp keepassxc</packages>

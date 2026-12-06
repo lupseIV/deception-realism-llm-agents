@@ -7,7 +7,7 @@
      See personas/LICENSE.md. -->
 <persona id="aws-developer">
   <identity user="elias.rook" full-name="Elias Rook" hostname="fen-devops-03"
-            company="Fenwarden Systems" company-slug="fenwarden"
+            company="Fenwarden Systems" company-slug="fenwarden" business-type="saas"
             role="senior DevOps engineer" region="eu-central-1"/>
   <system>
     <packages>awscli git openjdk-17-jdk maven jq yq curl unzip vim tmux openssh-client python3 python3-pip cfn-lint yamllint docker.io docker-compose-v2 session-manager-plugin</packages>

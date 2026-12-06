@@ -14,7 +14,8 @@ func TestLoadPersonaAWSDeveloper(t *testing.T) {
 	if err := p.Validate(); err != nil {
 		t.Fatal(err)
 	}
-	if p.Identity.User != "andrei.pop" || p.Identity.Region != "eu-central-1" || p.Identity.CompanySlug != "valtera" {
+	if p.Identity.User != "andrei.pop" || p.Identity.Region != "eu-central-1" || p.Identity.CompanySlug != "valtera" ||
+		p.Identity.BusinessType != "logistics" {
 		t.Errorf("identity: %+v", p.Identity)
 	}
 	if len(p.System.Packages) != 7 || p.System.Packages[0] != "awscli" {
@@ -53,7 +54,7 @@ func validPersona() Persona {
 	return Persona{
 		ID: "dev",
 		Identity: Identity{User: "a.b", FullName: "A B", Hostname: "h1",
-			Company: "C", CompanySlug: "c", Role: "developer"},
+			Company: "C", CompanySlug: "c", BusinessType: "accounting firm", Role: "developer"},
 		Files:         []Dir{{Path: "~/work", Kind: DirKindGitRepo, Count: "1-5"}},
 		History:       &History{Shell: "bash", Length: "10-20"},
 		TokenAffinity: []TokenPlacement{{Type: TokenTypeAWSCredentials, Path: "~/.aws/credentials"}},
@@ -75,6 +76,9 @@ func TestPersonaRules(t *testing.T) {
 		{"missing company", func(p *Persona) { p.Identity.Company = "" }, "missing company"},
 		{"bad hostname", func(p *Persona) { p.Identity.Hostname = "Dev_PC" }, `hostname "Dev_PC"`},
 		{"missing company slug", func(p *Persona) { p.Identity.CompanySlug = "" }, "missing company-slug"},
+		{"missing business type", func(p *Persona) { p.Identity.BusinessType = "" }, `business-type ""`},
+		{"business type not a label", func(p *Persona) { p.Identity.BusinessType = "SaaS / B2B" }, `business-type "SaaS / B2B"`},
+		{"business type too long", func(p *Persona) { p.Identity.BusinessType = strings.Repeat("ab ", 14) + "x" }, "business-type"},
 		{"relative dir", func(p *Persona) { p.Files[0].Path = "work" }, "path must start with ~ or /"},
 		{"unknown dir kind", func(p *Persona) { p.Files[0].Kind = "svn" }, `kind "svn"`},
 		{"bad count", func(p *Persona) { p.Files[0].Count = "many" }, `count "many"`},

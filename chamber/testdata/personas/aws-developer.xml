@@ -6,7 +6,7 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="../schema/persona.xsd">
   <identity user="andrei.pop" full-name="Andrei Pop" hostname="vt-dev-07"
-            company="Valtera Logistics" company-slug="valtera"
+            company="Valtera Logistics" company-slug="valtera" business-type="logistics"
             role="backend developer" region="eu-central-1"/>
   <system>
     <packages>awscli git python3 curl jq vim openssh-client</packages>

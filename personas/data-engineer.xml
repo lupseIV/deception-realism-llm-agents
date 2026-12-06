@@ -9,7 +9,7 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="../schema/persona.xsd">
   <identity user="mira.solberg" full-name="Mira Solberg" hostname="aster-de-03"
-            company="Asterloom Analytics" company-slug="asterloom"
+            company="Asterloom Analytics" company-slug="asterloom" business-type="data analytics"
             role="senior data engineer" region="eu-west-1"/>
   <system>
     <packages>git curl wget jq vim tmux openssh-client python3 python3-pip python3-venv pipx awscli postgresql-client libpq-dev openjdk-17-jre-headless docker.io docker-compose unzip make</packages>

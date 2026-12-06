@@ -164,6 +164,7 @@ func startFacts(runID string, seed uint64, p config.Persona) facts.Facts {
 		facts.PersonaHostname:    string(id.Hostname),
 		facts.PersonaCompany:     id.Company,
 		facts.PersonaCompanySlug: string(id.CompanySlug),
+		facts.PersonaBusiness:    id.BusinessType,
 		facts.PersonaRole:        id.Role,
 		facts.PersonaRegion:      id.Region,
 		facts.PersonaHome:        "/home/" + id.User,

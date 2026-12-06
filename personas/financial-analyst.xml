@@ -7,7 +7,7 @@
      See personas/LICENSE.md. -->
 <persona id="financial-analyst">
   <identity user="mara.ellison" full-name="Mara Ellison" hostname="fin-mellison-04"
-            company="Sablecrest Foods" company-slug="sablecrest"
+            company="Sablecrest Foods" company-slug="sablecrest" business-type="food manufacturing"
             role="senior financial analyst for product launch profitability and forecasting"
             region="eu-west-1"/>
   <system>
