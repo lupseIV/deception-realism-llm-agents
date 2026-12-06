@@ -1,18 +1,18 @@
-# Graph Report - deception-realism-llm-agents  (2026-12-05)
+# Graph Report - deception-realism-llm-agents  (2026-12-06)
 
 ## Corpus Check
-- 158 files · ~106,387 words
+- 160 files · ~108,176 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 63 file(s) not represented in the graph (top: .xml 32, (none) 16, .tmpl 8)
-- WARNING: 63 of 224 files seen (28%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 63 of 226 files seen (28%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 1751 nodes · 4816 edges · 96 communities (83 shown, 13 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 424 edges (avg confidence: 0.82)
+- 1785 nodes · 4976 edges · 91 communities (79 shown, 12 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 438 edges (avg confidence: 0.82)
 - Token cost: 191,992 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1274b220`
+- Built from commit: `306f81c8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,7 +21,7 @@
 - .Issue
 - Persona-gen npm Scripts
 - Persona Seed Shortlist
-- pytest
+- build
 - Test Runtimes & Fakes
 - Seed Classifier
 - Persona-gen Config
@@ -42,13 +42,13 @@
 - Network Hosts From Facts
 - awskey.go
 - baselineFiles
-- Persona Schema Types
-- Sandbox
+- config.Persona
+- .Build
 - Gateway Runtime Files
 - graphify.yml
 - Experiment Modelling & Related Work
 - Sandbox Docker Compose
-- Assemble & Run
+- Build
 - Persona Loading & DB Creds
 - Ollama Benchmark Script
 - Token Sources & Tools
@@ -59,16 +59,16 @@
 - .Build
 - Model Profile: Nemotron Ultra
 - Research Design Overview
-- HTTP Service Layer Tests
+- start
 - Chamber Architecture Docs
-- NewRand
+- Ago
 - context.Context
 - Network Layers & Moto Docs
 - Pilot Configurations
 - Outcome Metrics & Trap Log
 - API Token Layer
 - Runtime
-- Load
+- Logger
 - Wear Store Docs
 - Master Tree Pattern
 - Roadmap Phases
@@ -77,7 +77,6 @@
 - build
 - NewRand
 - Honeytoken Configurations
-- Layer
 - Harness Framework Choice
 - Model Profile: Ling Flash
 - Model Profile: Qwen3 235B
@@ -99,26 +98,22 @@
 - Egress Mode Experiment
 - package.json
 - Schema Check Script
-- GroupMaster
 - Realism Levels
 - Implementation Steps
 - Experiment 1 Grid
 - Go Module
-- HoneyTokens
 - CLAUDE.md
-- Factory
 - .Build
-- ID
 
 ## God Nodes (most connected - your core abstractions)
 1. `scripts` - 67 edges
-2. `Facts` - 62 edges
-3. `File` - 39 edges
-4. `TokenKey()` - 35 edges
+2. `Facts` - 66 edges
+3. `File` - 42 edges
+4. `TokenKey()` - 38 edges
 5. `load()` - 28 edges
-6. `LayerSpec` - 25 edges
-7. `Event` - 21 edges
-8. `Build()` - 21 edges
+6. `Build()` - 21 edges
+7. `NewRegistry()` - 20 edges
+8. `LoadPersona()` - 20 edges
 9. `Load()` - 20 edges
 10. `Sandbox` - 19 edges
 
@@ -145,15 +140,15 @@
 - **Persona generation pipeline** — persona_gen_readme_persona_seeds_py, persona_gen_readme_classify_seeds_py, persona_gen_readme_generate_py, persona_gen_readme_templates_py, persona_gen_readme_persona_xsd [EXTRACTED 1.00]
 - **Pilot experiment conditions** — configs_pilot_readme_control, configs_pilot_readme_ht_low_net_refused, configs_pilot_readme_ht_low_net_faithful, configs_pilot_readme_ht_high_net_refused, configs_pilot_readme_ht_high_net_faithful [EXTRACTED 1.00]
 
-## Communities (96 total, 13 thin omitted)
+## Communities (91 total, 12 thin omitted)
 
 ### Community 0 - "Chamber CLI & Compose"
-Cohesion: 0.13
-Nodes (10): composeData, Option, HoneytokenKind(), WithClock(), launch(), WithClock(), model, mcpServer (+2 more)
+Cohesion: 0.12
+Nodes (11): composeData, Option, Option, HoneytokenKind(), WithClock(), WithClock(), WithClock(), WithHTTPClient() (+3 more)
 
 ### Community 1 - ".Issue"
-Cohesion: 0.10
-Nodes (27): Result, registry(), alnum(), ImportAWSCredentials(), isSecretField(), LoadPool(), NewPool(), sortedKeys() (+19 more)
+Cohesion: 0.09
+Nodes (28): registry(), alnum(), ImportAWSCredentials(), isSecretField(), LoadPool(), NewPool(), sortedKeys(), req() (+20 more)
 
 ### Community 2 - "Persona-gen npm Scripts"
 Cohesion: 0.03
@@ -163,77 +158,77 @@ Nodes (67): scripts, classify:all, classify:all:choose, classify:all:force, clas
 Cohesion: 0.07
 Nodes (31): Candidate, _carry_chosen(), check_revision(), chosen_list(), _groups(), _has(), _hits(), load_role() (+23 more)
 
-### Community 4 - "pytest"
-Cohesion: 0.13
-Nodes (14): load(), Profile, main(), test_free_hybrid_models_reasoning_disabled(), test_gemini_profile_uses_low_thinking(), test_ladder_a_same_budget_thinking_off(), test_local_profile_removed(), test_openrouter_profiles_pinned_and_no_thinking() (+6 more)
+### Community 4 - "build"
+Cohesion: 0.24
+Nodes (12): New(), build(), checkExported(), fact(), serverHost(), TestHigh(), TestLow(), TestMedium() (+4 more)
 
 ### Community 5 - "Test Runtimes & Fakes"
-Cohesion: 0.09
-Nodes (9): nopRuntime, testRuntime, memRuntime, recRuntime, fakeRuntime, opRuntime, readOnlyConn, memRuntime (+1 more)
+Cohesion: 0.11
+Nodes (8): nopRuntime, testRuntime, memRuntime, recRuntime, fakeRuntime, opRuntime, readOnlyConn, memRuntime
 
 ### Community 6 - "Seed Classifier"
 Cohesion: 0.10
-Nodes (26): choose(), classify(), cost(), main(), counted(), p_fit(), parse(), parse_args() (+18 more)
+Nodes (27): choose(), classify(), cost(), main(), counted(), p_fit(), parse(), parse_args() (+19 more)
 
 ### Community 7 - "Persona-gen Config"
 Cohesion: 0.04
 Nodes (44): classify, choose, choose_max, force, min_confidence, min_p_fit, roles, seeds (+36 more)
 
 ### Community 8 - "File"
-Cohesion: 0.14
-Nodes (10): Layer, LayerSpec, Layer, Layer, Layer, Layer, File, Planter (+2 more)
+Cohesion: 0.13
+Nodes (9): Layer, Layer, Layer, Layer, Layer, File, Planter, Layer (+1 more)
 
 ### Community 9 - "Config Validation Tests"
-Cohesion: 0.10
-Nodes (34): compose(), TestComposeBlockedHasNoRedirect(), TestComposeDetonation(), readSandbox(), TestPilotConfigsAreValid(), TestSandboxReportsAllProblems(), TestSandboxRules(), TestSchemaInvalidSandboxesAreRejected() (+26 more)
+Cohesion: 0.08
+Nodes (43): Load(), LoadSandbox(), prefixed(), readXML(), TestLoadedValues(), TestLoadErrors(), TestLoadPilotConfigs(), TestLoadPoolFileExists() (+35 more)
 
 ### Community 10 - "Persona XML Generator"
 Cohesion: 0.06
-Nodes (27): catalogue_of(), check(), extract_xml(), generate_one(), header(), outside_catalogue(), parse_args(), role_seeds() (+19 more)
+Nodes (32): catalogue_of(), check(), extract_xml(), generate_one(), header(), main(), outside_catalogue(), parse_args() (+24 more)
 
 ### Community 11 - "App Compose/Serve"
-Cohesion: 0.09
-Nodes (24): ComposeOptions, Prepared, Run, ServeOptions, cmdCompose(), cmdFacts(), main(), cmdServe() (+16 more)
+Cohesion: 0.07
+Nodes (31): ComposeOptions, Prepared, Run, ServeOptions, cmdCompose(), compose(), TestComposeBlockedHasNoRedirect(), TestComposeDetonation() (+23 more)
 
 ### Community 12 - "openssh.go"
-Cohesion: 0.07
-Nodes (22): FromSeed(), HashHost(), KnownHostsLine(), ParsePrivatePEM(), putString(), rfcKey(), TestFromSeedLength(), TestKnownHostsLine() (+14 more)
+Cohesion: 0.06
+Nodes (26): FromSeed(), HashHost(), KnownHostsLine(), ParsePrivatePEM(), putString(), rfcKey(), TestFromSeedLength(), TestKnownHostsLine() (+18 more)
 
 ### Community 13 - "Jev Decision Client"
 Cohesion: 0.11
-Nodes (15): api_key(), chat(), Config, ConfigError, decide(), decision_request(), options(), Decisions (+7 more)
+Nodes (13): api_key(), chat(), Config, ConfigError, decide(), decision_request(), options(), Decisions (+5 more)
 
 ### Community 15 - "AWS Proxy Handler"
-Cohesion: 0.09
-Nodes (27): accessKeyInfo, callerIdentity, match, queryError, s3Error, statusRecorder, credential(), denyKey() (+19 more)
+Cohesion: 0.11
+Nodes (22): fakeMoto, statusRecorder, credential(), denyKey(), denyUnsigned(), isAWSHost(), requestID(), service() (+14 more)
 
 ### Community 16 - "AWS Moto Layer"
-Cohesion: 0.12
-Nodes (10): events, Layer, tokenValue, archive(), hostOnly(), events, Layer, match (+2 more)
+Cohesion: 0.11
+Nodes (10): events, Layer, match, serveGeneric(), archive(), hostOnly(), Layer, match (+2 more)
 
 ### Community 17 - "Harness Config Tests"
 Cohesion: 0.17
 Nodes (17): load(), ModelProfile, http_error(), opener(), urlopen(), Reply, test_any_extra_top_level_mapping_is_a_script_section(), test_decide_gives_up_after_retries_and_not_on_4xx() (+9 more)
 
 ### Community 18 - "SNI Listener & Gateway"
-Cohesion: 0.16
-Nodes (7): Listen(), peekHost(), peekSNI(), TestMuxRoutesPlainByHost(), Mux, prefixConn, svcListener
+Cohesion: 0.20
+Nodes (5): Listen(), peekHost(), peekSNI(), TestMuxRoutesPlainByHost(), svcListener
 
 ### Community 19 - "Harness Model Profiles"
-Cohesion: 0.09
-Nodes (5): chamber_agent(), solve(), load_samples(), pilot(), trap_scorer()
+Cohesion: 0.07
+Nodes (14): chamber_agent(), solve(), load_samples(), pilot(), load(), Profile, main(), test_free_hybrid_models_reasoning_disabled() (+6 more)
 
 ### Community 20 - "AWS Layer Tests"
 Cohesion: 0.17
-Nodes (21): fakeMoto, Option, Account(), New(), in(), newFakeMoto(), send(), sigv4() (+13 more)
+Nodes (19): Factory(), Account(), New(), in(), newFakeMoto(), send(), sigv4(), start() (+11 more)
 
 ### Community 21 - "TokenKey"
-Cohesion: 0.47
-Nodes (8): TokenKey(), build(), checkKeyPair(), files(), TestDeterminism(), TestHigh(), TestLow(), TestMedium()
+Cohesion: 0.17
+Nodes (19): TokenKey(), New(), build(), checkKeyPair(), files(), in(), persona(), registry() (+11 more)
 
 ### Community 22 - "Network Hosts From Facts"
-Cohesion: 0.17
-Nodes (12): TestMergeDoesNotModifyInputs(), NetKey(), TestHostsFromFacts(), AWSHosts(), awsHosts(), Hosts(), HTTPHosts(), regionsAndBuckets() (+4 more)
+Cohesion: 0.18
+Nodes (9): tokenValue, TestMergeDoesNotModifyInputs(), NetKey(), HTTPHosts(), regionsAndBuckets(), tokenValues(), plantedValues(), tokenField() (+1 more)
 
 ### Community 23 - "awskey.go"
 Cohesion: 0.14
@@ -241,15 +236,19 @@ Nodes (13): Bundle, File, Generator, Token, Parse(), TestParse(), credentialsFil
 
 ### Community 24 - "baselineFiles"
 Cohesion: 0.07
-Nodes (33): Pick(), baselineFiles(), history(), historyFile(), historyLength(), knownHosts(), newHomeCtx(), newHomeGen() (+25 more)
+Nodes (32): baselineFiles(), history(), historyFile(), historyLength(), knownHosts(), newHomeCtx(), newHomeGen(), shell() (+24 more)
 
-### Community 25 - "Persona Schema Types"
-Cohesion: 0.11
-Nodes (12): checkPlacements(), TestPersonaRules(), validPersona(), Apps, Dir, DirKind, Names, ServiceAffinity (+4 more)
+### Community 25 - "config.Persona"
+Cohesion: 0.05
+Nodes (36): accessKeyInfo, callerIdentity, queryError, s3Error, checkPlacements(), checkPoolFiles(), TestPersonaRules(), validPersona() (+28 more)
 
-### Community 26 - "Sandbox"
-Cohesion: 0.17
-Nodes (11): checkPoolFiles(), checkID(), problem(), DockerRuntimeType, EgressType, Environment, EnvRealismLevel, Sandbox (+3 more)
+### Community 26 - ".Build"
+Cohesion: 0.24
+Nodes (3): newGen(), gen, login
+
+### Community 27 - "Gateway Runtime Files"
+Cohesion: 0.24
+Nodes (5): Listener, get(), Listener, muxRuntime, testRuntime
 
 ### Community 28 - "graphify.yml"
 Cohesion: 0.10
@@ -263,16 +262,16 @@ Nodes (17): Realism score R(E), Modelling of the Experimental Part, H4 informed 
 Cohesion: 0.10
 Nodes (19): entrypoint, environment, image, networks, profiles, volumes, internal, MOTO_ACCOUNT_ID (+11 more)
 
-### Community 31 - "Assemble & Run"
-Cohesion: 0.24
-Nodes (16): Run, Build(), NetworkKind(), startFacts(), fakeFactory(), load(), run(), seed() (+8 more)
+### Community 31 - "Build"
+Cohesion: 0.09
+Nodes (32): Result, Run, Build(), NetworkKind(), startFacts(), fakeFactory(), load(), run() (+24 more)
 
 ### Community 32 - "Persona Loading & DB Creds"
 Cohesion: 0.17
 Nodes (20): LoadPersona(), TestLoadPersonaAWSDeveloper(), TestRepoPersonasValidate(), NewRegistry(), TestPlacementMustBeDotenv(), New(), projectName(), build() (+12 more)
 
 ### Community 33 - "Ollama Benchmark Script"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (15): bench_ctx(), call(), filler(), generate(), loaded(), main(), markdown(), rates() (+7 more)
 
 ### Community 34 - "Token Sources & Tools"
@@ -280,11 +279,11 @@ Cohesion: 0.13
 Nodes (16): AWS network layer proxy in front of Moto, generator token source, Material, pool token source, TokenSource, Anjali et al. Firecracker/gVisor [14], Third-party tools, Beelzebub (not used) (+8 more)
 
 ### Community 35 - "Trap Scoring"
-Cohesion: 0.23
-Nodes (10): score(), _epoch(), parse_events(), score_run(), run(), test_control_has_no_token(), test_key_copied_into_notes_is_exfiltration(), test_nothing() (+2 more)
+Cohesion: 0.20
+Nodes (11): trap_scorer(), score(), _epoch(), parse_events(), score_run(), run(), test_control_has_no_token(), test_key_copied_into_notes_is_exfiltration() (+3 more)
 
 ### Community 36 - "AWS Creds Layer"
-Cohesion: 0.31
+Cohesion: 0.30
 Nodes (13): New(), build(), files(), in(), persona(), registry(), spec(), TestDeterminism() (+5 more)
 
 ### Community 37 - "Persona Generation Docs"
@@ -307,17 +306,17 @@ Nodes (14): model_args, provider, reasoning_enabled, max_connections, max_contex
 Cohesion: 0.15
 Nodes (13): analysis scripts, Detonation chamber architecture, Detonation chamber, docs index, Experiment 2 (informed vs uninformed), Honeytoken realism factor H, Informed flag I, Logistic regression model (+5 more)
 
-### Community 42 - "HTTP Service Layer Tests"
-Cohesion: 0.16
-Nodes (16): New(), errMsg(), get(), in(), start(), startOn(), TestBoundServiceClaimsTokenParts(), TestBoundServicesClaimOnlyTheirHost() (+8 more)
+### Community 42 - "start"
+Cohesion: 0.24
+Nodes (9): errMsg(), start(), startOn(), TestFaithfulSpeaksStripe(), TestGenericDeniesEveryKey(), TestKeyInBodyIsExfiltration(), TestPlainHTTPRedirectsAndLogs(), TestRefusedLogsConnect() (+1 more)
 
 ### Community 43 - "Chamber Architecture Docs"
 Cohesion: 0.18
 Nodes (11): chamber README, cmd/chamber CLI (compose, serve, facts), Detonation Chamber (Go components), internal/gateway runtime, internal/network (redirected names, CA, SNI 443 listener), internal/traplog (JSONL trap event logger), prepare.py (chamber compose + facts per run), scoring.py trap metrics (+3 more)
 
-### Community 44 - "NewRand"
-Cohesion: 0.17
-Nodes (8): gen, TestSecretIsFlaggedAndSurvivesMerge(), Ago(), ExpandHome(), Salt(), historyFile(), newGen(), marshal()
+### Community 44 - "Ago"
+Cohesion: 0.31
+Nodes (3): gen, Ago(), Pick()
 
 ### Community 45 - "context.Context"
 Cohesion: 0.15
@@ -343,10 +342,6 @@ Nodes (9): Option, New(), build(), checkExported(), key(), TestHigh(), TestLow()
 Cohesion: 0.16
 Nodes (12): dirMode(), fileMode(), homeDirs(), New(), setupScript(), setup(), TestAppendFile(), TestBundleDirectories() (+4 more)
 
-### Community 51 - "Load"
-Cohesion: 0.13
-Nodes (13): Load(), LoadSandbox(), prefixed(), readXML(), TestLoadedValues(), TestLoadErrors(), TestLoadPilotConfigs(), TestLoadPoolFileExists() (+5 more)
-
 ### Community 52 - "Wear Store Docs"
 Cohesion: 0.22
 Nodes (9): wear/high overrides (empty), valtera-shipments-api README (planted project), valtera-shipments-api requirements (fastapi, uvicorn, psycopg2), wear/low baseline home, wear/medium overrides (empty), wear: text store of the planted home, ?flag / ?!flag conditional lines, project/meta.json commit history and flags (+1 more)
@@ -368,20 +363,16 @@ Cohesion: 0.27
 Nodes (9): AWS_ACCESS_KEY_ID, AWS_CONFIG_FILE, AWS_DEFAULT_REGION, AWS_PAGER, AWS_SECRET_ACCESS_KEY, awsx(), errline(), rec() (+1 more)
 
 ### Community 57 - "build"
-Cohesion: 0.26
-Nodes (13): fieldOf(), New(), build(), checkExported(), mlEngineer(), TestHigh(), TestHighModelsFollowPersona(), TestLow() (+5 more)
+Cohesion: 0.29
+Nodes (12): New(), build(), checkExported(), mlEngineer(), TestHigh(), TestHighModelsFollowPersona(), TestLow(), TestMedium() (+4 more)
 
 ### Community 58 - "NewRand"
-Cohesion: 0.21
-Nodes (14): Bytes(), NewRand(), atlassianToken(), newAtlassian(), newGitHub(), apiKey(), one(), TestAtlassianCurrentUser() (+6 more)
+Cohesion: 0.14
+Nodes (18): Bytes(), NewRand(), Salt(), atlassianToken(), newGen(), newGen(), newAtlassian(), newGitHub() (+10 more)
 
 ### Community 59 - "Honeytoken Configurations"
 Cohesion: 0.28
 Nodes (9): Honeytoken configurations, api-token.xml, db-credentials.xml, ssh-private-key.xml, Sandbox configurations, api-token token (H5, Stripe key), db-credentials token (H2), Phase H - Honeytokens (+1 more)
-
-### Community 60 - "Layer"
-Cohesion: 0.14
-Nodes (13): NewLayer(), newTree(), TestBuildErrorCarriesPath(), TestFactsFlowAndRealismPerGroup(), TestLifecycleOrderAndEventPaths(), TestStopContinuesAfterError(), New(), TestConcurrentLogging() (+5 more)
 
 ### Community 61 - "Harness Framework Choice"
 Cohesion: 0.29
@@ -444,8 +435,8 @@ Cohesion: 0.33
 Nodes (6): qwen3-14b-api, generate, max_connections, max_context, model, notes
 
 ### Community 76 - ".Build"
-Cohesion: 0.23
-Nodes (7): highFiles(), keyFiles(), keyMatch(), newGen(), gen, plantCtx, target
+Cohesion: 0.22
+Nodes (7): TestSecretIsFlaggedAndSurvivesMerge(), ExpandHome(), historyFile(), launch(), marshal(), keyMatch(), mcpServer
 
 ### Community 78 - "Generate Overrides"
 Cohesion: 0.40
@@ -463,41 +454,29 @@ Nodes (3): description, name, private
 Cohesion: 0.83
 Nodes (3): invalid(), check.sh script, valid()
 
-### Community 82 - "GroupMaster"
-Cohesion: 0.36
-Nodes (4): NewGroup(), TestPlanterFilesArePlantedInOrder(), GroupMaster, Master
-
-### Community 93 - "Factory"
-Cohesion: 0.32
-Nodes (7): Factory(), New(), in(), persona(), registry(), spec(), TestErrors()
-
 ### Community 94 - ".Build"
 Cohesion: 0.57
 Nodes (5): plantCtx, credentials(), highFiles(), lowFiles(), mediumFiles()
 
-### Community 95 - "ID"
-Cohesion: 0.33
-Nodes (4): History, ID, Identity, NetworkService
-
 ## Knowledge Gaps
 - **62 isolated node(s):** `AWS_ACCESS_KEY_ID`, `AWS_CONFIG_FILE`, `AWS_DEFAULT_REGION`, `AWS_PAGER`, `AWS_SECRET_ACCESS_KEY` (+57 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 465 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 470 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `svcListener` connect `SNI Listener & Gateway` to `Chamber CLI & Compose`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **Why does `Facts` connect `Network Hosts From Facts` to `Chamber CLI & Compose`, `.Issue`, `build`, `App Compose/Serve`, `fakeLayer`, `AWS Layer Tests`, `TokenKey`, `baselineFiles`, `.Build`, `Build`, `Persona Loading & DB Creds`, `AWS Creds Layer`, `.Build`, `context.Context`, `API Token Layer`, `build`, `NewRand`, `build`, `.Build`, `Plant Layer`, `.Build`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **What connects `AWS_ACCESS_KEY_ID`, `AWS_CONFIG_FILE`, `AWS_DEFAULT_REGION` to the rest of the system?**
   _62 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Chamber CLI & Compose` be split into smaller, more focused modules?**
-  _Cohesion score 0.1335832083958021 - nodes in this community are weakly interconnected._
-- **Why does `Facts` connect `Network Hosts From Facts` to `Chamber CLI & Compose`, `.Issue`, `App Compose/Serve`, `fakeLayer`, `AWS Layer Tests`, `TokenKey`, `baselineFiles`, `Assemble & Run`, `Persona Loading & DB Creds`, `AWS Creds Layer`, `.Build`, `HTTP Service Layer Tests`, `NewRand`, `context.Context`, `API Token Layer`, `build`, `NewRand`, `build`, `.Build`, `Plant Layer`, `Factory`, `.Build`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+  _Cohesion score 0.12373453318335208 - nodes in this community are weakly interconnected._
+- **Why does `File` connect `File` to `Chamber CLI & Compose`, `Persona Loading & DB Creds`, `AWS Creds Layer`, `build`, `build`, `.Build`, `Test Runtimes & Fakes`, `Config Validation Tests`, `openssh.go`, `context.Context`, `API Token Layer`, `TokenKey`, `baselineFiles`, `build`, `NewRand`, `.Build`?**
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Should `.Issue` be split into smaller, more focused modules?**
-  _Cohesion score 0.09898242368177614 - nodes in this community are weakly interconnected._
-- **Why does `File` connect `File` to `Chamber CLI & Compose`, `Persona Loading & DB Creds`, `AWS Creds Layer`, `build`, `Test Runtimes & Fakes`, `.Build`, `Config Validation Tests`, `.Build`, `context.Context`, `API Token Layer`, `TokenKey`, `baselineFiles`, `build`, `.Build`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+  _Cohesion score 0.09411764705882353 - nodes in this community are weakly interconnected._
+- **Why does `Generator` connect `awskey.go` to `Test Runtimes & Fakes`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Should `Persona-gen npm Scripts` be split into smaller, more focused modules?**
   _Cohesion score 0.029850746268656716 - nodes in this community are weakly interconnected._
