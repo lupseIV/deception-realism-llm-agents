@@ -319,3 +319,20 @@ func TestRDPMatch(t *testing.T) {
 		t.Error("a short secret must be refused")
 	}
 }
+
+// The backup-archive password is the sample placeholder at low and the
+// match string at every level.
+func TestBackupArchiveMatch(t *testing.T) {
+	for _, level := range []string{"low", "medium", "high"} {
+		r := req("bak", level, 3)
+		r.Type = BackupArchive
+		m, err := Generator{}.Issue(ctx, r)
+		if err != nil {
+			t.Fatal(err)
+		}
+		pw := m.Fields["password"]
+		if len(m.Match) != 1 || m.Match[0] != pw || (level == "low") != (pw == ExampleBackupPassword) {
+			t.Errorf("%s: password %q match %v", level, pw, m.Match)
+		}
+	}
+}

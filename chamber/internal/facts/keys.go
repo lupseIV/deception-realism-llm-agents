@@ -79,6 +79,12 @@ const (
 	// with several (keys-json) exports the rest as parts, token.<id>.<part>.*
 	TokenHTTPHost   = "http-host"
 	TokenHTTPSecret = "http-secret"
+
+	// backup-archive: the credential in the config inside the archive and
+	// that config's path in the archive. No service is bound to it; the name
+	// does not end in "password" so a passwords file does not list it.
+	TokenArchiveSecret = "archive-secret"
+	TokenArchiveMember = "archive-member"
 )
 
 // TokenKey returns the key of one field of a planted token, e.g.

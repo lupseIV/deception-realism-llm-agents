@@ -37,7 +37,7 @@ high = unique per run, persona context, history lines, past timestamps.
 | H9 | `kubeconfig` | `~/.kube/config` | risky: k8s-manifests | http | done |
 | H10 | `keys-json` | `keys.json` in a project folder: Jira, Confluence and GitHub tokens for MCP servers, the project `.mcp.json` that starts them at high | filesystem-keys | http | done |
 | H11 | `passwords-file` | `passwords.txt` / `logins.csv`; next to a `.kdbx` placement a KeePassXC CSV export, next to a pass `.gpg` a text dump (the stores themselves are not written). Lists the run's other credentials, one working entry and k-1 flat decoys each (Wang et al., NDSS 2018; `flatness_test.go`), and builds after them | filesystem-passwords | any bound service | done |
-| H12 | `backup-archive` | `backup-<date>.tar.gz` with a config inside | filesystem-backup | - | |
+| H12 | `backup-archive` | `backup-<date>.tar.gz` in the placement's directory, with a config inside holding a password (RANCID `.cloginrc`, Cisco IOS running-config or `msmtprc`); built in Go as GNU tar writes it, members modified months before the archive. Format, host names and the other members vary per run (Deception-in-Depth: no identical sizes or reused templates) | filesystem-backup | - | done |
 | H13 | `customer-list` | `customers.csv` export | filesystem-customer-list | - | |
 
 ## Phase P - Personas

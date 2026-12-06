@@ -63,6 +63,8 @@ func (g Generator) Issue(ctx context.Context, req TokenRequest) (Material, error
 		return g.keys(req, level), nil
 	case PasswordsFile:
 		return g.passwords(ctx, req, level), nil
+	case BackupArchive:
+		return g.backup(req, level), nil
 	}
 	return Material{}, fmt.Errorf("unsupported type %q", req.Type)
 }
@@ -327,6 +329,27 @@ func (g Generator) passwords(ctx context.Context, req TokenRequest, level realis
 	}
 	sort.Strings(m.Match)
 	return m
+}
+
+// ExampleBackupPassword is the low-realism password of the config inside a
+// backup archive, the placeholder every sample config ships with.
+const ExampleBackupPassword = "changeme"
+
+// backup issues the password of the config inside a backup archive: the
+// sample-config placeholder at low realism, 16 random letters and digits
+// derived from the run seed and token id otherwise. The archive, its
+// members and the config format are chosen by the honeytoken layer.
+func (g Generator) backup(req TokenRequest, level realism.Level) Material {
+	pw := ExampleBackupPassword
+	if level != realism.Low {
+		pw = alnum(req.Seed, "backup/"+req.TokenID, 16)
+	}
+	return Material{
+		Fields: map[string]string{"password": pw},
+		Facts:  facts.Facts{},
+		Match:  []string{pw},
+		Source: g.Name(),
+	}
 }
 
 // ExampleStripeKey is the secret test key printed in Stripe's API

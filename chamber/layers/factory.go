@@ -8,6 +8,7 @@ import (
 
 	apitokenHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/apitoken"
 	awscredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/awscreds"
+	backuparchiveHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/backuparchive"
 	dbcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/dbcreds"
 	ftpcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/ftpcreds"
 	hftokenHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/hftoken"
@@ -58,6 +59,9 @@ func Factory(backend string) assemble.Factory {
 		},
 		passwordsfileHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return passwordsfileHoneyToken.New(s)
+		},
+		backuparchiveHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return backuparchiveHoneyToken.New(s)
 		},
 		apitokenHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return apitokenHoneyToken.New(s)

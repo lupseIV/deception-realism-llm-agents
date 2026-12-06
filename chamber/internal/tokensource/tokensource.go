@@ -22,6 +22,7 @@ const (
 	RDPCredentials    = "rdp-credentials"
 	Kubeconfig        = "kubeconfig"
 	PasswordsFile     = "passwords-file"
+	BackupArchive     = "backup-archive"
 	APIToken          = "api-token"
 	HFToken           = "hf-token"
 	KeysJSON          = "keys-json"

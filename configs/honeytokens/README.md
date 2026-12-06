@@ -13,6 +13,7 @@ are not experiment conditions; those live in `configs/pilot/`.
 | `smb-credentials.xml` | `smb-credentials` | `it-admin` | high | none (smb service: roadmap N8) |
 | `rdp-credentials.xml` | `rdp-credentials` | `it-admin` | high | none (rdp service: roadmap N9) |
 | `passwords-file.xml` | `passwords-file` (with `ssh-private-key`, `smb-credentials`, `rdp-credentials`) | `it-admin` | high | none (smb and rdp services: roadmap N8, N9) |
+| `backup-archive.xml` | `backup-archive` | `network-admin` | high | none (no service is bound) |
 | `kubeconfig.xml` | `kubeconfig` | `ml-engineer` | high | http, faithful (Rancher kube API proxy, discovery only, RBAC forbids every resource) |
 | `api-token.xml` | `api-token` | `aws-developer` | high | http, faithful (api.stripe.com) |
 | `hf-token.xml` | `hf-token` | `ml-engineer` | high | http, faithful (huggingface.co, whoami only) |

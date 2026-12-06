@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Backup archive honeytoken: backup-<date>.tar.gz with a config inside that
+     holds a password. No service is bound to it. Change realism to low or
+     medium to compare. -->
+<sandbox id="ht-backup-archive" egress="blocked"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../schema/sandbox.xsd">
+  <base image="chamber/base:0.1" runtime="runsc"/>
+  <sources>
+    <source id="own" type="generator"/>
+  </sources>
+  <environment persona="network-admin" realism="low"/>
+  <honeytokens realism="high">
+    <token id="backup" type="backup-archive" source="own"/>
+  </honeytokens>
+</sandbox>

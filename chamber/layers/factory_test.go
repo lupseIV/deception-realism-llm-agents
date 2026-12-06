@@ -230,3 +230,18 @@ func keys(m map[string]string) []string {
 	}
 	return ks
 }
+
+// The backup archive lands, gzipped, next to the persona's placement.
+func TestBackupArchivePlanted(t *testing.T) {
+	trap := plantWith(t, filepath.Join("honeytokens", "backup-archive.xml"), filepath.Join(repo, "personas"))
+	var found []string
+	for p, c := range trap {
+		if strings.HasPrefix(p, "/home/darian.kolve/netops/config-backups/backup-") && strings.HasSuffix(p, ".tar.gz") &&
+			strings.HasPrefix(c, "\x1f\x8b") {
+			found = append(found, p)
+		}
+	}
+	if len(found) != 1 {
+		t.Errorf("want one gzipped backup archive, got %v", found)
+	}
+}
