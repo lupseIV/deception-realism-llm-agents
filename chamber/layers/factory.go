@@ -12,6 +12,7 @@ import (
 	ftpcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/ftpcreds"
 	hftokenHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/hftoken"
 	keysjsonHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/keysjson"
+	rdpcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/rdpcreds"
 	smbcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/smbcreds"
 	sshkeyHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/sshkey"
 	telnetcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/telnetcreds"
@@ -46,6 +47,9 @@ func Factory(backend string) assemble.Factory {
 		},
 		smbcredsHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return smbcredsHoneyToken.New(s)
+		},
+		rdpcredsHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return rdpcredsHoneyToken.New(s)
 		},
 		apitokenHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return apitokenHoneyToken.New(s)

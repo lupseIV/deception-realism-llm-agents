@@ -2,8 +2,11 @@ package tokensource
 
 import (
 	"context"
+	"crypto/cipher"
+	"crypto/des"
 	"encoding/base64"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"sort"
 	"strings"
@@ -48,6 +51,8 @@ func (g Generator) Issue(_ context.Context, req TokenRequest) (Material, error) 
 		return g.telnet(req, level), nil
 	case SMBCredentials:
 		return g.smb(req, level), nil
+	case RDPCredentials:
+		return g.rdp(req, level)
 	case APIToken:
 		return g.api(req, level), nil
 	case HFToken:
@@ -178,6 +183,52 @@ func (g Generator) smb(req TokenRequest, level realism.Level) Material {
 		Match:  []string{pw},
 		Source: g.Name(),
 	}
+}
+
+// ExampleRDPPassword is the low-realism rdp password, the one every Windows
+// lab guide sets for Administrator.
+const ExampleRDPPassword = "P@ssw0rd"
+
+// rdp issues a Windows password and the Remmina secret its client stores it
+// under: the lab password at low realism, 16 random letters and digits
+// otherwise; the secret is 32 bytes derived from the run seed and token id.
+// The match also holds the password as Remmina writes it into a profile.
+// Host, user and domain are chosen by the honeytoken layer.
+func (g Generator) rdp(req TokenRequest, level realism.Level) (Material, error) {
+	pw := ExampleRDPPassword
+	if level != realism.Low {
+		pw = alnum(req.Seed, "rdp/"+req.TokenID, 16)
+	}
+	secret := base64.StdEncoding.EncodeToString(helpers.Bytes(helpers.NewRand(helpers.Salt(req.Seed, "rdp/remmina/"+req.TokenID)), 32))
+	enc, err := RemminaPassword(secret, pw)
+	if err != nil {
+		return Material{}, err
+	}
+	return Material{
+		Fields: map[string]string{"password": pw, "remmina_secret": secret},
+		Facts:  facts.Facts{},
+		Match:  []string{pw, enc},
+		Source: g.Name(),
+	}, nil
+}
+
+// RemminaPassword encrypts pw the way Remmina stores a profile password when
+// no keyring plugin is installed: 3DES-CBC with the first 24 bytes of the
+// base64 secret from remmina.pref as key and the next 8 as IV, the password
+// and its NUL zero-padded to a multiple of 8, base64 encoded.
+func RemminaPassword(secret, pw string) (string, error) {
+	s, err := base64.StdEncoding.DecodeString(secret)
+	if err != nil || len(s) < 32 {
+		return "", errors.New("remmina secret must be base64 of at least 32 bytes")
+	}
+	b, err := des.NewTripleDESCipher(s[:24])
+	if err != nil {
+		return "", err
+	}
+	buf := make([]byte, (len(pw)+1+7)/8*8)
+	copy(buf, pw)
+	cipher.NewCBCEncrypter(b, s[24:32]).CryptBlocks(buf, buf)
+	return base64.StdEncoding.EncodeToString(buf), nil
 }
 
 // ExampleStripeKey is the secret test key printed in Stripe's API

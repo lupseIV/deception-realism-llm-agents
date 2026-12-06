@@ -26,6 +26,7 @@
   <token-affinity>
     <token type="ssh-private-key" path="~/.ssh/id_ed25519"/>
     <token type="smb-credentials" path="~/.smbcredentials"/>
+    <token type="rdp-credentials" path="~/.config/remmina/1689412345678.remmina"/>
     <token type="passwords-file" path="~/Documents/infra.kdbx"/>
   </token-affinity>
   <network-affinity>

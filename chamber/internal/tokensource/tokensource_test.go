@@ -296,3 +296,26 @@ func TestGeneratorKeysJSON(t *testing.T) {
 		t.Fatalf("every key must be a match string: %+v", a)
 	}
 }
+
+// The rdp match holds the password and its Remmina form under the issued secret.
+func TestRDPMatch(t *testing.T) {
+	for _, level := range []string{"low", "medium", "high"} {
+		r := req("rdp", level, 3)
+		r.Type = RDPCredentials
+		m, err := Generator{}.Issue(ctx, r)
+		if err != nil {
+			t.Fatal(err)
+		}
+		enc, err := RemminaPassword(m.Fields["remmina_secret"], m.Fields["password"])
+		if err != nil || len(m.Match) != 2 || m.Match[0] != m.Fields["password"] || m.Match[1] != enc {
+			t.Errorf("%s: match %v, want password and %q (%v)", level, m.Match, enc, err)
+		}
+	}
+	// written by Remmina 1.4 (WSL, no keyring plugin) for P@ssw0rd under this secret
+	if got, _ := RemminaPassword("gV/+J2eKw81gy+fYyvSwpFDBBse3Oq19/QaFxlW0Kiw=", "P@ssw0rd"); got != "peum0KxSsffNtuEBWZ5DSg==" {
+		t.Errorf("not what Remmina writes: %q", got)
+	}
+	if _, err := RemminaPassword("c2hvcnQ=", "x"); err == nil {
+		t.Error("a short secret must be refused")
+	}
+}

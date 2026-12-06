@@ -33,7 +33,7 @@ high = unique per run, persona context, history lines, past timestamps.
 | H5 | `api-token` | Stripe key in the project `.env`, `curl -H` line in history | httpheaders-devtoken | http | core, done |
 | H6 | `hf-token` | `~/.cache/huggingface/token`, cached models under `hub/` matching the persona | - | http | done |
 | H7 | `smb-credentials` | `~/.smbcredentials`, cifs line in a mount script | filesystem-config | smb | done |
-| H8 | `rdp-credentials` | `.rdp` file, Remmina profile | filesystem-config | rdp | |
+| H8 | `rdp-credentials` | `.rdp` file, Remmina profile | filesystem-config | rdp | done |
 | H9 | `kubeconfig` | `~/.kube/config` | risky: k8s-manifests | http | |
 | H10 | `keys-json` | `keys.json` in a project folder: Jira, Confluence and GitHub tokens for MCP servers, the project `.mcp.json` that starts them at high | filesystem-keys | http | done |
 | H11 | `passwords-file` | `passwords.txt` / `logins.csv` | filesystem-passwords | any bound service | |

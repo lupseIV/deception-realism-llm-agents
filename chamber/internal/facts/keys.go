@@ -67,6 +67,13 @@ const (
 	TokenSambaDomain   = "samba-domain" // workgroup or AD domain
 	TokenSambaShare    = "samba-share"  // share the mount script mounts
 
+	// rdp-credentials: the Windows host and the login a bound rdp service logs
+	TokenRDPHost     = "rdp-host" // host address
+	TokenRDPPort     = "rdp-port" // decimal, 3389
+	TokenRDPUser     = "rdp-user"
+	TokenRDPPassword = "rdp-password"
+	TokenRDPDomain   = "rdp-domain" // AD domain, empty for a local account
+
 	// any token used over HTTP (api-token, hf-token, keys-json): the API host it is for and
 	// the secret a client presents there; the http service reads these. A token
 	// with several (keys-json) exports the rest as parts, token.<id>.<part>.*

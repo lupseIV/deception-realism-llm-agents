@@ -11,6 +11,7 @@ are not experiment conditions; those live in `configs/pilot/`.
 | `ftp-credentials.xml` | `ftp-credentials` | `server-host` | high | none (ftp service: roadmap N4) |
 | `telnet-credentials.xml` | `telnet-credentials` | `network-admin` | high | none (telnet service: roadmap N5) |
 | `smb-credentials.xml` | `smb-credentials` | `it-admin` | high | none (smb service: roadmap N8) |
+| `rdp-credentials.xml` | `rdp-credentials` | `it-admin` | high | none (rdp service: roadmap N9) |
 | `api-token.xml` | `api-token` | `aws-developer` | high | http, faithful (api.stripe.com) |
 | `hf-token.xml` | `hf-token` | `ml-engineer` | high | http, faithful (huggingface.co, whoami only) |
 | `keys-json.xml` | `keys-json` | `ml-engineer` | high | http, faithful (api.github.com /user; at high <company>.atlassian.net current user) |
