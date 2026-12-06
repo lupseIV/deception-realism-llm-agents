@@ -255,3 +255,12 @@ func TestCustomerListPlanted(t *testing.T) {
 		t.Errorf("customer list:\n%.300s", c)
 	}
 }
+
+// The PDFs land under the manager's ~/Downloads and ~/Documents.
+func TestPDFDocumentsPlanted(t *testing.T) {
+	trap := plantWith(t, filepath.Join("honeytokens", "pdf-documents.xml"), filepath.Join(repo, "personas"))
+	c := trap["/home/miriam.calloway/Downloads/Lindowvale_IT_INV-30977.pdf"]
+	if !strings.HasPrefix(c, "%PDF-1.4") || !strings.Contains(c, "LVIT-INV-30977") {
+		t.Errorf("invoice:\n%.200s", c)
+	}
+}

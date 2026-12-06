@@ -1,0 +1,2 @@
+Downloads/sample_invoice.pdf	SAMPLE-0001
+Documents/test_document.pdf	TEST-DOC-0001

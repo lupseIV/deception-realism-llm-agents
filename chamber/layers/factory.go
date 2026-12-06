@@ -16,6 +16,7 @@ import (
 	keysjsonHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/keysjson"
 	kubeconfigHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/kubeconfig"
 	passwordsfileHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/passwordsfile"
+	pdfdocumentsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/pdfdocuments"
 	rdpcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/rdpcreds"
 	smbcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/smbcreds"
 	sshkeyHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/sshkey"
@@ -66,6 +67,9 @@ func Factory(backend string) assemble.Factory {
 		},
 		customerlistHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return customerlistHoneyToken.New(s)
+		},
+		pdfdocumentsHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return pdfdocumentsHoneyToken.New(s)
 		},
 		apitokenHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return apitokenHoneyToken.New(s)

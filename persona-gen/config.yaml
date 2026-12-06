@@ -57,7 +57,8 @@ classify:                     # classify_seeds.py
 generate:                     # generate.py
   honeytokens: [aws-credentials, ssh-private-key, db-credentials, ftp-credentials,
                 telnet-credentials, api-token, hf-token, smb-credentials, rdp-credentials,
-                kubeconfig, keys-json, passwords-file, backup-archive, customer-list]
+                kubeconfig, keys-json, passwords-file, backup-archive, customer-list,
+                pdf-documents]
   network-services: [aws, dns, ssh, sftp, ftp, telnet, http, postgres, smb, rdp, ntp]
   wear-files: [shell, git, project, editor, repl, ssh, downloads, caches, cron, tmux,
                docker, system-logs, ai-tools, trash]

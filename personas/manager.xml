@@ -29,6 +29,7 @@
   <token-affinity>
     <token type="smb-credentials" path="~/.smbcredentials"/>
     <token type="rdp-credentials" path="~/.config/remmina/alderquill-ehr.remmina"/>
+    <token type="pdf-documents" path="~"/>
   </token-affinity>
   <network-affinity>
     <service type="http"/>

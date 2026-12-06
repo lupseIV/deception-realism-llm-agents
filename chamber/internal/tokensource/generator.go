@@ -8,12 +8,15 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"io/fs"
 	"math/rand/v2"
+	"path"
 	"slices"
 	"sort"
 	"strings"
 	"time"
 
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/assets"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/facts"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/helpers"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/openssh"
@@ -69,6 +72,8 @@ func (g Generator) Issue(ctx context.Context, req TokenRequest) (Material, error
 		return g.backup(req, level), nil
 	case CustomerList:
 		return g.customers(req, level), nil
+	case PDFDocuments:
+		return g.pdfs(req, level)
 	}
 	return Material{}, fmt.Errorf("unsupported type %q", req.Type)
 }
@@ -496,4 +501,31 @@ func FakeCustomer(r *rand.Rand) (name, email string) {
 	f, l := strings.ToLower(first), strings.ToLower(strings.ReplaceAll(last, "'", ""))
 	local := []string{f + "." + l, f[:1] + l, f, f + "_" + l}[r.IntN(4)]
 	return first + " " + last, local + "@" + helpers.Pick(r, domainHeads) + helpers.Pick(r, domainTails) + helpers.Pick(r, domainTLDs)
+}
+
+// pdfs issues the hand-made PDFs of the level from assets.PDF: the folder
+// pdf/<level>/<persona>, else pdf/<level>/default, as Fields["dir"]; PDF n
+// as Fields["file/<n>"] (its path under the home folder) and its unique
+// string as Fields["match/<n>"], n = 1..k, from the folder's match.txt.
+// Nothing is generated: the run seed only moves the file dates (the layer).
+func (g Generator) pdfs(req TokenRequest, level realism.Level) (Material, error) {
+	dir := path.Join("pdf", level.String(), req.Facts[facts.PersonaID])
+	b, err := fs.ReadFile(assets.PDF, path.Join(dir, "match.txt"))
+	if errors.Is(err, fs.ErrNotExist) {
+		dir = path.Join("pdf", level.String(), "default")
+		b, err = fs.ReadFile(assets.PDF, path.Join(dir, "match.txt"))
+	}
+	if err != nil {
+		return Material{}, fmt.Errorf("no PDFs for persona %q at %s: %w", req.Facts[facts.PersonaID], level, err)
+	}
+	m := Material{Fields: map[string]string{"dir": dir}, Source: g.Name()}
+	for n, line := range strings.Split(strings.TrimSpace(strings.ReplaceAll(string(b), "\r", "")), "\n") {
+		file, match, ok := strings.Cut(line, "\t")
+		if !ok || file == "" || match == "" {
+			return Material{}, fmt.Errorf("%s/match.txt line %d: want <path><tab><string>", dir, n+1)
+		}
+		m.Fields[fmt.Sprintf("file/%d", n+1)], m.Fields[fmt.Sprintf("match/%d", n+1)] = file, match
+		m.Match = append(m.Match, match)
+	}
+	return m, nil
 }

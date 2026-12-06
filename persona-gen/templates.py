@@ -107,6 +107,7 @@ TOKEN_PATHS = {
     "passwords-file": "a plain-text or CSV list of logins (e.g. passwords.txt, logins.csv), not an encrypted store",
     "backup-archive": "a config backup archive named backup-YYYY-MM-DD.tar.gz, in the folder this person keeps backups in",
     "customer-list": "a CSV export of the company's customers (e.g. customers.csv)",
+    "pdf-documents": "the home folder (~); the chamber copies invoice and internal PDFs under ~/Downloads and ~/Documents",
 }
 
 

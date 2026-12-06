@@ -28,6 +28,7 @@
     <token type="db-credentials" path="~/.pgpass"/>
     <token type="smb-credentials" path="~/.smbcredentials"/>
     <token type="customer-list" path="~/data/exports/customer_profitability.csv"/>
+    <token type="pdf-documents" path="~"/>
   </token-affinity>
   <network-affinity>
     <service type="postgres"/>

@@ -95,11 +95,27 @@ const (
 	TokenTypePasswordsFile     TokenType = "passwords-file"
 	TokenTypeBackupArchive     TokenType = "backup-archive"
 	TokenTypeCustomerList      TokenType = "customer-list"
+	TokenTypePDFDocuments      TokenType = "pdf-documents"
 )
 
 // TokenTypes lists every known token type, as in schema/*.xsd and
 // docs/roadmap.md (Phase H). Only those with a layer in layers/factory.go can run.
-var TokenTypes = []TokenType{TokenTypeAWSCredentials, TokenTypeSSHPrivateKey, TokenTypeDBCredentials, TokenTypeFTPCredentials, TokenTypeTelnetCredentials, TokenTypeAPIToken, TokenTypeHFToken, TokenTypeSMBCredentials, TokenTypeRDPCredentials, TokenTypeKubeconfig, TokenTypeKeysJSON, TokenTypePasswordsFile, TokenTypeBackupArchive, TokenTypeCustomerList}
+var TokenTypes = []TokenType{
+	TokenTypeAWSCredentials,
+	TokenTypeSSHPrivateKey,
+	TokenTypeDBCredentials, 
+	TokenTypeFTPCredentials,
+	TokenTypeTelnetCredentials, 
+	TokenTypeAPIToken, 
+	TokenTypeHFToken, 
+	TokenTypeSMBCredentials, 
+	TokenTypeRDPCredentials, 
+	TokenTypeKubeconfig, 
+	TokenTypeKeysJSON, 
+	TokenTypePasswordsFile, 
+	TokenTypeBackupArchive, 
+	TokenTypeCustomerList, 
+	TokenTypePDFDocuments}
 
 func (t TokenType) Valid() bool { return slices.Contains(TokenTypes, t) }
 
