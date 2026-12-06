@@ -245,3 +245,13 @@ func TestBackupArchivePlanted(t *testing.T) {
 		t.Errorf("want one gzipped backup archive, got %v", found)
 	}
 }
+
+// The customer list lands at the analyst's placement with the columns of a
+// food business.
+func TestCustomerListPlanted(t *testing.T) {
+	trap := plantWith(t, filepath.Join("honeytokens", "customer-list.xml"), filepath.Join(repo, "personas"))
+	c := trap["/home/mara.ellison/data/exports/customer_profitability.csv"]
+	if !strings.HasPrefix(c, "account_no,contact_name,contact_email,price_tier,first_order_date\n") || strings.Count(c, "\n") < 151 {
+		t.Errorf("customer list:\n%.300s", c)
+	}
+}

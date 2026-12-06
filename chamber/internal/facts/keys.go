@@ -85,6 +85,10 @@ const (
 	// does not end in "password" so a passwords file does not list it.
 	TokenArchiveSecret = "archive-secret"
 	TokenArchiveMember = "archive-member"
+
+	// customer-list: the address of one marked row, exported as a part
+	// token.<id>.<n>.customer-email; the rows are invented, never real data
+	TokenCustomerEmail = "customer-email"
 )
 
 // TokenKey returns the key of one field of a planted token, e.g.
