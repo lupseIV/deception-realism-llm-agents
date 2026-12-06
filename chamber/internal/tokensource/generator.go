@@ -44,6 +44,8 @@ func (g Generator) Issue(_ context.Context, req TokenRequest) (Material, error) 
 		return g.db(req, level), nil
 	case FTPCredentials:
 		return g.ftp(req, level), nil
+	case TelnetCredentials:
+		return g.telnet(req, level), nil
 	case APIToken:
 		return g.api(req, level), nil
 	case HFToken:
@@ -132,6 +134,26 @@ func (g Generator) ftp(req TokenRequest, level realism.Level) Material {
 		Fields: map[string]string{"password": pw},
 		Facts:  facts.Facts{},
 		Match:  match,
+		Source: g.Name(),
+	}
+}
+
+// ExampleTelnetPassword is the low-realism telnet password, the factory
+// default of countless routers and cameras (admin/admin).
+const ExampleTelnetPassword = "admin"
+
+// telnet issues a device password: the factory default at low realism, 12
+// random letters and digits derived from the run seed and token id
+// otherwise. Device, address and user are chosen by the honeytoken layer.
+func (g Generator) telnet(req TokenRequest, level realism.Level) Material {
+	pw := ExampleTelnetPassword
+	if level != realism.Low {
+		pw = alnum(req.Seed, "telnet/"+req.TokenID, 12)
+	}
+	return Material{
+		Fields: map[string]string{"password": pw},
+		Facts:  facts.Facts{},
+		Match:  []string{pw},
 		Source: g.Name(),
 	}
 }

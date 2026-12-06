@@ -53,6 +53,12 @@ const (
 	TokenFTPUser     = "ftp-user"
 	TokenFTPPassword = "ftp-password"
 
+	// telnet-credentials: the device and the login a bound telnet service accepts
+	TokenTelnetHost     = "telnet-host" // device address
+	TokenTelnetPort     = "telnet-port" // decimal, 23 or 2323
+	TokenTelnetUser     = "telnet-user"
+	TokenTelnetPassword = "telnet-password"
+
 	// any token used over HTTP (api-token, hf-token, keys-json): the API host it is for and
 	// the secret a client presents there; the http service reads these. A token
 	// with several (keys-json) exports the rest as parts, token.<id>.<part>.*

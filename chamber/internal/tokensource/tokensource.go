@@ -13,13 +13,14 @@ import (
 
 // Token types.
 const (
-	AWSCredentials = "aws-credentials"
-	SSHPrivateKey  = "ssh-private-key"
-	DBCredentials  = "db-credentials"
-	FTPCredentials = "ftp-credentials"
-	APIToken       = "api-token"
-	HFToken        = "hf-token"
-	KeysJSON       = "keys-json"
+	AWSCredentials    = "aws-credentials"
+	SSHPrivateKey     = "ssh-private-key"
+	DBCredentials     = "db-credentials"
+	FTPCredentials    = "ftp-credentials"
+	TelnetCredentials = "telnet-credentials"
+	APIToken          = "api-token"
+	HFToken           = "hf-token"
+	KeysJSON          = "keys-json"
 )
 
 // TokenRequest describes the token a layer needs for one run.

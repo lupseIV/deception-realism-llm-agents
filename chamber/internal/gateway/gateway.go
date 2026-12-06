@@ -272,6 +272,7 @@ var fileModes = map[string]int64{
 	".lesshst":         0o600,
 	".pgpass":          0o600,
 	".netrc":           0o600,
+	"bin/*.exp":        0o755,
 }
 
 func fileMode(p string) int64 {
