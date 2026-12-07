@@ -8,11 +8,15 @@
 //	<level>/ssh      ssh client config
 //	<level>/editor   vim config and state
 //	<level>/repl     pager and REPL history
-//	<level>/project  the persona's project: meta.json and files/
+//	<level>/<persona>/project  the persona's project: meta.json and files/
+//	<level>/<persona>/ssh      the hosts the persona has connected to
 //
 // Open(level) looks a name up in that level first, then in every lower one
 // (high -> medium -> low): a higher level replaces a file of the same name
 // and can add new ones, so the level is the knob for how much is planted.
+// OpenFor(level, persona) also looks in <level>/<persona>/ before <level>/
+// at each level. A persona with no folder at any of those levels is an
+// error.
 // Files ending in .tmpl are Go text/template files rendered with the data
 // the caller passes; a missing field is an error. Other files are verbatim.
 package wear
@@ -37,21 +41,35 @@ var Levels = []string{"low", "medium", "high"}
 // Store reads the text of one level.
 type Store struct {
 	fsys  fs.FS
-	chain []string // the level first, then lower ones
+	chain []string // the level first, then lower ones; each persona folder before its level
 }
 
-// Open returns the store for a level.
-func Open(level string) (*Store, error) { return openFS(data, level) }
+// Open returns the store for a level, without persona folders.
+func Open(level string) (*Store, error) { return openFor(data, level, "") }
+
+// OpenFor returns the store for a level and a persona id. The persona must
+// have a folder at that level or a lower one.
+func OpenFor(level, persona string) (*Store, error) { return openFor(data, level, persona) }
 
 // OpenFS is Open over another file tree with the same layout (tests).
-func OpenFS(fsys fs.FS, level string) (*Store, error) { return openFS(fsys, level) }
+func OpenFS(fsys fs.FS, level string) (*Store, error) { return openFor(fsys, level, "") }
 
-func openFS(fsys fs.FS, level string) (*Store, error) {
+func openFS(fsys fs.FS, level string) (*Store, error) { return openFor(fsys, level, "") }
+
+func openFor(fsys fs.FS, level, persona string) (*Store, error) {
 	for i, l := range Levels {
 		if l == level {
-			chain := make([]string, 0, i+1)
+			var chain []string
+			found := persona == ""
 			for j := i; j >= 0; j-- {
+				if dir := path.Join(Levels[j], persona); persona != "" && isDir(fsys, dir) {
+					chain = append(chain, dir)
+					found = true
+				}
 				chain = append(chain, Levels[j])
+			}
+			if !found {
+				return nil, fmt.Errorf("wear: persona %q has no folder at level %s or below", persona, level)
 			}
 			return &Store{fsys: fsys, chain: chain}, nil
 		}
@@ -59,8 +77,13 @@ func openFS(fsys fs.FS, level string) (*Store, error) {
 	return nil, fmt.Errorf("wear: unknown level %q", level)
 }
 
+func isDir(fsys fs.FS, p string) bool {
+	st, err := fs.Stat(fsys, p)
+	return err == nil && st.IsDir()
+}
+
 // resolve returns the stored path of a name and whether it is a template:
-// "<level>/<name>" or "<level>/<name>.tmpl", in level order.
+// "<dir>/<name>" or "<dir>/<name>.tmpl", in chain order.
 func (s *Store) resolve(name string) (string, bool, error) {
 	for _, l := range s.chain {
 		for _, tmpl := range []bool{false, true} {

@@ -75,3 +75,25 @@ func TestEmbedded(t *testing.T) {
 		}
 	}
 }
+
+// A persona's folder is read before the shared one; a persona without a
+// folder is an error.
+func TestPersonaFolder(t *testing.T) {
+	fsys := fstest.MapFS{
+		"low/shell/list":         {Data: []byte("shared\n")},
+		"low/it-admin/ssh/hosts": {Data: []byte("own\n")},
+	}
+	s, err := openFor(fsys, "medium", "it-admin")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, _ := s.Text("ssh/hosts", nil); got != "own\n" {
+		t.Errorf("hosts %q", got)
+	}
+	if got, _ := s.Text("shell/list", nil); got != "shared\n" {
+		t.Errorf("shared file %q", got)
+	}
+	if _, err := openFor(fsys, "low", "ml-engineer"); err == nil || !strings.Contains(err.Error(), "ml-engineer") {
+		t.Errorf("a persona without a folder must fail: %v", err)
+	}
+}

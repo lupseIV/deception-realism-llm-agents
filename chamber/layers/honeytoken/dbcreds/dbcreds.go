@@ -135,7 +135,7 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 		l.files = []master.File{{Path: envPath, ModTime: g.now, Append: true, Content: "DATABASE_URL=" + c.url() + "\n"}}
 	case "high":
 		slug := cmp.Or(in[facts.PersonaCompanySlug], "corp")
-		db, user := exampleLogin()
+		db, user := exampleLogin(string(l.spec.Persona.ID))
 		if db == "" || user == "" {
 			db = projectName(envPath, slug)
 			user = db + "_app"
@@ -164,8 +164,8 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 // the wear store, so the planted .env looks like a filled-in copy of the
 // file next to it, whatever the persona's repo folder is called.
 // shortcut: reads the low environment level, the only one built; take the run's level once medium exists.
-func exampleLogin() (db, user string) {
-	w, err := wear.Open("low")
+func exampleLogin(persona string) (db, user string) {
+	w, err := wear.OpenFor("low", persona)
 	if err != nil {
 		return "", ""
 	}

@@ -21,10 +21,10 @@ gateway image needs no extra files.
 |---|---|---|
 | `shell/` | `bashrc`, `bashrc_additions`, `profile`, `bash_logout`, `bash_aliases.tmpl`, `side_commands.tmpl` (history vocabulary, one command per line) | `~/.bashrc`, `~/.profile`, `~/.bash_logout`, `~/.bash_aliases`, lines of `~/.bash_history` |
 | `git/` | `gitconfig.tmpl`, `ignore`, `remote.tmpl`, `repo_config.tmpl`, `info_exclude`, `description` | `~/.gitconfig`, `~/.config/git/ignore`, the project's `.git/config`, `.git/info/exclude`, `.git/description` |
-| `ssh/` | `config.tmpl`, `known_hosts_names.tmpl` (one host per line) | `~/.ssh/config`, one hashed `~/.ssh/known_hosts` line per host |
+| `ssh/` | `config.tmpl`; per persona `<persona>/ssh/known_hosts_names.tmpl` (one host per line) | `~/.ssh/config`, one hashed `~/.ssh/known_hosts` line per host |
 | `editor/` | `vimrc`, `viminfo.tmpl` | `~/.vimrc`, `~/.viminfo` |
 | `repl/` | `lesshst`, `python_history` | `~/.lesshst`, `~/.python_history` |
-| `project/` | `meta.json`, `files/` | the persona's project under `~/work/<repo>`, as a git clone |
+| `<persona>/project/` | `meta.json`, `files/` | the persona's project under `~/work/<repo>`, as a git clone |
 
 ## Rules
 
@@ -32,6 +32,10 @@ gateway image needs no extra files.
   in each lower one (high, medium, low). A file at a higher level replaces
   the same path below it; a new path adds a file. For `project/files/` the
   folders are merged the same way.
+- **Persona folders.** `wear.OpenFor(level, persona)` looks in
+  `<level>/<persona>/` before `<level>/` at each level. A persona with no
+  folder at that level or below is an error: add `low/<persona>/` before
+  running it.
 - **Templates.** Files ending in `.tmpl` are Go `text/template` files. A
   missing field is an error. Fields: `FullName`, `User`, `Domain`, `Company`,
   `GitHost`, `Bastion`, `Repo`, `Remote`, `Marks` (list of `Index`, `Line`,

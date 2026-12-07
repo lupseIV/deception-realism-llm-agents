@@ -14,7 +14,7 @@ import (
 // Every commit changes exactly the files it lists.
 func testMeta(t *testing.T) *projectMeta {
 	t.Helper()
-	w, err := wear.Open("low")
+	w, err := wear.OpenFor("low", "aws-developer")
 	if err != nil {
 		t.Fatal(err)
 	}

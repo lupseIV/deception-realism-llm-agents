@@ -72,7 +72,7 @@ func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
 	}
 	id := l.persona.Identity
 	home := "/home/" + id.User
-	w, err := wear.Open(in[master.RealismKey])
+	w, err := wear.OpenFor(in[master.RealismKey], string(l.persona.ID))
 	if err != nil {
 		return nil, err
 	}
