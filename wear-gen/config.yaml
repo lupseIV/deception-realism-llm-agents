@@ -39,8 +39,11 @@ plan:                         # plan.py
     low: 30
     medium: 120
     high: 365
-  tasks_per_day: 6            # average tasks on a working day                       (--tasks-per-day)
+  tasks_per_day: 4            # average tasks on a working day                       (--tasks-per-day)
+  window_days: 14             # days planned per model call; later calls see the earlier tasks (--window-days)
+  context_tasks: 20           # earlier tasks shown to the next call, newest last    (--context-tasks)
   data_type: generated        # wear type of artifacts the LLM writes as data (browser history, GUI state)
+  forbidden: ["aws ", "aws_", ".aws", "akia", "secret", "password", "token", "private key"]  # no credentials in wear (chamber/wear/README.md); substring, case-insensitive
   fix_attempts: 2             # retries with the validation errors before giving up  (--fix-attempts)
   out_dir: wear-gen/plans     # <id>.<level>.json, committed with the bundle         (--out-dir)
   force: false                # replace an existing plan                             (--force / --no-force)
@@ -59,7 +62,10 @@ execute:                      # execute.py
     ml-engineer: chamber/base:0.1
     network-admin: chamber/base:0.1
     server-host: chamber/base:0.1
-  network: none               # docker --network; none = no egress for planned commands (--network)
+  network:                    # docker --network per level; the model works offline below high
+    low: none
+    medium: none
+    high: bridge
   task_timeout: 120           # seconds per task before it is killed                (--task-timeout)
   work_dir: logs/wear-gen     # per run: container diff, exported files, task log (git-ignored) (--work-dir)
   force: false                # run again over an existing work_dir/<id>/<level>    (--force / --no-force)

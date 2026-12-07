@@ -1,3 +1,4 @@
+import re
 import sys
 from pathlib import Path
 
@@ -26,11 +27,11 @@ def test_every_section_has_exactly_its_keys():
 def test_missing_and_unknown_keys_stop(tmp_path: Path):
     text = settings.CONFIG.read_text(encoding="utf-8")
     missing = tmp_path / "missing.yaml"
-    missing.write_text(text.replace("  tasks_per_day: 6", ""), encoding="utf-8")
+    missing.write_text(re.sub(r"\n  tasks_per_day:[^\n]*", "", text), encoding="utf-8")
     with pytest.raises(config.ConfigError, match="missing tasks_per_day"):
         settings.section(settings.load(missing), "plan", {})
     unknown = tmp_path / "unknown.yaml"
-    unknown.write_text(text.replace("  tasks_per_day: 6", "  tasks_per_day: 6\n  colour: red"), encoding="utf-8")
+    unknown.write_text(text.replace("\n  tasks_per_day:", "\n  colour: red\n  tasks_per_day:"), encoding="utf-8")
     with pytest.raises(config.ConfigError, match="unknown keys"):
         settings.section(settings.load(unknown), "plan", {})
 
@@ -48,3 +49,11 @@ def test_cli_overrides_and_levels_are_checked():
 def test_every_role_has_a_base_image():
     roles = {p.stem for p in (config.ROOT / "persona-gen" / "roles").glob("*.json")}
     assert roles <= set(settings.section(settings.load(), "execute", {})["base_image"])
+
+
+def test_network_is_set_per_level():
+    cfg = settings.load()
+    assert settings.section(cfg, "execute", {})["network"] == {"low": "none", "medium": "none", "high": "bridge"}
+    cfg.sections["execute"] = {**cfg.sections["execute"], "network": {"low": "none"}}
+    with pytest.raises(config.ConfigError, match="network: no value for"):
+        settings.section(cfg, "execute", {"levels": ["low", "high"]})

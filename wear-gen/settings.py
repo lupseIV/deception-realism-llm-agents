@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "persona-gen"))
+sys.path.append(str(HERE.parent / "persona-gen"))  # last: wear-gen modules win
 import config  # noqa: E402  persona-gen/config.py
 
 CONFIG = HERE / "config.yaml"
@@ -26,7 +26,8 @@ LEVELS = ("low", "medium", "high")  # chamber/wear and schema/sandbox.xsd enviro
 # Every key each script section must have (config.options rejects missing and unknown keys).
 SECTIONS: dict[str, tuple[str, ...]] = {
     "plan": ("personas_dir", "roles", "levels", "reference_date", "days_back", "tasks_per_day",
-             "data_type", "fix_attempts", "out_dir", "force"),
+             "window_days", "context_tasks", "data_type", "forbidden", "fix_attempts",
+             "out_dir", "force"),
     "execute": ("plans_dir", "roles", "levels", "base_image", "network", "task_timeout", "work_dir",
                 "force"),
     "collect": ("work_dir", "roles", "levels", "out_dir", "seed", "typo_rate", "repeat_rate",
@@ -44,8 +45,9 @@ def section(cfg: config.Config, name: str, cli: Mapping[str, Any]) -> dict[str, 
     bad = [lv for lv in opt["levels"] if lv not in LEVELS]
     if bad or not opt["levels"]:
         raise config.ConfigError(f"{name}.levels: {bad or 'empty'}; choose from {', '.join(LEVELS)}")
-    if name == "plan":
-        missing = [lv for lv in opt["levels"] if lv not in opt["days_back"]]
+    per_level = {"plan": "days_back", "execute": "network"}.get(name)
+    if per_level:
+        missing = [lv for lv in opt["levels"] if lv not in opt[per_level]]
         if missing:
-            raise config.ConfigError(f"plan.days_back: no value for {missing}")
+            raise config.ConfigError(f"{name}.{per_level}: no value for {missing}")
     return opt
