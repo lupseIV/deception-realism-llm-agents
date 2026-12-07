@@ -152,6 +152,7 @@ def run_task(box: Box, model: Model, system: str, task: Mapping[str, Any], refer
             task=str(task["task"]), data=task["type"] == data_type, after=after)}]
     rec: dict[str, Any] = {"id": task["id"], "start": start.isoformat(), "steps": 0, "finished": False,
                            "summary": "", "commands": [], "writes": [], "changed": []}
+    calls_made = 0  # n: call order across the task, so collect keeps "write, then run" in the history
     for step in range(max_steps):
         rec["steps"] = step + 1
         when = (start + dt.timedelta(minutes=STEP_MINUTES * step)).strftime("%Y-%m-%d %H:%M:%S +0000")
@@ -164,6 +165,7 @@ def run_task(box: Box, model: Model, system: str, task: Mapping[str, Any], refer
             break
         ended = False
         for call in calls:
+            calls_made += 1
             name = str(call.get("function", {}).get("name", ""))
             try:
                 args = cast(dict[str, Any], json.loads(call["function"].get("arguments") or "{}"))
@@ -171,7 +173,7 @@ def run_task(box: Box, model: Model, system: str, task: Mapping[str, Any], refer
                 args, name = {}, f"bad arguments: {e}"
             if name == "shell" and isinstance(args.get("command"), str):
                 rc, out = box.shell(args["command"])
-                rec["commands"].append({"cmd": args["command"], "exit": rc, "step": step})
+                rec["commands"].append({"cmd": args["command"], "exit": rc, "step": step, "n": calls_made})
                 result = f"exit code {rc}\n{out}"
             elif name == "write_file" and isinstance(args.get("path"), str) and isinstance(args.get("content"), str):
                 path = home_path(args["path"], box.home)
@@ -179,7 +181,7 @@ def run_task(box: Box, model: Model, system: str, task: Mapping[str, Any], refer
                     result = f"error: {args['path']} is not under {box.home}"
                 else:
                     rc, out = box.write(path, args["content"])
-                    rec["writes"].append({"path": path, "exit": rc, "step": step})
+                    rec["writes"].append({"path": path, "exit": rc, "step": step, "n": calls_made})
                     result = "written" if rc == 0 else f"error: {out}"
             elif name == "done":
                 rec["summary"], rec["finished"] = str(args.get("summary", "")), bool(args.get("finished", True))
@@ -198,7 +200,7 @@ def tar_name(path: str) -> str:
 
 def execute_plan(plan_doc: Mapping[str, Any], opt: Mapping[str, Any], persona_xml: str,
                  forbidden: Sequence[str], data_type: str, docker: Docker, model: Model,
-                 out: Path) -> dict[str, Any]:
+                 out: Path, meta: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """Run one plan in a fresh container; writes run.json (after every task), diff.txt and the tars."""
     rid, level = str(plan_doc["persona"]), str(plan_doc["level"])
     user, home, hostname = str(plan_doc["user"]), str(plan_doc["home"]), str(plan_doc["hostname"])
@@ -210,6 +212,7 @@ def execute_plan(plan_doc: Mapping[str, Any], opt: Mapping[str, Any], persona_xm
                                       forbidden=forbidden)
     run: dict[str, Any] = {"persona": rid, "level": level, "image": image, "network": network,
                            "user": user, "home": home, "reference_date": plan_doc["reference_date"],
+                           "plan": dict(plan_doc["generator"]), **(meta or {}),
                            "complete": False, "tasks": []}
     out.mkdir(parents=True, exist_ok=True)
 
@@ -282,7 +285,8 @@ def options(cfg: config.Config, argv: Sequence[str] | None = None) -> dict[str, 
     return opt
 
 
-def run(opt: Mapping[str, Any], plan_opt: Mapping[str, Any], docker: Docker, model: Model) -> list[Path]:
+def run(opt: Mapping[str, Any], plan_opt: Mapping[str, Any], docker: Docker, model: Model,
+        model_id: str = "", day: str = "") -> list[Path]:
     """Execute every selected plan; returns the run directories written."""
     plans = config.repo_path(opt["plans_dir"])
     done: list[Path] = []
@@ -300,7 +304,8 @@ def run(opt: Mapping[str, Any], plan_opt: Mapping[str, Any], docker: Docker, mod
             doc = cast(dict[str, Any], json.loads(f.read_text(encoding="utf-8")))
             persona_xml = config.repo_path(doc["generator"]["persona_file"]).read_text(encoding="utf-8")
             execute_plan(doc, opt, persona_xml, list(plan_opt["forbidden"]), str(plan_opt["data_type"]),
-                         docker, model, out)
+                         docker, model, out, {"plan_file": f"{opt['plans_dir']}/{f.name}", "model": model_id,
+                                             "date": day})
             done.append(out)
             print(f"{rid} {level}: wrote {out}")
     return done
@@ -310,7 +315,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     cfg = settings.load()
     opt = options(cfg, argv)
     run(opt, settings.section(cfg, "plan", {}), docker_cli,
-        lambda messages, tools: config.complete(cfg, messages, tools))
+        lambda messages, tools: config.complete(cfg, messages, tools), cfg.model().id, dt.date.today().isoformat())
 
 
 if __name__ == "__main__":

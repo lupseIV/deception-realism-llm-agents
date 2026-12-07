@@ -76,12 +76,14 @@ execute:                      # execute.py
   force: false                # run again over an existing work_dir/<id>/<level>    (--force / --no-force)
 
 collect:                      # collect.py
-  work_dir: logs/wear-gen     #                                                      (--work-dir)
-  roles: []                   # [] = every role with an executed run                 (--role, repeatable)
+  work_dir: logs/wear-gen     # execute.py's runs                                    (--work-dir)
+  roles: []                   # [] = every role with a complete run                  (--role, repeatable)
   levels: [low, medium, high] #                                                      (--level, repeatable)
   out_dir: chamber/wear/generated  # <id>/<level>/ files and <id>/manifest.json; under chamber/ for go:embed (--out-dir)
   seed: 1234                  # history noise and mtime jitter                       (--seed)
-  typo_rate: 0.03             # share of history commands typed wrong first, then corrected (--typo-rate)
-  repeat_rate: 0.08           # share of extra ls / cd / clear lines                 (--repeat-rate)
-  strip: ["**/.wear-gen/**", "**/__pycache__/**", "**/*.pyc"]  # executor leftovers, glob under the kept paths
-  force: false                # replace an existing bundle                           (--force / --no-force)
+  typo_rate: 0.03             # share of history commands typed wrong first, then again right (--typo-rate)
+  repeat_rate: 0.08           # share of history commands preceded by a filler line  (--repeat-rate)
+  fillers: [ls, ls -la, cd, clear, pwd, cd ..]  # the filler lines
+  editor: vim                 # history line "<editor> <file>" for every file the model wrote
+  strip: ["**/__pycache__/**", "**/*.pyc", "**/.cache/pip/**"]  # leftovers, glob on the path below the home
+  force: false                # replace an existing bundle level                     (--force / --no-force)

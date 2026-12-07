@@ -87,7 +87,7 @@ def test_a_task_runs_shell_and_write_then_done():
     rec = execute.run_task(box(d), model, "SYS", TASK, "2026-12-01", EARLIER, "generated", 12)
     assert rec["finished"] and rec["summary"] == "Committed." and rec["steps"] == 3
     assert [c["cmd"] for c in rec["commands"]] == ["git status", "false"] and rec["commands"][1]["exit"] == 1
-    assert rec["writes"] == [{"path": f"{HOME}/n.md", "exit": 0, "step": 0}]
+    assert rec["writes"] == [{"path": f"{HOME}/n.md", "exit": 0, "step": 0, "n": 2}]
     first = seen[0][1]["content"]
     assert "It is Sat 2026-11-28 09:40. Task t2 (git): Commit the deploy notes." in first
     assert "- t1 (stopped): Wrote half the notes." in first

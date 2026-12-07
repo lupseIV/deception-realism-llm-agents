@@ -31,7 +31,7 @@ SECTIONS: dict[str, tuple[str, ...]] = {
     "execute": ("plans_dir", "roles", "levels", "base_image", "network", "uid", "max_steps",
                 "command_timeout", "output_chars", "watch_paths", "work_dir", "force"),
     "collect": ("work_dir", "roles", "levels", "out_dir", "seed", "typo_rate", "repeat_rate",
-                "strip", "force"),
+                "fillers", "editor", "strip", "force"),
 }
 
 
