@@ -39,7 +39,8 @@ plan:                         # plan.py
     low: 30
     medium: 120
     high: 365
-  tasks_per_day: 4            # average tasks on a working day                       (--tasks-per-day)
+  max_tasks: 200              # tasks per persona and level, split over the windows by days (--max-tasks)
+  tasks_per_day: 4            # tasks on a busy working day                          (--tasks-per-day)
   window_days: 14             # days planned per model call; later calls see the earlier tasks (--window-days)
   context_tasks: 20           # earlier tasks shown to the next call, newest last    (--context-tasks)
   data_type: generated        # wear type of artifacts the LLM writes as data (browser history, GUI state)
@@ -66,8 +67,12 @@ execute:                      # execute.py
     low: none
     medium: none
     high: bridge
-  task_timeout: 120           # seconds per task before it is killed                (--task-timeout)
-  work_dir: logs/wear-gen     # per run: container diff, exported files, task log (git-ignored) (--work-dir)
+  uid: 1000                   # uid of the persona user, as in the chamber (layers/environment/persona) (--uid)
+  max_steps: 12               # model turns per task; the task stops there, finished or not (--max-steps)
+  command_timeout: 60         # seconds per shell command before it is killed       (--command-timeout)
+  output_chars: 4000          # command output shown to the model, head and tail kept (--output-chars)
+  watch_paths: [/home]        # changed files are recorded (per task) and exported only below these
+  work_dir: logs/wear-gen     # per run: run.json, diff.txt, home.tar (git-ignored)  (--work-dir)
   force: false                # run again over an existing work_dir/<id>/<level>    (--force / --no-force)
 
 collect:                      # collect.py
@@ -78,6 +83,5 @@ collect:                      # collect.py
   seed: 1234                  # history noise and mtime jitter                       (--seed)
   typo_rate: 0.03             # share of history commands typed wrong first, then corrected (--typo-rate)
   repeat_rate: 0.08           # share of extra ls / cd / clear lines                 (--repeat-rate)
-  keep_paths: [/home]         # only changes below these paths go into the bundle
   strip: ["**/.wear-gen/**", "**/__pycache__/**", "**/*.pyc"]  # executor leftovers, glob under the kept paths
   force: false                # replace an existing bundle                           (--force / --no-force)

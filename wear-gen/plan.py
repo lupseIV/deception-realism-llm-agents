@@ -65,6 +65,7 @@ class Rules:
 class Persona:
     id: str
     user: str
+    hostname: str
     kinds: tuple[str, ...]  # <wear kinds>
     xml: str
 
@@ -79,7 +80,7 @@ def read_persona(path: Path) -> Persona:
     ident, wear = root.find("identity"), root.find("wear")
     if ident is None or wear is None:
         raise SystemExit(f"{path}: needs <identity> and <wear kinds>")
-    return Persona(id=root.get("id", ""), user=ident.get("user", ""),
+    return Persona(id=root.get("id", ""), user=ident.get("user", ""), hostname=ident.get("hostname", ""),
                    kinds=tuple(wear.get("kinds", "").split()), xml=xml)
 
 
@@ -164,6 +165,17 @@ def check_window(obj: Mapping[str, Any], first: int, last: int, known: Sequence[
     return errs
 
 
+def budgets(spans: Sequence[tuple[int, int]], max_tasks: int) -> list[int]:
+    """Tasks allowed per window, in proportion to its days; they add up to max_tasks."""
+    total = sum(f - l + 1 for f, l in spans)
+    out: list[int] = []
+    done = 0
+    for f, l in spans:
+        done += f - l + 1
+        out.append(round(max_tasks * done / total) - sum(out))
+    return out
+
+
 def day_name(reference: dt.date, days: int) -> str:
     d = reference - dt.timedelta(days=days)
     return f"{d.isoformat()} ({d.strftime('%a')})"
@@ -175,14 +187,17 @@ def plan_level(p: Persona, opt: Mapping[str, Any], level: str, chat: Chat) -> tu
     r = Rules(types=(*p.kinds, str(opt["data_type"])), data_type=str(opt["data_type"]),
               forbidden=tuple(opt["forbidden"]))
     tasks: list[Task] = []
-    for first, last in windows(int(opt["days_back"][level]), int(opt["window_days"])):
+    spans = windows(int(opt["days_back"][level]), int(opt["window_days"]))
+    for (first, last), budget in zip(spans, budgets(spans, int(opt["max_tasks"]))):
+        if budget < 1:
+            continue
         n = int(opt["context_tasks"])
         previous = [f"{t['id']} day {t['day']} {t['time']} {t['type']}: {t['task']}"
                     for t in tasks[-n:]] if n else []
         reply = chat(wear_prompts.plan_prompt(
             p.xml, user=p.user, home=p.home, reference=reference.isoformat(), first=first, last=last,
             first_date=day_name(reference, first), last_date=day_name(reference, last),
-            previous=previous, next_id=len(tasks) + 1, tasks_per_day=int(opt["tasks_per_day"]),
+            previous=previous, next_id=len(tasks) + 1, budget=budget, tasks_per_day=int(opt["tasks_per_day"]),
             types=r.types, data_type=r.data_type, forbidden=r.forbidden))
         errors: list[str] = []
         known = [str(t["id"]) for t in tasks]
@@ -193,6 +208,8 @@ def plan_level(p: Persona, opt: Mapping[str, Any], level: str, chat: Chat) -> tu
                 obj, errors = {}, [str(e)]
             else:
                 errors = check_window(obj, first, last, known, r)
+                if not errors and len(obj["tasks"]) > budget:
+                    errors = [f"{len(obj['tasks'])} tasks; this window allows at most {budget}"]
             if not errors:
                 tasks += cast(list[Task], obj["tasks"])
                 break
@@ -213,6 +230,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
                     help="low, medium or high; repeat for several (config: plan.levels)")
     ap.add_argument("--reference-date", dest="reference_date", help="YYYY-MM-DD (config: plan.reference_date)")
     ap.add_argument("--tasks-per-day", dest="tasks_per_day", type=int, help="config: plan.tasks_per_day")
+    ap.add_argument("--max-tasks", dest="max_tasks", type=int, help="tasks per persona and level (config: plan.max_tasks)")
     ap.add_argument("--window-days", dest="window_days", type=int, help="config: plan.window_days")
     ap.add_argument("--context-tasks", dest="context_tasks", type=int, help="config: plan.context_tasks")
     ap.add_argument("--fix-attempts", dest="fix_attempts", type=int, help="config: plan.fix_attempts")
@@ -228,7 +246,7 @@ def options(cfg: config.Config, argv: Sequence[str] | None = None) -> dict[str, 
         dt.date.fromisoformat(str(opt["reference_date"]))
     except ValueError as e:
         raise config.ConfigError(f"plan.reference_date: {e}") from e
-    for k, least in (("tasks_per_day", 1), ("window_days", 1), ("context_tasks", 0), ("fix_attempts", 0)):
+    for k, least in (("tasks_per_day", 1), ("max_tasks", 1), ("window_days", 1), ("context_tasks", 0), ("fix_attempts", 0)):
         if int(opt[k]) < least:
             raise config.ConfigError(f"plan.{k} must be at least {least}, got {opt[k]}")
     return opt
@@ -261,7 +279,7 @@ def run(model_id: str, opt: Mapping[str, Any], chat: Chat, day: str) -> list[Pat
                 bad.write_text(reply, encoding="utf-8")
                 raise SystemExit(f"{rid} {level}: no valid plan after {int(opt['fix_attempts']) + 1} "
                                  f"attempt(s); last reply in {bad}:\n  " + "\n  ".join(errors))
-            doc = {"persona": rid, "level": level, "user": p.user, "home": p.home,
+            doc = {"persona": rid, "level": level, "user": p.user, "home": p.home, "hostname": p.hostname,
                    "reference_date": str(opt["reference_date"]), "days_back": int(opt["days_back"][level]),
                    "generator": {"tool": "wear-gen/plan.py", "model": model_id, "date": day,
                                  "persona_file": f"{opt['personas_dir']}/{rid}.xml"},

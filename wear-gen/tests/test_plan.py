@@ -50,6 +50,14 @@ def test_windows_cover_every_day_oldest_first():
     assert days == list(range(365, -1, -1))
 
 
+def test_budgets_split_max_tasks_by_days():
+    spans = plan.windows(365, 14)
+    b = plan.budgets(spans, 200)
+    assert sum(b) == 200 and len(b) == len(spans) and max(b[:-1]) - min(b[:-1]) <= 1  # last window: 2 days
+    assert plan.budgets([(30, 17), (16, 3), (2, 0)], 3) == [1, 2, 0]  # 14, 14 and 3 days
+    assert plan.budgets([(30, 17), (16, 3), (2, 0)], 1) == [0, 1, 0]
+
+
 def test_extract_json():
     assert plan.extract_json('Here:\n```json\n{"tasks": []}\n```') == {"tasks": []}
     with pytest.raises(ValueError):
@@ -89,9 +97,10 @@ def test_order_and_empty_window():
 def test_prompt_is_filled_and_keeps_the_json_shape():
     p = wear_prompts.plan_prompt(PERSONA, user="kim.ops", home="/home/kim.ops", reference="2026-12-01",
                                  first=20, last=7, first_date="2026-11-11 (Wed)", last_date="2026-11-24 (Tue)",
-                                 previous=[], next_id=13, tasks_per_day=4, types=RULES.types,
+                                 previous=[], next_id=13, budget=9, tasks_per_day=4, types=RULES.types,
                                  data_type="generated", forbidden=RULES.forbidden)
     assert '{"tasks": [...]}' in p and '"t13" for the first task here, then "t14"' in p
+    assert "At most 9 tasks in this window" in p
     assert "from day 20 to day\n7" in p and "(none, this is the start)" in p
     assert re.search(r"\{[a-z_0-9]+\}", p) is None  # every placeholder filled
 
@@ -108,7 +117,7 @@ def test_windows_continue_from_earlier_tasks_and_fix_once(tmp_path: Path):
         prompts.append(p)
         return next(replies)
 
-    persona = plan.Persona("ops", "kim.ops", ("shell", "git", "project"), PERSONA)
+    persona = plan.Persona("ops", "kim.ops", "h1", ("shell", "git", "project"), PERSONA)
     tasks, _, errs = plan.plan_level(persona, opt(tmp_path), "low", chat)
     assert errs == [] and tasks is not None and [t["id"] for t in tasks] == ["t1", "t2", "t3", "t4"]
     assert "t2 day 18 10:00 shell: Tidy the deploy notes, part 2." in prompts[1]
@@ -116,11 +125,26 @@ def test_windows_continue_from_earlier_tasks_and_fix_once(tmp_path: Path):
     assert "day 30 must be an integer from 0 to 6" in prompts[2]
 
 
+def test_a_window_over_its_budget_is_sent_back(tmp_path: Path):
+    prompts: list[str] = []
+    replies = iter([reply(task(1, 3), task(2, 2), task(3, 1)), reply(task(1, 3), task(2, 1))])
+
+    def chat(p: str) -> str:
+        prompts.append(p)
+        return next(replies)
+
+    persona = plan.Persona("ops", "kim.ops", "h1", ("shell",), PERSONA)
+    tasks, _, errs = plan.plan_level(persona, opt(tmp_path, days_back={"low": 3}, max_tasks=2), "low", chat)
+    assert errs == [] and tasks is not None and len(tasks) == 2
+    assert "3 tasks; this window allows at most 2" in prompts[1]
+
+
 def test_run_writes_skips_and_saves_rejected(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     o = opt(tmp_path, days_back={"low": 3})
     written = plan.run("vendor/m", o, lambda _: reply(task(1, 3), task(2, 0, "17:00", after=["t1"])), "2026-12-07")
     doc = json.loads(written[0].read_text(encoding="utf-8"))
     assert written[0].name == "ops.low.json" and doc["user"] == "kim.ops" and len(doc["tasks"]) == 2
+    assert doc["hostname"] == "h1"
     assert doc["generator"]["model"] == "vendor/m" and doc["reference_date"] == o["reference_date"]
     assert plan.run("vendor/m", o, lambda _: "unused", "2026-12-07") == []  # exists, no --force
     monkeypatch.setattr(plan, "REJECTED_DIR", str(tmp_path / "rejected"))

@@ -25,13 +25,13 @@ LEVELS = ("low", "medium", "high")  # chamber/wear and schema/sandbox.xsd enviro
 
 # Every key each script section must have (config.options rejects missing and unknown keys).
 SECTIONS: dict[str, tuple[str, ...]] = {
-    "plan": ("personas_dir", "roles", "levels", "reference_date", "days_back", "tasks_per_day",
+    "plan": ("personas_dir", "roles", "levels", "reference_date", "days_back", "max_tasks", "tasks_per_day",
              "window_days", "context_tasks", "data_type", "forbidden", "fix_attempts",
              "out_dir", "force"),
-    "execute": ("plans_dir", "roles", "levels", "base_image", "network", "task_timeout", "work_dir",
-                "force"),
+    "execute": ("plans_dir", "roles", "levels", "base_image", "network", "uid", "max_steps",
+                "command_timeout", "output_chars", "watch_paths", "work_dir", "force"),
     "collect": ("work_dir", "roles", "levels", "out_dir", "seed", "typo_rate", "repeat_rate",
-                "keep_paths", "strip", "force"),
+                "strip", "force"),
 }
 
 

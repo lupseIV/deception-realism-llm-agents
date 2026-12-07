@@ -154,26 +154,47 @@ def api_key(cfg: Config, dotenv: Path = DOTENV, env: Mapping[str, str] = os.envi
 def request(cfg: Config, prompt: str, system: str | None = None,
             model: str | None = None) -> dict[str, Any]:
     """Arguments for client.chat.completions.create, built without network."""
-    m = cfg.model(model)
-    messages: list[dict[str, str]] = []
+    messages: list[dict[str, Any]] = []
     if system:
         messages.append({"role": "system", "content": system})
     messages.append({"role": "user", "content": prompt})
-    args: dict[str, Any] = {"model": m.id, "messages": messages, **m.params}
+    return messages_request(cfg, messages, model=model)
+
+
+def messages_request(cfg: Config, messages: Sequence[Mapping[str, Any]],
+                     tools: Sequence[Mapping[str, Any]] | None = None,
+                     model: str | None = None) -> dict[str, Any]:
+    """The same for a whole conversation, optionally with tools (OpenAI function format)."""
+    m = cfg.model(model)
+    args: dict[str, Any] = {"model": m.id, "messages": [dict(x) for x in messages], **m.params}
+    if tools:
+        args["tools"] = [dict(t) for t in tools]
     if m.provider:
         args["extra_body"] = {"provider": m.provider}
     return args
 
 
-def chat(cfg: Config, prompt: str, system: str | None = None, model: str | None = None) -> str:
-    """One chat completion; returns the message text."""
+def _create(cfg: Config, args: Mapping[str, Any]) -> Any:
     from openai import OpenAI
     from openai.types.chat import ChatCompletion
 
     client = OpenAI(base_url=cfg.base_url, api_key=api_key(cfg),
                     max_retries=cfg.retries, timeout=cfg.timeout)
-    resp = cast(ChatCompletion, client.chat.completions.create(**request(cfg, prompt, system, model)))
-    return resp.choices[0].message.content or ""
+    return cast(ChatCompletion, client.chat.completions.create(**args)).choices[0].message
+
+
+def chat(cfg: Config, prompt: str, system: str | None = None, model: str | None = None) -> str:
+    """One chat completion; returns the message text."""
+    return _create(cfg, request(cfg, prompt, system, model)).content or ""
+
+
+def complete(cfg: Config, messages: Sequence[Mapping[str, Any]],
+             tools: Sequence[Mapping[str, Any]] | None = None,
+             model: str | None = None) -> dict[str, Any]:
+    """One turn of a conversation; returns the assistant message as a dict
+    (role, content, tool_calls), ready to append to messages."""
+    msg = _create(cfg, messages_request(cfg, messages, tools, model))
+    return cast(dict[str, Any], msg.model_dump(exclude_none=True))
 
 
 def decision_request(cfg: Config, state: str, questions: Mapping[str, Any]) -> dict[str, Any]:
