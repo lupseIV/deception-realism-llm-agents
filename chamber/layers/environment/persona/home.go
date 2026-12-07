@@ -260,7 +260,7 @@ func history(c homeCtx, g *homeGen, side []string, m *projectMeta) (string, time
 			push("git checkout -b " + f.Branch)
 		}
 		for k := 1 + g.rng.IntN(4); k > 0; k-- {
-			push("vim "+g.pick(src), "python3 -m unittest -q")
+			push("vim "+g.pick(src), m.Test)
 			if g.rng.IntN(3) == 0 {
 				push("git diff", "git diff "+g.pick(src))
 			}

@@ -1,0 +1,26 @@
+# Commands typed between edits in the shell history, one per line.
+ls -la
+ls site/profile/manifests/
+cat README.md
+git log -p -n 3 site/profile/files/nginx/vhost.conf
+git branch -a
+git fetch --prune
+puppet-lint manifests site
+shellcheck scripts/deploy.sh
+grep -rn borg site/
+ssh bastion
+ssh 10.40.2.21
+ssh 10.40.2.22
+ssh 10.40.3.10
+df -h
+free -h
+uptime
+tmux attach -t ops
+tmux ls
+dig +short www.{{.Domain}}
+curl -sI http://10.40.2.21/ | head -5
+rsync -avn site/profile/files/ /tmp/profile-files/
+vim ~/.bashrc
+source ~/.bashrc
+cd ~/work
+cd ~/work/{{.Repo}}

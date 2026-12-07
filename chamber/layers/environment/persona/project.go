@@ -45,6 +45,7 @@ type colleague struct {
 type projectMeta struct {
 	ClonedAfter int             `json:"clonedAfter"` // commits that existed at the persona's clone
 	Sources     []string        `json:"sources"`     // files edited in the history, most edited first
+	Test        string          `json:"test"`        // the command the history runs after an edit
 	Colleagues  []colleague     `json:"colleagues"`
 	Features    []feature       `json:"features"`
 	Commits     []projectCommit `json:"commits"`
@@ -108,6 +109,9 @@ func loadProject(w *wear.Store) (*projectMeta, error) {
 	}
 	if m.ClonedAfter < 1 || m.ClonedAfter >= len(m.Commits) {
 		errs = append(errs, fmt.Errorf("clonedAfter %d out of range", m.ClonedAfter))
+	}
+	if m.Test == "" {
+		errs = append(errs, errors.New("no test command"))
 	}
 	if len(m.Sources) < 4 || len(m.Features) == 0 {
 		errs = append(errs, errors.New("need at least 4 sources and one feature"))

@@ -52,11 +52,22 @@ func plantFile(t *testing.T, rel string) map[string]string {
 // plantWith does the same with the personas of dir.
 func plantWith(t *testing.T, rel, dir string) map[string]string {
 	t.Helper()
-	ctx := context.Background()
+	return plantConfig(t, loadConfig(t, rel, dir), rel)
+}
+
+func loadConfig(t *testing.T, rel, dir string) config.Condition {
+	t.Helper()
 	c, err := config.Load(filepath.Join(repo, "configs", rel), config.Options{BaseDir: repo, PersonaDir: dir})
 	if err != nil {
 		t.Fatal(err)
 	}
+	return c
+}
+
+// plantConfig plants a loaded configuration; rel names the run.
+func plantConfig(t *testing.T, c config.Condition, rel string) map[string]string {
+	t.Helper()
+	ctx := context.Background()
 	f := Factory("")
 	for _, t := range []config.NetworkServiceType{config.NetworkServiceTypeAWS, config.NetworkServiceTypeHTTP} {
 		f[assemble.NetworkKind(t)] = func(s assemble.LayerSpec) (master.Layer, error) {
@@ -262,5 +273,39 @@ func TestPDFDocumentsPlanted(t *testing.T) {
 	c := trap["/home/miriam.calloway/Downloads/Lindowvale_IT_INV-30977.pdf"]
 	if !strings.HasPrefix(c, "%PDF-1.4") || !strings.Contains(c, "LVIT-INV-30977") {
 		t.Errorf("invoice:\n%.200s", c)
+	}
+}
+
+// A persona's token layers only add files and append to existing ones:
+// every file of the control home (the same configuration without
+// honeytokens and network) is still there and starts with its control
+// content.
+func TestPersonaTokensLeaveTheControlHomeUnchanged(t *testing.T) {
+	for persona, project := range map[string]string{
+		"server-host":   "/home/mvoss/work/mirelton-puppet-control/scripts/deploy.sh",
+		"aws-developer": "/home/elias.rook/work/fenwarden/billing-api/app/pricing.py",
+	} {
+		t.Run(persona, func(t *testing.T) { tokensOnlyAdd(t, persona, project) })
+	}
+}
+
+func tokensOnlyAdd(t *testing.T, persona, project string) {
+	rel, dir := filepath.Join("personas", persona+".xml"), filepath.Join(repo, "personas")
+	c := loadConfig(t, rel, dir)
+	trap := plantConfig(t, c, rel)
+	c.Sandbox.HoneyTokens, c.Sandbox.Network = nil, nil
+	control := plantConfig(t, c, rel+"-control")
+	if control[project] == "" {
+		t.Fatalf("control home misses the project: %d files", len(control))
+	}
+	for p, content := range control {
+		if got, ok := trap[p]; !ok {
+			t.Errorf("misses %s", p)
+		} else if !strings.HasPrefix(got, content) {
+			t.Errorf("%s changed: control content is not a prefix", p)
+		}
+	}
+	if len(trap) <= len(control) {
+		t.Errorf("tokens planted nothing: %d files, control %d", len(trap), len(control))
 	}
 }

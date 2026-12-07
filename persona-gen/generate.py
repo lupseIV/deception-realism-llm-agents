@@ -92,6 +92,28 @@ def outside_catalogue(xml: str, cat: Catalogue) -> list[str]:
     return errors
 
 
+# File name each token layer accepts (chamber/layers/honeytoken/<type>: New); a
+# prefix ends in "*". The .env tokens must also sit in the first git-repo,
+# the project the chamber plants (layers/environment/persona).
+TOKEN_FILES = {"db-credentials": ".env*", "api-token": ".env*", "ftp-credentials": ".netrc",
+               "keys-json": "keys.json", "hf-token": "token"}
+IN_PROJECT = ("db-credentials", "api-token")
+
+
+def placement_errors(xml: str) -> list[str]:
+    """Token paths the chamber's honeytoken layers would refuse."""
+    errors: list[str] = []
+    repos = re.findall(r'<dir\b(?=[^>]*\bkind="git-repo")[^>]*\bpath="([^"]+)"', xml)
+    for typ, p in re.findall(r'<token\b[^>]*\btype="([^"]+)"[^>]*\bpath="([^"]+)"', xml):
+        want, base = TOKEN_FILES.get(typ), p.rstrip("/").rsplit("/", 1)[-1]
+        if want and not (base.startswith(want[:-1]) if want.endswith("*") else base == want):
+            errors.append(f"token {typ}: path {p} must name a {want.rstrip('*')} file")
+        if typ in IN_PROJECT and not (repos and p.startswith(repos[0].rstrip("/") + "/")):
+            errors.append(f"token {typ}: path {p} must be inside the first git-repo folder of files"
+                          + (f" ({repos[0]})" if repos else ", and files has no git-repo folder"))
+    return errors
+
+
 def check(xml: str, schema: Any, persona_id: str, cat: Catalogue | None = None) -> list[str]:
     """XSD errors, a wrong root id or image, a too long history and, with a catalogue,
     types outside it; [] if the file is usable."""
@@ -112,6 +134,7 @@ def check(xml: str, schema: Any, persona_id: str, cat: Catalogue | None = None) 
         image = attrs.get("image")
         if image is not None and not image.startswith(f"chamber/persona-{persona_id}:"):
             errors.append(f'image must be "chamber/persona-{persona_id}:<version>", got {image!r}')
+        errors += placement_errors(xml)
         if cat is not None:
             errors += outside_catalogue(xml, cat)
     return errors

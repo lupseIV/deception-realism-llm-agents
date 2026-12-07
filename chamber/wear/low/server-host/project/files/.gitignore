@@ -1,0 +1,4 @@
+/modules/
+.r10k/
+.tmp/
+*.swp

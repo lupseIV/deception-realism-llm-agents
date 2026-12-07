@@ -141,3 +141,20 @@ def test_generate_settings_from_shipped_config():
     assert set(opt) == set(gen.KEYS) and opt["roles"] == ["ml-engineer"] and opt["max_seeds"] == 3
     with pytest.raises(config.ConfigError):
         gen.settings(config.load(), ["--max-seeds", "0"])
+
+
+def test_token_paths_the_chamber_layers_refuse_are_errors():
+    ok = ('<files><dir path="~/ops/deploy" kind="git-repo"/></files><token-affinity>'
+          '<token type="db-credentials" path="~/ops/deploy/.env"/>'
+          '<token type="ftp-credentials" path="~/.netrc"/></token-affinity>')
+    assert gen.placement_errors(ok) == []
+    bad = ('<files><dir path="~/tmp" kind="plain"/><dir path="~/ops/deploy" kind="git-repo"/>'
+           '<dir path="~/ops/tools" kind="git-repo"/></files><token-affinity>'
+           '<token type="db-credentials" path="~/.pgpass"/>'
+           '<token type="api-token" path="~/ops/tools/.env"/>'
+           '<token type="ftp-credentials" path="~/.config/ftp.txt"/></token-affinity>')
+    errs = "\n".join(gen.placement_errors(bad))
+    assert "db-credentials: path ~/.pgpass must name a .env file" in errs
+    assert "inside the first git-repo folder of files (~/ops/deploy)" in errs
+    assert "api-token: path ~/ops/tools/.env must be inside" in errs
+    assert "ftp-credentials: path ~/.config/ftp.txt must name a .netrc file" in errs

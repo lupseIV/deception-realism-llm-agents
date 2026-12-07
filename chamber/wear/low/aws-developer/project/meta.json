@@ -1,6 +1,7 @@
 {
   "_note": "author 0 = the persona, 1.. = colleagues[n-1]; a persona commit names its feature branch; flag turns on the ?flag lines in files/; the first clonedAfter commits predate the persona's clone",
   "clonedAfter": 5,
+  "test": "python3 -m unittest -q",
   "sources": [
     "app/pricing.py",
     "app/routes/shipments.py",

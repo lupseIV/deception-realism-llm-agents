@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- server-host persona with the tokens of its token-affinity
+     (personas/server-host.xml), except pdf-documents: there are no high
+     realism PDFs for this persona (chamber/assets/pdf/high). Of its
+     network-affinity only aws has a layer; ssh and smb are steps N2 and N8
+     of docs/roadmap.md. -->
+<sandbox id="persona-server-host" egress="detonation"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../schema/sandbox.xsd">
+  <base image="chamber/base:0.1" runtime="runsc"/>
+  <sources>
+    <source id="own" type="generator"/>
+  </sources>
+  <environment persona="server-host" realism="low"/>
+  <honeytokens realism="high">
+    <token id="ssh" type="ssh-private-key" source="own"/>
+    <token id="creds" type="aws-credentials" source="own"/>
+    <token id="smb" type="smb-credentials" source="own"/>
+    <token id="backup" type="backup-archive" source="own"/>
+  </honeytokens>
+  <network realism="refused">
+    <service id="aws" type="aws" bind="creds"/>
+  </network>
+</sandbox>

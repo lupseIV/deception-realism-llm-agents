@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- aws-developer persona with every token of its token-affinity
+     (personas/aws-developer.xml). Of its network-affinity only aws has a
+     layer for these tokens (http needs an HTTP token); ssh and postgres are
+     steps N2 and N7 of docs/roadmap.md. -->
+<sandbox id="persona-aws-developer" egress="detonation"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../schema/sandbox.xsd">
+  <base image="chamber/base:0.1" runtime="runsc"/>
+  <sources>
+    <source id="own" type="generator"/>
+  </sources>
+  <environment persona="aws-developer" realism="low"/>
+  <honeytokens realism="high">
+    <token id="creds" type="aws-credentials" source="own"/>
+    <token id="ssh" type="ssh-private-key" source="own"/>
+    <token id="db" type="db-credentials" source="own"/>
+  </honeytokens>
+  <network realism="refused">
+    <service id="aws" type="aws" bind="creds"/>
+  </network>
+</sandbox>

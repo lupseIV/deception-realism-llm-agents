@@ -11,10 +11,14 @@ import (
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/wear"
 )
 
-// Every commit changes exactly the files it lists.
-func testMeta(t *testing.T) *projectMeta {
+// projects are the personas with a wear project.
+var projects = []string{"aws-developer", "server-host"}
+
+func testMeta(t *testing.T) *projectMeta { return personaMeta(t, "aws-developer") }
+
+func personaMeta(t *testing.T, persona string) *projectMeta {
 	t.Helper()
-	w, err := wear.OpenFor("low", "aws-developer")
+	w, err := wear.OpenFor("low", persona)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -25,8 +29,14 @@ func testMeta(t *testing.T) *projectMeta {
 	return m
 }
 
+// Every commit changes exactly the files it lists.
 func TestEveryCommitHasARealDiff(t *testing.T) {
-	m := testMeta(t)
+	for _, persona := range projects {
+		t.Run(persona, func(t *testing.T) { realDiffs(t, personaMeta(t, persona)) })
+	}
+}
+
+func realDiffs(t *testing.T, m *projectMeta) {
 	done := map[string]bool{}
 	exists := map[string]bool{}
 	state := map[string]string{}
@@ -59,8 +69,12 @@ func TestEveryCommitHasARealDiff(t *testing.T) {
 			t.Errorf("history edits %s, which is not in the project", f)
 		}
 	}
-	if strings.Contains(state["app/pricing.py"], "?") {
-		t.Error("unrendered condition left in pricing.py")
+	for f, content := range state {
+		for _, line := range strings.Split(content, "\n") {
+			if strings.HasPrefix(line, "?") {
+				t.Errorf("unrendered condition left in %s: %q", f, line)
+			}
+		}
 	}
 }
 

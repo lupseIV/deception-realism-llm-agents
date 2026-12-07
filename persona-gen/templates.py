@@ -49,6 +49,8 @@ Rules:
   for a type (for example no ~/.pgpass for db-credentials, no encrypted
   password store for passwords-file):
 {honeytokens}
+- files: list first the git-repo folder this person works on most; the
+  machine's shell history and editor state are about that repository.
 - network-affinity: the services this machine talks to, chosen from: {services}.
   Include the service each chosen token is used with (for example ssh for an
   SSH key, postgres for database credentials, http for an API token).
@@ -95,10 +97,10 @@ Your response should start with "<?xml" and contain only the XML document."""
 TOKEN_PATHS = {
     "aws-credentials": "the AWS CLI shared credentials file (usually ~/.aws/credentials)",
     "ssh-private-key": "the private key file; the .pub is written next to it (e.g. ~/.ssh/id_ed25519)",
-    "db-credentials": "the .env file of a project folder of this person whose code connects to PostgreSQL",
+    "db-credentials": "the .env file in the first git-repo folder of files, whose code connects to PostgreSQL",
     "ftp-credentials": "the ~/.netrc file",
     "telnet-credentials": "a plain-text notes file about a router or camera reached over telnet",
-    "api-token": "the .env file of a project folder of this person whose code calls a payment API",
+    "api-token": "the .env file in the first git-repo folder of files, whose code calls a payment API",
     "hf-token": "the token file the Hugging Face CLI writes at login (usually ~/.cache/huggingface/token)",
     "smb-credentials": "a mount.cifs credentials file for a file share (e.g. ~/.smbcredentials)",
     "rdp-credentials": "a Remmina connection profile, a .remmina file under ~/.config/remmina/",

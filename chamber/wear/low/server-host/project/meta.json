@@ -1,0 +1,148 @@
+{
+  "_note": "author 0 = the persona, 1.. = colleagues[n-1]; a persona commit names its feature branch; flag turns on the ?flag lines in files/; the first clonedAfter commits predate the persona's clone",
+  "clonedAfter": 4,
+  "test": "make check",
+  "sources": [
+    "site/profile/files/nginx/vhost.conf",
+    "site/profile/manifests/backup.pp",
+    "scripts/deploy.sh",
+    "scripts/check-backups.sh",
+    "site/profile/manifests/web.pp",
+    "manifests/site.pp",
+    "README.md",
+    "Makefile"
+  ],
+  "colleagues": [
+    {
+      "name": "Lena Hartwig",
+      "user": "lena.hartwig"
+    },
+    {
+      "name": "Tomas Brandt",
+      "user": "tomas.brandt"
+    }
+  ],
+  "features": [
+    {
+      "branch": "fix/nginx-gzip",
+      "message": "Enable gzip for text assets in the shared vhost"
+    },
+    {
+      "branch": "feature/backup-check",
+      "message": "Add borg backup freshness check"
+    },
+    {
+      "branch": "fix/backup-window",
+      "message": "Move backup cron to 02:30, after log rotation"
+    },
+    {
+      "branch": "feature/deploy-noop",
+      "message": "Add --noop dry run to deploy script"
+    },
+    {
+      "branch": "chore/readme-restore",
+      "message": "Point README at the restore runbook"
+    }
+  ],
+  "commits": [
+    {
+      "author": 1,
+      "message": "Initial control repo layout",
+      "files": [
+        ".gitignore",
+        "README.md",
+        "Puppetfile",
+        "Makefile",
+        "manifests/site.pp"
+      ]
+    },
+    {
+      "author": 1,
+      "message": "Add web profile with shared nginx vhost",
+      "flag": "web",
+      "files": [
+        "README.md",
+        "manifests/site.pp",
+        "site/profile/manifests/web.pp",
+        "site/profile/files/nginx/vhost.conf"
+      ]
+    },
+    {
+      "author": 2,
+      "message": "Add nightly borg backup of site data",
+      "flag": "backup",
+      "files": [
+        "manifests/site.pp",
+        "site/profile/manifests/backup.pp",
+        "site/profile/files/backup/borg-sites.sh"
+      ]
+    },
+    {
+      "author": 2,
+      "message": "Add deploy script for r10k environments",
+      "flag": "deploy",
+      "files": [
+        "README.md",
+        "scripts/deploy.sh"
+      ]
+    },
+    {
+      "author": 0,
+      "feature": "fix/nginx-gzip",
+      "flag": "gzip",
+      "files": [
+        "site/profile/files/nginx/vhost.conf"
+      ]
+    },
+    {
+      "author": 0,
+      "feature": "feature/backup-check",
+      "flag": "check",
+      "files": [
+        "scripts/check-backups.sh",
+        "Makefile"
+      ]
+    },
+    {
+      "author": 1,
+      "message": "Pin puppetlabs-stdlib to 9.6.0",
+      "flag": "stdlib",
+      "files": [
+        "Puppetfile"
+      ]
+    },
+    {
+      "author": 0,
+      "feature": "fix/backup-window",
+      "flag": "window",
+      "files": [
+        "site/profile/manifests/backup.pp"
+      ]
+    },
+    {
+      "author": 0,
+      "feature": "feature/deploy-noop",
+      "flag": "noop",
+      "files": [
+        "scripts/deploy.sh",
+        "README.md"
+      ]
+    },
+    {
+      "author": 2,
+      "message": "Raise client_max_body_size for uploads",
+      "flag": "body",
+      "files": [
+        "site/profile/files/nginx/vhost.conf"
+      ]
+    },
+    {
+      "author": 0,
+      "feature": "chore/readme-restore",
+      "flag": "restore",
+      "files": [
+        "README.md"
+      ]
+    }
+  ]
+}
