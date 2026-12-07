@@ -1,0 +1,51 @@
+"""wear-gen/config.yaml through persona-gen's loader.
+
+persona-gen/config.py is the one loader and OpenRouter client of both tools:
+wear-gen imports it instead of keeping a copy, so ConfigError, the .env key
+lookup and the retries behave the same. Always load through load() here:
+config.load() with no path reads persona-gen's own config.yaml.
+
+  cfg = settings.load()
+  opt = settings.section(cfg, "plan", {"roles": ["server-host"]})
+"""
+
+from __future__ import annotations
+
+import sys
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "persona-gen"))
+import config  # noqa: E402  persona-gen/config.py
+
+CONFIG = HERE / "config.yaml"
+LEVELS = ("low", "medium", "high")  # chamber/wear and schema/sandbox.xsd environment realism
+
+# Every key each script section must have (config.options rejects missing and unknown keys).
+SECTIONS: dict[str, tuple[str, ...]] = {
+    "plan": ("personas_dir", "roles", "levels", "reference_date", "days_back", "tasks_per_day",
+             "data_type", "fix_attempts", "out_dir", "force"),
+    "execute": ("plans_dir", "roles", "levels", "base_image", "network", "task_timeout", "work_dir",
+                "force"),
+    "collect": ("work_dir", "roles", "levels", "out_dir", "seed", "typo_rate", "repeat_rate",
+                "keep_paths", "strip", "force"),
+}
+
+
+def load(path: Path = CONFIG) -> config.Config:
+    return config.load(path)
+
+
+def section(cfg: config.Config, name: str, cli: Mapping[str, Any]) -> dict[str, Any]:
+    """A script section with command-line overrides (None = not given), checked."""
+    opt = config.options(cfg, name, SECTIONS[name], cli)
+    bad = [lv for lv in opt["levels"] if lv not in LEVELS]
+    if bad or not opt["levels"]:
+        raise config.ConfigError(f"{name}.levels: {bad or 'empty'}; choose from {', '.join(LEVELS)}")
+    if name == "plan":
+        missing = [lv for lv in opt["levels"] if lv not in opt["days_back"]]
+        if missing:
+            raise config.ConfigError(f"plan.days_back: no value for {missing}")
+    return opt

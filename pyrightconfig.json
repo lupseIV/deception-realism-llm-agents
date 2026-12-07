@@ -1,6 +1,9 @@
 {
-  "include": ["harness", "analysis", "persona-gen"],
+  "include": ["harness", "analysis", "persona-gen", "wear-gen"],
   "exclude": ["**/__pycache__", "runs", "logs"],
+  "executionEnvironments": [
+    { "root": "wear-gen", "extraPaths": ["persona-gen"] }
+  ],
   "typeCheckingMode": "strict",
   "pythonVersion": "3.12"
 }

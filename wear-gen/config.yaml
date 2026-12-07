@@ -1,0 +1,77 @@
+# wear-gen settings. Edit `use:` or add a profile under `models:` to switch the generator model.
+# This file is the only source of settings: every key below must be present (null is a
+# value); a missing key stops the scripts with an error instead of using a code default.
+# It is read with persona-gen's loader (persona-gen/config.py), so the rules are the same.
+# The API key is NOT stored here: it is read from the variable named in
+# api_key_env in the repo root .env (copy of .env.example, git-ignored);
+# the environment is only a fallback.
+
+provider:
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+  retries: 4                  # extra attempts after a network error, 429 or 5xx (backoff 1, 2, 4, 8 s)
+  timeout: 300                # seconds per request; a year-long plan is a long reply
+
+use: kimi-k31-pro             # plans and LLM-written data; not a family the agents are tested with
+
+defaults:                     # shared by every profile, overridden per profile under params
+  temperature: 0.7
+  top_p: 0.9
+  seed: 1234
+
+# Profiles: id = OpenRouter model id (no "openrouter/" prefix).
+# Optional per profile: params (overrides defaults), provider (OpenRouter routing,
+# sent as extra_body.provider), notes.
+models:
+  kimi-k31-pro:
+    id: moonshotai/kimi-k3.1-pro
+    notes: "reasoning model; checked 2026-11-28: $0.24/M in, $8.40/M out (headline), 1M context"
+
+# Script settings. A command-line flag overrides the value here for one run.
+# Paths are relative to the repo root.
+
+plan:                         # plan.py
+  personas_dir: personas      #                                                      (--personas-dir)
+  roles: []                   # persona ids; [] = every personas/<id>.xml            (--role, repeatable)
+  levels: [low, medium, high] # environment realism levels to plan                   (--level, repeatable)
+  reference_date: "2026-12-01" # "today" of every plan; the chamber shifts mtimes to the run date (--reference-date)
+  days_back:                  # how far back the timeline reaches, per level
+    low: 30
+    medium: 120
+    high: 365
+  tasks_per_day: 6            # average tasks on a working day                       (--tasks-per-day)
+  data_type: generated        # wear type of artifacts the LLM writes as data (browser history, GUI state)
+  fix_attempts: 2             # retries with the validation errors before giving up  (--fix-attempts)
+  out_dir: wear-gen/plans     # <id>.<level>.json, committed with the bundle         (--out-dir)
+  force: false                # replace an existing plan                             (--force / --no-force)
+
+execute:                      # execute.py
+  plans_dir: wear-gen/plans   #                                                      (--plans-dir)
+  roles: []                   # [] = every role with a plan                          (--role, repeatable)
+  levels: [low, medium, high] #                                                      (--level, repeatable)
+  base_image:                 # image per role; no chamber/persona-<id> image is built yet
+    aws-developer: chamber/base:0.1
+    data-engineer: chamber/base:0.1
+    financial-analyst: chamber/base:0.1
+    it-admin: chamber/base:0.1
+    java-developer: chamber/base:0.1
+    manager: chamber/base:0.1
+    ml-engineer: chamber/base:0.1
+    network-admin: chamber/base:0.1
+    server-host: chamber/base:0.1
+  network: none               # docker --network; none = no egress for planned commands (--network)
+  task_timeout: 120           # seconds per task before it is killed                (--task-timeout)
+  work_dir: logs/wear-gen     # per run: container diff, exported files, task log (git-ignored) (--work-dir)
+  force: false                # run again over an existing work_dir/<id>/<level>    (--force / --no-force)
+
+collect:                      # collect.py
+  work_dir: logs/wear-gen     #                                                      (--work-dir)
+  roles: []                   # [] = every role with an executed run                 (--role, repeatable)
+  levels: [low, medium, high] #                                                      (--level, repeatable)
+  out_dir: chamber/wear/generated  # <id>/<level>/ files and <id>/manifest.json; under chamber/ for go:embed (--out-dir)
+  seed: 1234                  # history noise and mtime jitter                       (--seed)
+  typo_rate: 0.03             # share of history commands typed wrong first, then corrected (--typo-rate)
+  repeat_rate: 0.08           # share of extra ls / cd / clear lines                 (--repeat-rate)
+  keep_paths: [/home]         # only changes below these paths go into the bundle
+  strip: ["**/.wear-gen/**", "**/__pycache__/**", "**/*.pyc"]  # executor leftovers, glob under the kept paths
+  force: false                # replace an existing bundle                           (--force / --no-force)
