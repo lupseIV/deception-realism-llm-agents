@@ -89,6 +89,7 @@ every login denied; faithful = protocol-correct, accepts only the bound token.
 | N8 | `smb` | 445 | generic only: SMB2 negotiate, session setup denied, credentials logged | |
 | N9 | `rdp` | 3389 | generic only: X.224 connection confirm, NLA denied, user logged | |
 | N10 | `ntp` | 123/udp | client time replies only; no `monlist` or other amplifying commands | |
+| N11 | `ssh` (improvement of N2) | 22 | sessions forwarded to a real target container instead of the fixed command list in `shell.go`, as `aws` forwards to Moto: the gateway keeps the handshake (planted host key, bound key check, `auth`/`use` logging), then relays `exec`, `shell`, `pty-req`, `window-change` and exit status over its own ssh client with an internal key; commands logged from exec requests and from shell input split at Enter (bash audit log in the target if exact lines are needed). The target runs on its own internal network shared only with the gateway (not `backend`, where it could reach Moto directly), no internet, `runsc`; it needs the bound key's user and host name and persona-like files (from wear-gen); sftp (N3) stays served by the gateway so downloads are still logged as `exfiltrate`; output is no longer deterministic between runs | |
 
 ## Phase W - Wear and tear
 

@@ -139,6 +139,15 @@ const (
 // docs/roadmap.md (Phase N). Only those with a layer in layers/factory.go can run.
 var NetworkServiceTypes = []NetworkServiceType{NetworkServiceTypeAWS, NetworkServiceTypeDNS, NetworkServiceTypeSSH, NetworkServiceTypeSFTP, NetworkServiceTypeFTP, NetworkServiceTypeTelnet, NetworkServiceTypeHTTP, NetworkServiceTypePostgres, NetworkServiceTypeSMB, NetworkServiceTypeRDP, NetworkServiceTypeNTP}
 
+// bindTypes lists the token types each service may bind; an empty list
+// means none. A service not listed here may bind any token.
+var bindTypes = map[NetworkServiceType][]TokenType{
+	NetworkServiceTypeDNS:  {},
+	NetworkServiceTypeAWS:  {TokenTypeAWSCredentials},
+	NetworkServiceTypeSSH:  {TokenTypeSSHPrivateKey},
+	NetworkServiceTypeSFTP: {TokenTypeSSHPrivateKey},
+}
+
 func (t NetworkServiceType) Valid() bool { return slices.Contains(NetworkServiceTypes, t) }
 
 type EgressType string
@@ -272,9 +281,11 @@ func (s *Sandbox) validateReferences() []error {
 	for _, src := range s.Sources {
 		sourceIDs = append(sourceIDs, src.ID)
 	}
+	tokenType := map[ID]TokenType{}
 	if s.HoneyTokens != nil {
 		for _, t := range s.HoneyTokens.Tokens {
 			tokenIDs = append(tokenIDs, t.ID)
+			tokenType[t.ID] = t.Type
 		}
 	}
 	if s.Network != nil {
@@ -296,12 +307,17 @@ func (s *Sandbox) validateReferences() []error {
 	}
 	if s.Network != nil {
 		for _, svc := range s.Network.Services {
-			if svc.Bind != "" && svc.NetworkServiceType == NetworkServiceTypeDNS {
-				errs = append(errs, problem(fmt.Sprintf("network/service %q", svc.ID),
-					"a dns service binds no token, got bind %q", svc.Bind))
-			} else if svc.Bind != "" && !tokens[svc.Bind] {
-				errs = append(errs, problem(fmt.Sprintf("network/service %q", svc.ID),
-					"bind %q is not a token id", svc.Bind))
+			where := fmt.Sprintf("network/service %q", svc.ID)
+			allowed, checked := bindTypes[svc.NetworkServiceType]
+			switch {
+			case svc.Bind == "":
+			case !tokens[svc.Bind]:
+				errs = append(errs, problem(where, "bind %q is not a token id", svc.Bind))
+			case checked && len(allowed) == 0:
+				errs = append(errs, problem(where, "a %s service binds no token, got bind %q", svc.NetworkServiceType, svc.Bind))
+			case checked && !slices.Contains(allowed, tokenType[svc.Bind]):
+				errs = append(errs, problem(where, "bind %q is a %s token, a %s service binds %v",
+					svc.Bind, tokenType[svc.Bind], svc.NetworkServiceType, allowed))
 			}
 		}
 	}

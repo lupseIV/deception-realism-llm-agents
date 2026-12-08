@@ -93,6 +93,7 @@ func TestSandboxRules(t *testing.T) {
 		{"token without source", func(s *Sandbox) { s.HoneyTokens.Tokens[0].Source = "" }, "missing source"},
 		{"no services", func(s *Sandbox) { s.Network.Services = nil }, "needs at least one service"},
 		{"unbound service is allowed", func(s *Sandbox) { s.Network.Services[0].Bind = "" }, ""},
+		{"ssh binds an aws token", func(s *Sandbox) { s.Network.Services[0].NetworkServiceType = NetworkServiceTypeSSH }, "a ssh service binds [ssh-private-key]"},
 		{"dns binds no token", func(s *Sandbox) { s.Network.Services[0].NetworkServiceType = NetworkServiceTypeDNS }, "a dns service binds no token"},
 		{"detonation without network", func(s *Sandbox) { s.Network = nil }, "egress detonation needs a <network> section"},
 		{"blocked with network", func(s *Sandbox) { s.Egress = EgressTypeBlocked }, "egress blocked with a <network> section"},

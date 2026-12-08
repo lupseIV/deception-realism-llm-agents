@@ -9,10 +9,10 @@ import (
 )
 
 // Hosts returns the names the sandbox resolves to the gateway, sorted: the
-// AWS endpoints of every region and bucket in the facts, and the API host
-// of every token used over HTTP.
+// AWS endpoints of every region and bucket in the facts, the API host of
+// every token used over HTTP, and the server of every SSH key.
 func Hosts(f facts.Facts) []string {
-	hosts := append(AWSHosts(f), HTTPHosts(f)...)
+	hosts := append(append(AWSHosts(f), HTTPHosts(f)...), SSHHosts(f)...)
 	sort.Strings(hosts)
 	return slices.Compact(hosts)
 }
@@ -54,6 +54,10 @@ func awsHosts(region string, buckets []string) []string {
 	}
 	return hosts
 }
+
+// SSHHosts returns the server names the planted SSH keys log in to
+// (high realism only), sorted and distinct.
+func SSHHosts(f facts.Facts) []string { return tokenValues(f, facts.TokenHostName) }
 
 // HTTPHosts returns the API host of every token used over HTTP, sorted and
 // distinct: the names the http service claims on the gateway.

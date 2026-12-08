@@ -25,6 +25,7 @@ import (
 	awsNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/aws"
 	dnsNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/dns"
 	httpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/http"
+	sshNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/ssh"
 )
 
 // Factory returns the factory with all implemented layers. backend is the
@@ -91,6 +92,9 @@ func Factory(backend string) assemble.Factory {
 		},
 		dnsNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return dnsNetwork.New(s)
+		},
+		sshNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return sshNetwork.New(s)
 		},
 	}
 }
