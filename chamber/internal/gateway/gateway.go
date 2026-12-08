@@ -112,6 +112,16 @@ func (r *Runtime) Listen(_ context.Context, serviceID string, hosts []string) (n
 	return r.mux.Add(serviceID, hosts)
 }
 
+// ListenTCP returns a plain listener on port for a raw TCP service (ssh,
+// ftp, ...). Each port belongs to one service; a second claim fails to bind.
+func (r *Runtime) ListenTCP(_ context.Context, serviceID string, port int) (net.Listener, error) {
+	ln, err := net.Listen("tcp", fmt.Sprintf(":%d", port))
+	if err != nil {
+		return nil, fmt.Errorf("service %q: %w", serviceID, err)
+	}
+	return ln, nil
+}
+
 // unrouted logs a connection to the gateway that no service claimed: the
 // client asked for an unknown name, or none (it dialled the gateway's IP).
 func (r *Runtime) unrouted(host, remote string) {

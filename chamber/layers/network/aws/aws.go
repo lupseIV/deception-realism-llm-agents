@@ -211,10 +211,7 @@ func (l *Layer) resetLoop(ln net.Listener, emit func(traplog.Event)) {
 			return
 		}
 		emit(traplog.Event{Kind: traplog.Connect, Source: Kind, Mode: l.mode, Remote: c.RemoteAddr().String()})
-		if tc, ok := c.(*net.TCPConn); ok {
-			_ = tc.SetLinger(0)
-		}
-		_ = c.Close()
+		network.Reset(c)
 	}
 }
 
