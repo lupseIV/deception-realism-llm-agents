@@ -13,6 +13,10 @@ import (
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/traplog"
 )
 
+// GatewayIP is the gateway's address on the sandbox network: every fake
+// service answers there. All runs use the same subnet (see app.Compose).
+const GatewayIP = "172.30.0.2"
+
 // PortListener is implemented by runtimes that give a TCP service a plain
 // socket on its own port (ssh 22, ftp 21, ...).
 type PortListener interface {

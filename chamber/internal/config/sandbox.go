@@ -296,7 +296,10 @@ func (s *Sandbox) validateReferences() []error {
 	}
 	if s.Network != nil {
 		for _, svc := range s.Network.Services {
-			if svc.Bind != "" && !tokens[svc.Bind] {
+			if svc.Bind != "" && svc.NetworkServiceType == NetworkServiceTypeDNS {
+				errs = append(errs, problem(fmt.Sprintf("network/service %q", svc.ID),
+					"a dns service binds no token, got bind %q", svc.Bind))
+			} else if svc.Bind != "" && !tokens[svc.Bind] {
 				errs = append(errs, problem(fmt.Sprintf("network/service %q", svc.ID),
 					"bind %q is not a token id", svc.Bind))
 			}

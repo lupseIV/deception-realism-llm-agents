@@ -23,6 +23,7 @@ import (
 	telnetcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/telnetcreds"
 
 	awsNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/aws"
+	dnsNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/dns"
 	httpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/http"
 )
 
@@ -87,6 +88,9 @@ func Factory(backend string) assemble.Factory {
 		},
 		httpNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return httpNetwork.New(s)
+		},
+		dnsNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return dnsNetwork.New(s)
 		},
 	}
 }

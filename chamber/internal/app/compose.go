@@ -16,7 +16,7 @@ import (
 // run in parallel (they share one Moto anyway).
 const (
 	sandboxSubnet = "172.30.0.0/24"
-	gatewayIP     = "172.30.0.2"
+	gatewayIP     = network.GatewayIP
 )
 
 type composeData struct {
@@ -24,6 +24,7 @@ type composeData struct {
 	GatewayIP, Subnet                                                    string
 	ServeArgs                                                            []string
 	ExtraHosts                                                           []string
+	DNS                                                                  string
 }
 
 var composeTmpl = template.Must(template.New("compose").Funcs(template.FuncMap{
@@ -43,6 +44,9 @@ services:
 {{- end}}
     command: ["/usr/local/sbin/boot-init", {{q .GatewayIP}}]
     networks: [sandbox]
+{{- if .DNS}}
+    dns: [{{q .DNS}}]
+{{- end}}
 {{- if .ExtraHosts}}
     extra_hosts:
 {{- range .ExtraHosts}}
@@ -117,7 +121,11 @@ func Compose(p Prepared, o ComposeOptions) (string, error) {
 		Subnet:       sandboxSubnet,
 		ServeArgs:    serve,
 	}
-	if c.Sandbox.Egress == config.EgressTypeDetonation {
+	if c.Sandbox.Egress == config.EgressTypeDetonation && hasDNS(c.Sandbox) {
+		// names go through the dns service, so every lookup is logged;
+		// extra_hosts would answer them in /etc/hosts, unseen
+		d.DNS = gatewayIP
+	} else if c.Sandbox.Egress == config.EgressTypeDetonation {
 		for _, h := range network.Hosts(f) {
 			d.ExtraHosts = append(d.ExtraHosts, h+":"+gatewayIP)
 		}
@@ -140,4 +148,17 @@ func Compose(p Prepared, o ComposeOptions) (string, error) {
 		return "", err
 	}
 	return path, fh.Close()
+}
+
+// hasDNS reports whether the sandbox runs a dns service.
+func hasDNS(s config.Sandbox) bool {
+	if s.Network == nil {
+		return false
+	}
+	for _, svc := range s.Network.Services {
+		if svc.NetworkServiceType == config.NetworkServiceTypeDNS {
+			return true
+		}
+	}
+	return false
 }

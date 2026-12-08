@@ -73,7 +73,8 @@ func (w *Wear) KindList() []WearKind {
 
 // TalksTo reports whether a sandbox may run this service type for the persona.
 func (p Persona) TalksTo(t NetworkServiceType) bool {
-	if len(p.NetworkAffinity) == 0 {
+	// everyone resolves names
+	if len(p.NetworkAffinity) == 0 || t == NetworkServiceTypeDNS {
 		return true
 	}
 	return slices.ContainsFunc(p.NetworkAffinity, func(s ServiceAffinity) bool { return s.Type == t })

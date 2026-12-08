@@ -122,6 +122,15 @@ func (r *Runtime) ListenTCP(_ context.Context, serviceID string, port int) (net.
 	return ln, nil
 }
 
+// ListenUDP returns a udp socket on port (the dns service).
+func (r *Runtime) ListenUDP(_ context.Context, serviceID string, port int) (net.PacketConn, error) {
+	pc, err := net.ListenPacket("udp", fmt.Sprintf(":%d", port))
+	if err != nil {
+		return nil, fmt.Errorf("service %q: %w", serviceID, err)
+	}
+	return pc, nil
+}
+
 // unrouted logs a connection to the gateway that no service claimed: the
 // client asked for an unknown name, or none (it dialled the gateway's IP).
 func (r *Runtime) unrouted(host, remote string) {
