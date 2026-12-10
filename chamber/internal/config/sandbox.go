@@ -306,8 +306,17 @@ func (s *Sandbox) validateReferences() []error {
 		}
 	}
 	if s.Network != nil {
+		ssh := slices.IndexFunc(s.Network.Services, func(v NetworkService) bool { return v.NetworkServiceType == NetworkServiceTypeSSH })
 		for _, svc := range s.Network.Services {
 			where := fmt.Sprintf("network/service %q", svc.ID)
+			if svc.NetworkServiceType == NetworkServiceTypeSFTP {
+				// sftp is a subsystem of the ssh server on port 22, with its key
+				if ssh < 0 {
+					errs = append(errs, problem(where, "an sftp service needs an ssh service"))
+				} else if b := s.Network.Services[ssh].Bind; svc.Bind != "" && svc.Bind != b {
+					errs = append(errs, problem(where, "bind %q differs from the ssh service's bind %q", svc.Bind, b))
+				}
+			}
 			allowed, checked := bindTypes[svc.NetworkServiceType]
 			switch {
 			case svc.Bind == "":

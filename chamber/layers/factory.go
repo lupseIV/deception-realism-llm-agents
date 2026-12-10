@@ -25,6 +25,7 @@ import (
 	awsNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/aws"
 	dnsNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/dns"
 	httpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/http"
+	sftpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/sftp"
 	sshNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/ssh"
 )
 
@@ -95,6 +96,9 @@ func Factory(backend string) assemble.Factory {
 		},
 		sshNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return sshNetwork.New(s)
+		},
+		sftpNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return sftpNetwork.New(s)
 		},
 	}
 }

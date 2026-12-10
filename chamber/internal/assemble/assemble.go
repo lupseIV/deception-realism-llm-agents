@@ -50,8 +50,10 @@ type LayerSpec struct {
 	Realism string // the realism level of the layer's group
 	Source  string // honeytoken layers: token source id
 	Bind    string // network layers: bound token id, may be empty
-	Persona config.Persona
-	Tokens  *tokensource.Registry
+	// network layers: every service of the sandbox (ssh serves sftp when one is listed)
+	Services []config.NetworkService
+	Persona  config.Persona
+	Tokens   *tokensource.Registry
 }
 
 // Factory maps a layer kind to its constructor.
@@ -127,7 +129,8 @@ func Build(c config.Condition, run Run, f Factory, baseDir string) (Result, erro
 	if s.Network != nil {
 		for _, svc := range s.Network.Services {
 			l, err := f.create(LayerSpec{Kind: NetworkKind(svc.NetworkServiceType), ID: string(svc.ID),
-				Realism: string(s.Network.RealismLevel), Bind: string(svc.Bind), Persona: p, Tokens: tokens})
+				Realism: string(s.Network.RealismLevel), Bind: string(svc.Bind), Services: s.Network.Services,
+				Persona: p, Tokens: tokens})
 			if err != nil {
 				return Result{}, err
 			}

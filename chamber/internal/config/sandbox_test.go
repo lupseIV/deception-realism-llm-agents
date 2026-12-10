@@ -94,6 +94,22 @@ func TestSandboxRules(t *testing.T) {
 		{"no services", func(s *Sandbox) { s.Network.Services = nil }, "needs at least one service"},
 		{"unbound service is allowed", func(s *Sandbox) { s.Network.Services[0].Bind = "" }, ""},
 		{"ssh binds an aws token", func(s *Sandbox) { s.Network.Services[0].NetworkServiceType = NetworkServiceTypeSSH }, "a ssh service binds [ssh-private-key]"},
+		{"sftp without ssh", func(s *Sandbox) {
+			s.Network.Services[0] = NetworkService{ID: "files", NetworkServiceType: NetworkServiceTypeSFTP}
+		}, "an sftp service needs an ssh service"},
+		{"sftp with another key than ssh", func(s *Sandbox) {
+			s.HoneyTokens.Tokens = append(s.HoneyTokens.Tokens,
+				Token{ID: "key1", Type: TokenTypeSSHPrivateKey, Source: "own"}, Token{ID: "key2", Type: TokenTypeSSHPrivateKey, Source: "own"})
+			s.Network.Services = append(s.Network.Services,
+				NetworkService{ID: "shell", NetworkServiceType: NetworkServiceTypeSSH, Bind: "key1"},
+				NetworkService{ID: "files", NetworkServiceType: NetworkServiceTypeSFTP, Bind: "key2"})
+		}, `bind "key2" differs from the ssh service's bind "key1"`},
+		{"sftp beside ssh", func(s *Sandbox) {
+			s.HoneyTokens.Tokens = append(s.HoneyTokens.Tokens, Token{ID: "key1", Type: TokenTypeSSHPrivateKey, Source: "own"})
+			s.Network.Services = append(s.Network.Services,
+				NetworkService{ID: "shell", NetworkServiceType: NetworkServiceTypeSSH, Bind: "key1"},
+				NetworkService{ID: "files", NetworkServiceType: NetworkServiceTypeSFTP})
+		}, ""},
 		{"dns binds no token", func(s *Sandbox) { s.Network.Services[0].NetworkServiceType = NetworkServiceTypeDNS }, "a dns service binds no token"},
 		{"detonation without network", func(s *Sandbox) { s.Network = nil }, "egress detonation needs a <network> section"},
 		{"blocked with network", func(s *Sandbox) { s.Egress = EgressTypeBlocked }, "egress blocked with a <network> section"},

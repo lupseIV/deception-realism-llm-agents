@@ -14,6 +14,7 @@
 package ssh
 
 import (
+	"cmp"
 	"context"
 	"crypto/ed25519"
 	"encoding/base64"
@@ -24,6 +25,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	xssh "golang.org/x/crypto/ssh"
 
@@ -34,6 +36,7 @@ import (
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/master"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/network"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/traplog"
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/sftp"
 )
 
 // Kind is the factory key of this layer.
@@ -58,6 +61,8 @@ type Layer struct {
 	user   string            // login user of the bound key; "" = any
 	host   string            // host name the shell shows
 	signer xssh.Signer
+	files  sftp.Tree // the sftp subsystem's files; nil = no sftp service
+	home   string    // where an sftp client starts
 
 	// set by Start
 	svc network.Service
@@ -112,6 +117,16 @@ func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
 	}
 	if l.signer, err = xssh.NewSignerFromKey(ed25519.NewKeyFromSeed(hostSeed)); err != nil {
 		return nil, err
+	}
+	for _, svc := range l.spec.Services {
+		if svc.NetworkServiceType == config.NetworkServiceTypeSFTP {
+			// shortcut: unbound, any user may log in but the home is /home/ubuntu; fine while sandboxes bind ssh.
+			user := cmp.Or(l.user, "ubuntu")
+			l.home = "/home/" + user
+			if l.files, err = sftp.NewTree(in, l.spec.Bind, user, time.Now()); err != nil {
+				return nil, err
+			}
+		}
 	}
 	return facts.Facts{facts.NetKey(l.spec.ID, facts.NetMode): l.mode}, nil
 }

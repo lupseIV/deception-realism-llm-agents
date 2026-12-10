@@ -236,3 +236,13 @@ func TestErrors(t *testing.T) {
 		t.Errorf("want home error, got %v", err)
 	}
 }
+
+// The sftp service serves remote, so it must be the file the history copies.
+func TestRemoteIsTheCopiedFile(t *testing.T) {
+	for _, s := range servers {
+		if copies := strings.HasPrefix(s.command, "scp "); copies != (s.remote != "") ||
+			copies && !strings.Contains(s.command, "{host}:"+s.remote+" ") {
+			t.Errorf("%s: command %q, remote %q", s.alias, s.command, s.remote)
+		}
+	}
+}

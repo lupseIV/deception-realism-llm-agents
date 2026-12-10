@@ -155,6 +155,9 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 		out[facts.TokenKey(id, facts.TokenHostName)] = t.hostName
 		out[facts.TokenKey(id, facts.TokenUser)] = t.user
 		out[facts.TokenKey(id, facts.TokenHostKeySeed)] = hex.EncodeToString(t.hostKeySeed)
+		if t.remote != "" {
+			out[facts.TokenKey(id, facts.TokenRemotePath)] = t.remote
+		}
 	}
 	return out, nil
 }
@@ -217,17 +220,18 @@ func highFiles(c plantCtx, g *gen, t *target) []master.File {
 
 // target is the server the key logs in to at high realism.
 type target struct {
-	alias, hostName, user, command string
-	salt, hostKeySeed              []byte
+	alias, hostName, user, command, remote string
+	salt, hostKeySeed                      []byte
 }
 
 // servers are the persona-neutral roles a developer's key is used for. The
 // alias is the short name in ~/.ssh/config; command is a typical history line.
-var servers = []struct{ alias, user, command string }{
-	{"backup-01", "backup", "scp {host}:/var/backups/db-latest.sql.gz ."},
-	{"deploy-01", "deploy", "ssh {host} 'sudo systemctl restart app'"},
-	{"build-01", "ci", "ssh {host} 'df -h /var/lib/docker'"},
-	{"staging-01", "deploy", "scp {host}:/srv/app/.env.staging ."},
+// remote is the file the command copies, "" for none; the sftp service serves it.
+var servers = []struct{ alias, user, command, remote string }{
+	{"backup-01", "backup", "scp {host}:/var/backups/db-latest.sql.gz .", "/var/backups/db-latest.sql.gz"},
+	{"deploy-01", "deploy", "ssh {host} 'sudo systemctl restart app'", ""},
+	{"build-01", "ci", "ssh {host} 'df -h /var/lib/docker'", ""},
+	{"staging-01", "deploy", "scp {host}:/srv/app/.env.staging .", "/srv/app/.env.staging"},
 }
 
 type gen struct {
@@ -248,6 +252,7 @@ func (g *gen) target(slug string) *target {
 		hostName:    s.alias + "." + slug + ".internal",
 		user:        s.user,
 		command:     s.command,
+		remote:      s.remote,
 		salt:        g.bytes(20),
 		hostKeySeed: g.bytes(32),
 	}

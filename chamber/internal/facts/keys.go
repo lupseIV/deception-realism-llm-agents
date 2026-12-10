@@ -40,6 +40,7 @@ const (
 	TokenHostName    = "host-name"     // name the alias resolves to (high realism only)
 	TokenUser        = "user"          // remote login user (high realism only)
 	TokenHostKeySeed = "host-key-seed" // hex ed25519 seed of the target's host key (high realism only)
+	TokenRemotePath  = "remote-path"   // file the planted history copies from the target (high realism, some roles)
 
 	// db-credentials: the database server, separate from any ssh target
 	TokenDBHost     = "db-host" // server name or address

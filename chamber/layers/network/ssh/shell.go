@@ -8,10 +8,12 @@ import (
 	xssh "golang.org/x/crypto/ssh"
 
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/traplog"
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/sftp"
 )
 
 // session serves one session channel: an exec request runs one command, a
-// shell request opens the fake shell. Subsystems (sftp) are refused.
+// shell request opens the fake shell, the sftp subsystem serves the files
+// when the sandbox has an sftp service. Other subsystems are refused.
 func (l *Layer) session(ch xssh.Channel, reqs <-chan *xssh.Request, user string, emit func(traplog.Event)) {
 	defer ch.Close()
 	pty, started := false, false
@@ -39,7 +41,13 @@ func (l *Layer) session(ch xssh.Channel, reqs <-chan *xssh.Request, user string,
 			started = true
 			_ = req.Reply(true, nil)
 			go func() { l.shell(ch, pty, user, emit); exit(ch, 0); ch.Close() }()
-		default: // env, subsystem, x11-req, ...
+		case req.Type == "subsystem" && !started && l.files != nil && string(req.Payload[min(4, len(req.Payload)):]) == "sftp":
+			started = true
+			_ = req.Reply(true, nil)
+			_ = sftp.Serve(ch, l.files, l.home, user, emit)
+			exit(ch, 0)
+			return
+		default: // env, other subsystems, x11-req, ...
 			_ = req.Reply(false, nil)
 		}
 	}
