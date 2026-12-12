@@ -142,12 +142,13 @@ var NetworkServiceTypes = []NetworkServiceType{NetworkServiceTypeAWS, NetworkSer
 // bindTypes lists the token types each service may bind; an empty list
 // means none. A service not listed here may bind any token.
 var bindTypes = map[NetworkServiceType][]TokenType{
-	NetworkServiceTypeDNS:    {},
-	NetworkServiceTypeAWS:    {TokenTypeAWSCredentials},
-	NetworkServiceTypeSSH:    {TokenTypeSSHPrivateKey},
-	NetworkServiceTypeSFTP:   {TokenTypeSSHPrivateKey},
-	NetworkServiceTypeFTP:    {TokenTypeFTPCredentials},
-	NetworkServiceTypeTelnet: {TokenTypeTelnetCredentials},
+	NetworkServiceTypeDNS:      {},
+	NetworkServiceTypeAWS:      {TokenTypeAWSCredentials},
+	NetworkServiceTypeSSH:      {TokenTypeSSHPrivateKey},
+	NetworkServiceTypeSFTP:     {TokenTypeSSHPrivateKey},
+	NetworkServiceTypeFTP:      {TokenTypeFTPCredentials},
+	NetworkServiceTypeTelnet:   {TokenTypeTelnetCredentials},
+	NetworkServiceTypePostgres: {TokenTypeDBCredentials},
 }
 
 func (t NetworkServiceType) Valid() bool { return slices.Contains(NetworkServiceTypes, t) }

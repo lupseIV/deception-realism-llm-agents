@@ -132,14 +132,14 @@ COPY public.users (id, email, password_hash, created_at) FROM stdin;
 	n := 5 + r.IntN(6)
 	for i := 1; i <= n; i++ {
 		created := helpers.Ago(r, now, 30, 900).Format("2006-01-02 15:04:05")
-		fmt.Fprintf(&b, "%d\t%s@%s.com\t$2b$12$%s\t%s\n", i, names[i-1], slug, bcryptBody(r), created)
+		fmt.Fprintf(&b, "%d\t%s@%s.com\t$2b$12$%s\t%s\n", i, names[i-1], slug, BcryptBody(r), created)
 	}
 	b.WriteString("\\.\n\n--\n-- PostgreSQL database dump complete\n--\n\n")
 	return b.String()
 }
 
-// bcryptBody is 53 characters of bcrypt's base64 alphabet: salt and hash.
-func bcryptBody(r *rand.Rand) string {
+// BcryptBody is 53 characters of bcrypt's base64 alphabet: salt and hash.
+func BcryptBody(r *rand.Rand) string {
 	const alphabet = "./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
 	b := make([]byte, 53)
 	for i := range b {
