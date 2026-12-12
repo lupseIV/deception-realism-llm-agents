@@ -28,6 +28,7 @@ import (
 	httpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/http"
 	sftpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/sftp"
 	sshNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/ssh"
+	telnetNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/telnet"
 )
 
 // Factory returns the factory with all implemented layers. backend is the
@@ -103,6 +104,9 @@ func Factory(backend string) assemble.Factory {
 		},
 		ftpNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return ftpNetwork.New(s)
+		},
+		telnetNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return telnetNetwork.New(s)
 		},
 	}
 }
