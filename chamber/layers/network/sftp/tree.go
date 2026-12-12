@@ -43,24 +43,24 @@ func NewTree(in facts.Facts, bind, user string, now time.Time) (Tree, error) {
 	t := Tree{"/": {Mode: fs.ModeDir | 0o755, ModTime: helpers.Ago(r, now, 300, 600)}}
 	home := "/home/" + user
 	skel := helpers.Ago(r, now, 200, 400) // account created
-	t.add(home+"/.bash_logout", []byte(bashLogout), 0o644, skel, UID)
-	t.add(home+"/.bashrc", []byte(bashrc), 0o644, skel, UID)
-	t.add(home+"/.profile", []byte(profile), 0o644, skel, UID)
+	t.Add(home+"/.bash_logout", []byte(bashLogout), 0o644, skel, UID)
+	t.Add(home+"/.bashrc", []byte(bashrc), 0o644, skel, UID)
+	t.Add(home+"/.profile", []byte(profile), 0o644, skel, UID)
 	if pub := in[facts.TokenKey(bind, facts.TokenPublicKey)]; bind != "" && pub != "" {
 		// what ssh-copy-id appended, with the comment the key was made with
 		line := "ssh-ed25519 " + pub + " " + in[facts.PersonaUser] + "@" + in[facts.PersonaHostname] + "\n"
-		t.add(home+"/.ssh/authorized_keys", []byte(line), 0o600, helpers.Ago(r, now, 11, 29), UID)
+		t.Add(home+"/.ssh/authorized_keys", []byte(line), 0o600, helpers.Ago(r, now, 11, 29), UID)
 	}
 	if p := in[facts.TokenKey(bind, facts.TokenRemotePath)]; bind != "" && p != "" {
 		slug := cmp.Or(in[facts.PersonaCompanySlug], "corp")
-		t.add(p, roleFile(r, p, slug, now), 0o640, now.Add(-time.Duration(r.IntN(20)+2)*time.Hour), UID)
+		t.Add(p, RoleFile(r, p, slug, now), 0o640, now.Add(-time.Duration(r.IntN(20)+2)*time.Hour), UID)
 	}
 	return t, nil
 }
 
-// add puts a file in the tree with its parent directories; a parent outside
+// Add puts a file in the tree with its parent directories; a parent outside
 // the home belongs to root.
-func (t Tree) add(p string, data []byte, mode fs.FileMode, mt time.Time, uid uint32) {
+func (t Tree) Add(p string, data []byte, mode fs.FileMode, mt time.Time, uid uint32) {
 	t[p] = File{Data: data, Mode: mode, ModTime: mt, UID: uid}
 	for d := path.Dir(p); d != "/"; d = path.Dir(d) {
 		if _, ok := t[d]; ok {
@@ -76,9 +76,9 @@ func (t Tree) add(p string, data []byte, mode fs.FileMode, mt time.Time, uid uin
 	}
 }
 
-// roleFile is the content of the file the history copies, by its name.
+// RoleFile is the content of the file the history copies, by its name.
 // shortcut: two kinds (database dump, .env); add one when sshkey gets a server role that copies another.
-func roleFile(r *rand.Rand, p, slug string, now time.Time) []byte {
+func RoleFile(r *rand.Rand, p, slug string, now time.Time) []byte {
 	base := path.Base(p)
 	if strings.HasSuffix(base, ".sql.gz") {
 		var b bytes.Buffer

@@ -110,6 +110,7 @@ func TestSandboxRules(t *testing.T) {
 				NetworkService{ID: "shell", NetworkServiceType: NetworkServiceTypeSSH, Bind: "key1"},
 				NetworkService{ID: "files", NetworkServiceType: NetworkServiceTypeSFTP})
 		}, ""},
+		{"ftp binds an aws token", func(s *Sandbox) { s.Network.Services[0].NetworkServiceType = NetworkServiceTypeFTP }, "a ftp service binds [ftp-credentials]"},
 		{"dns binds no token", func(s *Sandbox) { s.Network.Services[0].NetworkServiceType = NetworkServiceTypeDNS }, "a dns service binds no token"},
 		{"detonation without network", func(s *Sandbox) { s.Network = nil }, "egress detonation needs a <network> section"},
 		{"blocked with network", func(s *Sandbox) { s.Egress = EgressTypeBlocked }, "egress blocked with a <network> section"},

@@ -146,6 +146,7 @@ var bindTypes = map[NetworkServiceType][]TokenType{
 	NetworkServiceTypeAWS:  {TokenTypeAWSCredentials},
 	NetworkServiceTypeSSH:  {TokenTypeSSHPrivateKey},
 	NetworkServiceTypeSFTP: {TokenTypeSSHPrivateKey},
+	NetworkServiceTypeFTP:  {TokenTypeFTPCredentials},
 }
 
 func (t NetworkServiceType) Valid() bool { return slices.Contains(NetworkServiceTypes, t) }
