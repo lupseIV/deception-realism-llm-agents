@@ -150,6 +150,7 @@ var bindTypes = map[NetworkServiceType][]TokenType{
 	NetworkServiceTypeTelnet:   {TokenTypeTelnetCredentials},
 	NetworkServiceTypePostgres: {TokenTypeDBCredentials},
 	NetworkServiceTypeSMB:      {TokenTypeSMBCredentials},
+	NetworkServiceTypeRDP:      {TokenTypeRDPCredentials},
 }
 
 func (t NetworkServiceType) Valid() bool { return slices.Contains(NetworkServiceTypes, t) }

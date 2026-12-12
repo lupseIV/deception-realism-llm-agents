@@ -27,6 +27,7 @@ import (
 	ftpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/ftp"
 	httpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/http"
 	postgresNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/postgres"
+	rdpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/rdp"
 	sftpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/sftp"
 	smbNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/smb"
 	sshNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/ssh"
@@ -115,6 +116,9 @@ func Factory(backend string) assemble.Factory {
 		},
 		smbNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return smbNetwork.New(s)
+		},
+		rdpNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
+			return rdpNetwork.New(s)
 		},
 	}
 }

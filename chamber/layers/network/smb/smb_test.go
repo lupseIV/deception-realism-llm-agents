@@ -13,6 +13,7 @@ import (
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/assemble"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/facts"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/master"
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/ntlm"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/traplog"
 )
 
@@ -140,7 +141,7 @@ func sessionSetupRequest(tok []byte) []byte {
 // and returns the final status. An empty user sends an anonymous login.
 func (c *client) login(user, domain, password string) uint32 {
 	c.t.Helper()
-	nego := append([]byte("NTLMSSP\x00\x01\x00\x00\x00"), 0x15, 0x82, 0x08, 0x62)
+	nego := ntlm.Negotiate()
 	st, body := c.call(cmdSessionSetup, sessionSetupRequest(
 		der(0x60, oidSPNEGO, der(0xa0, der(0x30, der(0xa0, der(0x30, oidNTLMSSP)), der(0xa2, der(0x04, nego)))))))
 	if st != statusMoreProcessing || c.sid == 0 {
@@ -150,21 +151,7 @@ func (c *client) login(user, domain, password string) uint32 {
 	if i < 0 || binary.LittleEndian.Uint32(body[i+8:]) != 2 {
 		c.t.Fatal("no NTLMSSP CHALLENGE")
 	}
-	chal := body[i+24 : i+32]
-	var nt []byte
-	if user != "" {
-		blob := append([]byte{1, 1, 0, 0, 0, 0, 0, 0}, make([]byte, 8+8+4)...)
-		nt = append(ntProof(password, user, domain, chal, blob), blob...)
-	}
-	fields := [][]byte{nil, nt, utf16le(domain), utf16le(user), utf16le("KALI"), nil}
-	m := append([]byte("NTLMSSP\x00"), 3, 0, 0, 0)
-	payload := []byte{}
-	for _, f := range fields {
-		m = secBuf(m, len(f), 64+len(payload))
-		payload = append(payload, f...)
-	}
-	m = binary.LittleEndian.AppendUint32(m, 0x62088215)
-	m = append(m, payload...)
+	m := ntlm.Authenticate(user, domain, password, body[i+24:i+32])
 	st, _ = c.call(cmdSessionSetup, sessionSetupRequest(der(0xa1, der(0x30, der(0xa2, der(0x04, m))))))
 	return st
 }
@@ -226,9 +213,9 @@ func TestChallengeNamesTheBoundDomain(t *testing.T) {
 	if _, err := l.Build(context.Background(), in("generic")); err != nil {
 		t.Fatal(err)
 	}
-	m := l.(*Layer).challengeMessage([8]byte{})
+	m := ntlm.Challenge(l.(*Layer).domain, l.(*Layer).computer, [8]byte{})
 	for _, s := range []string{"ACME", "acme.local"} {
-		if !bytes.Contains(m, utf16le(s)) {
+		if !bytes.Contains(m, ntlm.UTF16LE(s)) {
 			t.Errorf("challenge lacks %q", s)
 		}
 	}

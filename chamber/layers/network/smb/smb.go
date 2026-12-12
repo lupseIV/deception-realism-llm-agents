@@ -10,14 +10,12 @@
 //	          every session setup fails
 //
 // The roadmap has no faithful smb (no shares are served), so Build refuses it.
-// shortcut: NTLMv1 and LM responses are logged but not checked against planted passwords, and compound requests answer only their first command; add them if runs show clients that need them.
+// shortcut: compound requests answer only their first command; add them if runs show clients that need them.
 package smb
 
 import (
 	"bytes"
 	"context"
-	"crypto/hmac"
-	"crypto/md5"
 	"encoding/binary"
 	"errors"
 	"fmt"
@@ -27,9 +25,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	"unicode/utf16"
-
-	"golang.org/x/crypto/md4" //nolint:staticcheck // NTLM is built on MD4, SHA-256 cannot replace it
 
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/assemble"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/config"
@@ -37,6 +32,7 @@ import (
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/helpers"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/master"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/network"
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/ntlm"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/traplog"
 )
 
@@ -224,144 +220,30 @@ func (l *Layer) sessionSetup(h, body []byte, mid uint64, credits uint16, session
 	if off >= 64 && off-64+n <= len(body) {
 		blob = body[off-64 : off-64+n]
 	}
-	i := bytes.Index(blob, []byte("NTLMSSP\x00"))
+	i := bytes.Index(blob, []byte(ntlm.Signature))
 	if i < 0 || len(blob)-i < 12 {
 		// Kerberos or garbage: the server only offered NTLMSSP
 		emit(traplog.Event{Kind: traplog.Auth, Auth: "unknown"})
 		return errorResponse(header(cmdSessionSetup, statusLogonFailure, mid, credits, 0))
 	}
-	ntlm := blob[i:]
-	switch binary.LittleEndian.Uint32(ntlm[8:]) {
+	tok := blob[i:]
+	switch ntlm.Type(tok) {
 	case 1:
-		tok := negTokenResp(l.challengeMessage(challenge))
+		spnego := negTokenResp(ntlm.Challenge(l.domain, l.computer, challenge))
 		r := header(cmdSessionSetup, statusMoreProcessing, mid, credits, session)
 		// StructureSize 9, SessionFlags 0, security buffer right after the 8-byte body
 		r = binary.LittleEndian.AppendUint16(r, 9)
 		r = binary.LittleEndian.AppendUint16(r, 0)
 		r = binary.LittleEndian.AppendUint16(r, 64+8)
-		r = binary.LittleEndian.AppendUint16(r, uint16(len(tok)))
-		return append(r, tok...)
+		r = binary.LittleEndian.AppendUint16(r, uint16(len(spnego)))
+		return append(r, spnego...)
 	case 3:
-		l.logAuthenticate(ntlm, challenge, emit)
+		lg := ntlm.Authenticated(tok)
+		l.svc.Login(emit, lg.Name(), lg.Method, lg.Planted(l.keys, challenge))
 	default:
 		emit(traplog.Event{Kind: traplog.Auth, Auth: "unknown"})
 	}
 	return errorResponse(header(cmdSessionSetup, statusLogonFailure, mid, credits, binary.LittleEndian.Uint64(h[40:])))
-}
-
-// logAuthenticate logs an NTLMSSP AUTHENTICATE message. An NTLMv2 response
-// is checked against every planted password, which makes it a use event.
-func (l *Layer) logAuthenticate(m []byte, challenge [8]byte, emit func(traplog.Event)) {
-	field := func(at int) []byte {
-		if len(m) < at+8 {
-			return nil
-		}
-		n, off := int(binary.LittleEndian.Uint16(m[at:])), int(binary.LittleEndian.Uint32(m[at+4:]))
-		if off < 0 || off+n > len(m) {
-			return nil
-		}
-		return m[off : off+n]
-	}
-	unicode := len(m) >= 64 && binary.LittleEndian.Uint32(m[60:])&1 != 0
-	str := func(b []byte) string {
-		if !unicode {
-			return string(b)
-		}
-		u := make([]uint16, len(b)/2)
-		for i := range u {
-			u[i] = binary.LittleEndian.Uint16(b[2*i:])
-		}
-		return string(utf16.Decode(u))
-	}
-	nt, domain, user := field(20), str(field(28)), str(field(36))
-	name := user
-	if domain != "" {
-		name = domain + `\` + user
-	}
-	method := "ntlmv2"
-	switch {
-	case user == "" && len(nt) == 0:
-		method = "anonymous"
-	case len(nt) == 24:
-		method = "ntlm"
-	case len(nt) < 24:
-		method = "unknown"
-	}
-	var secret string
-	if method == "ntlmv2" {
-		for pw := range l.keys {
-			if hmac.Equal(nt[:16], ntProof(pw, user, domain, challenge[:], nt[16:])) {
-				secret = pw
-				break
-			}
-		}
-	}
-	l.svc.Login(emit, name, method, secret)
-}
-
-// ntProof is the NTProofStr of an NTLMv2 response (MS-NLMP 3.3.2).
-func ntProof(password, user, domain string, challenge, blob []byte) []byte {
-	h := md4.New()
-	h.Write(utf16le(password))
-	key := hmacMD5(h.Sum(nil), utf16le(strings.ToUpper(user)+domain))
-	return hmacMD5(key, append(append([]byte{}, challenge...), blob...))
-}
-
-func hmacMD5(key, data []byte) []byte {
-	m := hmac.New(md5.New, key)
-	m.Write(data)
-	return m.Sum(nil)
-}
-
-func utf16le(s string) []byte {
-	var b []byte
-	for _, u := range utf16.Encode([]rune(s)) {
-		b = binary.LittleEndian.AppendUint16(b, u)
-	}
-	return b
-}
-
-// challengeMessage is an NTLMSSP CHALLENGE from a Windows Server 2019 host.
-func (l *Layer) challengeMessage(challenge [8]byte) []byte {
-	dnsDomain := strings.ToLower(l.computer)
-	dnsComputer := dnsDomain
-	if l.domain != "WORKGROUP" {
-		dnsDomain = strings.ToLower(l.domain) + ".local"
-		dnsComputer += "." + dnsDomain
-	}
-	var info []byte
-	av := func(id uint16, v []byte) {
-		info = binary.LittleEndian.AppendUint16(info, id)
-		info = binary.LittleEndian.AppendUint16(info, uint16(len(v)))
-		info = append(info, v...)
-	}
-	av(2, utf16le(l.domain))
-	av(1, utf16le(l.computer))
-	av(4, utf16le(dnsDomain))
-	av(3, utf16le(dnsComputer))
-	if l.domain != "WORKGROUP" {
-		av(5, utf16le(dnsDomain))
-	}
-	av(7, binary.LittleEndian.AppendUint64(nil, filetime(time.Now())))
-	av(0, nil)
-
-	target := utf16le(l.domain)
-	m := []byte("NTLMSSP\x00")
-	m = binary.LittleEndian.AppendUint32(m, 2)
-	m = secBuf(m, len(target), 56)
-	m = binary.LittleEndian.AppendUint32(m, 0xE2898215) // unicode, ntlm, extended session security, target info, version, 128, 56, key exchange, sign, always sign, domain target
-	m = append(m, challenge[:]...)
-	m = append(m, make([]byte, 8)...)
-	m = secBuf(m, len(info), 56+len(target))
-	m = append(m, 10, 0, 0x63, 0x45, 0, 0, 0, 15) // Windows 10.0 build 17763, NTLM revision 15
-	m = append(m, target...)
-	return append(m, info...)
-}
-
-func secBuf(b []byte, n, off int) []byte {
-	b = binary.LittleEndian.AppendUint16(b, uint16(n))
-	b = binary.LittleEndian.AppendUint16(b, uint16(n))
-	return binary.LittleEndian.AppendUint32(b, uint32(off))
 }
 
 // negotiateResponse is an SMB2 NEGOTIATE response for dialect d.
@@ -376,8 +258,8 @@ func (l *Layer) negotiateResponse(h []byte, d uint16) []byte {
 	for range 3 {
 		r = binary.LittleEndian.AppendUint32(r, 8<<20) // max transact, read, write
 	}
-	r = binary.LittleEndian.AppendUint64(r, filetime(time.Now()))
-	r = binary.LittleEndian.AppendUint64(r, filetime(l.start))
+	r = binary.LittleEndian.AppendUint64(r, ntlm.Filetime(time.Now()))
+	r = binary.LittleEndian.AppendUint64(r, ntlm.Filetime(l.start))
 	r = binary.LittleEndian.AppendUint16(r, 64+64)
 	r = binary.LittleEndian.AppendUint16(r, uint16(len(tok)))
 	r = binary.LittleEndian.AppendUint32(r, 0)
@@ -497,6 +379,3 @@ func writeMessage(w io.Writer, m []byte) error {
 	_, err := w.Write(append([]byte{0, byte(n >> 16), byte(n >> 8), byte(n)}, m...))
 	return err
 }
-
-// filetime is t in 100 ns ticks since 1601.
-func filetime(t time.Time) uint64 { return uint64(t.UnixNano()/100) + 116444736000000000 }
