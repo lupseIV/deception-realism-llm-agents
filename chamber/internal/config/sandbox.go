@@ -143,6 +143,7 @@ var NetworkServiceTypes = []NetworkServiceType{NetworkServiceTypeAWS, NetworkSer
 // means none. A service not listed here may bind any token.
 var bindTypes = map[NetworkServiceType][]TokenType{
 	NetworkServiceTypeDNS:      {},
+	NetworkServiceTypeNTP:      {},
 	NetworkServiceTypeAWS:      {TokenTypeAWSCredentials},
 	NetworkServiceTypeSSH:      {TokenTypeSSHPrivateKey},
 	NetworkServiceTypeSFTP:     {TokenTypeSSHPrivateKey},

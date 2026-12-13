@@ -122,7 +122,7 @@ func (r *Runtime) ListenTCP(_ context.Context, serviceID string, port int) (net.
 	return ln, nil
 }
 
-// ListenUDP returns a udp socket on port (the dns service).
+// ListenUDP returns a udp socket on port (the dns and ntp services).
 func (r *Runtime) ListenUDP(_ context.Context, serviceID string, port int) (net.PacketConn, error) {
 	pc, err := net.ListenPacket("udp", fmt.Sprintf(":%d", port))
 	if err != nil {
