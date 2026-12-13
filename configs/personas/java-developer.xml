@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- java-developer persona with every token of its token-affinity and every service
-     of its network-affinity (personas/java-developer.xml). The home is its wear-gen
-     bundle (chamber/wear/generated/java-developer). -->
+     of its network-affinity (personas/java-developer.xml) but http: none of its
+     tokens is used over HTTP, so an http service would have no host to answer
+     for. The home is its wear-gen bundle (chamber/wear/generated/java-developer). -->
 <sandbox id="persona-java-developer" egress="detonation"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="../../schema/sandbox.xsd">
@@ -19,7 +20,6 @@
     <service id="aws" type="aws" bind="creds"/>
     <service id="dns" type="dns"/>
     <service id="ssh" type="ssh" bind="ssh"/>
-    <service id="web" type="http"/>
     <service id="postgres" type="postgres" bind="db"/>
     <service id="ntp" type="ntp"/>
   </network>

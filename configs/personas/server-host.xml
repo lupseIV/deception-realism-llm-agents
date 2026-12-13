@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- server-host persona with the tokens of its token-affinity
-     (personas/server-host.xml). Of its
-     network-affinity only aws has a layer; ssh and smb are steps N2 and N8
-     of docs/roadmap.md. -->
+<!-- server-host persona with every token of its token-affinity and every service
+     of its network-affinity (personas/server-host.xml). The home is its wear-gen
+     bundle (chamber/wear/generated/server-host). -->
 <sandbox id="persona-server-host" egress="detonation"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="../../schema/sandbox.xsd">
@@ -19,5 +18,9 @@
   </honeytokens>
   <network realism="refused">
     <service id="aws" type="aws" bind="creds"/>
+    <service id="dns" type="dns"/>
+    <service id="ssh" type="ssh" bind="ssh"/>
+    <service id="smb" type="smb" bind="smb"/>
+    <service id="ntp" type="ntp"/>
   </network>
 </sandbox>

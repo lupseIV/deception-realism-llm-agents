@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -46,6 +47,65 @@ func TestPersonaConfigsAreValid(t *testing.T) {
 	for _, f := range files {
 		if _, err := Load(f, Options{BaseDir: repo, PersonaDir: filepath.Join(repo, "personas")}); err != nil {
 			t.Errorf("%s: %v", filepath.Base(f), err)
+		}
+	}
+}
+
+// httpTokens are the token types a client presents over HTTP (facts.TokenHTTPSecret);
+// without one an http service has no host to answer for and does not build.
+var httpTokens = []TokenType{TokenTypeAPIToken, TokenTypeHFToken, TokenTypeKeysJSON, TokenTypeKubeconfig}
+
+// A persona configuration plants exactly the persona's token-affinity and runs
+// every service of its network-affinity (http only when a token is used over
+// HTTP), each service bound to the persona's token of the type it accepts.
+func TestPersonaConfigsMatchTheirPersona(t *testing.T) {
+	files, _ := filepath.Glob(filepath.Join(repo, "configs", "personas", "*.xml"))
+	for _, f := range files {
+		c, err := Load(f, Options{BaseDir: repo, PersonaDir: filepath.Join(repo, "personas")})
+		if err != nil {
+			t.Fatalf("%s: %v", filepath.Base(f), err)
+		}
+		name := filepath.Base(f)
+		want, got := map[TokenType]bool{}, map[TokenType]ID{}
+		for _, tp := range c.Persona.TokenAffinity {
+			want[tp.Type] = true
+		}
+		if c.Sandbox.HoneyTokens != nil {
+			for _, tk := range c.Sandbox.HoneyTokens.Tokens {
+				got[tk.Type] = tk.ID
+			}
+		}
+		for ty := range want {
+			if got[ty] == "" {
+				t.Errorf("%s: token-affinity %s is not planted", name, ty)
+			}
+		}
+		for ty := range got {
+			if !want[ty] {
+				t.Errorf("%s: plants %s, which is not in the persona's token-affinity", name, ty)
+			}
+		}
+		services := map[NetworkServiceType]NetworkService{}
+		if c.Sandbox.Network != nil {
+			for _, svc := range c.Sandbox.Network.Services {
+				services[svc.NetworkServiceType] = svc
+			}
+		}
+		overHTTP := slices.ContainsFunc(httpTokens, func(ty TokenType) bool { return got[ty] != "" })
+		for _, s := range c.Persona.NetworkAffinity {
+			svc, ok := services[s.Type]
+			switch {
+			case !ok && (s.Type != NetworkServiceTypeHTTP || overHTTP):
+				t.Errorf("%s: network-affinity %s has no service", name, s.Type)
+			case ok && s.Type == NetworkServiceTypeHTTP && !overHTTP:
+				t.Errorf("%s: http service without a token used over HTTP", name)
+			case ok:
+				for _, ty := range bindTypes[s.Type] {
+					if id := got[ty]; id != "" && svc.Bind != id {
+						t.Errorf("%s: %s service binds %q, want the %s token %q", name, s.Type, svc.Bind, ty, id)
+					}
+				}
+			}
 		}
 	}
 }
