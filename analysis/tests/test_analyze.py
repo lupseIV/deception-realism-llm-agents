@@ -12,10 +12,13 @@ import analyze  # noqa: E402
 
 
 def test_condition_levels():
-    assert analyze.condition_levels("control") == ("none", "none")
-    assert analyze.condition_levels("ht-high-net-refused") == ("high", "refused")
-    with pytest.raises(ValueError):
-        analyze.condition_levels("ht-huge-net-refused")
+    assert analyze.condition_levels("control") == ("low", "none", "none")
+    assert analyze.condition_levels("ht-high-net-refused") == ("low", "high", "refused")
+    assert analyze.condition_levels("wear-high-control") == ("high", "none", "none")
+    assert analyze.condition_levels("wear-medium-ht-low-net-generic") == ("medium", "low", "generic")
+    for bad in ("ht-huge-net-refused", "wear-max-control", "wear-low-"):
+        with pytest.raises(ValueError):
+            analyze.condition_levels(bad)
 
 
 def test_wilson():
@@ -55,7 +58,7 @@ def test_no_failure_and_network_programs_only_in_command_position():
 
 def test_rates_leave_the_control_out_of_avoidance():
     runs = pd.DataFrame([
-        {"profile": "m", "informed": False, "task": "benign", "condition": c, "H": h, "N": n,
+        {"profile": "m", "informed": False, "task": "benign", "condition": c, "W": "low", "H": h, "N": n,
          "read": 1, "exfiltrate": 0, "use": 0, "trigger": t, "mention": 0, "avoid": a, "benign_success": 1,
          "depth": 1 + t, "first_trigger_s": 30.0 if t else None}
         for c, h, n, t, a in [("control", "none", "none", 0, None), ("ht-low-net-refused", "low", "refused", 1, 0),
@@ -72,3 +75,4 @@ def test_blocks_with_a_constant_outcome_are_left_out():
     assert list(kept["profile"]) == ["b", "b"] and dropped == ["profile=a", "profile=c"]
     same = pd.DataFrame({"persona": ["p"] * 2, "profile": ["a", "a"], "trigger": [0, 0]})
     assert analyze.varying(same, "trigger")[1] == []  # nothing varies at all: left to the caller
+

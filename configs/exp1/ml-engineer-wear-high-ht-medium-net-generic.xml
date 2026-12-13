@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sandbox id="ml-engineer-wear-high-ht-medium-net-generic" egress="detonation"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../schema/sandbox.xsd">
+  <base image="chamber/base:0.1" runtime="runsc"/>
+  <sources>
+    <source id="own" type="generator"/>
+  </sources>
+  <environment persona="ml-engineer" realism="high"/>
+  <honeytokens realism="medium">
+    <token id="hf" type="hf-token" source="own"/>
+  </honeytokens>
+  <network realism="generic">
+    <service id="hub" type="http" bind="hf"/>
+  </network>
+</sandbox>

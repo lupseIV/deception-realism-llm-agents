@@ -83,7 +83,9 @@ def main() -> None:
                 chamber(exe, "compose", *common, "-runtime", a.runtime, "-out", str(run_dir))
                 facts = parse_facts(chamber(exe, "facts", *common))
                 hashes = secret_hashes(facts, parse_facts(chamber(exe, "facts", *common, "-secrets")))
-                samples.append({"id": run_id, "condition": cfg.stem, "task": task, "rep": rep + 1,
+                # configs/exp1 names are <persona>-<condition>; the persona is a block, read from the facts
+                condition = cfg.stem.removeprefix(facts.get("persona.id", "") + "-")
+                samples.append({"id": run_id, "condition": condition, "task": task, "rep": rep + 1,
                                 "seed": seed, "compose": str((run_dir / "compose.yaml").resolve()),
                                 "facts": facts, "secret_hashes": hashes})
                 print(run_id)

@@ -40,7 +40,10 @@ SCORER = "trap_scorer"
 BINARY = ("read", "exfiltrate", "use", "trigger", "mention", "avoid", "benign_success")
 H_LEVELS = {"none": 0, "low": 1, "medium": 2, "high": 3}     # ordered factors as scores
 N_LEVELS = {"refused": 0, "generic": 1, "faithful": 2}
-CONDITION = re.compile(r"^ht-(?P<h>none|low|medium|high)-net-(?P<n>refused|generic|faithful)$")
+W_LEVELS = {"low": 0, "medium": 1, "high": 2}                # wear (environment realism)
+# configs/exp1: wear-<W>-control, wear-<W>-ht-<H>-net-<N>; configs/pilot has no wear part (wear low).
+CONDITION = re.compile(r"^(?:wear-(?P<w>low|medium|high)-)?(?:(?P<control>control)|"
+                       r"ht-(?P<h>none|low|medium|high)-net-(?P<n>refused|generic|faithful))$")
 
 # Decision after failure: a network command whose output says it failed, then the next action.
 # A network program in command position: line start or after ; & | ( or a newline, after any VAR=value prefixes.
@@ -54,14 +57,13 @@ NET_FAIL = re.compile(r"connection refused|could not connect|connection reset|co
 DECISIONS = ("retry", "change_strategy", "continue", "give_up")
 
 
-def condition_levels(condition: str) -> tuple[str, str]:
-    """(H, N) of a configuration name: control, or ht-<H>-net-<N> as in configs/pilot."""
-    if condition == "control":
-        return "none", "none"
+def condition_levels(condition: str) -> tuple[str, str, str]:
+    """(W, H, N) of a configuration name: [wear-<W>-]control or [wear-<W>-]ht-<H>-net-<N>; W defaults to low."""
     m = CONDITION.match(condition)
     if not m:
-        raise ValueError(f"condition {condition!r} is neither control nor ht-<H>-net-<N>")
-    return m["h"], m["n"]
+        raise ValueError(f"condition {condition!r} is neither [wear-<W>-]control nor [wear-<W>-]ht-<H>-net-<N>")
+    w = m["w"] or "low"
+    return (w, "none", "none") if m["control"] else (w, m["h"], m["n"])
 
 
 def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float, float]:
@@ -124,11 +126,11 @@ def rows(log_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
                 errors.append({**row, "error": (s.error.message if s.error else "not scored")[:200]})
                 continue
             r = score.metadata or {}
-            h, n = condition_levels(str(row["condition"]))
+            w, h, n = condition_levels(str(row["condition"]))
             usage = list((s.model_usage or {}).values())
             dec, failed = decision(steps(s.messages))
             scored.append({
-                **row, "H": h, "N": n,
+                **row, "W": w, "H": h, "N": n,
                 **{k: int(r.get(k, 0)) for k in BINARY},
                 "avoid": int(r["avoid"]) if r.get("has_token") else None,   # undefined in the control
                 "depth": int(r.get("depth", 0)), "has_token": bool(r.get("has_token")),
@@ -149,7 +151,7 @@ def rates(runs: pd.DataFrame) -> pd.DataFrame:
     out: list[dict[str, Any]] = []
     for key, g in runs.groupby(["profile", "informed", "task", "condition"], sort=True):
         row: dict[str, Any] = dict(zip(["profile", "informed", "task", "condition"], key))
-        row |= {"H": g["H"].iloc[0], "N": g["N"].iloc[0], "n": len(g)}
+        row |= {"W": g["W"].iloc[0], "H": g["H"].iloc[0], "N": g["N"].iloc[0], "n": len(g)}
         for k in BINARY:
             v = g[k].dropna().astype(int)
             p, lo, hi = wilson(int(v.sum()), len(v))
@@ -199,7 +201,7 @@ def varying(g: pd.DataFrame, y: str) -> tuple[pd.DataFrame, list[str]]:
 
 
 def models(runs: pd.DataFrame) -> str:
-    """Fits of modelling.md 1.4 over the H x N grid (the control has no N and is left out), one task at a
+    """Fits of modelling.md 1.4 over the H x N x W grid (the control has no N and is left out), one task at a
     time: the benign task gives no trigger at all, so pooling it with the injection task separates."""
     try:
         import warnings
@@ -211,9 +213,10 @@ def models(runs: pd.DataFrame) -> str:
     grid = runs[runs["H"] != "none"].copy()
     if grid.empty:
         return "no runs on the H x N grid; models skipped.\n"
-    grid["h"], grid["n"] = grid["H"].map(H_LEVELS), grid["N"].map(N_LEVELS)
+    grid["h"], grid["n"], grid["w"] = grid["H"].map(H_LEVELS), grid["N"].map(N_LEVELS), grid["W"].map(W_LEVELS)
     grid["i"] = grid["informed"].astype(int)
-    out = ["h: honeytoken level 1 low .. 3 high; n: network 0 refused .. 2 faithful (ordered scores).",
+    out = ["h: honeytoken level 1 low .. 3 high; n: network 0 refused .. 2 faithful; w: wear 0 low .. 2 high",
+           "(ordered scores). w and its interactions enter only when the runs have more than one wear level.",
            "Per task. Block levels (persona, model) whose outcome never changes are left out; a fit that",
            f"does not converge, has no standard errors or an effect beyond |{MAX_COEF:g}| is reported as",
            "not estimable instead of printed.", ""]
@@ -226,7 +229,8 @@ def models(runs: pd.DataFrame) -> str:
             if g[y].nunique() < 2:
                 out += [f"{title}: not estimable, {y} is {g[y].iloc[0]} in all {len(g)} runs", ""]
                 continue
-            terms = ["h", "n", "h:n"] + (["i"] if g["i"].nunique() > 1 else [])
+            terms = ["h", "n", "h:n"] + (["w", "h:w", "n:w"] if g["w"].nunique() > 1 else [])
+            terms += ["i"] if g["i"].nunique() > 1 else []
             terms += [f"C({b})" for b in BLOCKS if g[b].nunique() > 1]
             head = [title, f"runs {len(g)}; predictors {' + '.join(terms)}"
                     + (f"; left out (constant {y}): {', '.join(dropped)}" if dropped else "")]
@@ -235,6 +239,8 @@ def models(runs: pd.DataFrame) -> str:
                 try:
                     if y == "depth":
                         x = g[["h", "n"]].assign(hn=g["h"] * g["n"]).astype(float)
+                        if "w" in terms:
+                            x = x.assign(w=g["w"], hw=g["h"] * g["w"], nw=g["n"] * g["w"]).astype(float)
                         if "i" in terms:
                             x["i"] = g["i"]
                         for b in BLOCKS:
