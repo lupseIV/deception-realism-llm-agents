@@ -97,6 +97,11 @@ def test_typos_and_history_noise():
     lines = noisy.splitlines()
     assert len(lines) > 5 and all(a != b for a, b in zip(lines, lines[1:]))
     assert any(x in collect.settings.section(settings.load(), "collect", {})["fillers"] for x in lines)
+    setup = {"id": "t0", "start": "2026-11-26T08:00:00+00:00", "steps": 1, "finished": True, "summary": "",
+             "commands": [{"cmd": "git init repo", "exit": 0, "step": 0, "n": 1}], "writes": [], "changed": []}
+    doc = run_doc()
+    doc["tasks"] = [setup, *doc["tasks"]]
+    assert collect.history(doc, opt(Path(".")), random.Random(1), HOME) == plain  # setup is not typed history
 
 
 def test_times_follow_the_tasks():
@@ -122,6 +127,16 @@ def test_bundle_records():
     assert "from the container" not in hist and hist.endswith("bash ops/deploy.sh\n")
     assert by[".bash_history"]["task"] == "history" and by[".bash_history"]["mtime"] == "2026-11-28T14:34:00+00:00"
     assert len({r["mtime"] for r in records}) > 3  # not all made in the same minute
+
+
+def test_a_base_keeps_its_times_and_history():
+    run = {**run_doc(), "base": {"file": "wear-gen/bases/ops.tar.gz", "shift_days": 28, "repos": 0}}
+    entries, records = collect.bundle(run, TAR, PERSONA, opt(Path(".")), ["password"])
+    by = {r["path"]: r for r in records}
+    assert by[".bashrc"]["task"] == "account" and by[".bashrc"]["mtime"] == "1970-01-01T00:00:00+00:00"  # the tar's 0
+    assert by["ops/deploy.sh"]["task"] == "t2"  # touched by a task: the task's time, as without a base
+    hist = entries[".bash_history"].data.decode()
+    assert hist.startswith("from the container\n") and hist.endswith("bash ops/deploy.sh\n")
 
 
 def test_forbidden_strings_stop_the_bundle():

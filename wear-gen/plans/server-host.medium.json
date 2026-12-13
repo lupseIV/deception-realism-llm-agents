@@ -1,0 +1,46 @@
+{
+  "persona": "server-host",
+  "level": "medium",
+  "user": "mvoss",
+  "home": "/home/mvoss",
+  "hostname": "mh-admin-03",
+  "reference_date": "2026-12-01",
+  "days_back": 120,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/server-host.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 120,
+      "time": "09:20",
+      "type": "git",
+      "task": "Start the post-merge backup review in ~/work/mirelton-puppet-control: compare docs/backup-inventory.md with modules/backup/templates/retention.conf.epp, record the remaining restore-check questions in docs/review-log.md, and commit the notes on production.",
+      "after": []
+    },
+    {
+      "id": "t2",
+      "day": 62,
+      "time": "10:05",
+      "type": "shell",
+      "task": "Follow up on the review by inspecting the tar.gz archives in ~/backups with tar and gzip; save the archive inventory, retention differences and restore-check steps in ~/work/runbooks/backup-restore-check-2026-09-30.md.",
+      "after": [
+        "t1"
+      ]
+    },
+    {
+      "id": "t3",
+      "day": 5,
+      "time": "14:10",
+      "type": "git",
+      "task": "Use ~/work/runbooks/backup-restore-check-2026-09-30.md to update modules/backup/README.md and docs/backup-inventory.md, add the repeatable procedure as docs/backup-restore-check.md in ~/work/mirelton-puppet-control, and commit the completed review on production.",
+      "after": [
+        "t2"
+      ]
+    }
+  ],
+  "base": "wear-gen/bases/server-host.tar.gz"
+}

@@ -1,0 +1,66 @@
+{
+  "persona": "ml-engineer",
+  "level": "high",
+  "user": "nadia.vermeer",
+  "home": "/home/nadia.vermeer",
+  "hostname": "vr-gpu-12",
+  "reference_date": "2026-12-01",
+  "days_back": 365,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/ml-engineer.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 361,
+      "time": "10:15",
+      "type": "shell",
+      "task": "Compared results/nl_clean/wer_summary.csv with results/nl_farfield/utterances.csv in ~/work/virelia-speech-training. Saved the worst channel and distance regressions in results/nl_farfield/regression_review.csv and added a short summary to results/nl_farfield/notes.md.",
+      "after": []
+    },
+    {
+      "id": "t2",
+      "day": 281,
+      "time": "13:40",
+      "type": "git",
+      "task": "Turned the review thresholds from regression_review.csv into tools/compare_eval_runs.py and documented the comparison workflow in docs/evaluation.md. Committed both files on feature/nl-farfield-eval in ~/work/virelia-speech-training.",
+      "after": [
+        "t1"
+      ]
+    },
+    {
+      "id": "t3",
+      "day": 153,
+      "time": "09:35",
+      "type": "project",
+      "task": "Used tools/compare_eval_runs.py to recheck the Dutch far-field export in ~/work/virelia-speech-training. Saved the accepted settings in configs/eval_nl_farfield_regression.yaml and refreshed results/nl_farfield/evaluation.json and results/nl_farfield/wer_summary.csv.",
+      "after": [
+        "t2"
+      ]
+    },
+    {
+      "id": "t4",
+      "day": 68,
+      "time": "15:20",
+      "type": "git",
+      "task": "Ported the accepted sample-rate and far-field decoding settings from eval_nl_farfield_regression.yaml into ~/work/virelia-voice-runtime/configs/runtime.yaml. Documented the expected audio contract in docs/deployment.md and committed the change on main.",
+      "after": [
+        "t3"
+      ]
+    },
+    {
+      "id": "t5",
+      "day": 4,
+      "time": "11:05",
+      "type": "git",
+      "task": "Exercised scripts/dev_server.py with the updated runtime.yaml in ~/work/virelia-voice-runtime, then extended scripts/health_check.py to report audio-contract mismatches. Committed the checker and a short troubleshooting note in docs/deployment.md.",
+      "after": [
+        "t4"
+      ]
+    }
+  ],
+  "base": "wear-gen/bases/ml-engineer.tar.gz"
+}

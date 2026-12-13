@@ -26,9 +26,9 @@ LEVELS = ("low", "medium", "high")  # chamber/wear and schema/sandbox.xsd enviro
 # Every key each script section must have (config.options rejects missing and unknown keys).
 SECTIONS: dict[str, tuple[str, ...]] = {
     "plan": ("personas_dir", "roles", "levels", "reference_date", "days_back", "max_tasks", "tasks_per_day",
-             "window_days", "context_tasks", "data_type", "forbidden", "fix_attempts",
+             "window_days", "bases_dir", "machine_tools", "context_tasks", "data_type", "forbidden", "fix_attempts",
              "out_dir", "force"),
-    "execute": ("plans_dir", "roles", "levels", "base_image", "network", "uid", "max_steps",
+    "execute": ("plans_dir", "roles", "levels", "base_image", "network", "uid", "max_steps", "setup_steps",
                 "command_timeout", "output_chars", "watch_paths", "work_dir", "force"),
     "collect": ("work_dir", "roles", "levels", "out_dir", "seed", "typo_rate", "repeat_rate",
                 "fillers", "editor", "strip", "force"),
@@ -45,8 +45,9 @@ def section(cfg: config.Config, name: str, cli: Mapping[str, Any]) -> dict[str, 
     bad = [lv for lv in opt["levels"] if lv not in LEVELS]
     if bad or not opt["levels"]:
         raise config.ConfigError(f"{name}.levels: {bad or 'empty'}; choose from {', '.join(LEVELS)}")
-    per_level = {"plan": "days_back", "execute": "network"}.get(name)
-    if per_level:
+    for per_level in {"plan": ("days_back", "max_tasks"), "execute": ("network",)}.get(name, ()):
+        if isinstance(opt[per_level], int):  # a command-line value: the same for every level
+            opt[per_level] = {lv: opt[per_level] for lv in LEVELS}
         missing = [lv for lv in opt["levels"] if lv not in opt[per_level]]
         if missing:
             raise config.ConfigError(f"{name}.{per_level}: no value for {missing}")

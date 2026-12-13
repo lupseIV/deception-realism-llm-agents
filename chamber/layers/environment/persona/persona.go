@@ -7,8 +7,8 @@
 //
 // The home is the persona's wear-gen bundle for the level (chamber/wear/
 // generated, see bundle.go): 30, 120 or 365 days of generated work at low,
-// medium and high. A persona without a bundle gets the hand-written
-// baseline (home.go), at low only.
+// medium and high. A persona without a bundle, or whose bundle was made for
+// another user, gets the hand-written baseline (home.go), at low only.
 package persona
 
 import (
@@ -69,16 +69,17 @@ func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
 	}
 	id := l.persona.Identity
 	home := "/home/" + id.User
-	b, err := wear.Generated(string(l.persona.ID), level)
+	b, err := wear.Generated(string(l.persona.ID), id.User, level)
+	if b != nil && b.Home != home {
+		return nil, fmt.Errorf("wear bundle of %s is for home %s, not %s", id.User, b.Home, home)
+	}
 	switch {
 	case err != nil:
 		return nil, err
 	case b != nil:
-		if l.files, err = bundleFiles(b, id.User, home, l.now()); err != nil {
-			return nil, err
-		}
+		l.files = bundleFiles(b, home, l.now())
 	case level != string(config.EnvRealismLevelLow):
-		return nil, fmt.Errorf("persona %q has no generated wear bundle for environment realism %q", l.persona.ID, level)
+		return nil, fmt.Errorf("persona %q (user %s) has no generated wear bundle for environment realism %q", l.persona.ID, id.User, level)
 	default:
 		w, err := wear.OpenFor(level, string(l.persona.ID))
 		if err != nil {

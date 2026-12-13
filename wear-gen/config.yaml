@@ -39,9 +39,14 @@ plan:                         # plan.py
     low: 30
     medium: 120
     high: 365
-  max_tasks: 50               # tasks per persona and level, split over the windows by days (--max-tasks)
+  max_tasks:                  # tasks per persona, per level, split over the windows by days (--max-tasks: one for all levels)
+    low: 1
+    medium: 3
+    high: 5
   tasks_per_day: 4            # tasks on a busy working day                          (--tasks-per-day)
-  window_days: 14             # days planned per model call; later calls see the earlier tasks (--window-days)
+  window_days: 365            # days planned per model call; later calls see the earlier tasks (--window-days); 365 = one call per level
+  bases_dir: wear-gen/bases   # <id>.tar.gz: a bundle the plan continues and execute starts from (no file: t0 builds the home)
+  machine_tools: "git, python3, curl, jq, ssh, tar, gzip"  # what chamber/base:0.1 has; told to the planner
   context_tasks: 20           # earlier tasks shown to the next call, newest last    (--context-tasks)
   data_type: generated        # wear type of artifacts the LLM writes as data (browser history, GUI state)
   forbidden: ["aws ", "aws_", ".aws", "akia", "secret", "password", "token", "private key"]  # no credentials in wear (chamber/wear/README.md); substring, case-insensitive
@@ -65,7 +70,8 @@ execute:                      # execute.py
     medium: none
     high: bridge
   uid: 1000                   # uid of the persona user, as in the chamber (layers/environment/persona) (--uid)
-  max_steps: 12               # model turns per task; the task stops there, finished or not (--max-steps)
+  max_steps: 6                # model turns per task; the task stops there, finished or not (--max-steps)
+  setup_steps: 40             # model turns of task t0, which sets up the home when the plan has no base; 0 = none (--setup-steps)
   command_timeout: 60         # seconds per shell command before it is killed       (--command-timeout)
   output_chars: 4000          # command output shown to the model, head and tail kept (--output-chars)
   watch_paths: [/home]        # changed files are recorded (per task) and exported only below these
@@ -82,5 +88,5 @@ collect:                      # collect.py
   repeat_rate: 0.08           # share of history commands preceded by a filler line  (--repeat-rate)
   fillers: [ls, ls -la, cd, clear, pwd, cd ..]  # the filler lines
   editor: vim                 # history line "<editor> <file>" for every file the model wrote
-  strip: ["**/__pycache__/**", "**/*.pyc", "**/.cache/pip/**"]  # leftovers, glob on the path below the home
+  strip: ["**/__pycache__/**", "**/*.pyc", "**/.cache/pip/**", "**/hooks/*.sample", "/.aws", "/.aws/*", "/.config/remmina/*"]  # leftovers, glob on "/" + the path below the home; git's sample hooks name "token"; ~/.aws and Remmina belong to honeytoken layers
   force: false                # replace an existing bundle level                     (--force / --no-force)

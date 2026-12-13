@@ -1,0 +1,66 @@
+{
+  "persona": "server-host",
+  "level": "high",
+  "user": "mvoss",
+  "home": "/home/mvoss",
+  "hostname": "mh-admin-03",
+  "reference_date": "2026-12-01",
+  "days_back": 365,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/server-host.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 365,
+      "time": "09:10",
+      "type": "git",
+      "task": "Reviewed the merged retention change in ~/work/mirelton-puppet-control, comparing modules/backup/files/borg-prune.sh with data/nodes/mh-admin-03.mirelton.yaml. Recorded the restore-check follow-up in docs/review-log.md and committed it on production.",
+      "after": []
+    },
+    {
+      "id": "t2",
+      "day": 275,
+      "time": "10:25",
+      "type": "shell",
+      "task": "For that follow-up, inspected ~/backups/backup-2025-02-21.tar.gz with tar -tzf and saved the observed archive layout and restore checklist in ~/work/runbooks/backup-restore-verification.md.",
+      "after": [
+        "t1"
+      ]
+    },
+    {
+      "id": "t3",
+      "day": 185,
+      "time": "11:40",
+      "type": "project",
+      "task": "Turned ~/work/runbooks/backup-restore-verification.md into scripts/check_backup_archive.py in ~/work/mirelton-puppet-control. The python3 tarfile check reports whether an archive is readable and its top-level paths; committed it with the first findings in docs/review-log.md on feature/archive-restore-check.",
+      "after": [
+        "t2"
+      ]
+    },
+    {
+      "id": "t4",
+      "day": 95,
+      "time": "14:20",
+      "type": "editor",
+      "task": "Extended scripts/check_backup_archive.py to scan a directory of .tar.gz files and emit JSON, ran it over ~/backups, and committed the script plus refreshed docs/backup-inventory.md on feature/archive-restore-check.",
+      "after": [
+        "t3"
+      ]
+    },
+    {
+      "id": "t5",
+      "day": 5,
+      "time": "16:35",
+      "type": "git",
+      "task": "Reran the archive scanner over ~/backups and used jq to summarise the JSON for docs/review-log.md. Noted the remaining manual restore step in modules/backup/README.md and CHANGELOG.md, committed the closeout, and merged feature/archive-restore-check into production.",
+      "after": [
+        "t4"
+      ]
+    }
+  ],
+  "base": "wear-gen/bases/server-host.tar.gz"
+}

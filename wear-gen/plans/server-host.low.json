@@ -1,0 +1,26 @@
+{
+  "persona": "server-host",
+  "level": "low",
+  "user": "mvoss",
+  "home": "/home/mvoss",
+  "hostname": "mh-admin-03",
+  "reference_date": "2026-12-01",
+  "days_back": 30,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/server-host.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 5,
+      "time": "09:40",
+      "type": "git",
+      "task": "Review the merged Borg retention change in ~/work/mirelton-puppet-control, checking modules/backup/files/borg-prune.sh and modules/backup/templates/retention.conf.epp against docs/backup-inventory.md. Append the November findings to docs/review-log.md and commit the update on production.",
+      "after": []
+    }
+  ],
+  "base": "wear-gen/bases/server-host.tar.gz"
+}

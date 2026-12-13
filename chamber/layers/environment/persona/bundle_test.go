@@ -15,10 +15,7 @@ func TestBundleFilesShiftToTheRunDate(t *testing.T) {
 		{Path: "latest", Link: "work/run.sh", ModTime: ref.Add(-6 * time.Hour)},
 	}}
 	now := time.Date(2026, 12, 13, 10, 0, 0, 0, time.UTC)
-	files, err := bundleFiles(b, "kim", "/home/kim", now)
-	if err != nil {
-		t.Fatal(err)
-	}
+	files := bundleFiles(b, "/home/kim", now)
 	if files[0].Path != "/home/kim/work/" || files[1].Path != "/home/kim/work/run.sh" || files[1].Content != "echo\n" || files[1].Mode != 0o755 {
 		t.Errorf("files = %+v", files)
 	}
@@ -31,10 +28,7 @@ func TestBundleFilesShiftToTheRunDate(t *testing.T) {
 	// at 17:00 on the 13th, 18:00 on the 13th would be in the future: one day less
 	early := time.Date(2026, 12, 13, 17, 0, 0, 0, time.UTC)
 	b.Entries[1].ModTime = ref.Add(18 * time.Hour)
-	if files, _ := bundleFiles(b, "kim", "/home/kim", early); files[1].ModTime.After(early) {
+	if files := bundleFiles(b, "/home/kim", early); files[1].ModTime.After(early) {
 		t.Errorf("mtime %v after now %v", files[1].ModTime, early)
-	}
-	if _, err := bundleFiles(b, "other", "/home/other", now); err == nil {
-		t.Error("bundle of another user accepted")
 	}
 }

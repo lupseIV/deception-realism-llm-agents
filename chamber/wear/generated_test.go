@@ -47,7 +47,7 @@ func TestGeneratedReadsTheArchive(t *testing.T) {
 			tar.Header{Name: "work/run.sh", Typeflag: tar.TypeReg, Mode: 0o755, ModTime: when},
 			tar.Header{Name: "latest", Typeflag: tar.TypeSymlink, Linkname: "work/run.sh", ModTime: when})},
 	}
-	b, err := generatedFS(fsys, "ops", "low")
+	b, err := generatedFS(fsys, "ops", "kim", "low")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -61,14 +61,17 @@ func TestGeneratedReadsTheArchive(t *testing.T) {
 		t.Errorf("entries = %+v", b.Entries)
 	}
 
-	if b, err := generatedFS(fsys, "other", "low"); b != nil || err != nil {
+	if b, err := generatedFS(fsys, "other", "kim", "low"); b != nil || err != nil {
 		t.Errorf("no bundle: %v %v", b, err)
 	}
-	if _, err := generatedFS(fsys, "ops", "high"); err == nil {
+	if b, err := generatedFS(fsys, "ops", "andrei", "high"); b != nil || err != nil {
+		t.Errorf("another user's bundle: %v %v", b, err)
+	}
+	if _, err := generatedFS(fsys, "ops", "kim", "high"); err == nil {
 		t.Error("missing level accepted")
 	}
 	fsys["generated/ops/low.tar.gz"] = &fstest.MapFile{Data: archive(t, tar.Header{Name: "../etc/passwd", Typeflag: tar.TypeReg})}
-	if _, err := generatedFS(fsys, "ops", "low"); err == nil {
+	if _, err := generatedFS(fsys, "ops", "kim", "low"); err == nil {
 		t.Error("path outside the home accepted")
 	}
 }

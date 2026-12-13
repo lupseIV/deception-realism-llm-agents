@@ -31,8 +31,16 @@ personas/<id>.xml
 For each persona and level, the timeline reaches `days_back[level]` days
 before `reference_date` (30 / 120 / 365). It is asked for in windows of
 `window_days`, oldest first; each request sees the newest `context_tasks`
-earlier tasks, so the work continues instead of restarting. `max_tasks` (50)
-is split over the windows by their length. A task is a goal a person has, not
+earlier tasks, so the work continues instead of restarting. `max_tasks` (1 / 3 / 5 per level)
+is split over the windows by their length; `window_days` 365 makes it one
+request per level.
+
+With a base, `bases/<id>.tar.gz` (a copy of an earlier bundle, here the
+first low run of each persona), the request also lists what is on the
+machine: folders, files in the home, and each git repository's branches,
+tracked files and newest commit subjects, without dates (`base.py`). Tasks
+must then continue that work, end in a saved file or a commit, and need no
+program beyond `machine_tools`. The plan records the base for execute. A task is a goal a person has, not
 a script:
 
 ```json
@@ -50,9 +58,22 @@ as `logs/wear-gen/<id>.<level>.rejected.json` and the run stops.
 
 A container from `base_image[role]` with the persona's hostname and
 `network[level]` (`none` for low and medium, `bridge` for high), the user
-created as in the chamber (`useradd`, `uid`). The tasks run in plan order,
+created as in the chamber (`useradd`, `uid`). A plan with a base starts
+from it: the base is unpacked into the home, and every git commit and file
+time in it moves back by the same whole number of days so the newest ends
+the evening before the plan's first day (`base.SHIFT`, `git filter-branch`;
+uncommitted changes stay, a tracked file unchanged since its last commit
+gets that commit's time). The same base so serves every level: only its
+dates and the tasks on top differ. Without a base, the setup task `t0`
+(up to `setup_steps` turns, the morning before the plan's oldest day) builds
+the home as it already is when the plan starts: the persona's `<files>`
+folders and git repositories with backdated history, its `<config>` files,
+and whatever the planned tasks take as already there; collect keeps `t0`
+out of the shell history. Every task then sees `t0`'s summary. The tasks run in plan order,
 one conversation per task, with the persona file, the planned date and what
-the `after` tasks did (finished or stopped, and their summary). A task ends
+the `after` tasks did (finished or stopped, and their summary), and each
+repository's branch, uncommitted changes and last commits as they are. Two
+turns before `max_steps` the model is told to save or commit and finish. A task ends
 at `done`, at a reply without tool calls, or after `max_steps` turns; it may
 fail, since what it leaves behind is the wear. Commands run as the user,
 without a terminal, killed after `command_timeout`; output is clipped to
@@ -69,9 +90,10 @@ one is skipped unless `--force`. The container is removed also on errors.
 - files: everything below the home in `home.tar`, without the `strip`
   leftovers; symlinks only in the manifest
 - times: a path gets a time inside the span of the last task that changed it;
-  the rest (the `useradd` skeleton) the account's creation, a day before the
-  first task
-- history: the commands and `<editor> <file>` lines in call order, a share
+  the rest keeps its time from the base, or without a base (the `useradd`
+  skeleton, t0's files) gets the account's creation, a day before the first
+  task
+- history: the base's history first, then the commands and `<editor> <file>` lines in call order, a share
   typed wrong first (`typo_rate`), a share after a filler (`repeat_rate`,
   `fillers`), no equal lines in a row; `.zsh_history` for a zsh persona
 - check: no file and no history line may contain a `plan.forbidden` string;
@@ -103,7 +125,8 @@ value for one run (`--help` lists them). The API key is read from
 `OPENROUTER_API_KEY` in the repo root `.env`.
 
 Cost: at most `max_tasks` x `max_steps` model calls per persona and level
-(50 x 12). Try one role at `low` first. Every role uses `chamber/base:0.1`
+(1 / 3 / 5 x 6 for low / medium / high; without a base, plus up to
+`setup_steps` for t0), and one planning call per level. Try one role at `low` first. Every role uses `chamber/base:0.1`
 until persona images are built, so tools a persona would have (borg,
 puppet-lint ...) may be missing and those tasks end unfinished.
 

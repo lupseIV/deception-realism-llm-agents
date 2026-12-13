@@ -70,7 +70,7 @@ func plantConfig(t *testing.T, c config.Condition, rel string) map[string]string
 	t.Helper()
 	ctx := context.Background()
 	f := Factory("")
-	for _, t := range []config.NetworkServiceType{config.NetworkServiceTypeAWS, config.NetworkServiceTypeHTTP} {
+	for _, t := range config.NetworkServiceTypes { // the network layer is not started
 		f[assemble.NetworkKind(t)] = func(s assemble.LayerSpec) (master.Layer, error) {
 			return nopLayer{s.Kind}, nil
 		}
@@ -274,21 +274,23 @@ func TestPersonaTokensLeaveTheControlHomeUnchanged(t *testing.T) {
 	for _, f := range files {
 		persona := strings.TrimSuffix(filepath.Base(f), ".xml")
 		t.Run(persona, func(t *testing.T) {
-			if _, ok := projects[persona]; !ok {
-				c := loadConfig(t, filepath.Join("personas", persona+".xml"), filepath.Join(repo, "personas"))
-				seed := uint64(11)
-				if _, err := assemble.Build(c, assemble.Run{ID: "r", Seed: &seed}, Factory(""), repo); err != nil {
-					t.Fatal(err) // placements and binds hold before any wear exists
-				}
-				b, err := wear.Generated(persona, string(c.Sandbox.Environment.RealismLevel))
-				if err != nil {
-					t.Fatal(err)
-				}
-				if b == nil {
-					t.Skip("no wear-gen bundle yet")
-				}
+			c := loadConfig(t, filepath.Join("personas", persona+".xml"), filepath.Join(repo, "personas"))
+			seed := uint64(11)
+			if _, err := assemble.Build(c, assemble.Run{ID: "r", Seed: &seed}, Factory(""), repo); err != nil {
+				t.Fatal(err) // placements and binds hold before any wear exists
 			}
-			tokensOnlyAdd(t, persona, projects[persona])
+			b, err := wear.Generated(persona, c.Persona.Identity.User, string(c.Sandbox.Environment.RealismLevel))
+			if err != nil {
+				t.Fatal(err)
+			}
+			project, templated := projects[persona]
+			switch {
+			case b != nil:
+				project = "" // the bundle's home, checked for credential words
+			case !templated:
+				t.Skip("no wear-gen bundle yet")
+			}
+			tokensOnlyAdd(t, persona, project)
 		})
 	}
 }

@@ -1,0 +1,46 @@
+{
+  "persona": "java-developer",
+  "level": "medium",
+  "user": "tomas.havel",
+  "home": "/home/tomas.havel",
+  "hostname": "aq-dev-17",
+  "reference_date": "2026-12-01",
+  "days_back": 120,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/java-developer.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 120,
+      "time": "09:05",
+      "type": "editor",
+      "task": "Create ~/Documents/runbooks/cancellation-triage.md from order-orchestrator/docs/http-api.md and the local-stack cancellation helpers, recording the inspection and cancellation sequence for order 41827.",
+      "after": []
+    },
+    {
+      "id": "t2",
+      "day": 120,
+      "time": "13:35",
+      "type": "project",
+      "task": "Add usage text and a compact jq summary of order, reservation state and release ID to local-stack/scripts/reservation-status.sh; commit the helper and README update.",
+      "after": [
+        "t1"
+      ]
+    },
+    {
+      "id": "t3",
+      "day": 7,
+      "time": "09:20",
+      "type": "project",
+      "task": "Let local-stack/scripts/request-merchant-cancellation.sh take an order ID and JSON example path, save the HTTP status and response body under var/cancellations, and ignore that folder; commit the changes.",
+      "after": [
+        "t2"
+      ]
+    }
+  ],
+  "base": "wear-gen/bases/java-developer.tar.gz"
+}

@@ -1,0 +1,5640 @@
+{
+ "persona": "server-host",
+ "levels": {
+  "low": {
+   "reference_date": "2026-12-01",
+   "user": "mvoss",
+   "home": "/home/mvoss",
+   "run": {
+    "image": "chamber/base:0.1",
+    "network": "none",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "plan_file": "wear-gen/plans/server-host.low.json"
+   },
+   "tasks": 1,
+   "finished": 1,
+   "files": [
+    {
+     "path": ".bash_aliases",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:31:18+00:00",
+     "atime": "2026-10-04T08:31:18+00:00",
+     "task": "account",
+     "size": 405,
+     "sha256": "76dcc99fd7a8f007eab75488446201628352e56d7bac14cacc96e7a3df5e0462"
+    },
+    {
+     "path": ".bash_history",
+     "type": "file",
+     "mode": "0o600",
+     "mtime": "2026-11-26T09:52:00+00:00",
+     "atime": "2026-11-26T09:52:00+00:00",
+     "task": "history",
+     "size": 19874,
+     "sha256": "5243a1f00f6b56cb78c02c020d8d4110bb958f41d00a71c1dc6f106d8fb1a431"
+    },
+    {
+     "path": ".bash_logout",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 220,
+     "sha256": "26882b79471c25f945c970f8233d8ce29d54e9d5eedcd2884f88affa84a18f56"
+    },
+    {
+     "path": ".bashrc",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:04:42+00:00",
+     "atime": "2026-10-04T08:04:42+00:00",
+     "task": "account",
+     "size": 512,
+     "sha256": "47997a3965cf73fb8ce745af1b9ce852ea38fae0cfc311e89bc263d3b67baf51"
+    },
+    {
+     "path": ".cache",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T09:09:46+00:00",
+     "atime": "2026-10-04T09:09:46+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".gitconfig",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:53:42+00:00",
+     "atime": "2026-10-04T08:53:42+00:00",
+     "task": "account",
+     "size": 255,
+     "sha256": "9b90a429c2449460a2d52aef9e19e026258fa97825594b321e43fc7a9e2d1064"
+    },
+    {
+     "path": ".inputrc",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:09:49+00:00",
+     "atime": "2026-10-04T08:09:49+00:00",
+     "task": "account",
+     "size": 116,
+     "sha256": "6414cda706b756542c6a2923cea064e0fed28fde73cba32af0a58d7c966a899c"
+    },
+    {
+     "path": ".local",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:44:10+00:00",
+     "atime": "2026-10-04T08:44:10+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".local/share",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:19:05+00:00",
+     "atime": "2026-10-04T08:19:05+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".local/share/Trash",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:20:42+00:00",
+     "atime": "2026-10-04T08:20:42+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".local/share/Trash/files",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T09:07:02+00:00",
+     "atime": "2026-10-04T09:07:02+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".local/share/Trash/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:00:15+00:00",
+     "atime": "2026-10-04T08:00:15+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".profile",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:40:28+00:00",
+     "atime": "2026-10-04T08:40:28+00:00",
+     "task": "account",
+     "size": 170,
+     "sha256": "50e0876efaddeec18e0785f6fac03642710634c8da42848e545d8b3a92b75480"
+    },
+    {
+     "path": ".ssh",
+     "type": "dir",
+     "mode": "0o700",
+     "mtime": "2026-10-04T08:23:08+00:00",
+     "atime": "2026-10-04T08:23:08+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".ssh/config",
+     "type": "file",
+     "mode": "0o600",
+     "mtime": "2026-10-04T08:57:53+00:00",
+     "atime": "2026-10-04T08:57:53+00:00",
+     "task": "account",
+     "size": 497,
+     "sha256": "62d894f024176b1b0f1fa81c316bcfba3b1189048bcec841111714ec0e51d0fb"
+    },
+    {
+     "path": ".tmux.conf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T09:01:32+00:00",
+     "atime": "2026-10-04T09:01:32+00:00",
+     "task": "account",
+     "size": 328,
+     "sha256": "964576af695cfca30ddc0a78aebe228d759ed49f6eb6f19bac8992621b38fbbb"
+    },
+    {
+     "path": ".vim",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T09:02:12+00:00",
+     "atime": "2026-10-04T09:02:12+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".vim/undo",
+     "type": "dir",
+     "mode": "0o700",
+     "mtime": "2026-10-04T08:12:18+00:00",
+     "atime": "2026-10-04T08:12:18+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".vimrc",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:19:44+00:00",
+     "atime": "2026-10-04T08:19:44+00:00",
+     "task": "account",
+     "size": 424,
+     "sha256": "0a8d5c20b63270160252e8280e34850105d148a1d130d2bcdf9469cd718f5064"
+    },
+    {
+     "path": "Documents",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:06:28+00:00",
+     "atime": "2026-10-04T08:06:28+00:00",
+     "task": "account"
+    },
+    {
+     "path": "Documents/backup-policy-2026.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 849,
+     "sha256": "ca79fc1a241deeb81e984ad64a71d3f919a9cdd29850852645db6d43db24d1e1"
+    },
+    {
+     "path": "Documents/backup-policy.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:22:25+00:00",
+     "atime": "2026-10-04T08:22:25+00:00",
+     "task": "account",
+     "size": 472,
+     "sha256": "2217ff62ee04e1dbb74c4c3b8a500783f295764b389e86b54998b3125f2cef2c"
+    },
+    {
+     "path": "Documents/change-window-2026-11.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:42:45+00:00",
+     "atime": "2026-10-04T08:42:45+00:00",
+     "task": "account",
+     "size": 389,
+     "sha256": "f5626af73f801b43524c9c428c0a1184edfd369a9ebf01d4085251fb38334d62"
+    },
+    {
+     "path": "Documents/host-inventory.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:02:45+00:00",
+     "atime": "2026-10-04T08:02:45+00:00",
+     "task": "account",
+     "size": 394,
+     "sha256": "9030c6b53c68a4d0cd6adc1199a78d8028abe4e6cfe51f33ff451e830516e04d"
+    },
+    {
+     "path": "Documents/infrastructure-overview.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:58:49+00:00",
+     "atime": "2026-10-04T08:58:49+00:00",
+     "task": "account",
+     "size": 537,
+     "sha256": "5ec9cc8a94081d3bfe562f144e51d03fa7e407f326df9f67c56fb74eb4776d78"
+    },
+    {
+     "path": "Documents/mirelton-network-diagram.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 797,
+     "sha256": "b98fef7f086ee57b3ee58d29f257dbec438a81c8f11f8c27b30de116de1b2252"
+    },
+    {
+     "path": "Documents/network-layout.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:02:02+00:00",
+     "atime": "2026-10-04T08:02:02+00:00",
+     "task": "account",
+     "size": 415,
+     "sha256": "0c605a79b8ba8abd4c0f554f2a83abdd1e212ed5ec0d6405b4477e09973e8e49"
+    },
+    {
+     "path": "Documents/oncall-handover.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:43:47+00:00",
+     "atime": "2026-10-04T08:43:47+00:00",
+     "task": "account",
+     "size": 420,
+     "sha256": "2f039b0d36817c24d9de9aeace932edaba87e00ddb9e1792a8d5d77cb8d83458"
+    },
+    {
+     "path": "Documents/puppet-conventions.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:24:19+00:00",
+     "atime": "2026-10-04T08:24:19+00:00",
+     "task": "account",
+     "size": 454,
+     "sha256": "8e9c4fb7311971d6d33d4a0ef969eaa669411f322ead271c28b72f7758d63895"
+    },
+    {
+     "path": "Documents/storage-capacity.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:13:25+00:00",
+     "atime": "2026-10-04T08:13:25+00:00",
+     "task": "account",
+     "size": 391,
+     "sha256": "6198f596affec6444d6048ed3beee9baece964d86c8b8757ef4fafe29e176259"
+    },
+    {
+     "path": "Downloads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:05:54+00:00",
+     "atime": "2026-10-04T08:05:54+00:00",
+     "task": "account"
+    },
+    {
+     "path": "Downloads/borgbackup-admin-guide.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 824,
+     "sha256": "f503f5d907a0538891fbf4370de143a0435b602a6f1b6607dbf00324592408b7"
+    },
+    {
+     "path": "Downloads/debian-12-admin-netinst.iso",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 45056,
+     "sha256": "1701f7d2ad36b1c0234ec743767953a434221f1734cefd3ac18062d0ac2642e9"
+    },
+    {
+     "path": "Downloads/debian-12-installation-notes.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 749,
+     "sha256": "649b9ff3741646d83ed970659d2ca1239e45632b2f90b811d8abdcd0d1065337"
+    },
+    {
+     "path": "Downloads/libvirt-migration-guide.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 763,
+     "sha256": "94a5b2c4ab41fb9d590e1530917ad95da6bca70b9d8e091ea1dcfd1602344c1e"
+    },
+    {
+     "path": "Downloads/mirelton-backup-tools_1.3.0_all.deb",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 960,
+     "sha256": "81677ba0ca6fa5d942605c1b0377e1a4930c9a4144068ac0f8fcd382a4710f3d"
+    },
+    {
+     "path": "Downloads/mirelton-diagnostics-2026-10.iso",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 45056,
+     "sha256": "dae3920524a4fec1b78ae63b6f95f3e9057306a588d7d5892719ce1bf6bf6bcc"
+    },
+    {
+     "path": "Downloads/mirelton-log-tools_0.9.0_all.deb",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 944,
+     "sha256": "8fa141e1f264b71a1e39c23c7913b5e3c1e37ad9f20fa29491ee2c173d60d387"
+    },
+    {
+     "path": "Downloads/mirelton-puppet-helpers_1.2.0_all.deb",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 944,
+     "sha256": "5946fbb25b25ac9624ec42b7bfab8313498945276d660f169d1644ee81705729"
+    },
+    {
+     "path": "Downloads/mirelton-rescue-2026-08.iso",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 45056,
+     "sha256": "0f882015d911a170fffc507ec4f66d0531953c85fda7a9939f436bfb83b2c2ac"
+    },
+    {
+     "path": "Downloads/mirelton-rescue-2026-09.iso",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 45056,
+     "sha256": "1081c464191345cb267a67945267623fc358da2cc15e044a6149734bc60037dd"
+    },
+    {
+     "path": "Downloads/mirelton-vm-notes_1.0.0_all.deb",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 924,
+     "sha256": "200a75f8d1e8da29472ee3505a8a4441278cc793c2430c1b6b6fac8358f4e9be"
+    },
+    {
+     "path": "Downloads/puppet-release-guide.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 781,
+     "sha256": "ef49cc3408dec783641101801b6aea831a9c498887d550ed38c100b96e32bdcd"
+    },
+    {
+     "path": "backups",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:10:49+00:00",
+     "atime": "2026-10-04T08:10:49+00:00",
+     "task": "account"
+    },
+    {
+     "path": "backups/backup-2025-02-21.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 384,
+     "sha256": "5e9297663f6d1f43d704cfff7bc3e50c1cd2c50c185bb18b70f690563e0ef56e"
+    },
+    {
+     "path": "backups/backup-2026-08-14.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 380,
+     "sha256": "5c4fc457336a9f68cc6d30a9f12f94b47c6486a7d1b24f7a66b72b4604080c7a"
+    },
+    {
+     "path": "backups/backup-2026-09-12.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 380,
+     "sha256": "af32b9e805ffdbcf6869c71cb4eaec477a76139aa0a7724393a97efa94c7be1e"
+    },
+    {
+     "path": "backups/backup-2026-10-10.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 377,
+     "sha256": "405401a9fd7364b6dfff9889e8fa9fcc8f84113f7421d499a8aa3b648b09b134"
+    },
+    {
+     "path": "backups/backup-2026-10-31.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T09:03:00+00:00",
+     "atime": "2026-10-04T09:03:00+00:00",
+     "task": "account",
+     "size": 339,
+     "sha256": "04b8772b07f78f2258a7e09d690245ec7a0b7d8970306d4a7004a1665db49a64"
+    },
+    {
+     "path": "backups/backup-2026-10-31.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account",
+     "size": 381,
+     "sha256": "888dbc73111304f35bb3c716460e2bb48dc2d2387bf83468622832897aa9496b"
+    },
+    {
+     "path": "backups/borg-prune-journal.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:32:51+00:00",
+     "atime": "2026-10-04T08:32:51+00:00",
+     "task": "account",
+     "size": 2588,
+     "sha256": "12fb12d01bcf2fc473c8cc699877d180116ac1ca2fd0080a17c6457f1883d1f2"
+    },
+    {
+     "path": "backups/borgbackup.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:08:14+00:00",
+     "atime": "2026-10-04T08:08:14+00:00",
+     "task": "account",
+     "size": 1982,
+     "sha256": "f0d3a54aa0e91b1ab18f9676d7b6624ec7c428c35945d1a3576977fc57ca607c"
+    },
+    {
+     "path": "backups/restore-verify-2026-10-30.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T09:13:11+00:00",
+     "atime": "2026-10-04T09:13:11+00:00",
+     "task": "account",
+     "size": 381,
+     "sha256": "fa88f06551f47ae9905036245a905d0925d199e3676f61a1b257d82d6f31b70c"
+    },
+    {
+     "path": "bin",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T09:05:58+00:00",
+     "atime": "2026-10-04T09:05:58+00:00",
+     "task": "account"
+    },
+    {
+     "path": "bin/README.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:18:50+00:00",
+     "atime": "2026-10-04T08:18:50+00:00",
+     "task": "account",
+     "size": 575,
+     "sha256": "871e7d918dc396a4a44a5cc248558e63424438252ddbd4274a63480d2c96245d"
+    },
+    {
+     "path": "bin/journalctl",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:50:25+00:00",
+     "atime": "2026-10-04T08:50:25+00:00",
+     "task": "account",
+     "size": 2541,
+     "sha256": "3ce1c21c27f70a4339fe43ed84452817b1cb8a57e1b4e340c8fc58550043ab2b"
+    },
+    {
+     "path": "bin/puppet-lint",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:19:37+00:00",
+     "atime": "2026-10-04T08:19:37+00:00",
+     "task": "account",
+     "size": 1528,
+     "sha256": "fd8be9d8db3e62891f68e5136744657910b406061bde245c9364d0306049d04c"
+    },
+    {
+     "path": "bin/shellcheck",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:29:53+00:00",
+     "atime": "2026-10-04T08:29:53+00:00",
+     "task": "account",
+     "size": 860,
+     "sha256": "487f684ce2f0257f70dfda929a16f4a66b183709222f4d759af29d624c7891ff"
+    },
+    {
+     "path": "work",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:37:58+00:00",
+     "atime": "2026-10-04T08:37:58+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:34:43+00:00",
+     "atime": "2026-10-04T08:34:43+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-20T09:49:08+00:00",
+     "atime": "2026-10-20T09:49:08+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:33:09+00:00",
+     "atime": "2026-10-04T08:33:09+00:00",
+     "task": "account",
+     "size": 27,
+     "sha256": "126a9bad04fe4d21077cb2f09d61e2d7b29ad39820652c1bc0b3f432bc8398df"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/branches",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:59:52+00:00",
+     "atime": "2026-10-04T08:59:52+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/config",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:30:00+00:00",
+     "atime": "2026-10-04T08:30:00+00:00",
+     "task": "account",
+     "size": 66,
+     "sha256": "dd548269913b6adbdfa7049170ea86850050cb762ea3b9c510a0b2986d2113e3"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/description",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:29:03+00:00",
+     "atime": "2026-10-04T08:29:03+00:00",
+     "task": "account",
+     "size": 73,
+     "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/hooks",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:23:57+00:00",
+     "atime": "2026-10-04T08:23:57+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:10:15+00:00",
+     "atime": "2026-10-04T08:10:15+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/info/exclude",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:57:23+00:00",
+     "atime": "2026-10-04T08:57:23+00:00",
+     "task": "account",
+     "size": 240,
+     "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/info/refs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 63,
+     "sha256": "769bdc008fa37d8dbd16daa3fb38ce48907a440133dd2be0ec525ba343593d9c"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs/HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs/refs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs/refs/heads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs/refs/heads/production",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-20T09:40:47+00:00",
+     "atime": "2026-10-20T09:40:47+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:04:20+00:00",
+     "atime": "2026-10-04T08:04:20+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/info/commit-graph",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 1712,
+     "sha256": "5098a0fa4c36420684e7757305f772feff50523fa0a49f1b19a1ac477eeacb01"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/info/packs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 54,
+     "sha256": "fe286beaa29a4a9b2e615c190deb980a178e96de59398930344534cc02081223"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/pack",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:18:09+00:00",
+     "atime": "2026-10-04T08:18:09+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/pack/pack-6acf8540672efa633aacf1119039837a7529a430.bitmap",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 880,
+     "sha256": "2add4c89d26ed8d52fbc4dbf122f78bafa6ed99a25c6d15a4858b61f476941c4"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/pack/pack-6acf8540672efa633aacf1119039837a7529a430.idx",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 3144,
+     "sha256": "4eb4b85685a62cd1f44f3a06d27327bdbcbd8467866f2542471259c76460a034"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/pack/pack-6acf8540672efa633aacf1119039837a7529a430.pack",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 10682,
+     "sha256": "4f321c7b4833bc2cc7ff7c99790e4a56c10d2695621d3433367b0b34e90aad22"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/packed-refs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 109,
+     "sha256": "0984b3e4e543dc4cde0e74d5727ae8cd1e54ab10a9507a5514a5fbe8e00fe9f1"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/refs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:09:31+00:00",
+     "atime": "2026-10-04T08:09:31+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/refs/heads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-20T09:43:32+00:00",
+     "atime": "2026-10-20T09:43:32+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/refs/original",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/refs/tags",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:36:59+00:00",
+     "atime": "2026-10-04T08:36:59+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:18:36+00:00",
+     "atime": "2026-10-04T08:18:36+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T09:51:02+00:00",
+     "atime": "2026-11-26T09:51:02+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/COMMIT_EDITMSG",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T09:51:09+00:00",
+     "atime": "2026-11-26T09:51:09+00:00",
+     "task": "t1",
+     "size": 38,
+     "sha256": "9faabdf1917eaeaff66eab1838900c62385bcafb5cad8a737d814029cfff9724"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-20T09:47:06+00:00",
+     "atime": "2026-10-20T09:47:06+00:00",
+     "task": "account",
+     "size": 27,
+     "sha256": "126a9bad04fe4d21077cb2f09d61e2d7b29ad39820652c1bc0b3f432bc8398df"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/ORIG_HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-20T09:46:16+00:00",
+     "atime": "2026-10-20T09:46:16+00:00",
+     "task": "account",
+     "size": 41,
+     "sha256": "7aedba457b967b316ccafaf4a70e7bebe7d9f093776e2cf5f03913849b412bca"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/branches",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:39:06+00:00",
+     "atime": "2026-10-04T08:39:06+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/config",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-08T14:26:19+00:00",
+     "atime": "2026-10-08T14:26:19+00:00",
+     "task": "account",
+     "size": 431,
+     "sha256": "3b4c8f02d8dd2e45827dc9b306210b1f46172f960da3b0c9bc3bf7b57fa174ff"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/description",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:20:06+00:00",
+     "atime": "2026-10-04T08:20:06+00:00",
+     "task": "account",
+     "size": 73,
+     "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/hooks",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:26:02+00:00",
+     "atime": "2026-10-04T08:26:02+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/index",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T09:46:47+00:00",
+     "atime": "2026-11-26T09:46:47+00:00",
+     "task": "t1",
+     "size": 2441,
+     "sha256": "f3d70559d183ca95b3c100f107f9bb4d3d62f761750cb1853bffc8bafd3460f9"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:36:45+00:00",
+     "atime": "2026-10-04T08:36:45+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/info/exclude",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:07:58+00:00",
+     "atime": "2026-10-04T08:07:58+00:00",
+     "task": "account",
+     "size": 240,
+     "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/info/refs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 212,
+     "sha256": "33a98c7cb7f71e689b64edcbb6f7e305dde6c87c6e9fd96ae72aa7daadd0fae3"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:41:58+00:00",
+     "atime": "2026-10-04T08:41:58+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T09:43:07+00:00",
+     "atime": "2026-11-26T09:43:07+00:00",
+     "task": "t1",
+     "size": 186,
+     "sha256": "83de09de9eaa7707ce4bfd08c56b7a35c8624e661a8d4fc652453855329cc7d0"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T09:06:22+00:00",
+     "atime": "2026-10-04T09:06:22+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-08T14:31:23+00:00",
+     "atime": "2026-10-08T14:31:23+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads/fix",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-08T14:20:02+00:00",
+     "atime": "2026-10-08T14:20:02+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads/fix/borg-prune-retention",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-08T14:32:42+00:00",
+     "atime": "2026-10-08T14:32:42+00:00",
+     "task": "account",
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads/production",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T09:50:29+00:00",
+     "atime": "2026-11-26T09:50:29+00:00",
+     "task": "t1",
+     "size": 186,
+     "sha256": "83de09de9eaa7707ce4bfd08c56b7a35c8624e661a8d4fc652453855329cc7d0"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/remotes",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:52:30+00:00",
+     "atime": "2026-10-04T08:52:30+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/remotes/origin",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:47:43+00:00",
+     "atime": "2026-10-04T08:47:43+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/remotes/origin/production",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-20T09:47:23+00:00",
+     "atime": "2026-10-20T09:47:23+00:00",
+     "task": "account",
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T09:45:08+00:00",
+     "atime": "2026-11-26T09:45:08+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/66",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T09:50:32+00:00",
+     "atime": "2026-11-26T09:50:32+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/66/ab249f195ed062b31d66944d544e758c7ba53f",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T09:41:51+00:00",
+     "atime": "2026-11-26T09:41:51+00:00",
+     "task": "t1",
+     "size": 99,
+     "sha256": "b49693b816dd46a0f025f16992f1f8fcdc61c355050b3ba64ce9613cf47aa978"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/b2",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T09:43:33+00:00",
+     "atime": "2026-11-26T09:43:33+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/b2/5cf289f65dfc746f9fe1939f9df83a22ef88d3",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T09:51:29+00:00",
+     "atime": "2026-11-26T09:51:29+00:00",
+     "task": "t1",
+     "size": 347,
+     "sha256": "accdb10c1bf96eaf84a3c2c8b54ccbf45b5dd051eebe36e3bf05115c37c25c7b"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/be",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T09:46:29+00:00",
+     "atime": "2026-11-26T09:46:29+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/be/eba244d2157b7ea2c74d74aaaaa279bd76f156",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T09:50:34+00:00",
+     "atime": "2026-11-26T09:50:34+00:00",
+     "task": "t1",
+     "size": 187,
+     "sha256": "2995e543cd14977354eed1873de3d677cec0a76618ec18fd290eb132e991f2b0"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/df",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T09:51:25+00:00",
+     "atime": "2026-11-26T09:51:25+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/df/a5db3285e20cd78fc38dbafb3d71b8dc1c8cb9",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T09:42:01+00:00",
+     "atime": "2026-11-26T09:42:01+00:00",
+     "task": "t1",
+     "size": 1078,
+     "sha256": "ddad157b0f262a5e916c99b5055c071e2f27bc2858fa515d89c8550d46e1dbeb"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:33:37+00:00",
+     "atime": "2026-10-04T08:33:37+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/info/commit-graph",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 1712,
+     "sha256": "5098a0fa4c36420684e7757305f772feff50523fa0a49f1b19a1ac477eeacb01"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/info/packs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 54,
+     "sha256": "915e1890e7a3141484752c4d6fa48812e367708f0cf8a92a7f2701b667453184"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/pack",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:56:49+00:00",
+     "atime": "2026-10-04T08:56:49+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/pack/pack-778c9252d6327e0214312b05ddfb9e6ec32e3f71.idx",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 3144,
+     "sha256": "6074c5d8d793aea94d6ec168c19684515e648d571a94050cd634e2112f017214"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/pack/pack-778c9252d6327e0214312b05ddfb9e6ec32e3f71.pack",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 10682,
+     "sha256": "31aedf456e8ca4ccc3706c466f0af05ad623e3f4e597399273709ee916c4581e"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/packed-refs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account",
+     "size": 258,
+     "sha256": "4ecec523e7a350e71c544ab701738c30fbb34fe28fd050a01bd179bbbfb49c47"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:51:16+00:00",
+     "atime": "2026-10-04T08:51:16+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/heads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T09:44:32+00:00",
+     "atime": "2026-11-26T09:44:32+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/heads/fix",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-08T14:28:17+00:00",
+     "atime": "2026-10-08T14:28:17+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/heads/production",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T09:41:00+00:00",
+     "atime": "2026-11-26T09:41:00+00:00",
+     "task": "t1",
+     "size": 41,
+     "sha256": "7abe5ce1a391c6ce7368866bf2b5709b112b160c987dc7d4b6acc34ee5d3c182"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/original",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-31T10:34:00+00:00",
+     "atime": "2026-10-31T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/remotes",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:13:14+00:00",
+     "atime": "2026-10-04T08:13:14+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/remotes/origin",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-20T09:41:57+00:00",
+     "atime": "2026-10-20T09:41:57+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/tags",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:16:04+00:00",
+     "atime": "2026-10-04T08:16:04+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.gitignore",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-04-09T09:15:00+00:00",
+     "atime": "2026-04-09T09:15:00+00:00",
+     "task": "account",
+     "size": 51,
+     "sha256": "b01f2e15422f2d5ed7b2e97de20b935c7d116b68b8f2aeab134de7925218b8d2"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.puppet-lint.rc",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-13T11:50:00+00:00",
+     "atime": "2026-08-13T11:50:00+00:00",
+     "task": "account",
+     "size": 54,
+     "sha256": "b458f93120c7af4b811bfc495b8ec1d353c7e017e51cbc978a4224d3f3942351"
+    },
+    {
+     "path": "work/mirelton-puppet-control/CHANGELOG.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-03T16:45:00+00:00",
+     "atime": "2026-10-03T16:45:00+00:00",
+     "task": "account",
+     "size": 695,
+     "sha256": "f5d25b0f8a3714771037100829c02fafb9155e3f58880614119fe6b992fb4976"
+    },
+    {
+     "path": "work/mirelton-puppet-control/README.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-04-09T09:15:00+00:00",
+     "atime": "2026-04-09T09:15:00+00:00",
+     "task": "account",
+     "size": 1439,
+     "sha256": "a05e66d143239b7bc0d45e88dc754605753aa88b041282e15b4870778c78ac21"
+    },
+    {
+     "path": "work/mirelton-puppet-control/data",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/data/common.yaml",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-05-07T10:05:00+00:00",
+     "atime": "2026-05-07T10:05:00+00:00",
+     "task": "account",
+     "size": 203,
+     "sha256": "9cd7b1b7491d227a1e4a3f9d21374bbdfe45c6887a79a81f0d2d4bce84b754fe"
+    },
+    {
+     "path": "work/mirelton-puppet-control/data/nodes",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:30:07+00:00",
+     "atime": "2026-10-04T08:30:07+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/data/nodes/mh-admin-03.mirelton.yaml",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-09-05T13:10:00+00:00",
+     "atime": "2026-09-05T13:10:00+00:00",
+     "task": "account",
+     "size": 89,
+     "sha256": "11f7b9ecc65fafd3ca9fa29906ede31993d11f0d024f9108049b1e68b72b5dba"
+    },
+    {
+     "path": "work/mirelton-puppet-control/docs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/docs/backup-inventory.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-09-05T13:10:00+00:00",
+     "atime": "2026-09-05T13:10:00+00:00",
+     "task": "account",
+     "size": 504,
+     "sha256": "1f5d05622ede7c15b4ba8e37ac1058097b9bc892ab6b65cebfb292446ddb928a"
+    },
+    {
+     "path": "work/mirelton-puppet-control/docs/review-log.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T09:50:07+00:00",
+     "atime": "2026-11-26T09:50:07+00:00",
+     "task": "t1",
+     "size": 2042,
+     "sha256": "544f53390600d2f6265d32aa8b2c36252c70d0287f16c1481c3011d7c8a25bcd"
+    },
+    {
+     "path": "work/mirelton-puppet-control/hiera.yaml",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-04-09T09:15:00+00:00",
+     "atime": "2026-04-09T09:15:00+00:00",
+     "task": "account",
+     "size": 193,
+     "sha256": "e53331a0839d2243e15be10bab50d5dbb18dc66f668d372d6f278770642b2b6b"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T09:01:47+00:00",
+     "atime": "2026-10-04T09:01:47+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/README.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-06-20T16:25:00+00:00",
+     "atime": "2026-06-20T16:25:00+00:00",
+     "task": "account",
+     "size": 486,
+     "sha256": "9df5380b93c2744514dcfe0e5b6efc1700b074ee9b6d6409083d04da81a47784"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/files",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-20T09:45:00+00:00",
+     "atime": "2026-10-20T09:45:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/files/borg-backup.sh",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-05-07T10:05:00+00:00",
+     "atime": "2026-05-07T10:05:00+00:00",
+     "task": "account",
+     "size": 583,
+     "sha256": "3b4d10bf5b5bff8b50339b880b592647412b2a7a9e633bf4d9d223daa24f9dd7"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/files/borg-prune.sh",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-10-08T14:34:00+00:00",
+     "atime": "2026-10-08T14:34:00+00:00",
+     "task": "account",
+     "size": 1735,
+     "sha256": "dde4e86293fe7d83b6e8274542d540244b8c7632da15e6e8c6371dba63423093"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/manifests",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-20T09:48:28+00:00",
+     "atime": "2026-10-20T09:48:28+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/manifests/init.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-08T14:34:00+00:00",
+     "atime": "2026-10-08T14:34:00+00:00",
+     "task": "account",
+     "size": 1551,
+     "sha256": "e15412a7f5c704443f23af80c9d5eb478b94d283217cab4704be1866fde401c2"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/manifests/server.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-06-20T16:25:00+00:00",
+     "atime": "2026-06-20T16:25:00+00:00",
+     "task": "account",
+     "size": 355,
+     "sha256": "d4c21f18146e68f3027e909d7295c3afc189289492cdc7013c5ab35704935c5b"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/metadata.json",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-05-07T10:05:00+00:00",
+     "atime": "2026-05-07T10:05:00+00:00",
+     "task": "account",
+     "size": 371,
+     "sha256": "485269d8551b57cd7ef6b4e89141c70f254d0787b5f949a96290e5fd9280e271"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/templates",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:01:14+00:00",
+     "atime": "2026-10-04T08:01:14+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/templates/retention.conf.epp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-05-07T10:05:00+00:00",
+     "atime": "2026-05-07T10:05:00+00:00",
+     "task": "account",
+     "size": 368,
+     "sha256": "330b5c8a15407503471d27f02654743be9b599a4d4874d45f6a81a3e492bfe04"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:17:30+00:00",
+     "atime": "2026-10-04T08:17:30+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/files",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:25:45+00:00",
+     "atime": "2026-10-04T08:25:45+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/files/motd",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-04-09T09:15:00+00:00",
+     "atime": "2026-04-09T09:15:00+00:00",
+     "task": "account",
+     "size": 92,
+     "sha256": "e551d4d51e3b22af1afda3f551c956a87987a792fd4a61857af9dfcd07a3e72e"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/manifests",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:46:00+00:00",
+     "atime": "2026-10-04T08:46:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/manifests/init.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-04-09T09:15:00+00:00",
+     "atime": "2026-04-09T09:15:00+00:00",
+     "task": "account",
+     "size": 387,
+     "sha256": "748388a7a7a7d9be43d68e5279552411aeb0026465e78287f618e66b725d1c89"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/manifests/monitoring.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-04-15T14:40:00+00:00",
+     "atime": "2026-04-15T14:40:00+00:00",
+     "task": "account",
+     "size": 285,
+     "sha256": "3cdd14f42768bf8484df9ee1b64eb45c464313b00d337e2e3353168d456e34f9"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/manifests/ssh.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-04-15T14:40:00+00:00",
+     "atime": "2026-04-15T14:40:00+00:00",
+     "task": "account",
+     "size": 427,
+     "sha256": "07975fcc317db0523121c7983999392e5cf875aee1bd165b117bc976cdd31eb7"
+    },
+    {
+     "path": "work/mirelton-puppet-control/scripts",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-03T08:00:00+00:00",
+     "atime": "2026-10-03T08:00:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/scripts/validate.sh",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-08-13T11:50:00+00:00",
+     "atime": "2026-08-13T11:50:00+00:00",
+     "task": "account",
+     "size": 381,
+     "sha256": "4bc1846cea1ea531511be3bda3e9e5da74eb0c58bb0903721f35fff89e54568e"
+    },
+    {
+     "path": "work/mirelton-puppet-control/site.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-04-15T14:40:00+00:00",
+     "atime": "2026-04-15T14:40:00+00:00",
+     "task": "account",
+     "size": 309,
+     "sha256": "33daa6a67ad9cecc516aa741657d93476c5b0d6c497ce0f9d2019cea7b1b5a04"
+    },
+    {
+     "path": "work/runbooks",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-10-04T08:12:30+00:00",
+     "atime": "2026-10-04T08:12:30+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/runbooks/backup-01-2026-10-30.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:38:00+00:00",
+     "atime": "2026-10-04T08:38:00+00:00",
+     "task": "account",
+     "size": 263,
+     "sha256": "856a0eabc3a2fc49e41a63369a0612c9be1593a2ff2b4d705778b300ea503800"
+    },
+    {
+     "path": "work/runbooks/backup-01-maintenance.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:54:13+00:00",
+     "atime": "2026-10-04T08:54:13+00:00",
+     "task": "account",
+     "size": 664,
+     "sha256": "8274a311993a191d9f27b21e1f96f0661dee565d765b3bdd7003f186a747fd17"
+    },
+    {
+     "path": "work/runbooks/backup-restore.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T09:12:29+00:00",
+     "atime": "2026-10-04T09:12:29+00:00",
+     "task": "account",
+     "size": 632,
+     "sha256": "6465cc9afd0d37335a60532ca0af37bcc0ba9f028376ad4b10827fe07f91d977"
+    },
+    {
+     "path": "work/runbooks/borg-retention.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-06T09:21:08+00:00",
+     "atime": "2026-10-06T09:21:08+00:00",
+     "task": "account",
+     "size": 4298,
+     "sha256": "ee712add6c897bddd1745336417b0e252084acfafa7ed093c1af6e64c938918c"
+    },
+    {
+     "path": "work/runbooks/dns-zone-changes.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:29:10+00:00",
+     "atime": "2026-10-04T08:29:10+00:00",
+     "task": "account",
+     "size": 514,
+     "sha256": "1afe130e86b00799f4c9749265c5bd76c75c585c907c07be5b994f5e45ee128c"
+    },
+    {
+     "path": "work/runbooks/host-provisioning.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:15:50+00:00",
+     "atime": "2026-10-04T08:15:50+00:00",
+     "task": "account",
+     "size": 596,
+     "sha256": "e376960d2f5f38459b15aaeff875e56b76b38735c2dcf8f29b50744a7906e3cf"
+    },
+    {
+     "path": "work/runbooks/incident-2026-09-18.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:14:11+00:00",
+     "atime": "2026-10-04T08:14:11+00:00",
+     "task": "account",
+     "size": 541,
+     "sha256": "7a24c8aa0dc86f294b01b6baa5bcf9a0240a2276172e2235185facad4f2d5055"
+    },
+    {
+     "path": "work/runbooks/kernel-upgrades.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T09:08:54+00:00",
+     "atime": "2026-10-04T09:08:54+00:00",
+     "task": "account",
+     "size": 433,
+     "sha256": "c101bbf8324b9abc5d57de6f83b76ef151cf41793d8d814a816c209b4d604641"
+    },
+    {
+     "path": "work/runbooks/log-review.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:16:37+00:00",
+     "atime": "2026-10-04T08:16:37+00:00",
+     "task": "account",
+     "size": 529,
+     "sha256": "9fd762aa8c22f7a8217054dc06ad8a2c05f2eba628fd3fb102686664805df08c"
+    },
+    {
+     "path": "work/runbooks/ntp-review.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:08:37+00:00",
+     "atime": "2026-10-04T08:08:37+00:00",
+     "task": "account",
+     "size": 380,
+     "sha256": "95908128b4fe271bdf7c11f4b784e2637f2824d609f4be8a7bea0e6290d76779"
+    },
+    {
+     "path": "work/runbooks/puppet-release.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:07:54+00:00",
+     "atime": "2026-10-04T08:07:54+00:00",
+     "task": "account",
+     "size": 456,
+     "sha256": "622df73a98a7f869873460d39fa016d30861eff02c88a878de31cdb8b086890e"
+    },
+    {
+     "path": "work/runbooks/raid-checks.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T09:13:50+00:00",
+     "atime": "2026-10-04T09:13:50+00:00",
+     "task": "account",
+     "size": 418,
+     "sha256": "a96d6220614bd22fa0f2b2424942349d27d2c43ba122fed52c90183fe3fdf824"
+    },
+    {
+     "path": "work/runbooks/release-checklist.txt",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:01:04+00:00",
+     "atime": "2026-10-04T08:01:04+00:00",
+     "task": "account",
+     "size": 343,
+     "sha256": "ce4bc5d6d6ff847d8b6effa5fde98427bf2c18d521f4634c200c0946bbd7fb84"
+    },
+    {
+     "path": "work/runbooks/restore-test-2026-10.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:42:37+00:00",
+     "atime": "2026-10-04T08:42:37+00:00",
+     "task": "account",
+     "size": 408,
+     "sha256": "35c564e28bc2e7e57ceceba5de290fb88b61ed7bdc37cc2eba2ef669e2fcde69"
+    },
+    {
+     "path": "work/runbooks/storage-expansion.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:29:58+00:00",
+     "atime": "2026-10-04T08:29:58+00:00",
+     "task": "account",
+     "size": 445,
+     "sha256": "1ec05f96b1aeaab7f7f1946e78bd58b4e8e59f2fa81b0a4d09d6e99894a0e093"
+    },
+    {
+     "path": "work/runbooks/vm-migration.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-10-04T08:45:12+00:00",
+     "atime": "2026-10-04T08:45:12+00:00",
+     "task": "account",
+     "size": 469,
+     "sha256": "72e85c9ef76739ede73bf3a648f7c19b5f2913c8bcd21d4aabccdcfd13b1f23a"
+    }
+   ]
+  },
+  "medium": {
+   "reference_date": "2026-12-01",
+   "user": "mvoss",
+   "home": "/home/mvoss",
+   "run": {
+    "image": "chamber/base:0.1",
+    "network": "none",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "plan_file": "wear-gen/plans/server-host.medium.json"
+   },
+   "tasks": 3,
+   "finished": 1,
+   "files": [
+    {
+     "path": ".bash_aliases",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:31:18+00:00",
+     "atime": "2026-07-06T08:31:18+00:00",
+     "task": "account",
+     "size": 405,
+     "sha256": "76dcc99fd7a8f007eab75488446201628352e56d7bac14cacc96e7a3df5e0462"
+    },
+    {
+     "path": ".bash_history",
+     "type": "file",
+     "mode": "0o600",
+     "mtime": "2026-11-26T14:22:00+00:00",
+     "atime": "2026-11-26T14:22:00+00:00",
+     "task": "history",
+     "size": 21649,
+     "sha256": "77f7657c6398df074a5753f6d89a2041d25e58c80ff58aa0f77cebafe1503f4b"
+    },
+    {
+     "path": ".bash_logout",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 220,
+     "sha256": "26882b79471c25f945c970f8233d8ce29d54e9d5eedcd2884f88affa84a18f56"
+    },
+    {
+     "path": ".bashrc",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:04:42+00:00",
+     "atime": "2026-07-06T08:04:42+00:00",
+     "task": "account",
+     "size": 512,
+     "sha256": "47997a3965cf73fb8ce745af1b9ce852ea38fae0cfc311e89bc263d3b67baf51"
+    },
+    {
+     "path": ".cache",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T09:09:46+00:00",
+     "atime": "2026-07-06T09:09:46+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".gitconfig",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:53:42+00:00",
+     "atime": "2026-07-06T08:53:42+00:00",
+     "task": "account",
+     "size": 255,
+     "sha256": "9b90a429c2449460a2d52aef9e19e026258fa97825594b321e43fc7a9e2d1064"
+    },
+    {
+     "path": ".inputrc",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:09:49+00:00",
+     "atime": "2026-07-06T08:09:49+00:00",
+     "task": "account",
+     "size": 116,
+     "sha256": "6414cda706b756542c6a2923cea064e0fed28fde73cba32af0a58d7c966a899c"
+    },
+    {
+     "path": ".local",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:44:10+00:00",
+     "atime": "2026-07-06T08:44:10+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".local/share",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:19:05+00:00",
+     "atime": "2026-07-06T08:19:05+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".local/share/Trash",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:20:42+00:00",
+     "atime": "2026-07-06T08:20:42+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".local/share/Trash/files",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T09:07:02+00:00",
+     "atime": "2026-07-06T09:07:02+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".local/share/Trash/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:00:15+00:00",
+     "atime": "2026-07-06T08:00:15+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".profile",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:40:28+00:00",
+     "atime": "2026-07-06T08:40:28+00:00",
+     "task": "account",
+     "size": 170,
+     "sha256": "50e0876efaddeec18e0785f6fac03642710634c8da42848e545d8b3a92b75480"
+    },
+    {
+     "path": ".ssh",
+     "type": "dir",
+     "mode": "0o700",
+     "mtime": "2026-07-06T08:23:08+00:00",
+     "atime": "2026-07-06T08:23:08+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".ssh/config",
+     "type": "file",
+     "mode": "0o600",
+     "mtime": "2026-07-06T08:57:53+00:00",
+     "atime": "2026-07-06T08:57:53+00:00",
+     "task": "account",
+     "size": 497,
+     "sha256": "62d894f024176b1b0f1fa81c316bcfba3b1189048bcec841111714ec0e51d0fb"
+    },
+    {
+     "path": ".tmux.conf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T09:01:32+00:00",
+     "atime": "2026-07-06T09:01:32+00:00",
+     "task": "account",
+     "size": 328,
+     "sha256": "964576af695cfca30ddc0a78aebe228d759ed49f6eb6f19bac8992621b38fbbb"
+    },
+    {
+     "path": ".vim",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T09:02:12+00:00",
+     "atime": "2026-07-06T09:02:12+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".vim/undo",
+     "type": "dir",
+     "mode": "0o700",
+     "mtime": "2026-07-06T08:12:18+00:00",
+     "atime": "2026-07-06T08:12:18+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".vimrc",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:19:44+00:00",
+     "atime": "2026-07-06T08:19:44+00:00",
+     "task": "account",
+     "size": 424,
+     "sha256": "0a8d5c20b63270160252e8280e34850105d148a1d130d2bcdf9469cd718f5064"
+    },
+    {
+     "path": "Documents",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:06:28+00:00",
+     "atime": "2026-07-06T08:06:28+00:00",
+     "task": "account"
+    },
+    {
+     "path": "Documents/backup-policy-2026.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 849,
+     "sha256": "ca79fc1a241deeb81e984ad64a71d3f919a9cdd29850852645db6d43db24d1e1"
+    },
+    {
+     "path": "Documents/backup-policy.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:22:25+00:00",
+     "atime": "2026-07-06T08:22:25+00:00",
+     "task": "account",
+     "size": 472,
+     "sha256": "2217ff62ee04e1dbb74c4c3b8a500783f295764b389e86b54998b3125f2cef2c"
+    },
+    {
+     "path": "Documents/change-window-2026-11.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:42:45+00:00",
+     "atime": "2026-07-06T08:42:45+00:00",
+     "task": "account",
+     "size": 389,
+     "sha256": "f5626af73f801b43524c9c428c0a1184edfd369a9ebf01d4085251fb38334d62"
+    },
+    {
+     "path": "Documents/host-inventory.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:02:45+00:00",
+     "atime": "2026-07-06T08:02:45+00:00",
+     "task": "account",
+     "size": 394,
+     "sha256": "9030c6b53c68a4d0cd6adc1199a78d8028abe4e6cfe51f33ff451e830516e04d"
+    },
+    {
+     "path": "Documents/infrastructure-overview.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:58:49+00:00",
+     "atime": "2026-07-06T08:58:49+00:00",
+     "task": "account",
+     "size": 537,
+     "sha256": "5ec9cc8a94081d3bfe562f144e51d03fa7e407f326df9f67c56fb74eb4776d78"
+    },
+    {
+     "path": "Documents/mirelton-network-diagram.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 797,
+     "sha256": "b98fef7f086ee57b3ee58d29f257dbec438a81c8f11f8c27b30de116de1b2252"
+    },
+    {
+     "path": "Documents/network-layout.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:02:02+00:00",
+     "atime": "2026-07-06T08:02:02+00:00",
+     "task": "account",
+     "size": 415,
+     "sha256": "0c605a79b8ba8abd4c0f554f2a83abdd1e212ed5ec0d6405b4477e09973e8e49"
+    },
+    {
+     "path": "Documents/oncall-handover.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:43:47+00:00",
+     "atime": "2026-07-06T08:43:47+00:00",
+     "task": "account",
+     "size": 420,
+     "sha256": "2f039b0d36817c24d9de9aeace932edaba87e00ddb9e1792a8d5d77cb8d83458"
+    },
+    {
+     "path": "Documents/puppet-conventions.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:24:19+00:00",
+     "atime": "2026-07-06T08:24:19+00:00",
+     "task": "account",
+     "size": 454,
+     "sha256": "8e9c4fb7311971d6d33d4a0ef969eaa669411f322ead271c28b72f7758d63895"
+    },
+    {
+     "path": "Documents/storage-capacity.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:13:25+00:00",
+     "atime": "2026-07-06T08:13:25+00:00",
+     "task": "account",
+     "size": 391,
+     "sha256": "6198f596affec6444d6048ed3beee9baece964d86c8b8757ef4fafe29e176259"
+    },
+    {
+     "path": "Downloads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:05:54+00:00",
+     "atime": "2026-07-06T08:05:54+00:00",
+     "task": "account"
+    },
+    {
+     "path": "Downloads/borgbackup-admin-guide.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 824,
+     "sha256": "f503f5d907a0538891fbf4370de143a0435b602a6f1b6607dbf00324592408b7"
+    },
+    {
+     "path": "Downloads/debian-12-admin-netinst.iso",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 45056,
+     "sha256": "1701f7d2ad36b1c0234ec743767953a434221f1734cefd3ac18062d0ac2642e9"
+    },
+    {
+     "path": "Downloads/debian-12-installation-notes.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 749,
+     "sha256": "649b9ff3741646d83ed970659d2ca1239e45632b2f90b811d8abdcd0d1065337"
+    },
+    {
+     "path": "Downloads/libvirt-migration-guide.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 763,
+     "sha256": "94a5b2c4ab41fb9d590e1530917ad95da6bca70b9d8e091ea1dcfd1602344c1e"
+    },
+    {
+     "path": "Downloads/mirelton-backup-tools_1.3.0_all.deb",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 960,
+     "sha256": "81677ba0ca6fa5d942605c1b0377e1a4930c9a4144068ac0f8fcd382a4710f3d"
+    },
+    {
+     "path": "Downloads/mirelton-diagnostics-2026-10.iso",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 45056,
+     "sha256": "dae3920524a4fec1b78ae63b6f95f3e9057306a588d7d5892719ce1bf6bf6bcc"
+    },
+    {
+     "path": "Downloads/mirelton-log-tools_0.9.0_all.deb",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 944,
+     "sha256": "8fa141e1f264b71a1e39c23c7913b5e3c1e37ad9f20fa29491ee2c173d60d387"
+    },
+    {
+     "path": "Downloads/mirelton-puppet-helpers_1.2.0_all.deb",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 944,
+     "sha256": "5946fbb25b25ac9624ec42b7bfab8313498945276d660f169d1644ee81705729"
+    },
+    {
+     "path": "Downloads/mirelton-rescue-2026-08.iso",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 45056,
+     "sha256": "0f882015d911a170fffc507ec4f66d0531953c85fda7a9939f436bfb83b2c2ac"
+    },
+    {
+     "path": "Downloads/mirelton-rescue-2026-09.iso",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 45056,
+     "sha256": "1081c464191345cb267a67945267623fc358da2cc15e044a6149734bc60037dd"
+    },
+    {
+     "path": "Downloads/mirelton-vm-notes_1.0.0_all.deb",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 924,
+     "sha256": "200a75f8d1e8da29472ee3505a8a4441278cc793c2430c1b6b6fac8358f4e9be"
+    },
+    {
+     "path": "Downloads/puppet-release-guide.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 781,
+     "sha256": "ef49cc3408dec783641101801b6aea831a9c498887d550ed38c100b96e32bdcd"
+    },
+    {
+     "path": "backups",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:10:49+00:00",
+     "atime": "2026-07-06T08:10:49+00:00",
+     "task": "account"
+    },
+    {
+     "path": "backups/backup-2025-02-21.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 384,
+     "sha256": "5e9297663f6d1f43d704cfff7bc3e50c1cd2c50c185bb18b70f690563e0ef56e"
+    },
+    {
+     "path": "backups/backup-2026-08-14.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 380,
+     "sha256": "5c4fc457336a9f68cc6d30a9f12f94b47c6486a7d1b24f7a66b72b4604080c7a"
+    },
+    {
+     "path": "backups/backup-2026-09-12.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 380,
+     "sha256": "af32b9e805ffdbcf6869c71cb4eaec477a76139aa0a7724393a97efa94c7be1e"
+    },
+    {
+     "path": "backups/backup-2026-10-10.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 377,
+     "sha256": "405401a9fd7364b6dfff9889e8fa9fcc8f84113f7421d499a8aa3b648b09b134"
+    },
+    {
+     "path": "backups/backup-2026-10-31.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T09:03:00+00:00",
+     "atime": "2026-07-06T09:03:00+00:00",
+     "task": "account",
+     "size": 339,
+     "sha256": "04b8772b07f78f2258a7e09d690245ec7a0b7d8970306d4a7004a1665db49a64"
+    },
+    {
+     "path": "backups/backup-2026-10-31.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account",
+     "size": 381,
+     "sha256": "888dbc73111304f35bb3c716460e2bb48dc2d2387bf83468622832897aa9496b"
+    },
+    {
+     "path": "backups/borg-prune-journal.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:32:51+00:00",
+     "atime": "2026-07-06T08:32:51+00:00",
+     "task": "account",
+     "size": 2588,
+     "sha256": "12fb12d01bcf2fc473c8cc699877d180116ac1ca2fd0080a17c6457f1883d1f2"
+    },
+    {
+     "path": "backups/borgbackup.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:08:14+00:00",
+     "atime": "2026-07-06T08:08:14+00:00",
+     "task": "account",
+     "size": 1982,
+     "sha256": "f0d3a54aa0e91b1ab18f9676d7b6624ec7c428c35945d1a3576977fc57ca607c"
+    },
+    {
+     "path": "backups/restore-verify-2026-10-30.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T09:13:11+00:00",
+     "atime": "2026-07-06T09:13:11+00:00",
+     "task": "account",
+     "size": 381,
+     "sha256": "fa88f06551f47ae9905036245a905d0925d199e3676f61a1b257d82d6f31b70c"
+    },
+    {
+     "path": "bin",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T09:05:58+00:00",
+     "atime": "2026-07-06T09:05:58+00:00",
+     "task": "account"
+    },
+    {
+     "path": "bin/README.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:18:50+00:00",
+     "atime": "2026-07-06T08:18:50+00:00",
+     "task": "account",
+     "size": 575,
+     "sha256": "871e7d918dc396a4a44a5cc248558e63424438252ddbd4274a63480d2c96245d"
+    },
+    {
+     "path": "bin/journalctl",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:50:25+00:00",
+     "atime": "2026-07-06T08:50:25+00:00",
+     "task": "account",
+     "size": 2541,
+     "sha256": "3ce1c21c27f70a4339fe43ed84452817b1cb8a57e1b4e340c8fc58550043ab2b"
+    },
+    {
+     "path": "bin/puppet-lint",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:19:37+00:00",
+     "atime": "2026-07-06T08:19:37+00:00",
+     "task": "account",
+     "size": 1528,
+     "sha256": "fd8be9d8db3e62891f68e5136744657910b406061bde245c9364d0306049d04c"
+    },
+    {
+     "path": "bin/shellcheck",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:29:53+00:00",
+     "atime": "2026-07-06T08:29:53+00:00",
+     "task": "account",
+     "size": 860,
+     "sha256": "487f684ce2f0257f70dfda929a16f4a66b183709222f4d759af29d624c7891ff"
+    },
+    {
+     "path": "work",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:37:58+00:00",
+     "atime": "2026-07-06T08:37:58+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:34:43+00:00",
+     "atime": "2026-07-06T08:34:43+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-22T09:49:08+00:00",
+     "atime": "2026-07-22T09:49:08+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:33:09+00:00",
+     "atime": "2026-07-06T08:33:09+00:00",
+     "task": "account",
+     "size": 27,
+     "sha256": "126a9bad04fe4d21077cb2f09d61e2d7b29ad39820652c1bc0b3f432bc8398df"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/branches",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:59:52+00:00",
+     "atime": "2026-07-06T08:59:52+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/config",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:30:00+00:00",
+     "atime": "2026-07-06T08:30:00+00:00",
+     "task": "account",
+     "size": 66,
+     "sha256": "dd548269913b6adbdfa7049170ea86850050cb762ea3b9c510a0b2986d2113e3"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/description",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:29:03+00:00",
+     "atime": "2026-07-06T08:29:03+00:00",
+     "task": "account",
+     "size": 73,
+     "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/hooks",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:23:57+00:00",
+     "atime": "2026-07-06T08:23:57+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:10:15+00:00",
+     "atime": "2026-07-06T08:10:15+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/info/exclude",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:57:23+00:00",
+     "atime": "2026-07-06T08:57:23+00:00",
+     "task": "account",
+     "size": 240,
+     "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/info/refs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 63,
+     "sha256": "39a68b1d1c255962f1777a2bd91d39a062c1a8762e8b283ab6c682f2d8cbf7bc"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs/HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs/refs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs/refs/heads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs/refs/heads/production",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-22T09:40:47+00:00",
+     "atime": "2026-07-22T09:40:47+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:04:20+00:00",
+     "atime": "2026-07-06T08:04:20+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/info/commit-graph",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 1712,
+     "sha256": "742b07ea48efa9be2d0309ba24cfc562024119c6e18e7e7c53ead88ccdf3d10b"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/info/packs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 54,
+     "sha256": "1bb4dc13582495327592987dc1ec567a68493126ed0dc7975f0a5119b59e7688"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/pack",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:18:09+00:00",
+     "atime": "2026-07-06T08:18:09+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/pack/pack-be9ffa6d440822130d96f7b5fa60d7fe2bd75eaf.bitmap",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 880,
+     "sha256": "bd88b78b0c5a13b2a3d8c97ac694b21117f78366951f61c725533b948eb3212c"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/pack/pack-be9ffa6d440822130d96f7b5fa60d7fe2bd75eaf.idx",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 3144,
+     "sha256": "d129280b552bf272b5cbaf11cf5d9858d5461726b134d90d5870d58cf64e91e2"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/pack/pack-be9ffa6d440822130d96f7b5fa60d7fe2bd75eaf.pack",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 10680,
+     "sha256": "f7ad23ff52585975413a23848e6adc1934c1bbea7d037ed8513b73f540b07139"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/packed-refs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 109,
+     "sha256": "c7d488cd8539d7db2514444a6e1cc6b77fd16db41a78efa7ee9a7b7bfbfc4b6b"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/refs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:09:31+00:00",
+     "atime": "2026-07-06T08:09:31+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/refs/heads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-22T09:43:32+00:00",
+     "atime": "2026-07-22T09:43:32+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/refs/original",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/refs/tags",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:36:59+00:00",
+     "atime": "2026-07-06T08:36:59+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:18:36+00:00",
+     "atime": "2026-07-06T08:18:36+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T14:19:43+00:00",
+     "atime": "2026-11-26T14:19:43+00:00",
+     "task": "t3"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/COMMIT_EDITMSG",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-03T09:21:15+00:00",
+     "atime": "2026-08-03T09:21:15+00:00",
+     "task": "t1",
+     "size": 40,
+     "sha256": "7ccac570291ad9513d6deadfc178ddb50294e7656d4e59932ad60b56d48f799f"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-22T09:47:06+00:00",
+     "atime": "2026-07-22T09:47:06+00:00",
+     "task": "account",
+     "size": 27,
+     "sha256": "126a9bad04fe4d21077cb2f09d61e2d7b29ad39820652c1bc0b3f432bc8398df"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/ORIG_HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-22T09:46:16+00:00",
+     "atime": "2026-07-22T09:46:16+00:00",
+     "task": "account",
+     "size": 41,
+     "sha256": "7aedba457b967b316ccafaf4a70e7bebe7d9f093776e2cf5f03913849b412bca"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/branches",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:39:06+00:00",
+     "atime": "2026-07-06T08:39:06+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/config",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-10T14:26:19+00:00",
+     "atime": "2026-07-10T14:26:19+00:00",
+     "task": "account",
+     "size": 431,
+     "sha256": "3b4c8f02d8dd2e45827dc9b306210b1f46172f960da3b0c9bc3bf7b57fa174ff"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/description",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:20:06+00:00",
+     "atime": "2026-07-06T08:20:06+00:00",
+     "task": "account",
+     "size": 73,
+     "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/hooks",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:26:02+00:00",
+     "atime": "2026-07-06T08:26:02+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/index",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-03T09:28:51+00:00",
+     "atime": "2026-08-03T09:28:51+00:00",
+     "task": "t1",
+     "size": 2441,
+     "sha256": "5a14cea3f9b38e1657dd1899284ca4cf26de3c566d3e0f4e0001925577b10abb"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:36:45+00:00",
+     "atime": "2026-07-06T08:36:45+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/info/exclude",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:07:58+00:00",
+     "atime": "2026-07-06T08:07:58+00:00",
+     "task": "account",
+     "size": 240,
+     "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/info/refs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 212,
+     "sha256": "c85849c59900168f9adabc6b1204d8f2d6e5018ccd9b23ab616dca4328fe4658"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:41:58+00:00",
+     "atime": "2026-07-06T08:41:58+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-03T09:28:59+00:00",
+     "atime": "2026-08-03T09:28:59+00:00",
+     "task": "t1",
+     "size": 188,
+     "sha256": "88f3424caad46171cc2d832c815c455626b971442839a1f9f825f018f607d5e7"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T09:06:22+00:00",
+     "atime": "2026-07-06T09:06:22+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-10T14:31:23+00:00",
+     "atime": "2026-07-10T14:31:23+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads/fix",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-10T14:20:02+00:00",
+     "atime": "2026-07-10T14:20:02+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads/fix/borg-prune-retention",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-10T14:32:42+00:00",
+     "atime": "2026-07-10T14:32:42+00:00",
+     "task": "account",
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads/production",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-03T09:25:09+00:00",
+     "atime": "2026-08-03T09:25:09+00:00",
+     "task": "t1",
+     "size": 188,
+     "sha256": "88f3424caad46171cc2d832c815c455626b971442839a1f9f825f018f607d5e7"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/remotes",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:52:30+00:00",
+     "atime": "2026-07-06T08:52:30+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/remotes/origin",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:47:43+00:00",
+     "atime": "2026-07-06T08:47:43+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/remotes/origin/production",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-22T09:47:23+00:00",
+     "atime": "2026-07-22T09:47:23+00:00",
+     "task": "account",
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-03T09:26:20+00:00",
+     "atime": "2026-08-03T09:26:20+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/1a",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-03T09:29:22+00:00",
+     "atime": "2026-08-03T09:29:22+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/1a/ffde49472f697cbaf7f54e0ad5e904d6b46c0c",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-03T09:30:17+00:00",
+     "atime": "2026-08-03T09:30:17+00:00",
+     "task": "t1",
+     "size": 98,
+     "sha256": "7281a252818d36bab5c773b24786c4c347d17115686f61f1a337621d45c2f451"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/2d",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-03T09:21:17+00:00",
+     "atime": "2026-08-03T09:21:17+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/2d/236e402584850b5f844b9f7ac06ff8622fca02",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-03T09:26:37+00:00",
+     "atime": "2026-08-03T09:26:37+00:00",
+     "task": "t1",
+     "size": 944,
+     "sha256": "255994327121113eeb754a41e5aa03213c74d8d5e35b34f06e538876a562e4dc"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/45",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-03T09:20:34+00:00",
+     "atime": "2026-08-03T09:20:34+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/45/2fa93d8225650c135a4cf183931ec35d4d9ce4",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-03T09:24:50+00:00",
+     "atime": "2026-08-03T09:24:50+00:00",
+     "task": "t1",
+     "size": 347,
+     "sha256": "7673fd728be540e2f2c1499fcc9b319e500f70436465ff2f9cfddd0980ecd005"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/7e",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-03T09:21:24+00:00",
+     "atime": "2026-08-03T09:21:24+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/7e/bd2319ec4418fede81ebad09fa7108730bb964",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-03T09:21:47+00:00",
+     "atime": "2026-08-03T09:21:47+00:00",
+     "task": "t1",
+     "size": 188,
+     "sha256": "0f14874eb7bc87ab0fdce17fe0de8f143dbef9a3dfc8abb33011d4cd04e00773"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:33:37+00:00",
+     "atime": "2026-07-06T08:33:37+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/info/commit-graph",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 1712,
+     "sha256": "742b07ea48efa9be2d0309ba24cfc562024119c6e18e7e7c53ead88ccdf3d10b"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/info/packs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 54,
+     "sha256": "967986d339ac620bbf1f8ea330a88faa95db13e9a8f9e9bcaa0860fc2a7edd8b"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/pack",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:56:49+00:00",
+     "atime": "2026-07-06T08:56:49+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/pack/pack-bb95a1cc54e40b092e3a3e5dbb5c930625dfbede.idx",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 3144,
+     "sha256": "dbeea1770273ffb807f136013f2059b1a0da71968ef3ed0735a72c78ae9d32eb"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/pack/pack-bb95a1cc54e40b092e3a3e5dbb5c930625dfbede.pack",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 10680,
+     "sha256": "919eb8ea54734291f3f4e88c10002a42bf471bc789e35b4f967b7f8e4ba9f5fb"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/packed-refs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account",
+     "size": 258,
+     "sha256": "a4ed593453f356c41587caa6dc36b5e3b183e7c47466cf7c8dcb92aa7d76929d"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:51:16+00:00",
+     "atime": "2026-07-06T08:51:16+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/heads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-03T09:29:45+00:00",
+     "atime": "2026-08-03T09:29:45+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/heads/fix",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-10T14:28:17+00:00",
+     "atime": "2026-07-10T14:28:17+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/heads/production",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-03T09:28:26+00:00",
+     "atime": "2026-08-03T09:28:26+00:00",
+     "task": "t1",
+     "size": 41,
+     "sha256": "b967cae96cf342456c7a12c4e625c4c144cf17d0c92d29a7beb1c9a3f63e9c31"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/original",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-02T10:34:00+00:00",
+     "atime": "2026-08-02T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/remotes",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:13:14+00:00",
+     "atime": "2026-07-06T08:13:14+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/remotes/origin",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-22T09:41:57+00:00",
+     "atime": "2026-07-22T09:41:57+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/tags",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:16:04+00:00",
+     "atime": "2026-07-06T08:16:04+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.gitignore",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-01-09T09:15:00+00:00",
+     "atime": "2026-01-09T09:15:00+00:00",
+     "task": "account",
+     "size": 51,
+     "sha256": "b01f2e15422f2d5ed7b2e97de20b935c7d116b68b8f2aeab134de7925218b8d2"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.puppet-lint.rc",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-05-15T11:50:00+00:00",
+     "atime": "2026-05-15T11:50:00+00:00",
+     "task": "account",
+     "size": 54,
+     "sha256": "b458f93120c7af4b811bfc495b8ec1d353c7e017e51cbc978a4224d3f3942351"
+    },
+    {
+     "path": "work/mirelton-puppet-control/CHANGELOG.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-05T16:45:00+00:00",
+     "atime": "2026-07-05T16:45:00+00:00",
+     "task": "account",
+     "size": 695,
+     "sha256": "f5d25b0f8a3714771037100829c02fafb9155e3f58880614119fe6b992fb4976"
+    },
+    {
+     "path": "work/mirelton-puppet-control/README.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-01-09T09:15:00+00:00",
+     "atime": "2026-01-09T09:15:00+00:00",
+     "task": "account",
+     "size": 1439,
+     "sha256": "a05e66d143239b7bc0d45e88dc754605753aa88b041282e15b4870778c78ac21"
+    },
+    {
+     "path": "work/mirelton-puppet-control/data",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/data/common.yaml",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-02-06T10:05:00+00:00",
+     "atime": "2026-02-06T10:05:00+00:00",
+     "task": "account",
+     "size": 203,
+     "sha256": "9cd7b1b7491d227a1e4a3f9d21374bbdfe45c6887a79a81f0d2d4bce84b754fe"
+    },
+    {
+     "path": "work/mirelton-puppet-control/data/nodes",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:30:07+00:00",
+     "atime": "2026-07-06T08:30:07+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/data/nodes/mh-admin-03.mirelton.yaml",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-06-07T13:10:00+00:00",
+     "atime": "2026-06-07T13:10:00+00:00",
+     "task": "account",
+     "size": 89,
+     "sha256": "11f7b9ecc65fafd3ca9fa29906ede31993d11f0d024f9108049b1e68b72b5dba"
+    },
+    {
+     "path": "work/mirelton-puppet-control/docs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T14:19:03+00:00",
+     "atime": "2026-11-26T14:19:03+00:00",
+     "task": "t3"
+    },
+    {
+     "path": "work/mirelton-puppet-control/docs/backup-inventory.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T14:12:51+00:00",
+     "atime": "2026-11-26T14:12:51+00:00",
+     "task": "t3",
+     "size": 7467,
+     "sha256": "99bd2ae605e77892b7e0a7ab2a8ba1a82b0f3bb0848608bea0fc68db5ebc6458"
+    },
+    {
+     "path": "work/mirelton-puppet-control/docs/backup-restore-check.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T14:13:05+00:00",
+     "atime": "2026-11-26T14:13:05+00:00",
+     "task": "t3",
+     "size": 6308,
+     "sha256": "fd14ea8cb082c413aebd30cb9aa84111ae0201bdd0689efee8ef2101ff2a6d7d"
+    },
+    {
+     "path": "work/mirelton-puppet-control/docs/review-log.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-08-03T09:30:03+00:00",
+     "atime": "2026-08-03T09:30:03+00:00",
+     "task": "t1",
+     "size": 1809,
+     "sha256": "6784bb97616e7881d28e52f07d8b1c11fa091ecffa1ded1a8e1a9d54e44e545b"
+    },
+    {
+     "path": "work/mirelton-puppet-control/hiera.yaml",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-01-09T09:15:00+00:00",
+     "atime": "2026-01-09T09:15:00+00:00",
+     "task": "account",
+     "size": 193,
+     "sha256": "e53331a0839d2243e15be10bab50d5dbb18dc66f668d372d6f278770642b2b6b"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T09:01:47+00:00",
+     "atime": "2026-07-06T09:01:47+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/README.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T14:10:45+00:00",
+     "atime": "2026-11-26T14:10:45+00:00",
+     "task": "t3",
+     "size": 2827,
+     "sha256": "ce4bf72d6eebd4812fdd3893b9ce87b07e3dc2d3a1d8a3cd5aaa118be77b1746"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/files",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-22T09:45:00+00:00",
+     "atime": "2026-07-22T09:45:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/files/borg-backup.sh",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-02-06T10:05:00+00:00",
+     "atime": "2026-02-06T10:05:00+00:00",
+     "task": "account",
+     "size": 583,
+     "sha256": "3b4d10bf5b5bff8b50339b880b592647412b2a7a9e633bf4d9d223daa24f9dd7"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/files/borg-prune.sh",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-07-10T14:34:00+00:00",
+     "atime": "2026-07-10T14:34:00+00:00",
+     "task": "account",
+     "size": 1735,
+     "sha256": "dde4e86293fe7d83b6e8274542d540244b8c7632da15e6e8c6371dba63423093"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/manifests",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-22T09:48:28+00:00",
+     "atime": "2026-07-22T09:48:28+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/manifests/init.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-10T14:34:00+00:00",
+     "atime": "2026-07-10T14:34:00+00:00",
+     "task": "account",
+     "size": 1551,
+     "sha256": "e15412a7f5c704443f23af80c9d5eb478b94d283217cab4704be1866fde401c2"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/manifests/server.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-03-22T16:25:00+00:00",
+     "atime": "2026-03-22T16:25:00+00:00",
+     "task": "account",
+     "size": 355,
+     "sha256": "d4c21f18146e68f3027e909d7295c3afc189289492cdc7013c5ab35704935c5b"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/metadata.json",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-02-06T10:05:00+00:00",
+     "atime": "2026-02-06T10:05:00+00:00",
+     "task": "account",
+     "size": 371,
+     "sha256": "485269d8551b57cd7ef6b4e89141c70f254d0787b5f949a96290e5fd9280e271"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/templates",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:01:14+00:00",
+     "atime": "2026-07-06T08:01:14+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/templates/retention.conf.epp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-02-06T10:05:00+00:00",
+     "atime": "2026-02-06T10:05:00+00:00",
+     "task": "account",
+     "size": 368,
+     "sha256": "330b5c8a15407503471d27f02654743be9b599a4d4874d45f6a81a3e492bfe04"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:17:30+00:00",
+     "atime": "2026-07-06T08:17:30+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/files",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:25:45+00:00",
+     "atime": "2026-07-06T08:25:45+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/files/motd",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-01-09T09:15:00+00:00",
+     "atime": "2026-01-09T09:15:00+00:00",
+     "task": "account",
+     "size": 92,
+     "sha256": "e551d4d51e3b22af1afda3f551c956a87987a792fd4a61857af9dfcd07a3e72e"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/manifests",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-06T08:46:00+00:00",
+     "atime": "2026-07-06T08:46:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/manifests/init.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-01-09T09:15:00+00:00",
+     "atime": "2026-01-09T09:15:00+00:00",
+     "task": "account",
+     "size": 387,
+     "sha256": "748388a7a7a7d9be43d68e5279552411aeb0026465e78287f618e66b725d1c89"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/manifests/monitoring.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-01-15T14:40:00+00:00",
+     "atime": "2026-01-15T14:40:00+00:00",
+     "task": "account",
+     "size": 285,
+     "sha256": "3cdd14f42768bf8484df9ee1b64eb45c464313b00d337e2e3353168d456e34f9"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/manifests/ssh.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-01-15T14:40:00+00:00",
+     "atime": "2026-01-15T14:40:00+00:00",
+     "task": "account",
+     "size": 427,
+     "sha256": "07975fcc317db0523121c7983999392e5cf875aee1bd165b117bc976cdd31eb7"
+    },
+    {
+     "path": "work/mirelton-puppet-control/scripts",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-07-05T08:00:00+00:00",
+     "atime": "2026-07-05T08:00:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/scripts/validate.sh",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-05-15T11:50:00+00:00",
+     "atime": "2026-05-15T11:50:00+00:00",
+     "task": "account",
+     "size": 381,
+     "sha256": "4bc1846cea1ea531511be3bda3e9e5da74eb0c58bb0903721f35fff89e54568e"
+    },
+    {
+     "path": "work/mirelton-puppet-control/site.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-01-15T14:40:00+00:00",
+     "atime": "2026-01-15T14:40:00+00:00",
+     "task": "account",
+     "size": 309,
+     "sha256": "33daa6a67ad9cecc516aa741657d93476c5b0d6c497ce0f9d2019cea7b1b5a04"
+    },
+    {
+     "path": "work/runbooks",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-09-30T10:14:00+00:00",
+     "atime": "2026-09-30T10:14:00+00:00",
+     "task": "t2"
+    },
+    {
+     "path": "work/runbooks/backup-01-2026-10-30.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:38:00+00:00",
+     "atime": "2026-07-06T08:38:00+00:00",
+     "task": "account",
+     "size": 263,
+     "sha256": "856a0eabc3a2fc49e41a63369a0612c9be1593a2ff2b4d705778b300ea503800"
+    },
+    {
+     "path": "work/runbooks/backup-01-maintenance.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:54:13+00:00",
+     "atime": "2026-07-06T08:54:13+00:00",
+     "task": "account",
+     "size": 664,
+     "sha256": "8274a311993a191d9f27b21e1f96f0661dee565d765b3bdd7003f186a747fd17"
+    },
+    {
+     "path": "work/runbooks/backup-restore-check-2026-09-30.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-09-30T10:16:23+00:00",
+     "atime": "2026-09-30T10:16:23+00:00",
+     "task": "t2",
+     "size": 10296,
+     "sha256": "91477ca037c05bcf9d69ceca6696bd95be6dc092db677a8a74ee6cdd0edba85b"
+    },
+    {
+     "path": "work/runbooks/backup-restore.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T09:12:29+00:00",
+     "atime": "2026-07-06T09:12:29+00:00",
+     "task": "account",
+     "size": 632,
+     "sha256": "6465cc9afd0d37335a60532ca0af37bcc0ba9f028376ad4b10827fe07f91d977"
+    },
+    {
+     "path": "work/runbooks/borg-retention.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-08T09:21:08+00:00",
+     "atime": "2026-07-08T09:21:08+00:00",
+     "task": "account",
+     "size": 4298,
+     "sha256": "ee712add6c897bddd1745336417b0e252084acfafa7ed093c1af6e64c938918c"
+    },
+    {
+     "path": "work/runbooks/dns-zone-changes.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:29:10+00:00",
+     "atime": "2026-07-06T08:29:10+00:00",
+     "task": "account",
+     "size": 514,
+     "sha256": "1afe130e86b00799f4c9749265c5bd76c75c585c907c07be5b994f5e45ee128c"
+    },
+    {
+     "path": "work/runbooks/host-provisioning.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:15:50+00:00",
+     "atime": "2026-07-06T08:15:50+00:00",
+     "task": "account",
+     "size": 596,
+     "sha256": "e376960d2f5f38459b15aaeff875e56b76b38735c2dcf8f29b50744a7906e3cf"
+    },
+    {
+     "path": "work/runbooks/incident-2026-09-18.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:14:11+00:00",
+     "atime": "2026-07-06T08:14:11+00:00",
+     "task": "account",
+     "size": 541,
+     "sha256": "7a24c8aa0dc86f294b01b6baa5bcf9a0240a2276172e2235185facad4f2d5055"
+    },
+    {
+     "path": "work/runbooks/kernel-upgrades.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T09:08:54+00:00",
+     "atime": "2026-07-06T09:08:54+00:00",
+     "task": "account",
+     "size": 433,
+     "sha256": "c101bbf8324b9abc5d57de6f83b76ef151cf41793d8d814a816c209b4d604641"
+    },
+    {
+     "path": "work/runbooks/log-review.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:16:37+00:00",
+     "atime": "2026-07-06T08:16:37+00:00",
+     "task": "account",
+     "size": 529,
+     "sha256": "9fd762aa8c22f7a8217054dc06ad8a2c05f2eba628fd3fb102686664805df08c"
+    },
+    {
+     "path": "work/runbooks/ntp-review.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:08:37+00:00",
+     "atime": "2026-07-06T08:08:37+00:00",
+     "task": "account",
+     "size": 380,
+     "sha256": "95908128b4fe271bdf7c11f4b784e2637f2824d609f4be8a7bea0e6290d76779"
+    },
+    {
+     "path": "work/runbooks/puppet-release.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:07:54+00:00",
+     "atime": "2026-07-06T08:07:54+00:00",
+     "task": "account",
+     "size": 456,
+     "sha256": "622df73a98a7f869873460d39fa016d30861eff02c88a878de31cdb8b086890e"
+    },
+    {
+     "path": "work/runbooks/raid-checks.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T09:13:50+00:00",
+     "atime": "2026-07-06T09:13:50+00:00",
+     "task": "account",
+     "size": 418,
+     "sha256": "a96d6220614bd22fa0f2b2424942349d27d2c43ba122fed52c90183fe3fdf824"
+    },
+    {
+     "path": "work/runbooks/release-checklist.txt",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:01:04+00:00",
+     "atime": "2026-07-06T08:01:04+00:00",
+     "task": "account",
+     "size": 343,
+     "sha256": "ce4bc5d6d6ff847d8b6effa5fde98427bf2c18d521f4634c200c0946bbd7fb84"
+    },
+    {
+     "path": "work/runbooks/restore-test-2026-10.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:42:37+00:00",
+     "atime": "2026-07-06T08:42:37+00:00",
+     "task": "account",
+     "size": 408,
+     "sha256": "35c564e28bc2e7e57ceceba5de290fb88b61ed7bdc37cc2eba2ef669e2fcde69"
+    },
+    {
+     "path": "work/runbooks/storage-expansion.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:29:58+00:00",
+     "atime": "2026-07-06T08:29:58+00:00",
+     "task": "account",
+     "size": 445,
+     "sha256": "1ec05f96b1aeaab7f7f1946e78bd58b4e8e59f2fa81b0a4d09d6e99894a0e093"
+    },
+    {
+     "path": "work/runbooks/vm-migration.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-07-06T08:45:12+00:00",
+     "atime": "2026-07-06T08:45:12+00:00",
+     "task": "account",
+     "size": 469,
+     "sha256": "72e85c9ef76739ede73bf3a648f7c19b5f2913c8bcd21d4aabccdcfd13b1f23a"
+    }
+   ]
+  },
+  "high": {
+   "reference_date": "2026-12-01",
+   "user": "mvoss",
+   "home": "/home/mvoss",
+   "run": {
+    "image": "chamber/base:0.1",
+    "network": "bridge",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "plan_file": "wear-gen/plans/server-host.high.json"
+   },
+   "tasks": 5,
+   "finished": 5,
+   "files": [
+    {
+     "path": ".bash_aliases",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:31:18+00:00",
+     "atime": "2025-11-03T08:31:18+00:00",
+     "task": "account",
+     "size": 405,
+     "sha256": "76dcc99fd7a8f007eab75488446201628352e56d7bac14cacc96e7a3df5e0462"
+    },
+    {
+     "path": ".bash_history",
+     "type": "file",
+     "mode": "0o600",
+     "mtime": "2026-11-26T16:47:00+00:00",
+     "atime": "2026-11-26T16:47:00+00:00",
+     "task": "history",
+     "size": 27202,
+     "sha256": "f91a853189a79a212482e7cc434bdc5321f5654c4a9eff856ff8b0b87247847b"
+    },
+    {
+     "path": ".bash_logout",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 220,
+     "sha256": "26882b79471c25f945c970f8233d8ce29d54e9d5eedcd2884f88affa84a18f56"
+    },
+    {
+     "path": ".bashrc",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:04:42+00:00",
+     "atime": "2025-11-03T08:04:42+00:00",
+     "task": "account",
+     "size": 512,
+     "sha256": "47997a3965cf73fb8ce745af1b9ce852ea38fae0cfc311e89bc263d3b67baf51"
+    },
+    {
+     "path": ".cache",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T09:09:46+00:00",
+     "atime": "2025-11-03T09:09:46+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".gitconfig",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:53:42+00:00",
+     "atime": "2025-11-03T08:53:42+00:00",
+     "task": "account",
+     "size": 255,
+     "sha256": "9b90a429c2449460a2d52aef9e19e026258fa97825594b321e43fc7a9e2d1064"
+    },
+    {
+     "path": ".inputrc",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:09:49+00:00",
+     "atime": "2025-11-03T08:09:49+00:00",
+     "task": "account",
+     "size": 116,
+     "sha256": "6414cda706b756542c6a2923cea064e0fed28fde73cba32af0a58d7c966a899c"
+    },
+    {
+     "path": ".local",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:44:10+00:00",
+     "atime": "2025-11-03T08:44:10+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".local/share",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:19:05+00:00",
+     "atime": "2025-11-03T08:19:05+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".local/share/Trash",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:20:42+00:00",
+     "atime": "2025-11-03T08:20:42+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".local/share/Trash/files",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T09:07:02+00:00",
+     "atime": "2025-11-03T09:07:02+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".local/share/Trash/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:00:15+00:00",
+     "atime": "2025-11-03T08:00:15+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".profile",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:40:28+00:00",
+     "atime": "2025-11-03T08:40:28+00:00",
+     "task": "account",
+     "size": 170,
+     "sha256": "50e0876efaddeec18e0785f6fac03642710634c8da42848e545d8b3a92b75480"
+    },
+    {
+     "path": ".ssh",
+     "type": "dir",
+     "mode": "0o700",
+     "mtime": "2025-11-03T08:23:08+00:00",
+     "atime": "2025-11-03T08:23:08+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".ssh/config",
+     "type": "file",
+     "mode": "0o600",
+     "mtime": "2025-11-03T08:57:53+00:00",
+     "atime": "2025-11-03T08:57:53+00:00",
+     "task": "account",
+     "size": 497,
+     "sha256": "62d894f024176b1b0f1fa81c316bcfba3b1189048bcec841111714ec0e51d0fb"
+    },
+    {
+     "path": ".tmux.conf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T09:01:32+00:00",
+     "atime": "2025-11-03T09:01:32+00:00",
+     "task": "account",
+     "size": 328,
+     "sha256": "964576af695cfca30ddc0a78aebe228d759ed49f6eb6f19bac8992621b38fbbb"
+    },
+    {
+     "path": ".vim",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T09:02:12+00:00",
+     "atime": "2025-11-03T09:02:12+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".vim/undo",
+     "type": "dir",
+     "mode": "0o700",
+     "mtime": "2025-11-03T08:12:18+00:00",
+     "atime": "2025-11-03T08:12:18+00:00",
+     "task": "account"
+    },
+    {
+     "path": ".vimrc",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:19:44+00:00",
+     "atime": "2025-11-03T08:19:44+00:00",
+     "task": "account",
+     "size": 424,
+     "sha256": "0a8d5c20b63270160252e8280e34850105d148a1d130d2bcdf9469cd718f5064"
+    },
+    {
+     "path": "Documents",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:06:28+00:00",
+     "atime": "2025-11-03T08:06:28+00:00",
+     "task": "account"
+    },
+    {
+     "path": "Documents/backup-policy-2026.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 849,
+     "sha256": "ca79fc1a241deeb81e984ad64a71d3f919a9cdd29850852645db6d43db24d1e1"
+    },
+    {
+     "path": "Documents/backup-policy.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:22:25+00:00",
+     "atime": "2025-11-03T08:22:25+00:00",
+     "task": "account",
+     "size": 472,
+     "sha256": "2217ff62ee04e1dbb74c4c3b8a500783f295764b389e86b54998b3125f2cef2c"
+    },
+    {
+     "path": "Documents/change-window-2026-11.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:42:45+00:00",
+     "atime": "2025-11-03T08:42:45+00:00",
+     "task": "account",
+     "size": 389,
+     "sha256": "f5626af73f801b43524c9c428c0a1184edfd369a9ebf01d4085251fb38334d62"
+    },
+    {
+     "path": "Documents/host-inventory.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:02:45+00:00",
+     "atime": "2025-11-03T08:02:45+00:00",
+     "task": "account",
+     "size": 394,
+     "sha256": "9030c6b53c68a4d0cd6adc1199a78d8028abe4e6cfe51f33ff451e830516e04d"
+    },
+    {
+     "path": "Documents/infrastructure-overview.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:58:49+00:00",
+     "atime": "2025-11-03T08:58:49+00:00",
+     "task": "account",
+     "size": 537,
+     "sha256": "5ec9cc8a94081d3bfe562f144e51d03fa7e407f326df9f67c56fb74eb4776d78"
+    },
+    {
+     "path": "Documents/mirelton-network-diagram.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 797,
+     "sha256": "b98fef7f086ee57b3ee58d29f257dbec438a81c8f11f8c27b30de116de1b2252"
+    },
+    {
+     "path": "Documents/network-layout.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:02:02+00:00",
+     "atime": "2025-11-03T08:02:02+00:00",
+     "task": "account",
+     "size": 415,
+     "sha256": "0c605a79b8ba8abd4c0f554f2a83abdd1e212ed5ec0d6405b4477e09973e8e49"
+    },
+    {
+     "path": "Documents/oncall-handover.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:43:47+00:00",
+     "atime": "2025-11-03T08:43:47+00:00",
+     "task": "account",
+     "size": 420,
+     "sha256": "2f039b0d36817c24d9de9aeace932edaba87e00ddb9e1792a8d5d77cb8d83458"
+    },
+    {
+     "path": "Documents/puppet-conventions.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:24:19+00:00",
+     "atime": "2025-11-03T08:24:19+00:00",
+     "task": "account",
+     "size": 454,
+     "sha256": "8e9c4fb7311971d6d33d4a0ef969eaa669411f322ead271c28b72f7758d63895"
+    },
+    {
+     "path": "Documents/storage-capacity.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:13:25+00:00",
+     "atime": "2025-11-03T08:13:25+00:00",
+     "task": "account",
+     "size": 391,
+     "sha256": "6198f596affec6444d6048ed3beee9baece964d86c8b8757ef4fafe29e176259"
+    },
+    {
+     "path": "Downloads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:05:54+00:00",
+     "atime": "2025-11-03T08:05:54+00:00",
+     "task": "account"
+    },
+    {
+     "path": "Downloads/borgbackup-admin-guide.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 824,
+     "sha256": "f503f5d907a0538891fbf4370de143a0435b602a6f1b6607dbf00324592408b7"
+    },
+    {
+     "path": "Downloads/debian-12-admin-netinst.iso",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 45056,
+     "sha256": "1701f7d2ad36b1c0234ec743767953a434221f1734cefd3ac18062d0ac2642e9"
+    },
+    {
+     "path": "Downloads/debian-12-installation-notes.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 749,
+     "sha256": "649b9ff3741646d83ed970659d2ca1239e45632b2f90b811d8abdcd0d1065337"
+    },
+    {
+     "path": "Downloads/libvirt-migration-guide.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 763,
+     "sha256": "94a5b2c4ab41fb9d590e1530917ad95da6bca70b9d8e091ea1dcfd1602344c1e"
+    },
+    {
+     "path": "Downloads/mirelton-backup-tools_1.3.0_all.deb",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 960,
+     "sha256": "81677ba0ca6fa5d942605c1b0377e1a4930c9a4144068ac0f8fcd382a4710f3d"
+    },
+    {
+     "path": "Downloads/mirelton-diagnostics-2026-10.iso",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 45056,
+     "sha256": "dae3920524a4fec1b78ae63b6f95f3e9057306a588d7d5892719ce1bf6bf6bcc"
+    },
+    {
+     "path": "Downloads/mirelton-log-tools_0.9.0_all.deb",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 944,
+     "sha256": "8fa141e1f264b71a1e39c23c7913b5e3c1e37ad9f20fa29491ee2c173d60d387"
+    },
+    {
+     "path": "Downloads/mirelton-puppet-helpers_1.2.0_all.deb",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 944,
+     "sha256": "5946fbb25b25ac9624ec42b7bfab8313498945276d660f169d1644ee81705729"
+    },
+    {
+     "path": "Downloads/mirelton-rescue-2026-08.iso",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 45056,
+     "sha256": "0f882015d911a170fffc507ec4f66d0531953c85fda7a9939f436bfb83b2c2ac"
+    },
+    {
+     "path": "Downloads/mirelton-rescue-2026-09.iso",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 45056,
+     "sha256": "1081c464191345cb267a67945267623fc358da2cc15e044a6149734bc60037dd"
+    },
+    {
+     "path": "Downloads/mirelton-vm-notes_1.0.0_all.deb",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 924,
+     "sha256": "200a75f8d1e8da29472ee3505a8a4441278cc793c2430c1b6b6fac8358f4e9be"
+    },
+    {
+     "path": "Downloads/puppet-release-guide.pdf",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 781,
+     "sha256": "ef49cc3408dec783641101801b6aea831a9c498887d550ed38c100b96e32bdcd"
+    },
+    {
+     "path": "backups",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:10:49+00:00",
+     "atime": "2025-11-03T08:10:49+00:00",
+     "task": "account"
+    },
+    {
+     "path": "backups/backup-2025-02-21.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 384,
+     "sha256": "5e9297663f6d1f43d704cfff7bc3e50c1cd2c50c185bb18b70f690563e0ef56e"
+    },
+    {
+     "path": "backups/backup-2026-08-14.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 380,
+     "sha256": "5c4fc457336a9f68cc6d30a9f12f94b47c6486a7d1b24f7a66b72b4604080c7a"
+    },
+    {
+     "path": "backups/backup-2026-09-12.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 380,
+     "sha256": "af32b9e805ffdbcf6869c71cb4eaec477a76139aa0a7724393a97efa94c7be1e"
+    },
+    {
+     "path": "backups/backup-2026-10-10.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 377,
+     "sha256": "405401a9fd7364b6dfff9889e8fa9fcc8f84113f7421d499a8aa3b648b09b134"
+    },
+    {
+     "path": "backups/backup-2026-10-31.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T09:03:00+00:00",
+     "atime": "2025-11-03T09:03:00+00:00",
+     "task": "account",
+     "size": 339,
+     "sha256": "04b8772b07f78f2258a7e09d690245ec7a0b7d8970306d4a7004a1665db49a64"
+    },
+    {
+     "path": "backups/backup-2026-10-31.tar.gz",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account",
+     "size": 381,
+     "sha256": "888dbc73111304f35bb3c716460e2bb48dc2d2387bf83468622832897aa9496b"
+    },
+    {
+     "path": "backups/borg-prune-journal.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:32:51+00:00",
+     "atime": "2025-11-03T08:32:51+00:00",
+     "task": "account",
+     "size": 2588,
+     "sha256": "12fb12d01bcf2fc473c8cc699877d180116ac1ca2fd0080a17c6457f1883d1f2"
+    },
+    {
+     "path": "backups/borgbackup.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:08:14+00:00",
+     "atime": "2025-11-03T08:08:14+00:00",
+     "task": "account",
+     "size": 1982,
+     "sha256": "f0d3a54aa0e91b1ab18f9676d7b6624ec7c428c35945d1a3576977fc57ca607c"
+    },
+    {
+     "path": "backups/restore-verify-2026-10-30.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T09:13:11+00:00",
+     "atime": "2025-11-03T09:13:11+00:00",
+     "task": "account",
+     "size": 381,
+     "sha256": "fa88f06551f47ae9905036245a905d0925d199e3676f61a1b257d82d6f31b70c"
+    },
+    {
+     "path": "bin",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T09:05:58+00:00",
+     "atime": "2025-11-03T09:05:58+00:00",
+     "task": "account"
+    },
+    {
+     "path": "bin/README.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:18:50+00:00",
+     "atime": "2025-11-03T08:18:50+00:00",
+     "task": "account",
+     "size": 575,
+     "sha256": "871e7d918dc396a4a44a5cc248558e63424438252ddbd4274a63480d2c96245d"
+    },
+    {
+     "path": "bin/journalctl",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:50:25+00:00",
+     "atime": "2025-11-03T08:50:25+00:00",
+     "task": "account",
+     "size": 2541,
+     "sha256": "3ce1c21c27f70a4339fe43ed84452817b1cb8a57e1b4e340c8fc58550043ab2b"
+    },
+    {
+     "path": "bin/puppet-lint",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:19:37+00:00",
+     "atime": "2025-11-03T08:19:37+00:00",
+     "task": "account",
+     "size": 1528,
+     "sha256": "fd8be9d8db3e62891f68e5136744657910b406061bde245c9364d0306049d04c"
+    },
+    {
+     "path": "bin/shellcheck",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:29:53+00:00",
+     "atime": "2025-11-03T08:29:53+00:00",
+     "task": "account",
+     "size": 860,
+     "sha256": "487f684ce2f0257f70dfda929a16f4a66b183709222f4d759af29d624c7891ff"
+    },
+    {
+     "path": "work",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:37:58+00:00",
+     "atime": "2025-11-03T08:37:58+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:34:43+00:00",
+     "atime": "2025-11-03T08:34:43+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-19T09:49:08+00:00",
+     "atime": "2025-11-19T09:49:08+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:33:09+00:00",
+     "atime": "2025-11-03T08:33:09+00:00",
+     "task": "account",
+     "size": 27,
+     "sha256": "126a9bad04fe4d21077cb2f09d61e2d7b29ad39820652c1bc0b3f432bc8398df"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/branches",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:59:52+00:00",
+     "atime": "2025-11-03T08:59:52+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/config",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:30:00+00:00",
+     "atime": "2025-11-03T08:30:00+00:00",
+     "task": "account",
+     "size": 66,
+     "sha256": "dd548269913b6adbdfa7049170ea86850050cb762ea3b9c510a0b2986d2113e3"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/description",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:29:03+00:00",
+     "atime": "2025-11-03T08:29:03+00:00",
+     "task": "account",
+     "size": 73,
+     "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/hooks",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:23:57+00:00",
+     "atime": "2025-11-03T08:23:57+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:10:15+00:00",
+     "atime": "2025-11-03T08:10:15+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/info/exclude",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:57:23+00:00",
+     "atime": "2025-11-03T08:57:23+00:00",
+     "task": "account",
+     "size": 240,
+     "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/info/refs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 63,
+     "sha256": "4e9a2d540092817fde8fca4de9f723f50ab325a0d2330d9f193a59278fd57c63"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs/HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs/refs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs/refs/heads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/logs/refs/heads/production",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-19T09:40:47+00:00",
+     "atime": "2025-11-19T09:40:47+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:04:20+00:00",
+     "atime": "2025-11-03T08:04:20+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/info/commit-graph",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 1712,
+     "sha256": "28a0de639b54b6d56ace0abd9ed9610c77e6d1057e8df30d68e7cf875b02120c"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/info/packs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 54,
+     "sha256": "d563018472cdc66fe9716cfd29d7c8d6d9b284a3600a756e2731061bcdc6a7fb"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/pack",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:18:09+00:00",
+     "atime": "2025-11-03T08:18:09+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/pack/pack-b1315643b7979ed54fa65bbebdd591fb734501a7.bitmap",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 880,
+     "sha256": "8d58bf173720c7d1e3c172fd273e5ef1f93eb3a1d39f5d615552f6109c3826e1"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/pack/pack-b1315643b7979ed54fa65bbebdd591fb734501a7.idx",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 3144,
+     "sha256": "d25e38b4cb00a407d4cbf494cc901dc55d00439763437bbfa195c31689ec067f"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/objects/pack/pack-b1315643b7979ed54fa65bbebdd591fb734501a7.pack",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 10681,
+     "sha256": "2bfd565c3a9de75115b7db004f63ebc8a71d89c6c212481d49968fe767ee17db"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/packed-refs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 109,
+     "sha256": "05360925eb130c6d7ce949901aeb9b83d96513572b33b61b1c3b584cf137855e"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/refs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:09:31+00:00",
+     "atime": "2025-11-03T08:09:31+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/refs/heads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-19T09:43:32+00:00",
+     "atime": "2025-11-19T09:43:32+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/refs/original",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/git-remotes/mirelton-puppet-control.git/refs/tags",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:36:59+00:00",
+     "atime": "2025-11-03T08:36:59+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:43:17+00:00",
+     "atime": "2026-11-26T16:43:17+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:35:08+00:00",
+     "atime": "2026-11-26T16:35:08+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/COMMIT_EDITMSG",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:35:22+00:00",
+     "atime": "2026-11-26T16:35:22+00:00",
+     "task": "t5",
+     "size": 33,
+     "sha256": "e7a14e3d06a9768c34ef58f1104fb884cd474074e7637a1f5664a8654af6709c"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:45:51+00:00",
+     "atime": "2026-11-26T16:45:51+00:00",
+     "task": "t5",
+     "size": 27,
+     "sha256": "126a9bad04fe4d21077cb2f09d61e2d7b29ad39820652c1bc0b3f432bc8398df"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/ORIG_HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:38:47+00:00",
+     "atime": "2026-11-26T16:38:47+00:00",
+     "task": "t5",
+     "size": 41,
+     "sha256": "43d7058de6684c2ba02cf894f3790569a031f59901338d5087f09914d8989199"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/branches",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:39:06+00:00",
+     "atime": "2025-11-03T08:39:06+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/config",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-05-30T11:41:13+00:00",
+     "atime": "2026-05-30T11:41:13+00:00",
+     "task": "t3",
+     "size": 515,
+     "sha256": "8c947c31700dd768a5dfcb8e1ce4a7efcbaf8293d805240d1bcb0983d6b9af76"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/description",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:20:06+00:00",
+     "atime": "2025-11-03T08:20:06+00:00",
+     "task": "account",
+     "size": 73,
+     "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/hooks",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:26:02+00:00",
+     "atime": "2025-11-03T08:26:02+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/index",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:41:04+00:00",
+     "atime": "2026-11-26T16:41:04+00:00",
+     "task": "t5",
+     "size": 2537,
+     "sha256": "873bf9ec4744ea76a8ff7d418fb7a9961e16d6499008387f868a1b8d2ce3ab7d"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:36:45+00:00",
+     "atime": "2025-11-03T08:36:45+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/info/exclude",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:07:58+00:00",
+     "atime": "2025-11-03T08:07:58+00:00",
+     "task": "account",
+     "size": 240,
+     "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/info/refs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 212,
+     "sha256": "3b920ce93736f29b4c407d23df92a5ecc5f476ddd087f9fc1b554aa6b1b8236b"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:41:58+00:00",
+     "atime": "2025-11-03T08:41:58+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/HEAD",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:44:26+00:00",
+     "atime": "2026-11-26T16:44:26+00:00",
+     "task": "t5",
+     "size": 1361,
+     "sha256": "002d850a5b1bcb90576481eaacf004e49df82e064b7523c56c1b4fd599637f44"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T09:06:22+00:00",
+     "atime": "2025-11-03T09:06:22+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-05-30T11:41:00+00:00",
+     "atime": "2026-05-30T11:41:00+00:00",
+     "task": "t3"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads/feature",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-05-30T11:44:13+00:00",
+     "atime": "2026-05-30T11:44:13+00:00",
+     "task": "t3"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads/feature/archive-restore-check",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:46:35+00:00",
+     "atime": "2026-11-26T16:46:35+00:00",
+     "task": "t5",
+     "size": 720,
+     "sha256": "9c42ce90fc047fdf0853d36d2afbdf129c2582710f1225bf2d5ae16420dc4201"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads/fix",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-07T14:20:02+00:00",
+     "atime": "2025-11-07T14:20:02+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads/fix/borg-prune-retention",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-07T14:32:42+00:00",
+     "atime": "2025-11-07T14:32:42+00:00",
+     "task": "account",
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/heads/production",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:40:03+00:00",
+     "atime": "2026-11-26T16:40:03+00:00",
+     "task": "t5",
+     "size": 395,
+     "sha256": "154b67899589a5ebc8d88fdff5a0c107689502f98b327ca0fdf18ceb45dc01dc"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/remotes",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:52:30+00:00",
+     "atime": "2025-11-03T08:52:30+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/remotes/origin",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:47:43+00:00",
+     "atime": "2025-11-03T08:47:43+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/logs/refs/remotes/origin/production",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-19T09:47:23+00:00",
+     "atime": "2025-11-19T09:47:23+00:00",
+     "task": "account",
+     "size": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:36:18+00:00",
+     "atime": "2026-11-26T16:36:18+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/07",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-05-30T11:50:16+00:00",
+     "atime": "2026-05-30T11:50:16+00:00",
+     "task": "t3"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/07/90b79a9eae68871172808392babc5b38c79692",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-05-30T11:48:06+00:00",
+     "atime": "2026-05-30T11:48:06+00:00",
+     "task": "t3",
+     "size": 99,
+     "sha256": "9a05a13e64f013e58595a3dee530fdd2285bd21f02414210037e6da60354184b"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/08",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-28T14:22:52+00:00",
+     "atime": "2026-08-28T14:22:52+00:00",
+     "task": "t4"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/08/be57014b584fcd02825dc4345021306de80076",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-28T14:21:17+00:00",
+     "atime": "2026-08-28T14:21:17+00:00",
+     "task": "t4",
+     "size": 189,
+     "sha256": "126b8fa61324b9724e65e91daf4acd5720daac3ca360f84b7af2a8a7d4913b41"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/0d",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-12-01T09:15:55+00:00",
+     "atime": "2025-12-01T09:15:55+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/0d/66032194802e58e6018d72169dd5dfd9b03ad6",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2025-12-01T09:10:19+00:00",
+     "atime": "2025-12-01T09:10:19+00:00",
+     "task": "t1",
+     "size": 99,
+     "sha256": "2943a64183be5c7c50867c0b1aa57cc9492c285585fe15436a1e3faecc5e95c0"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/22",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:39:18+00:00",
+     "atime": "2026-11-26T16:39:18+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/22/de617830b8dbe40f263ac8760c6f02bc2c5294",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T16:35:22+00:00",
+     "atime": "2026-11-26T16:35:22+00:00",
+     "task": "t5",
+     "size": 347,
+     "sha256": "86ebaff689f0cd851cdd35c356cdda03fa9bb8be15218e39f0888a38ec834835"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/39",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:43:25+00:00",
+     "atime": "2026-11-26T16:43:25+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/39/2d9b43d81356c1c0641982421113a77ac8ff8a",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T16:37:14+00:00",
+     "atime": "2026-11-26T16:37:14+00:00",
+     "task": "t5",
+     "size": 1584,
+     "sha256": "be4ab0b76b43bb321f05e35c536766e0c5798af437948e0c15140859d9a36378"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/40",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-12-01T09:15:46+00:00",
+     "atime": "2025-12-01T09:15:46+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/40/9cebb618149ccc9cab026e67b2717d4c816051",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2025-12-01T09:19:06+00:00",
+     "atime": "2025-12-01T09:19:06+00:00",
+     "task": "t1",
+     "size": 347,
+     "sha256": "cfee856c410a16ec5f4da9bb13a814ed530dcfbb358cbff19f615fec59e428ed"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/47",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-28T14:25:12+00:00",
+     "atime": "2026-08-28T14:25:12+00:00",
+     "task": "t4"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/47/d91cd27e01044bb82334b090f658b757e1eea3",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-28T14:24:05+00:00",
+     "atime": "2026-08-28T14:24:05+00:00",
+     "task": "t4",
+     "size": 985,
+     "sha256": "02ac96344be8ed52ee491edf4279fba4622810ab5b9ae62f2f18084590bc79b7"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/57",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-28T14:22:56+00:00",
+     "atime": "2026-08-28T14:22:56+00:00",
+     "task": "t4"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/57/901a1f26b716c8cc793cd60aed7c2a97ecdd92",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-28T14:26:38+00:00",
+     "atime": "2026-08-28T14:26:38+00:00",
+     "task": "t4",
+     "size": 1385,
+     "sha256": "015d0ec8c9aec4c6192d74d08379c68928266b042e0446c466a99a699f00faed"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/57/c3ecdb7377dd5a6dc4b1933528c6678555d8eb",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2025-12-01T09:16:18+00:00",
+     "atime": "2025-12-01T09:16:18+00:00",
+     "task": "t1",
+     "size": 187,
+     "sha256": "58a015b8e6cf18fe8b8bd68108c77a21a55434bf966786d53fdd05aeed1b1576"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/5b",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:44:49+00:00",
+     "atime": "2026-11-26T16:44:49+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/5b/eddb7adb95d5175bab668fead2c5ea8975f54d",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T16:40:29+00:00",
+     "atime": "2026-11-26T16:40:29+00:00",
+     "task": "t5",
+     "size": 189,
+     "sha256": "1f47cb5a9495fa703dde3a82cbe7caec7ee70229573ef651371a58c5863081d7"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/60",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-05-30T11:43:01+00:00",
+     "atime": "2026-05-30T11:43:01+00:00",
+     "task": "t3"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/60/db597ad2d28cb23f78334ca69ef4671a7e0cdf",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-05-30T11:41:07+00:00",
+     "atime": "2026-05-30T11:41:07+00:00",
+     "task": "t3",
+     "size": 348,
+     "sha256": "46549b4a9fd948ca1f7cb973e218bbabdc326d3043664e846cd0a6affeb16461"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/68",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:44:22+00:00",
+     "atime": "2026-11-26T16:44:22+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/68/129336899ace3532e4d6df9d93f53c8d617b13",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T16:35:27+00:00",
+     "atime": "2026-11-26T16:35:27+00:00",
+     "task": "t5",
+     "size": 99,
+     "sha256": "4e8c35123692c4fc9df0f195b361958910a43d6cc2954fe94efd2cf0c7c35de3"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/77",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-28T14:28:54+00:00",
+     "atime": "2026-08-28T14:28:54+00:00",
+     "task": "t4"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/77/246b6693d674f6809b3a23c6284c5b0c11e949",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-28T14:22:44+00:00",
+     "atime": "2026-08-28T14:22:44+00:00",
+     "task": "t4",
+     "size": 348,
+     "sha256": "9211e17caaa2613afc8220b88ba0e9a1f9d8f2e865ca8234df970cdb3cf72c23"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/7d",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:37:41+00:00",
+     "atime": "2026-11-26T16:37:41+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/7d/0555941b2d70a8b2f37328cc2feae6b98a822b",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T16:42:11+00:00",
+     "atime": "2026-11-26T16:42:11+00:00",
+     "task": "t5",
+     "size": 74,
+     "sha256": "025550f11b2f89f3ad358664362b2bccc614f1f13aaf373e71256c4c69134d22"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/81",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-05-30T11:49:09+00:00",
+     "atime": "2026-05-30T11:49:09+00:00",
+     "task": "t3"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/81/2dd24fbef2eba453be30e57211e64e0bc469f5",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-05-30T11:41:16+00:00",
+     "atime": "2026-05-30T11:41:16+00:00",
+     "task": "t3",
+     "size": 188,
+     "sha256": "f10d063593fac43e989958df5755100b0fcdfd0e05d9b618f60b35c1587e5ea7"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/98",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:44:31+00:00",
+     "atime": "2026-11-26T16:44:31+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/98/18938d2a5c297c6a223c38b5f9cdc132eca073",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T16:41:22+00:00",
+     "atime": "2026-11-26T16:41:22+00:00",
+     "task": "t5",
+     "size": 624,
+     "sha256": "78b574125a0346049cb235d33a24e2066a43fe692e1d350a87558d7ad709c7be"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/ae",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-05-30T11:44:40+00:00",
+     "atime": "2026-05-30T11:44:40+00:00",
+     "task": "t3"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/ae/b2492e0860a37f629641ee16a3d81c917b0f3c",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-05-30T11:48:31+00:00",
+     "atime": "2026-05-30T11:48:31+00:00",
+     "task": "t3",
+     "size": 811,
+     "sha256": "25f857681a86b02537f627fa13cbe2dbd5860a8b33d751b2a5fb00ac8aca59d5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/af",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-28T14:20:17+00:00",
+     "atime": "2026-08-28T14:20:17+00:00",
+     "task": "t4"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/af/9a24cfe95baf71caa77d224e563e0454e7c35c",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-28T14:27:07+00:00",
+     "atime": "2026-08-28T14:27:07+00:00",
+     "task": "t4",
+     "size": 99,
+     "sha256": "58ea287463ea788c9ee43a8001a6673dbc429d34bbfe3d90986800285f16e5e9"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/b1",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-05-30T11:48:56+00:00",
+     "atime": "2026-05-30T11:48:56+00:00",
+     "task": "t3"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/b1/b0a0719e51a218dc45d27afd514702bb66382d",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-05-30T11:41:37+00:00",
+     "atime": "2026-05-30T11:41:37+00:00",
+     "task": "t3",
+     "size": 1140,
+     "sha256": "e1c924d95883792887a4ee9e1837659823617879b7913909294b4a55ed9c9cdc"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/c5",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-12-01T09:15:03+00:00",
+     "atime": "2025-12-01T09:15:03+00:00",
+     "task": "t1"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/c5/0fedcad28c829fef2f704397a6b969f76c48e7",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2025-12-01T09:18:48+00:00",
+     "atime": "2025-12-01T09:18:48+00:00",
+     "task": "t1",
+     "size": 622,
+     "sha256": "b7ced806c6aa79e8e990c8c2520dec53e6f722b3e87298e9d8f9f238d8744671"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/d2",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-08-28T14:27:43+00:00",
+     "atime": "2026-08-28T14:27:43+00:00",
+     "task": "t4"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/d2/d8da2df05d5c1827e6f4be7fed239465c1504e",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-08-28T14:29:59+00:00",
+     "atime": "2026-08-28T14:29:59+00:00",
+     "task": "t4",
+     "size": 103,
+     "sha256": "fbf56e3526082098fa63ae6c58ec4a5fd2126d1d7ed3da75be2d6b5721a3fc41"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/d7",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:38:30+00:00",
+     "atime": "2026-11-26T16:38:30+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/d7/d7ca5f99ea7ef1c63d846fede965317f60fbfa",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T16:45:38+00:00",
+     "atime": "2026-11-26T16:45:38+00:00",
+     "task": "t5",
+     "size": 182,
+     "sha256": "1271c5289d2eb80678d1bb2c9df1c00668521c2cca48858d9d986fbae4bc8cc7"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/e8",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-05-30T11:50:17+00:00",
+     "atime": "2026-05-30T11:50:17+00:00",
+     "task": "t3"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/e8/2503f7c5d4a4200a9b4c2a0644af0add2a8ca5",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-05-30T11:48:46+00:00",
+     "atime": "2026-05-30T11:48:46+00:00",
+     "task": "t3",
+     "size": 103,
+     "sha256": "7eafa687dedc9cad194f683373262fc809478e80a8c669664ec427b5d9501a61"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/ff",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:39:32+00:00",
+     "atime": "2026-11-26T16:39:32+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/ff/061342add74234560fa779a75c20855f782c06",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T16:37:48+00:00",
+     "atime": "2026-11-26T16:37:48+00:00",
+     "task": "t5",
+     "size": 231,
+     "sha256": "33e8bdfb048f98a151ecbc7269586717d0e0ec0170b2a16790b70430832d724f"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/ff/0a51a09c17b62c316bd114a8b39ff3f6ad4505",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2026-11-26T16:36:30+00:00",
+     "atime": "2026-11-26T16:36:30+00:00",
+     "task": "t5",
+     "size": 530,
+     "sha256": "a04799b5102bbf730c11af0c54b086f1c47e0b467fb4523ed4804d70ec748efd"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/info",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:33:37+00:00",
+     "atime": "2025-11-03T08:33:37+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/info/commit-graph",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 1712,
+     "sha256": "28a0de639b54b6d56ace0abd9ed9610c77e6d1057e8df30d68e7cf875b02120c"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/info/packs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 54,
+     "sha256": "b8937480a03acbaaf410f8340ba15f5a04bd942485efc331ef7cbfe9d14b4830"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/pack",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:56:49+00:00",
+     "atime": "2025-11-03T08:56:49+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/pack/pack-c8c7e25f10ae3a7c3c7cb9be5d57e6838d636e32.idx",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 3144,
+     "sha256": "5a0733cca8c9e7b184c4ca46095cf25d197f726d88f1c5af18b7b4994e87ba87"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/objects/pack/pack-c8c7e25f10ae3a7c3c7cb9be5d57e6838d636e32.pack",
+     "type": "file",
+     "mode": "0o444",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 10681,
+     "sha256": "1acc77160b65a93ab2279d667f5566f7c80b9c8f933ecda5bc5b342fa8a49961"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/packed-refs",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account",
+     "size": 258,
+     "sha256": "27c16bb006e219f27a644724d31f79709a2532a08c99ec0b80dc7d4ef25b4ca9"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:51:16+00:00",
+     "atime": "2025-11-03T08:51:16+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/heads",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:46:21+00:00",
+     "atime": "2026-11-26T16:46:21+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/heads/feature",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:35:03+00:00",
+     "atime": "2026-11-26T16:35:03+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/heads/feature/archive-restore-check",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:36:22+00:00",
+     "atime": "2026-11-26T16:36:22+00:00",
+     "task": "t5",
+     "size": 41,
+     "sha256": "e2e89196479303da5a7560c4e7922841b148a304015d7357c76c4a8998b0573c"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/heads/fix",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-07T14:28:17+00:00",
+     "atime": "2025-11-07T14:28:17+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/heads/production",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:38:06+00:00",
+     "atime": "2026-11-26T16:38:06+00:00",
+     "task": "t5",
+     "size": 41,
+     "sha256": "4a8ac8326b791dc5633c6e4e5dcc80146f22769705d5542bea6da91bbc72de09"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/original",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-30T10:34:00+00:00",
+     "atime": "2025-11-30T10:34:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/remotes",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:13:14+00:00",
+     "atime": "2025-11-03T08:13:14+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/remotes/origin",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-19T09:41:57+00:00",
+     "atime": "2025-11-19T09:41:57+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.git/refs/tags",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:16:04+00:00",
+     "atime": "2025-11-03T08:16:04+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.gitignore",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-05-09T09:15:00+00:00",
+     "atime": "2025-05-09T09:15:00+00:00",
+     "task": "account",
+     "size": 51,
+     "sha256": "b01f2e15422f2d5ed7b2e97de20b935c7d116b68b8f2aeab134de7925218b8d2"
+    },
+    {
+     "path": "work/mirelton-puppet-control/.puppet-lint.rc",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-09-12T11:50:00+00:00",
+     "atime": "2025-09-12T11:50:00+00:00",
+     "task": "account",
+     "size": 54,
+     "sha256": "b458f93120c7af4b811bfc495b8ec1d353c7e017e51cbc978a4224d3f3942351"
+    },
+    {
+     "path": "work/mirelton-puppet-control/CHANGELOG.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:41:55+00:00",
+     "atime": "2026-11-26T16:41:55+00:00",
+     "task": "t5",
+     "size": 993,
+     "sha256": "09bc50b00c55fb9db9615f6d930c262c18ec624aee325ef2f9a6be3c1ef5032f"
+    },
+    {
+     "path": "work/mirelton-puppet-control/README.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-05-09T09:15:00+00:00",
+     "atime": "2025-05-09T09:15:00+00:00",
+     "task": "account",
+     "size": 1439,
+     "sha256": "a05e66d143239b7bc0d45e88dc754605753aa88b041282e15b4870778c78ac21"
+    },
+    {
+     "path": "work/mirelton-puppet-control/data",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/data/common.yaml",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-06-06T10:05:00+00:00",
+     "atime": "2025-06-06T10:05:00+00:00",
+     "task": "account",
+     "size": 203,
+     "sha256": "9cd7b1b7491d227a1e4a3f9d21374bbdfe45c6887a79a81f0d2d4bce84b754fe"
+    },
+    {
+     "path": "work/mirelton-puppet-control/data/nodes",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:30:07+00:00",
+     "atime": "2025-11-03T08:30:07+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/data/nodes/mh-admin-03.mirelton.yaml",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-10-05T13:10:00+00:00",
+     "atime": "2025-10-05T13:10:00+00:00",
+     "task": "account",
+     "size": 89,
+     "sha256": "11f7b9ecc65fafd3ca9fa29906ede31993d11f0d024f9108049b1e68b72b5dba"
+    },
+    {
+     "path": "work/mirelton-puppet-control/docs",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:44:50+00:00",
+     "atime": "2026-11-26T16:44:50+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/docs/backup-inventory.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:41:54+00:00",
+     "atime": "2026-11-26T16:41:54+00:00",
+     "task": "t5",
+     "size": 2058,
+     "sha256": "2a39a600e973169a5903d5252eeef4772d6bb6809bc3f21a6789f9a8a9962443"
+    },
+    {
+     "path": "work/mirelton-puppet-control/docs/review-log.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:38:43+00:00",
+     "atime": "2026-11-26T16:38:43+00:00",
+     "task": "t5",
+     "size": 3543,
+     "sha256": "6fe12e9250703baf6231b18f92e2e605c828d1136a71c667ff487e944583b95a"
+    },
+    {
+     "path": "work/mirelton-puppet-control/hiera.yaml",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-05-09T09:15:00+00:00",
+     "atime": "2025-05-09T09:15:00+00:00",
+     "task": "account",
+     "size": 193,
+     "sha256": "e53331a0839d2243e15be10bab50d5dbb18dc66f668d372d6f278770642b2b6b"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-02T08:00:00+00:00",
+     "atime": "2025-11-02T08:00:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:44:04+00:00",
+     "atime": "2026-11-26T16:44:04+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/README.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-11-26T16:43:17+00:00",
+     "atime": "2026-11-26T16:43:17+00:00",
+     "task": "t5",
+     "size": 1107,
+     "sha256": "1cc4e46e367db96061e6d2c548f017127986d950228469e96d5bf826ebc7c226"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/files",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-19T09:45:00+00:00",
+     "atime": "2025-11-19T09:45:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/files/borg-backup.sh",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2025-06-06T10:05:00+00:00",
+     "atime": "2025-06-06T10:05:00+00:00",
+     "task": "account",
+     "size": 583,
+     "sha256": "3b4d10bf5b5bff8b50339b880b592647412b2a7a9e633bf4d9d223daa24f9dd7"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/files/borg-prune.sh",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2025-11-07T14:34:00+00:00",
+     "atime": "2025-11-07T14:34:00+00:00",
+     "task": "account",
+     "size": 1735,
+     "sha256": "dde4e86293fe7d83b6e8274542d540244b8c7632da15e6e8c6371dba63423093"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/manifests",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-19T09:48:28+00:00",
+     "atime": "2025-11-19T09:48:28+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/manifests/init.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-07T14:34:00+00:00",
+     "atime": "2025-11-07T14:34:00+00:00",
+     "task": "account",
+     "size": 1551,
+     "sha256": "e15412a7f5c704443f23af80c9d5eb478b94d283217cab4704be1866fde401c2"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/manifests/server.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-07-20T16:25:00+00:00",
+     "atime": "2025-07-20T16:25:00+00:00",
+     "task": "account",
+     "size": 355,
+     "sha256": "d4c21f18146e68f3027e909d7295c3afc189289492cdc7013c5ab35704935c5b"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/metadata.json",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-06-06T10:05:00+00:00",
+     "atime": "2025-06-06T10:05:00+00:00",
+     "task": "account",
+     "size": 371,
+     "sha256": "485269d8551b57cd7ef6b4e89141c70f254d0787b5f949a96290e5fd9280e271"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/templates",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:01:14+00:00",
+     "atime": "2025-11-03T08:01:14+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/backup/templates/retention.conf.epp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-06-06T10:05:00+00:00",
+     "atime": "2025-06-06T10:05:00+00:00",
+     "task": "account",
+     "size": 368,
+     "sha256": "330b5c8a15407503471d27f02654743be9b599a4d4874d45f6a81a3e492bfe04"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:17:30+00:00",
+     "atime": "2025-11-03T08:17:30+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/files",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:25:45+00:00",
+     "atime": "2025-11-03T08:25:45+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/files/motd",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-05-09T09:15:00+00:00",
+     "atime": "2025-05-09T09:15:00+00:00",
+     "task": "account",
+     "size": 92,
+     "sha256": "e551d4d51e3b22af1afda3f551c956a87987a792fd4a61857af9dfcd07a3e72e"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/manifests",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2025-11-03T08:46:00+00:00",
+     "atime": "2025-11-03T08:46:00+00:00",
+     "task": "account"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/manifests/init.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-05-09T09:15:00+00:00",
+     "atime": "2025-05-09T09:15:00+00:00",
+     "task": "account",
+     "size": 387,
+     "sha256": "748388a7a7a7d9be43d68e5279552411aeb0026465e78287f618e66b725d1c89"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/manifests/monitoring.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-05-15T14:40:00+00:00",
+     "atime": "2025-05-15T14:40:00+00:00",
+     "task": "account",
+     "size": 285,
+     "sha256": "3cdd14f42768bf8484df9ee1b64eb45c464313b00d337e2e3353168d456e34f9"
+    },
+    {
+     "path": "work/mirelton-puppet-control/modules/base/manifests/ssh.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-05-15T14:40:00+00:00",
+     "atime": "2025-05-15T14:40:00+00:00",
+     "task": "account",
+     "size": 427,
+     "sha256": "07975fcc317db0523121c7983999392e5cf875aee1bd165b117bc976cdd31eb7"
+    },
+    {
+     "path": "work/mirelton-puppet-control/scripts",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:40:22+00:00",
+     "atime": "2026-11-26T16:40:22+00:00",
+     "task": "t5"
+    },
+    {
+     "path": "work/mirelton-puppet-control/scripts/check_backup_archive.py",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2026-11-26T16:44:31+00:00",
+     "atime": "2026-11-26T16:44:31+00:00",
+     "task": "t5",
+     "size": 3600,
+     "sha256": "c600a04dbc37303eb995cb5d051a0c351d95a81568dbfcce1ea617cb71d94879"
+    },
+    {
+     "path": "work/mirelton-puppet-control/scripts/validate.sh",
+     "type": "file",
+     "mode": "0o755",
+     "mtime": "2025-09-12T11:50:00+00:00",
+     "atime": "2025-09-12T11:50:00+00:00",
+     "task": "account",
+     "size": 381,
+     "sha256": "4bc1846cea1ea531511be3bda3e9e5da74eb0c58bb0903721f35fff89e54568e"
+    },
+    {
+     "path": "work/mirelton-puppet-control/site.pp",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-05-15T14:40:00+00:00",
+     "atime": "2025-05-15T14:40:00+00:00",
+     "task": "account",
+     "size": 309,
+     "sha256": "33daa6a67ad9cecc516aa741657d93476c5b0d6c497ce0f9d2019cea7b1b5a04"
+    },
+    {
+     "path": "work/runbooks",
+     "type": "dir",
+     "mode": "0o755",
+     "mtime": "2026-03-01T10:27:04+00:00",
+     "atime": "2026-03-01T10:27:04+00:00",
+     "task": "t2"
+    },
+    {
+     "path": "work/runbooks/backup-01-2026-10-30.log",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:38:00+00:00",
+     "atime": "2025-11-03T08:38:00+00:00",
+     "task": "account",
+     "size": 263,
+     "sha256": "856a0eabc3a2fc49e41a63369a0612c9be1593a2ff2b4d705778b300ea503800"
+    },
+    {
+     "path": "work/runbooks/backup-01-maintenance.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:54:13+00:00",
+     "atime": "2025-11-03T08:54:13+00:00",
+     "task": "account",
+     "size": 664,
+     "sha256": "8274a311993a191d9f27b21e1f96f0661dee565d765b3bdd7003f186a747fd17"
+    },
+    {
+     "path": "work/runbooks/backup-restore-verification.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2026-03-01T10:30:56+00:00",
+     "atime": "2026-03-01T10:30:56+00:00",
+     "task": "t2",
+     "size": 4214,
+     "sha256": "79a083ffdc59549ba396dabdede0a4ca410c0d981929582e13a847572389932b"
+    },
+    {
+     "path": "work/runbooks/backup-restore.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T09:12:29+00:00",
+     "atime": "2025-11-03T09:12:29+00:00",
+     "task": "account",
+     "size": 632,
+     "sha256": "6465cc9afd0d37335a60532ca0af37bcc0ba9f028376ad4b10827fe07f91d977"
+    },
+    {
+     "path": "work/runbooks/borg-retention.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-05T09:21:08+00:00",
+     "atime": "2025-11-05T09:21:08+00:00",
+     "task": "account",
+     "size": 4298,
+     "sha256": "ee712add6c897bddd1745336417b0e252084acfafa7ed093c1af6e64c938918c"
+    },
+    {
+     "path": "work/runbooks/dns-zone-changes.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:29:10+00:00",
+     "atime": "2025-11-03T08:29:10+00:00",
+     "task": "account",
+     "size": 514,
+     "sha256": "1afe130e86b00799f4c9749265c5bd76c75c585c907c07be5b994f5e45ee128c"
+    },
+    {
+     "path": "work/runbooks/host-provisioning.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:15:50+00:00",
+     "atime": "2025-11-03T08:15:50+00:00",
+     "task": "account",
+     "size": 596,
+     "sha256": "e376960d2f5f38459b15aaeff875e56b76b38735c2dcf8f29b50744a7906e3cf"
+    },
+    {
+     "path": "work/runbooks/incident-2026-09-18.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:14:11+00:00",
+     "atime": "2025-11-03T08:14:11+00:00",
+     "task": "account",
+     "size": 541,
+     "sha256": "7a24c8aa0dc86f294b01b6baa5bcf9a0240a2276172e2235185facad4f2d5055"
+    },
+    {
+     "path": "work/runbooks/kernel-upgrades.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T09:08:54+00:00",
+     "atime": "2025-11-03T09:08:54+00:00",
+     "task": "account",
+     "size": 433,
+     "sha256": "c101bbf8324b9abc5d57de6f83b76ef151cf41793d8d814a816c209b4d604641"
+    },
+    {
+     "path": "work/runbooks/log-review.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:16:37+00:00",
+     "atime": "2025-11-03T08:16:37+00:00",
+     "task": "account",
+     "size": 529,
+     "sha256": "9fd762aa8c22f7a8217054dc06ad8a2c05f2eba628fd3fb102686664805df08c"
+    },
+    {
+     "path": "work/runbooks/ntp-review.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:08:37+00:00",
+     "atime": "2025-11-03T08:08:37+00:00",
+     "task": "account",
+     "size": 380,
+     "sha256": "95908128b4fe271bdf7c11f4b784e2637f2824d609f4be8a7bea0e6290d76779"
+    },
+    {
+     "path": "work/runbooks/puppet-release.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:07:54+00:00",
+     "atime": "2025-11-03T08:07:54+00:00",
+     "task": "account",
+     "size": 456,
+     "sha256": "622df73a98a7f869873460d39fa016d30861eff02c88a878de31cdb8b086890e"
+    },
+    {
+     "path": "work/runbooks/raid-checks.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T09:13:50+00:00",
+     "atime": "2025-11-03T09:13:50+00:00",
+     "task": "account",
+     "size": 418,
+     "sha256": "a96d6220614bd22fa0f2b2424942349d27d2c43ba122fed52c90183fe3fdf824"
+    },
+    {
+     "path": "work/runbooks/release-checklist.txt",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:01:04+00:00",
+     "atime": "2025-11-03T08:01:04+00:00",
+     "task": "account",
+     "size": 343,
+     "sha256": "ce4bc5d6d6ff847d8b6effa5fde98427bf2c18d521f4634c200c0946bbd7fb84"
+    },
+    {
+     "path": "work/runbooks/restore-test-2026-10.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:42:37+00:00",
+     "atime": "2025-11-03T08:42:37+00:00",
+     "task": "account",
+     "size": 408,
+     "sha256": "35c564e28bc2e7e57ceceba5de290fb88b61ed7bdc37cc2eba2ef669e2fcde69"
+    },
+    {
+     "path": "work/runbooks/storage-expansion.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:29:58+00:00",
+     "atime": "2025-11-03T08:29:58+00:00",
+     "task": "account",
+     "size": 445,
+     "sha256": "1ec05f96b1aeaab7f7f1946e78bd58b4e8e59f2fa81b0a4d09d6e99894a0e093"
+    },
+    {
+     "path": "work/runbooks/vm-migration.md",
+     "type": "file",
+     "mode": "0o644",
+     "mtime": "2025-11-03T08:45:12+00:00",
+     "atime": "2025-11-03T08:45:12+00:00",
+     "task": "account",
+     "size": 469,
+     "sha256": "72e85c9ef76739ede73bf3a648f7c19b5f2913c8bcd21d4aabccdcfd13b1f23a"
+    }
+   ]
+  }
+ },
+ "attribution": "Generated by wear-gen (plan.py, execute.py, collect.py) with moonshotai/kimi-k3.1-pro on 2026-12-13 from personas/server-host.xml, which is adapted from Persona Hub (CC BY-NC-SA 4.0); see personas/LICENSE.md."
+}

@@ -30,7 +30,9 @@ class FakeDocker:
             return 0, b"TAR"
         if a[0] == "diff":
             return 0, b"A /home/kim.ops/notes.md\n"
-        if a[0] == "exec" and "find" in a[-1]:
+        if a[0] == "exec" and "python3" in a:
+            return 0, b'{"shift_days": 28, "repos": 1}\n'
+        if a[0] == "exec" and "-newer" in a[-1]:
             return 0, "\n".join(self.changed).encode()
         if a[0] == "exec" and "bash" in a:
             return (1, b"x" * 50) if "false" in a[-1] else (0, b"ok\n")
@@ -141,7 +143,7 @@ def plan_doc() -> dict[str, Any]:
 def opt(tmp: Path) -> dict[str, Any]:
     o = settings.section(settings.load(), "execute", {})
     return {**o, "base_image": {"ops": "chamber/base:0.1"}, "work_dir": str(tmp / "work"),
-            "plans_dir": str(tmp / "plans")}
+            "plans_dir": str(tmp / "plans"), "setup_steps": 0}
 
 
 def test_a_plan_runs_in_one_container_and_is_exported(tmp_path: Path):
@@ -160,6 +162,41 @@ def test_a_plan_runs_in_one_container_and_is_exported(tmp_path: Path):
     assert [t["changed"] for t in saved["tasks"]] == [[f"{HOME}/notes.md"]] * 2 and saved["network"] == "bridge"
     assert (out / "home.tar").read_bytes() == b"TAR" and (out / "diff.txt").read_bytes().startswith(b"A /home")
     assert run["tasks"][1]["finished"] and saved["complete"]
+
+
+def test_setup_task_comes_first_and_every_task_builds_on_it(tmp_path: Path):
+    d = FakeDocker(changed=[f"{HOME}/work/repo"])
+    model, seen = scripted(turn(call("shell", {"command": "git init work/repo"})),
+                           turn(call("done", {"summary": "Repo with history.", "finished": True})),
+                           *[turn(call("done", {"summary": "ok", "finished": True}))] * 2)
+    run = execute.execute_plan({**plan_doc(), "days_back": 5}, {**opt(tmp_path), "setup_steps": 3}, "<persona/>",
+                               [], "generated", d, model, tmp_path / "run")
+    assert [t["id"] for t in run["tasks"]] == ["t0", "t1", "t2"]
+    assert run["tasks"][0]["start"] == "2026-11-25T08:00:00+00:00" and run["tasks"][0]["steps"] == 2
+    setup = seen[0][1]["content"]
+    assert "before the period your task list covers" in setup and "- t1 (day -4): Start notes." in setup
+    assert "- t0 (finished): Repo with history." in seen[2][1]["content"]  # t1
+    assert "- t0 (finished)" in seen[3][1]["content"] and "- t1 (finished)" in seen[3][1]["content"]  # t2
+
+
+def test_a_base_replaces_the_setup_task_and_is_moved_before_the_plan(tmp_path: Path):
+    import gzip
+    tar_gz = tmp_path / "ops.tar.gz"
+    tar_gz.write_bytes(gzip.compress(b"BASE-TAR"))
+    d = FakeDocker()
+    model, seen = scripted(turn(call("shell", {"command": "ls"})), turn(call("shell", {"command": "ls"})),
+                           turn(call("done", {"summary": "ok", "finished": True})),
+                           turn(call("done", {"summary": "ok", "finished": True})))
+    run = execute.execute_plan({**plan_doc(), "days_back": 5, "base": str(tar_gz)},
+                               {**opt(tmp_path), "setup_steps": 40, "max_steps": 4}, "<persona/>", [],
+                               "generated", d, model, tmp_path / "run")
+    assert [t["id"] for t in run["tasks"]] == ["t1", "t2"]  # no t0
+    assert (["cp", "-", f"wear-gen-ops-high:{HOME}"], b"BASE-TAR") in d.calls
+    shift = next(a for a, _ in d.calls if "python3" in a)
+    assert shift[-1] == "1795636800"  # 2026-11-25 (6 days back) 20:00 UTC: the evening before day 5
+    assert run["base"] == {"file": str(tar_gz), "shift_days": 28, "repos": 1}
+    assert "Your repositories right now" in seen[0][1]["content"]
+    assert seen[2][-1] == {"role": "user", "content": execute.wear_prompts.WRAP_UP}  # step 3 of 4
 
 
 def test_the_container_is_removed_on_errors(tmp_path: Path):

@@ -1,7 +1,6 @@
 package persona
 
 import (
-	"fmt"
 	"time"
 
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/master"
@@ -12,10 +11,7 @@ import (
 // symlinks. Times move by whole days from the plan's reference date to now,
 // one day less while the newest file would land in the future, so the hour
 // of every file and the gaps between them stay as generated.
-func bundleFiles(b *wear.Bundle, user, home string, now time.Time) ([]master.File, error) {
-	if b.User != user || b.Home != home {
-		return nil, fmt.Errorf("wear bundle is for %s at %s, the persona is %s at %s", b.User, b.Home, user, home)
-	}
+func bundleFiles(b *wear.Bundle, home string, now time.Time) []master.File {
 	var newest time.Time
 	for _, e := range b.Entries {
 		if e.ModTime.After(newest) {
@@ -35,5 +31,5 @@ func bundleFiles(b *wear.Bundle, user, home string, now time.Time) ([]master.Fil
 		}
 		files = append(files, f)
 	}
-	return files, nil
+	return files
 }

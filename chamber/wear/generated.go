@@ -51,12 +51,15 @@ type manifest struct {
 	} `json:"levels"`
 }
 
-// Generated returns the persona's bundle for a level, or nil when the
-// persona has no bundle. A persona with a bundle but not this level is an
-// error.
-func Generated(persona, level string) (*Bundle, error) { return generatedFS(generated, persona, level) }
+// Generated returns the bundle of persona id and user for a level, or nil
+// when there is none: no bundle for the id, or one made for another user
+// with the same id (the frozen test persona). A bundle for this user
+// without the level is an error.
+func Generated(persona, user, level string) (*Bundle, error) {
+	return generatedFS(generated, persona, user, level)
+}
 
-func generatedFS(fsys fs.FS, persona, level string) (*Bundle, error) {
+func generatedFS(fsys fs.FS, persona, user, level string) (*Bundle, error) {
 	dir := path.Join("generated", persona)
 	raw, err := fs.ReadFile(fsys, path.Join(dir, "manifest.json"))
 	if errors.Is(err, fs.ErrNotExist) {
@@ -69,9 +72,16 @@ func generatedFS(fsys fs.FS, persona, level string) (*Bundle, error) {
 	if err := json.Unmarshal(raw, &m); err != nil {
 		return nil, fmt.Errorf("wear: %s manifest: %w", persona, err)
 	}
+	ours := false
+	for _, l := range m.Levels {
+		ours = ours || l.User == user
+	}
+	if !ours {
+		return nil, nil
+	}
 	lv, ok := m.Levels[level]
-	if !ok || m.Persona != persona {
-		return nil, fmt.Errorf("wear: persona %q has a generated bundle without level %s", persona, level)
+	if !ok || m.Persona != persona || lv.User != user {
+		return nil, fmt.Errorf("wear: persona %q (user %s) has a generated bundle without level %s", persona, user, level)
 	}
 	ref, err := time.Parse(time.DateOnly, lv.ReferenceDate)
 	if err != nil {

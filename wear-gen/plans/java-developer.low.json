@@ -1,0 +1,26 @@
+{
+  "persona": "java-developer",
+  "level": "low",
+  "user": "tomas.havel",
+  "home": "/home/tomas.havel",
+  "hostname": "aq-dev-17",
+  "reference_date": "2026-12-01",
+  "days_back": 30,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/java-developer.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 7,
+      "time": "10:35",
+      "type": "editor",
+      "task": "Read the duplicate-callback path in `order-orchestrator` (`OrderCancellationService.java`, `ReservationReleasePublisher.java`) and saved a new `~/Documents/runbooks/cancellation-release-investigation.md` with the current request, callback and release sequence.",
+      "after": []
+    }
+  ],
+  "base": "wear-gen/bases/java-developer.tar.gz"
+}

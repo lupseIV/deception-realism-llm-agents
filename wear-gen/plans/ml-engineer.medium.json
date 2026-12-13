@@ -1,0 +1,46 @@
+{
+  "persona": "ml-engineer",
+  "level": "medium",
+  "user": "nadia.vermeer",
+  "home": "/home/nadia.vermeer",
+  "hostname": "vr-gpu-12",
+  "reference_date": "2026-12-01",
+  "days_back": 120,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/ml-engineer.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 120,
+      "time": "09:10",
+      "type": "shell",
+      "task": "Re-ran tools/run_speech_eval.py in ~/work/virelia-speech-training with configs/eval_nl_farfield.yaml and saved the r18 output to results/nl_farfield/r18_rerun_2026-08-03.json.",
+      "after": []
+    },
+    {
+      "id": "t2",
+      "day": 120,
+      "time": "14:05",
+      "type": "editor",
+      "task": "In ~/work/virelia-speech-training, added tools/compare_wer.py to align the clean and far-field utterance reports, and saved the first comparison to results/nl_farfield/r18_wer_deltas.csv.",
+      "after": [
+        "t1"
+      ]
+    },
+    {
+      "id": "t3",
+      "day": 7,
+      "time": "10:20",
+      "type": "git",
+      "task": "Updated virelia-speech-training/docs/evaluation.md with the r18 comparison and committed tools/compare_wer.py plus r18_wer_deltas.csv on feature/nl-farfield-eval.",
+      "after": [
+        "t2"
+      ]
+    }
+  ],
+  "base": "wear-gen/bases/ml-engineer.tar.gz"
+}

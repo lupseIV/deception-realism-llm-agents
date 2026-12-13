@@ -1,0 +1,69 @@
+{
+  "persona": "java-developer",
+  "level": "high",
+  "user": "tomas.havel",
+  "home": "/home/tomas.havel",
+  "hostname": "aq-dev-17",
+  "reference_date": "2026-12-01",
+  "days_back": 365,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/java-developer.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 365,
+      "time": "09:20",
+      "type": "editor",
+      "task": "Compared examples/cancellation-41827-first.json and cancellation-41827-second.json in ~/work/alderquay/order-orchestrator, then saved ~/Documents/runbooks/order-cancellation-replay.md with the expected callback sequence and service log fields to inspect.",
+      "after": []
+    },
+    {
+      "id": "t2",
+      "day": 302,
+      "time": "13:40",
+      "type": "project",
+      "task": "Added scripts/replay-cancellation.sh in ~/work/alderquay/order-orchestrator to send both cancellation-41827 examples with curl and compare their responses with jq. Updated docs/http-api.md with usage notes and committed the helper.",
+      "after": [
+        "t1"
+      ]
+    },
+    {
+      "id": "t3",
+      "day": 239,
+      "time": "10:15",
+      "type": "shell",
+      "task": "Extended ~/work/alderquay/local-stack/scripts/reservation-status.sh to accept an order id and summarize the replayed reservation with jq, and added the matching queue check to scripts/release-events.sh. Committed both helpers with a README example for order 41827.",
+      "after": [
+        "t2"
+      ]
+    },
+    {
+      "id": "t4",
+      "day": 104,
+      "time": "15:05",
+      "type": "editor",
+      "task": "Used the replay and status helper output to update ~/work/alderquay/persistence-common/docs/schema-conventions.md, clarifying released versus already-released snapshots and the timestamp expected in ReservationRelease. Added examples/reservation-release-41827.json and committed the documentation.",
+      "after": [
+        "t2",
+        "t3"
+      ]
+    },
+    {
+      "id": "t5",
+      "day": 7,
+      "time": "11:30",
+      "type": "editor",
+      "task": "Closed out the replay work by linking the local-stack helpers and persistence conventions from ~/work/alderquay/order-orchestrator/docs/http-api.md. Refreshed ~/Documents/runbooks/order-cancellation-replay.md with the final command sequence and troubleshooting notes, then committed the orchestrator documentation.",
+      "after": [
+        "t1",
+        "t3",
+        "t4"
+      ]
+    }
+  ],
+  "base": "wear-gen/bases/java-developer.tar.gz"
+}

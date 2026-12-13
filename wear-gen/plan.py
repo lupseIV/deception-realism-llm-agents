@@ -41,6 +41,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
 
+import base
 import settings
 import wear_prompts
 
@@ -146,9 +147,20 @@ def check_task(t: Any, i: int, first: int, last: int, want_id: str, earlier: Col
     return errs
 
 
-def check_window(obj: Mapping[str, Any], first: int, last: int, known: Sequence[str], r: Rules) -> list[str]:
+def task_days(first: int, last: int, n: int) -> list[int]:
+    """n days, oldest first, evenly from first down to the last week (wear_prompts.RECENT_DAYS - 2),
+    so the work spans the whole timeline and ends recently; the model keeps all tasks near day first
+    when asked to spread them itself."""
+    end = max(last, min(first, wear_prompts.RECENT_DAYS) - 2)
+    if n == 1:
+        return [end]
+    return [round(first - i * (first - end) / (n - 1)) for i in range(n)]
+
+
+def check_window(obj: Mapping[str, Any], first: int, last: int, known: Sequence[str], r: Rules,
+                 days: Sequence[int] | None = None) -> list[str]:
     """Problems of one window's reply; [] if every task is usable and in order.
-    known: ids of the tasks of earlier windows, in order."""
+    known: ids of the tasks of earlier windows, in order; days: the days the tasks must have, if set."""
     tasks = obj.get("tasks")
     if not isinstance(tasks, list) or not tasks:
         return ['the reply needs a non-empty "tasks" list']
@@ -162,6 +174,10 @@ def check_window(obj: Mapping[str, Any], first: int, last: int, known: Sequence[
         order = [(-t["day"], t["time"]) for t in cast(list[Task], tasks)]
         errs += [f"task {i}: out of order (oldest first)" for i in range(1, len(order))
                  if order[i] < order[i - 1]]
+    if not errs and days is not None:
+        got = [int(cast(Task, t)["day"]) for t in tasks]
+        if got != list(days):
+            errs.append(f"the tasks are on days {got}; they must be on days {list(days)}, one task each, in that order")
     return errs
 
 
@@ -187,10 +203,15 @@ def plan_level(p: Persona, opt: Mapping[str, Any], level: str, chat: Chat) -> tu
     r = Rules(types=(*p.kinds, str(opt["data_type"])), data_type=str(opt["data_type"]),
               forbidden=tuple(opt["forbidden"]))
     tasks: list[Task] = []
+    bf = base.base_file(config.repo_path(opt["bases_dir"]), p.id)
+    machine = base.overview(bf) if bf else ""
     spans = windows(int(opt["days_back"][level]), int(opt["window_days"]))
-    for (first, last), budget in zip(spans, budgets(spans, int(opt["max_tasks"]))):
+    shares = budgets(spans, int(opt["max_tasks"][level]))
+    one_window = sum(1 for b in shares if b > 0) == 1  # the whole timeline in one request: the days are set
+    for (first, last), budget in zip(spans, shares):
         if budget < 1:
             continue
+        days = task_days(first, last, budget) if one_window else None
         n = int(opt["context_tasks"])
         previous = [f"{t['id']} day {t['day']} {t['time']} {t['type']}: {t['task']}"
                     for t in tasks[-n:]] if n else []
@@ -198,7 +219,8 @@ def plan_level(p: Persona, opt: Mapping[str, Any], level: str, chat: Chat) -> tu
             p.xml, user=p.user, home=p.home, reference=reference.isoformat(), first=first, last=last,
             first_date=day_name(reference, first), last_date=day_name(reference, last),
             previous=previous, next_id=len(tasks) + 1, budget=budget, tasks_per_day=int(opt["tasks_per_day"]),
-            types=r.types, data_type=r.data_type, forbidden=r.forbidden))
+            types=r.types, data_type=r.data_type, forbidden=r.forbidden,
+            base=machine, tools=str(opt["machine_tools"]), days=days))
         errors: list[str] = []
         known = [str(t["id"]) for t in tasks]
         for attempt in range(int(opt["fix_attempts"]) + 1):
@@ -207,7 +229,7 @@ def plan_level(p: Persona, opt: Mapping[str, Any], level: str, chat: Chat) -> tu
             except ValueError as e:
                 obj, errors = {}, [str(e)]
             else:
-                errors = check_window(obj, first, last, known, r)
+                errors = check_window(obj, first, last, known, r, days)
                 if not errors and len(obj["tasks"]) > budget:
                     errors = [f"{len(obj['tasks'])} tasks; this window allows at most {budget}"]
             if not errors:
@@ -230,7 +252,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
                     help="low, medium or high; repeat for several (config: plan.levels)")
     ap.add_argument("--reference-date", dest="reference_date", help="YYYY-MM-DD (config: plan.reference_date)")
     ap.add_argument("--tasks-per-day", dest="tasks_per_day", type=int, help="config: plan.tasks_per_day")
-    ap.add_argument("--max-tasks", dest="max_tasks", type=int, help="tasks per persona and level (config: plan.max_tasks)")
+    ap.add_argument("--max-tasks", dest="max_tasks", type=int, help="tasks per persona, for every level (config: plan.max_tasks, per level)")
     ap.add_argument("--window-days", dest="window_days", type=int, help="config: plan.window_days")
     ap.add_argument("--context-tasks", dest="context_tasks", type=int, help="config: plan.context_tasks")
     ap.add_argument("--fix-attempts", dest="fix_attempts", type=int, help="config: plan.fix_attempts")
@@ -246,9 +268,12 @@ def options(cfg: config.Config, argv: Sequence[str] | None = None) -> dict[str, 
         dt.date.fromisoformat(str(opt["reference_date"]))
     except ValueError as e:
         raise config.ConfigError(f"plan.reference_date: {e}") from e
-    for k, least in (("tasks_per_day", 1), ("max_tasks", 1), ("window_days", 1), ("context_tasks", 0), ("fix_attempts", 0)):
+    for k, least in (("tasks_per_day", 1), ("window_days", 1), ("context_tasks", 0), ("fix_attempts", 0)):
         if int(opt[k]) < least:
             raise config.ConfigError(f"plan.{k} must be at least {least}, got {opt[k]}")
+    for lv in opt["levels"]:
+        if int(opt["max_tasks"][lv]) < 1:
+            raise config.ConfigError(f"plan.max_tasks.{lv} must be at least 1, got {opt['max_tasks'][lv]}")
     return opt
 
 
@@ -284,6 +309,9 @@ def run(model_id: str, opt: Mapping[str, Any], chat: Chat, day: str) -> list[Pat
                    "generator": {"tool": "wear-gen/plan.py", "model": model_id, "date": day,
                                  "persona_file": f"{opt['personas_dir']}/{rid}.xml"},
                    "tasks": tasks}
+            bf = base.base_file(config.repo_path(opt["bases_dir"]), rid)
+            if bf:
+                doc["base"] = f"{opt['bases_dir']}/{bf.name}"  # execute starts from it, without t0
             out.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             written.append(out)
             print(f"{rid} {level}: wrote {out} ({len(tasks)} tasks)")

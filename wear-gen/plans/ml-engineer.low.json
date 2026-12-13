@@ -1,0 +1,26 @@
+{
+  "persona": "ml-engineer",
+  "level": "low",
+  "user": "nadia.vermeer",
+  "home": "/home/nadia.vermeer",
+  "hostname": "vr-gpu-12",
+  "reference_date": "2026-12-01",
+  "days_back": 30,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/ml-engineer.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 4,
+      "time": "14:10",
+      "type": "git",
+      "task": "Compared per-utterance errors in ~/work/virelia-speech-training/results/nl_farfield/utterances.csv with the clean baseline, then recorded the recurring reverberation failures and the WER aggregation check in results/nl_farfield/notes.md. Committed the notes update on feature/nl-farfield-eval.",
+      "after": []
+    }
+  ],
+  "base": "wear-gen/bases/ml-engineer.tar.gz"
+}

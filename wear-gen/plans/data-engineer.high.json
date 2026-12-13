@@ -1,0 +1,68 @@
+{
+  "persona": "data-engineer",
+  "level": "high",
+  "user": "mira.solberg",
+  "home": "/home/mira.solberg",
+  "hostname": "aster-de-03",
+  "reference_date": "2026-12-01",
+  "days_back": 365,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/data-engineer.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 365,
+      "time": "09:20",
+      "type": "git",
+      "task": "In ~/work/user-agent-pipelines on fix/ua-bot-filter, align dags/sql/check_ua_slice.sql with the headless-browser exclusion in dags/sql/normalize_user_agents.sql and clarify the filter comment; commit the two SQL changes.",
+      "after": []
+    },
+    {
+      "id": "t2",
+      "day": 275,
+      "time": "14:10",
+      "type": "shell",
+      "task": "Add scripts/check_staging_csv.py in ~/work/user-agent-pipelines, using python3's csv module to summarize the staging slices and flag blank event dates or user-agent fields before normalization; save the summary in ~/notes/ua-staging-counts.md and commit the script.",
+      "after": [
+        "t1"
+      ]
+    },
+    {
+      "id": "t3",
+      "day": 185,
+      "time": "11:05",
+      "type": "git",
+      "task": "In ~/work/warehouse-models on feat/ua-daily-mart, add models/marts/ua_daily.sql at the client and event-date grain used by the staging summary, and document its columns in models/marts/schema.yml; commit the mart changes.",
+      "after": [
+        "t2"
+      ]
+    },
+    {
+      "id": "t4",
+      "day": 95,
+      "time": "10:30",
+      "type": "editor",
+      "task": "Revise ~/work/warehouse-models/analyses/ua_batch_reconciliation.sql to compare ua_daily with the count definitions in the pipeline's scripts/compare_staging_counts.sql, and record the join keys and count conventions in ~/notes/ua-reconciliation.md; commit the analysis SQL.",
+      "after": [
+        "t2",
+        "t3"
+      ]
+    },
+    {
+      "id": "t5",
+      "day": 5,
+      "time": "16:40",
+      "type": "git",
+      "task": "For the November handoff, update ~/work/warehouse-models/README.md and analyses/ua_staging_daily_counts.sql to match the reconciled client/event-date definitions, write ~/notes/ua-daily-handoff.md, and commit the repository changes on feat/ua-daily-mart.",
+      "after": [
+        "t3",
+        "t4"
+      ]
+    }
+  ],
+  "base": "wear-gen/bases/data-engineer.tar.gz"
+}

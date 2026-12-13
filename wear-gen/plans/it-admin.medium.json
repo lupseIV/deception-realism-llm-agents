@@ -1,0 +1,46 @@
+{
+  "persona": "it-admin",
+  "level": "medium",
+  "user": "elias.venn",
+  "home": "/home/elias.venn",
+  "hostname": "tm-adm-04",
+  "reference_date": "2026-12-01",
+  "days_back": 120,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/it-admin.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 120,
+      "time": "09:10",
+      "type": "project",
+      "task": "Compared the Q4 backup review notes in ~/netops/device-automation/docs with inventory/production.ini and ~/netops/site-inventories/plant-vlans.csv. Saved host and VLAN discrepancies to ~/netops/site-inventories/q4-backup-review.csv.",
+      "after": []
+    },
+    {
+      "id": "t2",
+      "day": 120,
+      "time": "14:05",
+      "type": "git",
+      "task": "Updated docs/backup-layout.md and docs/change-windows.md in ~/netops/device-automation with the review findings and the Friday archive window. Committed the documentation changes on main.",
+      "after": [
+        "t1"
+      ]
+    },
+    {
+      "id": "t3",
+      "day": 7,
+      "time": "10:20",
+      "type": "shell",
+      "task": "Ran scripts/capture-device.sh for sw-core-01.tarnmoor.local and iot-gw-line2-01.tarnmoor.local. Saved their configurations under ~/netops/config-backups/2026-08/ and the console log to ~/netops/logs/capture-2026-08-05.log.",
+      "after": [
+        "t2"
+      ]
+    }
+  ],
+  "base": "wear-gen/bases/it-admin.tar.gz"
+}

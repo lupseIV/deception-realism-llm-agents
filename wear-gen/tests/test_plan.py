@@ -40,7 +40,8 @@ def opt(tmp: Path, **over: Any) -> dict[str, Any]:
     pdir.mkdir(exist_ok=True)
     (pdir / "ops.xml").write_text(PERSONA, encoding="utf-8")
     return {**o, "personas_dir": str(pdir), "out_dir": str(tmp / "plans"), "roles": ["ops"],
-            "levels": ["low"], "days_back": {"low": 20}, "window_days": 14, **over}
+            "levels": ["low"], "days_back": {"low": 20}, "window_days": 14, "max_tasks": {"low": 5},
+            "bases_dir": str(tmp / "bases"), **over}
 
 
 def test_windows_cover_every_day_oldest_first():
@@ -108,7 +109,7 @@ def test_prompt_is_filled_and_keeps_the_json_shape():
 def test_windows_continue_from_earlier_tasks_and_fix_once(tmp_path: Path):
     prompts: list[str] = []
     replies = iter([
-        reply(task(1, 20, "09:00"), task(2, 18, "10:00", after=["t1"])),
+        reply(task(1, 20, "09:00"), task(2, 12, "10:00", after=["t1"])),
         reply(task(3, 30)),                                         # second window: day out of range
         reply(task(3, 5, "10:00", after=["t2"]), task(4, 1, "16:30", "git", after=["t3", "t1"])),  # the fix
     ])
@@ -120,7 +121,7 @@ def test_windows_continue_from_earlier_tasks_and_fix_once(tmp_path: Path):
     persona = plan.Persona("ops", "kim.ops", "h1", ("shell", "git", "project"), PERSONA)
     tasks, _, errs = plan.plan_level(persona, opt(tmp_path), "low", chat)
     assert errs == [] and tasks is not None and [t["id"] for t in tasks] == ["t1", "t2", "t3", "t4"]
-    assert "t2 day 18 10:00 shell: Tidy the deploy notes, part 2." in prompts[1]
+    assert "t2 day 12 10:00 shell: Tidy the deploy notes, part 2." in prompts[1]
     assert '"t3" for the first' in prompts[1]
     assert "day 30 must be an integer from 0 to 6" in prompts[2]
 
@@ -134,14 +135,14 @@ def test_a_window_over_its_budget_is_sent_back(tmp_path: Path):
         return next(replies)
 
     persona = plan.Persona("ops", "kim.ops", "h1", ("shell",), PERSONA)
-    tasks, _, errs = plan.plan_level(persona, opt(tmp_path, days_back={"low": 3}, max_tasks=2), "low", chat)
+    tasks, _, errs = plan.plan_level(persona, opt(tmp_path, days_back={"low": 3}, max_tasks={"low": 2}), "low", chat)
     assert errs == [] and tasks is not None and len(tasks) == 2
-    assert "3 tasks; this window allows at most 2" in prompts[1]
+    assert "the tasks are on days [3, 2, 1]; they must be on days [3, 1]" in prompts[1]
 
 
 def test_run_writes_skips_and_saves_rejected(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    o = opt(tmp_path, days_back={"low": 3})
-    written = plan.run("vendor/m", o, lambda _: reply(task(1, 3), task(2, 0, "17:00", after=["t1"])), "2026-12-07")
+    o = opt(tmp_path, days_back={"low": 3}, max_tasks={"low": 2})
+    written = plan.run("vendor/m", o, lambda _: reply(task(1, 3), task(2, 1, "17:00", after=["t1"])), "2026-12-07")
     doc = json.loads(written[0].read_text(encoding="utf-8"))
     assert written[0].name == "ops.low.json" and doc["user"] == "kim.ops" and len(doc["tasks"]) == 2
     assert doc["hostname"] == "h1"
@@ -164,3 +165,32 @@ def test_option_checks():
         plan.options(cfg, ["--reference-date", "yesterday"])
     with pytest.raises(settings.config.ConfigError, match="window_days"):
         plan.options(cfg, ["--window-days", "0"])
+    assert plan.options(cfg, [])["max_tasks"] == {"low": 1, "medium": 3, "high": 5}
+    assert plan.options(cfg, ["--max-tasks", "7"])["max_tasks"] == {"low": 7, "medium": 7, "high": 7}
+    with pytest.raises(settings.config.ConfigError, match="max_tasks.low"):
+        plan.options(cfg, ["--max-tasks", "0"])
+
+
+def test_a_base_is_described_to_the_planner():
+    import wear_prompts
+    kw = dict(user="kim", home="/home/kim", reference="2026-12-01", first=30, last=1, first_date="a",
+              last_date="b", previous=[], next_id=1, budget=1, tasks_per_day=4, types=["git"],
+              data_type="generated", forbidden=["token"])
+    plain = wear_prompts.plan_prompt("<persona/>", **kw)
+    based = wear_prompts.plan_prompt("<persona/>", **kw, base="  ~/work/repo: on main", tools="git, jq")
+    assert "What is on the machine" not in plain and "Installed programs" not in plain
+    assert "What is on the machine on day 30" in based and "~/work/repo: on main" in based
+    assert "Installed programs: git, jq;" in based
+
+
+def test_tasks_spread_over_the_window_and_end_recently():
+    assert plan.task_days(30, 0, 1) == [5]
+    assert plan.task_days(120, 0, 3) == [120, 62, 5]
+    assert plan.task_days(365, 1, 5) == [365, 275, 185, 95, 5]
+    ok = {"tasks": [task(1, 30), task(2, 5, after=["t1"])]}
+    assert plan.check_window(ok, 30, 0, [], RULES, days=[30, 5]) == []
+    clumped = {"tasks": [task(1, 30), task(2, 29, after=["t1"])]}
+    assert plan.check_window(clumped, 30, 0, [], RULES, days=[30, 5]) == [
+        "the tasks are on days [30, 29]; they must be on days [30, 5], one task each, in that order"]
+    assert plan.check_window(clumped, 30, 0, [], RULES) == []  # no days set: several windows
+    assert plan.budgets(plan.windows(365, 365), 5) == [5, 0]  # high: day 0 is a window of its own, without tasks

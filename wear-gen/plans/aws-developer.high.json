@@ -1,0 +1,68 @@
+{
+  "persona": "aws-developer",
+  "level": "high",
+  "user": "elias.rook",
+  "home": "/home/elias.rook",
+  "hostname": "fen-devops-03",
+  "reference_date": "2026-12-01",
+  "days_back": 365,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/aws-developer.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 365,
+      "time": "09:15",
+      "type": "git",
+      "task": "Reviewed the billing-api-health-check diff in ~/work/fenwarden/billing-infrastructure and corrected the health-check interval and timeout guidance in templates/README.md, committing the clarification on that branch.",
+      "after": []
+    },
+    {
+      "id": "t2",
+      "day": 280,
+      "time": "14:05",
+      "type": "git",
+      "task": "Used that guidance to add health-check timing and change-set verification steps to ~/work/fenwarden/runbooks/billing-api-deployment.md, aligned examples/service-rollout.json with the steps, and committed both files.",
+      "after": [
+        "t1"
+      ]
+    },
+    {
+      "id": "t3",
+      "day": 196,
+      "time": "10:40",
+      "type": "editor",
+      "task": "For the half-year review, compared ~/work/fenwarden/billing-api/src/main/resources/application.yml with the staging and production parameter files alongside the deployment runbook. Saved ~/work/fenwarden/cost-reviews/2026-05-billing-api-review.md and 2026-05-billing-api-settings.csv with the configuration drift and cost follow-ups.",
+      "after": [
+        "t2"
+      ]
+    },
+    {
+      "id": "t4",
+      "day": 97,
+      "time": "16:20",
+      "type": "shell",
+      "task": "Running ~/work/fenwarden/runbooks/scripts/check-service-state.py with python3 against the steady and rollout examples exposed incorrect handling of an incomplete rollout. I fixed the exit status, documented the rollback decision in billing-api-rollback.md, and committed both files.",
+      "after": [
+        "t2"
+      ]
+    },
+    {
+      "id": "t5",
+      "day": 4,
+      "time": "11:10",
+      "type": "git",
+      "task": "Applied the remaining staging health-check and desired-count changes from the May review to ~/work/fenwarden/billing-infrastructure/parameters/staging/billing-api.yaml, added the rollback note to parameters/README.md, ran git diff --check, and committed both on billing-api-health-check.",
+      "after": [
+        "t1",
+        "t3",
+        "t4"
+      ]
+    }
+  ],
+  "base": "wear-gen/bases/aws-developer.tar.gz"
+}

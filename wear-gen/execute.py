@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import json
 import posixpath
 import shlex
@@ -44,6 +45,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, cast
 
+import base
 import settings
 import wear_prompts
 
@@ -140,16 +142,18 @@ class Box:
 
 
 def run_task(box: Box, model: Model, system: str, task: Mapping[str, Any], reference: str,
-             earlier: Mapping[str, Mapping[str, Any]], data_type: str, max_steps: int) -> dict[str, Any]:
-    """Let the model work on one task; returns its record for run.json."""
+             earlier: Mapping[str, Mapping[str, Any]], data_type: str, max_steps: int,
+             prompt: str | None = None, state: str = "") -> dict[str, Any]:
+    """Let the model work on one task (prompt replaces the task prompt; state, the repositories as
+    they are, is added to it); returns its record for run.json."""
     start = planned_time(reference, int(task["day"]), str(task["time"]))
     after = [f"- {a} ({'finished' if earlier[a]['finished'] else 'stopped'}): {earlier[a]['summary']}"
              for a in task["after"] if a in earlier]
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": system},
-        {"role": "user", "content": wear_prompts.task_prompt(
+        {"role": "user", "content": prompt or wear_prompts.task_prompt(
             when=start.strftime("%a %Y-%m-%d %H:%M"), id=str(task["id"]), type=str(task["type"]),
-            task=str(task["task"]), data=task["type"] == data_type, after=after)}]
+            task=str(task["task"]), data=task["type"] == data_type, after=after, state=state)}]
     rec: dict[str, Any] = {"id": task["id"], "start": start.isoformat(), "steps": 0, "finished": False,
                            "summary": "", "commands": [], "writes": [], "changed": []}
     calls_made = 0  # n: call order across the task, so collect keeps "write, then run" in the history
@@ -157,6 +161,8 @@ def run_task(box: Box, model: Model, system: str, task: Mapping[str, Any], refer
         rec["steps"] = step + 1
         when = (start + dt.timedelta(minutes=STEP_MINUTES * step)).strftime("%Y-%m-%d %H:%M:%S +0000")
         box.env = {"GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when, "TZ": "UTC"}
+        if prompt is None and max_steps >= 3 and step == max_steps - 2:
+            messages.append({"role": "user", "content": wear_prompts.WRAP_UP})
         msg = model(messages, TOOLS)
         messages.append(msg)
         calls = cast(list[dict[str, Any]], msg.get("tool_calls") or [])
@@ -194,6 +200,38 @@ def run_task(box: Box, model: Model, system: str, task: Mapping[str, Any], refer
     return rec
 
 
+# The repositories under the home, for the task prompt; GIT_OPTIONAL_LOCKS=0 so status leaves .git/index alone.
+STATE = ('export GIT_OPTIONAL_LOCKS=0; find ~ -maxdepth 4 -name .git -prune 2>/dev/null | sort | while read -r g; do '
+         'r=${g%/.git}; echo "~/${r#$HOME/} ($(git -C "$r" branch --show-current 2>/dev/null))"; '
+         'git -C "$r" status --short 2>/dev/null | head -5 | sed "s/^/  /"; '
+         'git -C "$r" log -3 --date=short --format="  %ad %s" 2>/dev/null; done')
+
+
+def start_from_base(box: Box, docker: Docker, tar_gz: Path, target: dt.datetime) -> dict[str, Any]:
+    """Unpack the base into the home, owned by the user, and move its git history and file times
+    to end before target (base.SHIFT); returns the shift."""
+    rc, out = docker(["cp", "-", f"{box.name}:{box.home}"], gzip.decompress(tar_gz.read_bytes()), 300)
+    if rc != 0:
+        raise SystemExit(f"{box.name}: base upload failed: {out.decode('utf-8', 'replace')}")
+    rc, err = box.root(f"chown -R {shlex.quote(box.user)}: {shlex.quote(box.home)}")
+    if rc != 0:
+        raise SystemExit(f"{box.name}: chown failed: {err}")
+    rc, out = docker(["exec", "-i", "-u", box.user, "-e", f"HOME={box.home}", box.name,
+                      "python3", "-", str(int(target.timestamp()))], base.SHIFT.encode("utf-8"), 600)
+    if rc != 0:
+        raise SystemExit(f"{box.name}: base shift failed: {out.decode('utf-8', 'replace')}")
+    return cast(dict[str, Any], json.loads(out.decode("utf-8").strip().splitlines()[-1]))
+
+
+SETUP_ID = "t0"  # the setup task: the home as it is before the plan; collect keeps it out of the history
+
+
+def setup_task(tasks: Sequence[Mapping[str, Any]], days_back: int) -> dict[str, Any]:
+    """t0, the morning of the day before the plan's oldest day."""
+    day = max([days_back, *(int(t["day"]) for t in tasks)]) + 1
+    return {"id": SETUP_ID, "day": day, "time": "08:00", "type": "setup", "task": "set up the machine", "after": []}
+
+
 def tar_name(path: str) -> str:
     return (path.strip("/").replace("/", "_") or "root") + ".tar"
 
@@ -229,12 +267,35 @@ def execute_plan(plan_doc: Mapping[str, Any], opt: Mapping[str, Any], persona_xm
                              f" && mkdir -p {posixpath.dirname(MARK)} && touch {MARK}")
         if rc != 0:
             raise SystemExit(f"{rid} {level}: user setup failed: {err_s}")
-        save()
         earlier: dict[str, dict[str, Any]] = {}
-        for t in cast(list[dict[str, Any]], plan_doc["tasks"]):
+        tasks = cast(list[dict[str, Any]], plan_doc["tasks"])
+        days_back = max([int(plan_doc.get("days_back", 0)), *(int(t["day"]) for t in tasks)])
+        if plan_doc.get("base"):
+            # the evening before the plan's first day
+            target = planned_time(str(plan_doc["reference_date"]), days_back + 1, "20:00")
+            run["base"] = {"file": plan_doc["base"], **start_from_base(
+                box, docker, config.repo_path(plan_doc["base"]), target)}
+            box.root(f"touch {MARK}")
+            print(f"{rid} {level}: base {plan_doc['base']} moved back {run['base']['shift_days']} days")
+        save()
+        if int(opt["setup_steps"]) > 0 and not plan_doc.get("base"):
+            setup = setup_task(tasks, int(plan_doc.get("days_back", 0)))
+            print(f"{rid} {level}: {SETUP_ID} setup")
+            rec = run_task(box, model, system, setup, str(plan_doc["reference_date"]), earlier, data_type,
+                           int(opt["setup_steps"]), wear_prompts.setup_prompt(
+                               when=planned_time(str(plan_doc["reference_date"]), int(setup["day"]),
+                                                 str(setup["time"])).strftime("%a %Y-%m-%d %H:%M"), tasks=tasks))
+            rec["changed"] = box.changed(list(opt["watch_paths"]))
+            earlier[SETUP_ID] = rec
+            run["tasks"].append(rec)
+            save()
+        for t in tasks:
             print(f"{rid} {level}: {t['id']} {t['task']}")
+            if SETUP_ID in earlier:
+                t = {**t, "after": [SETUP_ID, *t["after"]]}
+            _, state = box.shell(STATE)
             rec = run_task(box, model, system, t, str(plan_doc["reference_date"]), earlier, data_type,
-                           int(opt["max_steps"]))
+                           int(opt["max_steps"]), state=state.strip())
             rec["changed"] = box.changed(list(opt["watch_paths"]))
             earlier[str(t["id"])] = rec
             run["tasks"].append(rec)
@@ -269,6 +330,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
                     help="low, medium or high; repeat for several (config: execute.levels)")
     ap.add_argument("--uid", type=int, help="config: execute.uid")
     ap.add_argument("--max-steps", dest="max_steps", type=int, help="config: execute.max_steps")
+    ap.add_argument("--setup-steps", dest="setup_steps", type=int, help="config: execute.setup_steps")
     ap.add_argument("--command-timeout", dest="command_timeout", type=int, help="config: execute.command_timeout")
     ap.add_argument("--output-chars", dest="output_chars", type=int, help="config: execute.output_chars")
     ap.add_argument("--work-dir", dest="work_dir", help="config: execute.work_dir")
@@ -282,6 +344,8 @@ def options(cfg: config.Config, argv: Sequence[str] | None = None) -> dict[str, 
     for k in ("max_steps", "command_timeout", "output_chars"):
         if int(opt[k]) < 1:
             raise config.ConfigError(f"execute.{k} must be at least 1, got {opt[k]}")
+    if int(opt["setup_steps"]) < 0:
+        raise config.ConfigError(f"execute.setup_steps must be at least 0, got {opt['setup_steps']}")
     return opt
 
 

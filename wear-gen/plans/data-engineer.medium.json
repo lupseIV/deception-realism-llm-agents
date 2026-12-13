@@ -1,0 +1,47 @@
+{
+  "persona": "data-engineer",
+  "level": "medium",
+  "user": "mira.solberg",
+  "home": "/home/mira.solberg",
+  "hostname": "aster-de-03",
+  "reference_date": "2026-12-01",
+  "days_back": 120,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/data-engineer.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 120,
+      "time": "09:10",
+      "type": "git",
+      "task": "On fix/ua-bot-filter in ~/work/user-agent-pipelines, aligned dags/sql/check_ua_slice.sql with the headless-browser exclusion in dags/sql/normalize_user_agents.sql and noted the expected count difference in README.md; committed the fix.",
+      "after": []
+    },
+    {
+      "id": "t2",
+      "day": 62,
+      "time": "10:25",
+      "type": "git",
+      "task": "On feat/ua-daily-mart in ~/work/warehouse-models, applied the same headless-browser exclusion in models/staging/stg_ua_events.sql, added models/marts/ua_daily.sql for daily client and browser-family aggregates, and documented its columns in models/marts/schema.yml; committed the new mart.",
+      "after": [
+        "t1"
+      ]
+    },
+    {
+      "id": "t3",
+      "day": 5,
+      "time": "15:40",
+      "type": "git",
+      "task": "On feat/ua-daily-mart in ~/work/warehouse-models, updated analyses/ua_staging_daily_counts.sql and analyses/ua_batch_reconciliation.sql for ua_daily, using the 2026-10-21 and 2026-11-03 slices in ~/work/user-agent-pipelines/data/staging as reconciliation examples; committed the analysis changes.",
+      "after": [
+        "t1",
+        "t2"
+      ]
+    }
+  ],
+  "base": "wear-gen/bases/data-engineer.tar.gz"
+}

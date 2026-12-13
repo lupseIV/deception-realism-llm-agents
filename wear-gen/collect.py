@@ -70,6 +70,7 @@ class Entry:
     mode: int
     data: bytes = b""
     target: str = ""
+    mtime: float = 0.0   # as the container left it
 
 
 def read_home(tar: bytes, home: str) -> dict[str, Entry]:
@@ -86,11 +87,11 @@ def read_home(tar: bytes, home: str) -> dict[str, Entry]:
                 continue
             if m.isfile():
                 f = tf.extractfile(m)
-                out[rel] = Entry("file", m.mode, f.read() if f else b"")
+                out[rel] = Entry("file", m.mode, f.read() if f else b"", mtime=m.mtime)
             elif m.isdir():
-                out[rel] = Entry("dir", m.mode)
+                out[rel] = Entry("dir", m.mode, mtime=m.mtime)
             elif m.issym():
-                out[rel] = Entry("link", m.mode, target=m.linkname)
+                out[rel] = Entry("link", m.mode, target=m.linkname, mtime=m.mtime)
     return out
 
 
@@ -139,6 +140,8 @@ def history(run: Mapping[str, Any], opt: Mapping[str, Any], rng: random.Random, 
             lines.append(x)
 
     for rec in cast(list[dict[str, Any]], run["tasks"]):
+        if rec["id"] == execute.SETUP_ID:
+            continue  # the setup stands for months before the plan, not commands typed that morning
         typed = [(int(c["n"]), 0, "; ".join(s.strip() for s in str(c["cmd"]).splitlines() if s.strip()))
                  for c in rec["commands"]]
         typed += [(int(w["n"]), 1, f"{opt['editor']} ~/{str(w['path'])[len(home) + 1:]}") for w in rec["writes"]]
@@ -174,7 +177,9 @@ def bundle(run: Mapping[str, Any], tar: bytes, persona_xml: str, opt: Mapping[st
     hist = history_name(persona_xml)
     tasks = cast(list[dict[str, Any]], run["tasks"])
     text = history(run, opt, rng, home)
-    entries.pop(hist, None)
+    old = entries.pop(hist, None)
+    if run.get("base") and old is not None:  # the base's history comes first
+        text = old.data.decode("utf-8", "replace") + text
     if text:
         entries[hist] = Entry("file", 0o600, text.encode("utf-8"))
     hits = forbidden_in(entries, forbidden)
@@ -185,6 +190,8 @@ def bundle(run: Mapping[str, Any], tar: bytes, persona_xml: str, opt: Mapping[st
     records: list[dict[str, Any]] = []
     for rel, e in sorted(entries.items()):
         when, task = times.get(f"{home}/{rel}", (created, ACCOUNT))
+        if task == ACCOUNT and run.get("base"):  # untouched base path: its time, moved by execute
+            when = dt.datetime.fromtimestamp(int(e.mtime), dt.timezone.utc)
         if rel == hist:
             when, task = task_span(tasks[-1])[1], HISTORY
         r: dict[str, Any] = {"path": rel, "type": e.type, "mode": oct(stat.S_IMODE(e.mode)),

@@ -1,0 +1,26 @@
+{
+  "persona": "data-engineer",
+  "level": "low",
+  "user": "mira.solberg",
+  "home": "/home/mira.solberg",
+  "hostname": "aster-de-03",
+  "reference_date": "2026-12-01",
+  "days_back": 30,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/data-engineer.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 5,
+      "time": "10:35",
+      "type": "git",
+      "task": "Compared ua_events_2026-10-21.csv and ua_events_2026-11-03.csv in ~/work/user-agent-pipelines/data/staging with python3, then aligned the crawler exclusions in dags/sql/normalize_user_agents.sql with the headless-browser filter and updated dags/sql/check_ua_slice.sql. Committed the follow-up on fix/ua-bot-filter.",
+      "after": []
+    }
+  ],
+  "base": "wear-gen/bases/data-engineer.tar.gz"
+}

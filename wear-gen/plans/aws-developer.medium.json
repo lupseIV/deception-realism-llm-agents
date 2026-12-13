@@ -1,0 +1,46 @@
+{
+  "persona": "aws-developer",
+  "level": "medium",
+  "user": "elias.rook",
+  "home": "/home/elias.rook",
+  "hostname": "fen-devops-03",
+  "reference_date": "2026-12-01",
+  "days_back": 120,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/aws-developer.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 120,
+      "time": "09:15",
+      "type": "git",
+      "task": "Finish the billing-api-health-check branch in ~/work/fenwarden/billing-infrastructure: align the health-check settings in templates/billing-api-service.yaml with both parameter files and commit the result.",
+      "after": []
+    },
+    {
+      "id": "t2",
+      "day": 119,
+      "time": "14:05",
+      "type": "project",
+      "task": "Update ecs-service-stabilization.md and examples/service-steady.json in ~/work/fenwarden/runbooks for the revised billing-api health check, run scripts/check-service-state.py against the example, and commit both changes.",
+      "after": [
+        "t1"
+      ]
+    },
+    {
+      "id": "t3",
+      "day": 7,
+      "time": "10:20",
+      "type": "git",
+      "task": "Merge billing-api-health-check into main in ~/work/fenwarden/billing-infrastructure, then document the health-check parameter rules in parameters/README.md and commit that clarification.",
+      "after": [
+        "t1"
+      ]
+    }
+  ],
+  "base": "wear-gen/bases/aws-developer.tar.gz"
+}

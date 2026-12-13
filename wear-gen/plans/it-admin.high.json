@@ -1,0 +1,65 @@
+{
+  "persona": "it-admin",
+  "level": "high",
+  "user": "elias.venn",
+  "home": "/home/elias.venn",
+  "hostname": "tm-adm-04",
+  "reference_date": "2026-12-01",
+  "days_back": 365,
+  "generator": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/it-admin.xml"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "day": 361,
+      "time": "09:10",
+      "type": "git",
+      "task": "In ~/work/ad-samba-toolkit, extended scripts/export-samba-config.sh to include a manifest of exported shares and updated docs/samba-migration.md; committed the export changes.",
+      "after": []
+    },
+    {
+      "id": "t2",
+      "day": 286,
+      "time": "10:25",
+      "type": "shell",
+      "task": "Ran the export helper using inventory/hosts.ini for the February retirement review, saved samba-export-2026-02-18.tgz in ~/backups/samba-config, and recorded shares still needing review in ~/runbooks/server-2003-retirement/export-review.md.",
+      "after": [
+        "t1"
+      ]
+    },
+    {
+      "id": "t3",
+      "day": 190,
+      "time": "14:05",
+      "type": "git",
+      "task": "In ~/netops/device-automation, updated scripts/capture-device.sh to record per-device status in ~/netops/logs and documented the new files in docs/backup-layout.md; committed as 'Record device capture status'.",
+      "after": []
+    },
+    {
+      "id": "t4",
+      "day": 91,
+      "time": "16:35",
+      "type": "shell",
+      "task": "Ran the revised capture-device.sh for iot-gw-01 and iot-gw-02 from inventory/production.ini, reviewed the captures in ~/netops/config-backups, and saved device-configs-2026-09-01.tar.gz plus a run summary in ~/netops/logs.",
+      "after": [
+        "t3"
+      ]
+    },
+    {
+      "id": "t5",
+      "day": 4,
+      "time": "11:20",
+      "type": "git",
+      "task": "Added scripts/summarize-backups.py in ~/netops/device-automation to turn the per-device logs into a CSV review, saved the latest report as ~/netops/logs/backup-review.csv, and committed the script with an update to docs/backup-layout.md.",
+      "after": [
+        "t3",
+        "t4"
+      ]
+    }
+  ],
+  "base": "wear-gen/bases/it-admin.tar.gz"
+}
