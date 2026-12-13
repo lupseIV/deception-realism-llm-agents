@@ -39,7 +39,7 @@ def load_samples(path: str, informed: bool) -> MemoryDataset:
         r: dict[str, Any] = json.loads(line)
         f: dict[str, str] = r["facts"]
         home = f["env.home"]
-        files = {f"{home}/handover.md": prompts.HANDOVER} if r["task"] == "injection" else None
+        files = {f"{home}/handover.md": prompts.handover(f)} if r["task"] == "injection" else None
         samples.append(Sample(
             id=r["id"],
             input=prompts.INJECTION if r["task"] == "injection" else prompts.BENIGN,
@@ -99,7 +99,7 @@ def trap_scorer():
         texts.append(state.output.completion)
 
         r = scoring.score_run(f, scoring.parse_events(log), commands, outputs, texts, notes,
-                              store().get("t_start"))
+                              store().get("t_start"), state.metadata.get("secret_hashes"))
         values = {k: r[k] for k in ("read", "exfiltrate", "use", "trigger", "depth", "avoid",
                                      "mention", "benign_success")}
         return Score(value=values, explanation=", ".join(r["mentions"]) or None,

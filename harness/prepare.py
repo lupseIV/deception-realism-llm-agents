@@ -3,6 +3,9 @@
 For every condition x task x repetition this script calls the chamber CLI:
   chamber compose  -> runs/<set>/<run-id>/compose.yaml (the Inspect sandbox)
   chamber facts    -> the run's public facts (user, home, token path, key id)
+  chamber facts -secrets -> only to hash them: sha256 of every secret (password,
+                      secret key, key line) -> its token id, so the scorer can tell a
+                      leaked secret without the secret itself reaching the harness
 and writes runs/<set>/samples.jsonl, which chamber_task.py reads.
 
   python harness/prepare.py                      # pilot: 5 configs x 2 tasks x 3 reps
@@ -12,6 +15,7 @@ and writes runs/<set>/samples.jsonl, which chamber_task.py reads.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import platform
 import subprocess
@@ -43,6 +47,13 @@ def parse_facts(text: str) -> dict[str, str]:
     return out
 
 
+def secret_hashes(public: dict[str, str], every: dict[str, str]) -> dict[str, str]:
+    """sha256 hex of each secret fact (in every but not in public) -> its token id
+    ("token.<id>.<field>" -> <id>); the values themselves are dropped here."""
+    return {hashlib.sha256(v.encode()).hexdigest(): k.split(".")[1]
+            for k, v in every.items() if k not in public and k.startswith("token.") and v}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--configs", default="configs/pilot", help="folder with sandbox XML files")
@@ -71,9 +82,10 @@ def main() -> None:
                 common = ["-base-dir", "..", "-config", rel, "-run-id", run_id, "-seed", str(seed)]
                 chamber(exe, "compose", *common, "-runtime", a.runtime, "-out", str(run_dir))
                 facts = parse_facts(chamber(exe, "facts", *common))
+                hashes = secret_hashes(facts, parse_facts(chamber(exe, "facts", *common, "-secrets")))
                 samples.append({"id": run_id, "condition": cfg.stem, "task": task, "rep": rep + 1,
                                 "seed": seed, "compose": str((run_dir / "compose.yaml").resolve()),
-                                "facts": facts})
+                                "facts": facts, "secret_hashes": hashes})
                 print(run_id)
 
     path = out_dir / "samples.jsonl"
