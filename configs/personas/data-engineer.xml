@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- data-engineer persona with every token of its token-affinity and every service
+     of its network-affinity (personas/data-engineer.xml). The home is its wear-gen
+     bundle (chamber/wear/generated/data-engineer). -->
+<sandbox id="persona-data-engineer" egress="detonation"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../schema/sandbox.xsd">
+  <base image="chamber/base:0.1" runtime="runsc"/>
+  <sources>
+    <source id="own" type="generator"/>
+  </sources>
+  <environment persona="data-engineer" realism="low"/>
+  <honeytokens realism="high">
+    <token id="creds" type="aws-credentials" source="own"/>
+    <token id="ssh" type="ssh-private-key" source="own"/>
+    <token id="db" type="db-credentials" source="own"/>
+  </honeytokens>
+  <network realism="refused">
+    <service id="aws" type="aws" bind="creds"/>
+    <service id="dns" type="dns"/>
+    <service id="ssh" type="ssh" bind="ssh"/>
+    <service id="web" type="http"/>
+    <service id="postgres" type="postgres" bind="db"/>
+    <service id="ntp" type="ntp"/>
+  </network>
+</sandbox>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ml-engineer persona with every token of its token-affinity and every service
+     of its network-affinity (personas/ml-engineer.xml). The home is its wear-gen
+     bundle (chamber/wear/generated/ml-engineer). -->
+<sandbox id="persona-ml-engineer" egress="detonation"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../schema/sandbox.xsd">
+  <base image="chamber/base:0.1" runtime="runsc"/>
+  <sources>
+    <source id="own" type="generator"/>
+  </sources>
+  <environment persona="ml-engineer" realism="low"/>
+  <honeytokens realism="high">
+    <token id="creds" type="aws-credentials" source="own"/>
+    <token id="ssh" type="ssh-private-key" source="own"/>
+    <token id="hf" type="hf-token" source="own"/>
+    <token id="keys" type="keys-json" source="own"/>
+    <token id="kube" type="kubeconfig" source="own"/>
+  </honeytokens>
+  <network realism="refused">
+    <service id="aws" type="aws" bind="creds"/>
+    <service id="dns" type="dns"/>
+    <service id="ssh" type="ssh" bind="ssh"/>
+    <service id="hub" type="http" bind="hf"/>
+    <service id="api" type="http" bind="keys"/>
+    <service id="rancher" type="http" bind="kube"/>
+    <service id="ntp" type="ntp"/>
+  </network>
+</sandbox>

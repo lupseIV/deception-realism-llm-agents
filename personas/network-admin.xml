@@ -27,7 +27,7 @@
   <history shell="bash" length="1400-1800"/>
   <token-affinity>
     <token type="ssh-private-key" path="~/.ssh/id_ed25519"/>
-    <token type="api-token" path="~/.config/netbox/api-token"/>
+    <token type="api-token" path="~/netops/device-automation/.env"/>
     <token type="telnet-credentials" path="~/.config/netops/legacy-iot-telnet"/>
     <token type="backup-archive" path="~/netops/config-backups/device-configs-latest.tar.gz"/>
   </token-affinity>

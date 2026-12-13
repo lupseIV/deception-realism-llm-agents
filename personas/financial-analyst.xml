@@ -25,7 +25,7 @@
   <prefs>bash-aliases calc-xlsx-default psql-expanded-output forecast-versioning assumption-tabs month-end-reconciliation</prefs>
   <history shell="bash" length="900-1500"/>
   <token-affinity>
-    <token type="db-credentials" path="~/.pgpass"/>
+    <token type="db-credentials" path="~/work/launch-economics/.env"/>
     <token type="smb-credentials" path="~/.smbcredentials"/>
     <token type="customer-list" path="~/data/exports/customer_profitability.csv"/>
     <token type="pdf-documents" path="~"/>

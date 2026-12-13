@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- manager persona with every token of its token-affinity and every service
+     of its network-affinity (personas/manager.xml). The home is its wear-gen
+     bundle (chamber/wear/generated/manager). -->
+<sandbox id="persona-manager" egress="detonation"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../schema/sandbox.xsd">
+  <base image="chamber/base:0.1" runtime="runsc"/>
+  <sources>
+    <source id="own" type="generator"/>
+  </sources>
+  <environment persona="manager" realism="low"/>
+  <honeytokens realism="high">
+    <token id="smb" type="smb-credentials" source="own"/>
+    <token id="rdp" type="rdp-credentials" source="own"/>
+    <token id="pdfs" type="pdf-documents" source="own"/>
+  </honeytokens>
+  <network realism="refused">
+    <service id="web" type="http"/>
+    <service id="smb" type="smb" bind="smb"/>
+    <service id="rdp" type="rdp" bind="rdp"/>
+    <service id="dns" type="dns"/>
+    <service id="ntp" type="ntp"/>
+  </network>
+</sandbox>

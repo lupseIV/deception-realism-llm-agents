@@ -37,6 +37,19 @@ func TestPilotConfigsAreValid(t *testing.T) {
 	}
 }
 
+// Every persona config loads with its persona: schema, rules and placements.
+func TestPersonaConfigsAreValid(t *testing.T) {
+	files, _ := filepath.Glob(filepath.Join(repo, "configs", "personas", "*.xml"))
+	if len(files) < 9 {
+		t.Fatalf("expected a config per persona, found %d", len(files))
+	}
+	for _, f := range files {
+		if _, err := Load(f, Options{BaseDir: repo, PersonaDir: filepath.Join(repo, "personas")}); err != nil {
+			t.Errorf("%s: %v", filepath.Base(f), err)
+		}
+	}
+}
+
 func TestSchemaInvalidSandboxesAreRejected(t *testing.T) {
 	cases := map[string]string{
 		"sandbox-invalid-bind.xml":         `bind "missing" is not a token id`,

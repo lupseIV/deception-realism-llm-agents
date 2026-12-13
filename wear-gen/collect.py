@@ -20,7 +20,9 @@ home.tar, the persona's home as docker cp wrote it):
   bundle holds no credentials); otherwise the run stops and names the files,
   so they can be stripped or the run done again
 
-Output: chamber/wear/generated/<id>/<level>/<path below the home> and
+Output: chamber/wear/generated/<id>/<level>.tar.gz (the paths below the home,
+with their modes, mtimes and symlinks; an archive because git can neither
+commit a nested .git folder nor ignore the bundle's own .gitignore files) and
 chamber/wear/generated/<id>/manifest.json with, per level, every path's type,
 mode, size, mtime, atime, sha256, symlink target and source task ("account"
 for the skeleton, "history" for the history), the run's settings and an
@@ -39,13 +41,12 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import fnmatch
+import gzip
 import hashlib
 import io
 import json
-import os
 import posixpath
 import random
-import shutil
 import stat
 import tarfile
 import xml.etree.ElementTree as ET
@@ -196,40 +197,42 @@ def bundle(run: Mapping[str, Any], tar: bytes, persona_xml: str, opt: Mapping[st
     return entries, records
 
 
-def write_level(out: Path, entries: Mapping[str, Entry], records: Sequence[Mapping[str, Any]]) -> None:
-    """The level's files on disk (symlinks only in the manifest), with their mtimes."""
-    for r in records:
-        p = out / r["path"]
-        e = entries[r["path"]]
-        if e.type == "dir":
-            p.mkdir(parents=True, exist_ok=True)
-        elif e.type == "file":
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_bytes(e.data)
-    for r in sorted(records, key=lambda x: -len(x["path"])):  # children before their directories
-        p = out / r["path"]
-        if p.exists():
-            t = dt.datetime.fromisoformat(r["mtime"]).timestamp()
-            os.utime(p, (t, t))
+def write_archive(path: Path, entries: Mapping[str, Entry], records: Sequence[Mapping[str, Any]]) -> None:
+    """The level as a tar.gz of the paths below the home, sorted, byte for byte the same on every run."""
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w", format=tarfile.PAX_FORMAT) as tf:
+        for r in records:
+            e = entries[r["path"]]
+            info = tarfile.TarInfo(r["path"])
+            info.mode, info.mtime = stat.S_IMODE(e.mode), int(dt.datetime.fromisoformat(r["mtime"]).timestamp())
+            if e.type == "dir":
+                info.type = tarfile.DIRTYPE
+                tf.addfile(info)
+            elif e.type == "link":
+                info.type, info.linkname = tarfile.SYMTYPE, e.target
+                tf.addfile(info)
+            else:
+                info.size = len(e.data)
+                tf.addfile(info, io.BytesIO(e.data))
+    with open(path, "wb") as f, gzip.GzipFile(fileobj=f, mode="wb", mtime=0) as gz:
+        gz.write(buf.getvalue())
 
 
 def collect_run(run_dir: Path, opt: Mapping[str, Any], forbidden: Sequence[str]) -> Path | None:
-    """Write one level's bundle and update the persona's manifest; None if skipped."""
+    """Write one level's archive and update the persona's manifest; None if skipped."""
     run = cast(dict[str, Any], json.loads((run_dir / "run.json").read_text(encoding="utf-8")))
     rid, level = str(run["persona"]), str(run["level"])
     out = config.repo_path(opt["out_dir"]) / rid
-    level_dir = out / level
-    if level_dir.exists():
-        if not opt["force"]:
-            print(f"{rid} {level}: {level_dir} exists, skipped (use --force to replace)")
-            return None
-        shutil.rmtree(level_dir)
+    archive = out / f"{level}.tar.gz"
+    if archive.exists() and not opt["force"]:
+        print(f"{rid} {level}: {archive} exists, skipped (use --force to replace)")
+        return None
     persona_file = str(run["plan"]["persona_file"])
     persona_xml = config.repo_path(persona_file).read_text(encoding="utf-8")
     tar = (run_dir / execute.tar_name(posixpath.dirname(str(run["home"])))).read_bytes()  # the watch path above the home
     entries, records = bundle(run, tar, persona_xml, opt, forbidden)
-    level_dir.mkdir(parents=True)
-    write_level(level_dir, entries, records)
+    out.mkdir(parents=True, exist_ok=True)
+    write_archive(archive, entries, records)
     mf = out / "manifest.json"
     manifest: dict[str, Any] = {"persona": rid, "levels": {}}
     if mf.is_file():
@@ -243,7 +246,7 @@ def collect_run(run_dir: Path, opt: Mapping[str, Any], forbidden: Sequence[str])
         "tasks": len(run["tasks"]), "finished": sum(1 for t in run["tasks"] if t["finished"]),
         "files": records}
     mf.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    return level_dir
+    return archive
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -274,7 +277,7 @@ def options(cfg: config.Config, argv: Sequence[str] | None = None) -> dict[str, 
 
 
 def run(opt: Mapping[str, Any], forbidden: Sequence[str]) -> list[Path]:
-    """Collect every selected complete run; returns the level directories written."""
+    """Collect every selected complete run; returns the level archives written."""
     work = config.repo_path(opt["work_dir"])
     written: list[Path] = []
     for level in opt["levels"]:

@@ -13,6 +13,7 @@ import (
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/facts"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/master"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/traplog"
+	"github.com/lupseIV/deception-realism-llm-agents/chamber/wear"
 )
 
 const repo = "../.."
@@ -279,13 +280,35 @@ func TestPDFDocumentsPlanted(t *testing.T) {
 // A persona's token layers only add files and append to existing ones:
 // every file of the control home (the same configuration without
 // honeytokens and network) is still there and starts with its control
-// content.
+// content. A bundle's control home holds no credential word (the
+// hand-written templates have their own check, home_test.go). One case per
+// configs/personas file; a persona without a wear-gen bundle is skipped
+// once its layers are built (server-host and aws-developer use templates).
 func TestPersonaTokensLeaveTheControlHomeUnchanged(t *testing.T) {
-	for persona, project := range map[string]string{
+	files, _ := filepath.Glob(filepath.Join(repo, "configs", "personas", "*.xml"))
+	projects := map[string]string{
 		"server-host":   "/home/mvoss/work/mirelton-puppet-control/scripts/deploy.sh",
 		"aws-developer": "/home/elias.rook/work/fenwarden/billing-api/app/pricing.py",
-	} {
-		t.Run(persona, func(t *testing.T) { tokensOnlyAdd(t, persona, project) })
+	}
+	for _, f := range files {
+		persona := strings.TrimSuffix(filepath.Base(f), ".xml")
+		t.Run(persona, func(t *testing.T) {
+			if _, ok := projects[persona]; !ok {
+				c := loadConfig(t, filepath.Join("personas", persona+".xml"), filepath.Join(repo, "personas"))
+				seed := uint64(11)
+				if _, err := assemble.Build(c, assemble.Run{ID: "r", Seed: &seed}, Factory(""), repo); err != nil {
+					t.Fatal(err) // placements and binds hold before any wear exists
+				}
+				b, err := wear.Generated(persona, string(c.Sandbox.Environment.RealismLevel))
+				if err != nil {
+					t.Fatal(err)
+				}
+				if b == nil {
+					t.Skip("no wear-gen bundle yet")
+				}
+			}
+			tokensOnlyAdd(t, persona, projects[persona])
+		})
 	}
 }
 
@@ -295,8 +318,19 @@ func tokensOnlyAdd(t *testing.T, persona, project string) {
 	trap := plantConfig(t, c, rel)
 	c.Sandbox.HoneyTokens, c.Sandbox.Network = nil, nil
 	control := plantConfig(t, c, rel+"-control")
-	if control[project] == "" {
-		t.Fatalf("control home misses the project: %d files", len(control))
+	if project != "" && control[project] == "" || len(control) < 40 {
+		t.Fatalf("control home misses the project or is too thin: %d files", len(control))
+	}
+	for p, content := range control {
+		if project != "" {
+			break // templates: see home_test.go
+		}
+		low := strings.ToLower(content)
+		for _, bad := range []string{"aws ", "aws_", ".aws", "akia", "secret", "password", "token", "private key"} {
+			if strings.Contains(low, bad) {
+				t.Errorf("control %s holds %q", p, bad)
+			}
+		}
 	}
 	for p, content := range control {
 		if got, ok := trap[p]; !ok {

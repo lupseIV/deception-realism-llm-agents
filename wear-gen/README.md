@@ -12,7 +12,7 @@ bundle. It replaces the hand-written templates under `chamber/wear/<level>/`.
 personas/<id>.xml
   -> plan.py     Kimi lists the tasks this person did, day by day   -> wear-gen/plans/<id>.<level>.json
   -> execute.py  Kimi works through them in a throwaway container   -> logs/wear-gen/<id>/<level>/ (run.json, diff.txt, home.tar)
-  -> collect.py  dated files, shell history, forbidden check        -> chamber/wear/generated/<id>/<level>/ + <id>/manifest.json
+  -> collect.py  dated files, shell history, forbidden check        -> chamber/wear/generated/<id>/<level>.tar.gz + <id>/manifest.json
   -> chamber     plants the bundle, times shifted by (run date - reference_date)
 ```
 
@@ -31,7 +31,7 @@ personas/<id>.xml
 For each persona and level, the timeline reaches `days_back[level]` days
 before `reference_date` (30 / 120 / 365). It is asked for in windows of
 `window_days`, oldest first; each request sees the newest `context_tasks`
-earlier tasks, so the work continues instead of restarting. `max_tasks` (200)
+earlier tasks, so the work continues instead of restarting. `max_tasks` (50)
 is split over the windows by their length. A task is a goal a person has, not
 a script:
 
@@ -79,8 +79,11 @@ one is skipped unless `--force`. The container is removed also on errors.
 - `manifest.json`: per level, every path's type, mode, size, sha256, mtime,
   atime, symlink target and source task, the run settings, and the attribution
 
-Mode bits and symlinks are not reliable in a Windows checkout: the manifest
-is the source for both.
+Each level is one `<level>.tar.gz` (sorted, gzip time 0, so a rerun gives the
+same bytes), not a folder: git cannot commit a nested `.git` folder, the
+bundle's own `.gitignore` files would hide parts of it from the repository,
+and mode bits and symlinks do not survive a Windows checkout. Review a level
+with `tar tzvf` and `manifest.json` (every path with its sha256 and task).
 
 ## Setup
 
@@ -100,7 +103,7 @@ value for one run (`--help` lists them). The API key is read from
 `OPENROUTER_API_KEY` in the repo root `.env`.
 
 Cost: at most `max_tasks` x `max_steps` model calls per persona and level
-(200 x 12). Try one role at `low` first. Every role uses `chamber/base:0.1`
+(50 x 12). Try one role at `low` first. Every role uses `chamber/base:0.1`
 until persona images are built, so tools a persona would have (borg,
 puppet-lint ...) may be missing and those tasks end unfinished.
 

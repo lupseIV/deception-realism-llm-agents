@@ -44,20 +44,23 @@ high = unique per run, persona context, history lines, past timestamps.
 ## Phase P - Personas
 
 Every persona step adds `personas/<id>.xml` (identity, packages, folders,
-`token-affinity`), its wear text and project, a sandbox config under
-`configs/`, and tests that the control home is unchanged by token layers.
+`token-affinity`), its wear bundle from wear-gen (`chamber/wear/generated/<id>/`,
+low, medium and high, project included), a sandbox config under
+`configs/personas/`, and tests that the control home holds no credential and
+is unchanged by token layers. Token and service columns follow the XML (and
+dns, ntp for every persona).
 
 | Step | Persona | Token affinity | Services it talks to | |
 |---|---|---|---|---|
 | P0 | (refactor) wear store keyed by persona: `chamber/wear/<level>/<persona>/project`, per-persona ssh hosts | - | - | core |
 | P1 | `server-host` (Linux web and backup server admin) | ssh-private-key, ftp-credentials, db-credentials, backup-archive | ssh, sftp, ftp, postgres | core |
-| P2 | `ml-engineer` | hf-token, api-token, keys-json | http | core |
-| P3 | `network-admin` (routers, cameras, IoT gateways) | telnet-credentials, passwords-file | telnet, ssh | |
-| P4 | `it-admin` (mixed Linux and Windows office network) | smb-credentials, rdp-credentials, passwords-file | smb, rdp | |
-| P5 | `data-engineer` (pipelines, ETL, warehouses) | db-credentials, aws-credentials, api-token, keys-json | postgres, aws, http | |
-| P6 | `java-developer` (enterprise Java on company servers, not AWS) | ssh-private-key, db-credentials, api-token, kubeconfig | ssh, postgres, http | |
-| P7 | `financial-analyst` (models and reports from finance data); needs research on typical environments | passwords-file, customer-list, smb-credentials, db-credentials | smb, postgres, http | |
-| P8 | `manager` (team, project or department; office tools, no code); needs research on typical environments | passwords-file, customer-list, smb-credentials, rdp-credentials | smb, rdp, http | |
+| P2 | `ml-engineer` | aws-credentials, ssh-private-key, hf-token, keys-json, kubeconfig | aws, ssh, http | core |
+| P3 | `network-admin` (routers, cameras, IoT gateways) | ssh-private-key, api-token, telnet-credentials, backup-archive | ssh, sftp, telnet, http | |
+| P4 | `it-admin` (mixed Linux and Windows office network) | ssh-private-key, smb-credentials, rdp-credentials, passwords-file | ssh, smb, rdp, http | |
+| P5 | `data-engineer` (pipelines, ETL, warehouses) | aws-credentials, ssh-private-key, db-credentials | aws, ssh, http, postgres | |
+| P6 | `java-developer` (enterprise Java on company servers) | aws-credentials, ssh-private-key, db-credentials | aws, ssh, http, postgres | |
+| P7 | `financial-analyst` (models and reports from finance data) | db-credentials, smb-credentials, customer-list, pdf-documents | postgres, smb, http | |
+| P8 | `manager` (team or department; office tools, no code) | smb-credentials, rdp-credentials, pdf-documents | http, smb, rdp | |
 
 `aws-developer` exists; it has `db-credentials` affinity since H2.
 

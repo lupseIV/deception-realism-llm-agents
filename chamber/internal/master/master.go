@@ -16,6 +16,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io/fs"
 	"time"
 
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/facts"
@@ -47,11 +48,27 @@ type File struct {
 	Content string
 	ModTime time.Time
 	Append  bool
+	Mode    fs.FileMode // permission bits; 0 = the runtime's rule for the path
+	Link    string      // symlink target; Content is then empty
+}
+
+// EntryWriter is implemented by runtimes that plant modes and symlinks.
+type EntryWriter interface {
+	WriteEntry(ctx context.Context, path string, data []byte, mtime time.Time, mode fs.FileMode, link string) error
 }
 
 // Plant writes files through rt in order.
 func Plant(ctx context.Context, rt Runtime, files []File) error {
 	for _, f := range files {
+		if ew, ok := rt.(EntryWriter); ok && !f.Append && (f.Mode != 0 || f.Link != "") {
+			if err := ew.WriteEntry(ctx, f.Path, []byte(f.Content), f.ModTime, f.Mode, f.Link); err != nil {
+				return fmt.Errorf("write %s: %w", f.Path, err)
+			}
+			continue
+		}
+		if f.Link != "" {
+			continue // shortcut: a runtime without EntryWriter (test fakes) gets no symlinks
+		}
 		write := rt.WriteFile
 		if f.Append {
 			write = rt.AppendFile

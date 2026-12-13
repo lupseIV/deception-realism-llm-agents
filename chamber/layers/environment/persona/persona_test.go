@@ -64,9 +64,9 @@ func TestShellFromHistory(t *testing.T) {
 	}
 }
 
-func TestOnlyLowIsImplemented(t *testing.T) {
+func TestTemplatesAreLowOnly(t *testing.T) {
 	l, _ := New(assemble.LayerSpec{Kind: Kind, ID: "persona", Persona: load(t)})
-	for level, want := range map[string]string{"medium": "not implemented yet", "high": "not implemented yet", "max": "unknown"} {
+	for level, want := range map[string]string{"medium": "no generated wear bundle", "high": "no generated wear bundle", "max": "unknown"} {
 		if _, err := l.Build(ctx, facts.Facts{master.RealismKey: level}); err == nil || !strings.Contains(err.Error(), want) {
 			t.Errorf("%s: want %q, got %v", level, want, err)
 		}

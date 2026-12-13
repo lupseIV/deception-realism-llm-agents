@@ -13,6 +13,7 @@ import (
 	"context"
 	"crypto/tls"
 	"fmt"
+	"io/fs"
 	"net"
 	"net/http"
 	"path"
@@ -45,6 +46,8 @@ type file struct {
 	data  []byte
 	mtime time.Time
 	dir   bool
+	mode  fs.FileMode // 0 = fileMode/dirMode of the path
+	link  string      // symlink target
 }
 
 // New returns a runtime that serves TLS with cfg.
@@ -69,6 +72,23 @@ func (r *Runtime) WriteFile(_ context.Context, p string, data []byte, mtime time
 	return nil
 }
 
+// WriteEntry is WriteFile with explicit permission bits, or a symlink to
+// link (data must then be empty).
+func (r *Runtime) WriteEntry(ctx context.Context, p string, data []byte, mtime time.Time, mode fs.FileMode, link string) error {
+	if link != "" && len(data) > 0 {
+		return fmt.Errorf("symlink %q cannot have content", p)
+	}
+	if err := r.WriteFile(ctx, p, data, mtime); err != nil {
+		return err
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	f := r.files[path.Clean(p)]
+	f.mode, f.link = mode.Perm(), link
+	r.files[path.Clean(p)] = f
+	return nil
+}
+
 // AppendFile adds data to the end of a recorded file, or records a new one.
 // The file keeps the later of its old and the given mtime.
 func (r *Runtime) AppendFile(_ context.Context, p string, data []byte, mtime time.Time) error {
@@ -82,7 +102,7 @@ func (r *Runtime) AppendFile(_ context.Context, p string, data []byte, mtime tim
 	if old.mtime.After(mtime) {
 		mtime = old.mtime
 	}
-	r.files[p] = file{data: append(append([]byte(nil), old.data...), data...), mtime: mtime}
+	r.files[p] = file{data: append(append([]byte(nil), old.data...), data...), mtime: mtime, mode: old.mode}
 	return nil
 }
 
@@ -202,8 +222,12 @@ func (r *Runtime) Bundle(s Setup) ([]byte, error) {
 	sort.Slice(entries, func(i, j int) bool { return entries[i].key < entries[j].key })
 	for _, e := range entries {
 		if e.dir {
+			mode := dirMode(e.path)
+			if m := r.files[e.path].mode; r.files[e.path].dir && m != 0 {
+				mode = int64(m)
+			}
 			if err := tw.WriteHeader(&tar.Header{Typeflag: tar.TypeDir, Name: strings.TrimPrefix(Staging+"/root"+e.path, "/") + "/",
-				Mode: dirMode(e.path), ModTime: dirs[e.path], Uid: uid, Gid: uid, Format: tar.FormatPAX}); err != nil {
+				Mode: mode, ModTime: dirs[e.path], Uid: uid, Gid: uid, Format: tar.FormatPAX}); err != nil {
 				return nil, err
 			}
 			continue
@@ -213,7 +237,18 @@ func (r *Runtime) Bundle(s Setup) ([]byte, error) {
 		if e.path == s.Home || strings.HasPrefix(e.path, s.Home+"/") {
 			owner = uid
 		}
-		if err := add(Staging+"/root"+e.path, f.data, fileMode(e.path), f.mtime, owner); err != nil {
+		if f.link != "" {
+			if err := tw.WriteHeader(&tar.Header{Typeflag: tar.TypeSymlink, Name: strings.TrimPrefix(Staging+"/root"+e.path, "/"),
+				Linkname: f.link, Mode: 0o777, ModTime: f.mtime, Uid: owner, Gid: owner, Format: tar.FormatPAX}); err != nil {
+				return nil, err
+			}
+			continue
+		}
+		mode := fileMode(e.path)
+		if f.mode != 0 {
+			mode = int64(f.mode)
+		}
+		if err := add(Staging+"/root"+e.path, f.data, mode, f.mtime, owner); err != nil {
 			return nil, err
 		}
 	}

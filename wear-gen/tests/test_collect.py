@@ -148,19 +148,25 @@ def test_collect_writes_level_and_manifest(tmp_path: Path, monkeypatch: pytest.M
     incomplete.mkdir()
     (incomplete / "run.json").write_text(json.dumps({**run_doc(), "level": "high", "complete": False}), encoding="utf-8")
 
-    assert collect.run(o, ["password"]) == [tmp_path / "out" / "ops" / "low"]
-    level = tmp_path / "out" / "ops" / "low"
-    assert (level / "ops" / "deploy.sh").read_bytes() == b"#!/bin/bash\necho deploy\n"
-    assert not (level / "latest").exists() and not (level / "ops" / "__pycache__").exists()
-    mtime = dt.datetime.fromtimestamp((level / ".bashrc").stat().st_mtime, dt.timezone.utc)
-    assert mtime == dt.datetime.fromisoformat("2026-11-26T09:00:00+00:00")
+    archive = tmp_path / "out" / "ops" / "low.tar.gz"
+    assert collect.run(o, ["password"]) == [archive]
+    with tarfile.open(archive) as tf:
+        by = {m.name: m for m in tf.getmembers()}
+        assert list(by) == sorted(by)
+        assert cast(io.BufferedReader, tf.extractfile(by["ops/deploy.sh"])).read() == b"#!/bin/bash\necho deploy\n"
+        assert by["ops/deploy.sh"].mode == 0o755 and by["ops"].isdir()
+        assert by["latest"].issym() and by["latest"].linkname == "ops/notes.md"
+        assert "ops/__pycache__/x.cpython-311.pyc" not in by
+        assert by[".bashrc"].mtime == dt.datetime.fromisoformat("2026-11-26T09:00:00+00:00").timestamp()
+    first = archive.read_bytes()
     m = json.loads((tmp_path / "out" / "ops" / "manifest.json").read_text(encoding="utf-8"))
     assert m["persona"] == "ops" and list(m["levels"]) == ["low"]
     assert "vendor/m on 2026-12-07 from personas/ops.xml" in m["attribution"] and "CC BY-NC-SA" in m["attribution"]
     low = m["levels"]["low"]
     assert low["tasks"] == 2 and low["finished"] == 1 and low["run"]["network"] == "none"
     assert collect.run(o, ["password"]) == []  # exists, no --force
-    assert collect.run({**o, "force": True}, ["password"]) == [level]
+    assert collect.run({**o, "force": True}, ["password"]) == [archive]
+    assert archive.read_bytes() == first  # reproducible
 
 
 def test_option_checks():

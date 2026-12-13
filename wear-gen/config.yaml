@@ -39,7 +39,7 @@ plan:                         # plan.py
     low: 30
     medium: 120
     high: 365
-  max_tasks: 200              # tasks per persona and level, split over the windows by days (--max-tasks)
+  max_tasks: 50               # tasks per persona and level, split over the windows by days (--max-tasks)
   tasks_per_day: 4            # tasks on a busy working day                          (--tasks-per-day)
   window_days: 14             # days planned per model call; later calls see the earlier tasks (--window-days)
   context_tasks: 20           # earlier tasks shown to the next call, newest last    (--context-tasks)

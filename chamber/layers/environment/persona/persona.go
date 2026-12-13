@@ -2,13 +2,13 @@
 // sandbox user and machine.
 //
 //	every level  identity (hostname, user account, uid, home, login shell)
-//	             and the baseline home: persona-shaped dotfiles, shell
-//	             history, editor state and the project under ~/work, with
-//	             past timestamps (see home.go). Control gets it too, so the
-//	             conditions differ only by the honeytoken.
-//	low          the baseline only
-//	medium       plus the persona's other folders and apps (not implemented yet)
-//	high         plus logs and longer aging (not implemented yet)
+//	             and the home. Control gets it too, so the conditions
+//	             differ only by the honeytoken.
+//
+// The home is the persona's wear-gen bundle for the level (chamber/wear/
+// generated, see bundle.go): 30, 120 or 365 days of generated work at low,
+// medium and high. A persona without a bundle gets the hand-written
+// baseline (home.go), at low only.
 package persona
 
 import (
@@ -63,22 +63,31 @@ func (l *Layer) Kind() string { return Kind }
 // Build exports the user and machine facts for the runtime and builds the
 // baseline home.
 func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
-	switch level := in[master.RealismKey]; level {
-	case string(config.EnvRealismLevelLow):
-	case string(config.EnvRealismLevelMedium), string(config.EnvRealismLevelHigh):
-		return nil, fmt.Errorf("environment realism %q is not implemented yet", level)
-	default:
+	level := in[master.RealismKey]
+	if !config.EnvRealismLevel(level).Valid() {
 		return nil, fmt.Errorf("unknown environment realism %q", level)
 	}
 	id := l.persona.Identity
 	home := "/home/" + id.User
-	w, err := wear.OpenFor(in[master.RealismKey], string(l.persona.ID))
-	if err != nil {
+	b, err := wear.Generated(string(l.persona.ID), level)
+	switch {
+	case err != nil:
 		return nil, err
-	}
-	g := newHomeGen(l.persona, l.now())
-	if l.files, err = baselineFiles(newHomeCtx(l.persona, home), g, w); err != nil {
-		return nil, err
+	case b != nil:
+		if l.files, err = bundleFiles(b, id.User, home, l.now()); err != nil {
+			return nil, err
+		}
+	case level != string(config.EnvRealismLevelLow):
+		return nil, fmt.Errorf("persona %q has no generated wear bundle for environment realism %q", l.persona.ID, level)
+	default:
+		w, err := wear.OpenFor(level, string(l.persona.ID))
+		if err != nil {
+			return nil, err
+		}
+		g := newHomeGen(l.persona, l.now())
+		if l.files, err = baselineFiles(newHomeCtx(l.persona, home), g, w); err != nil {
+			return nil, err
+		}
 	}
 	return facts.Facts{
 		facts.EnvUser:     id.User,

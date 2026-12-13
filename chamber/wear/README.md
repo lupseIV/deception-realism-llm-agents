@@ -5,6 +5,15 @@ into the sandbox home, where, and with which timestamps. The text of those
 files lives here and is embedded in the chamber binary (`go:embed`), so the
 gateway image needs no extra files.
 
+## Generated bundles
+
+`generated/<persona>/<level>.tar.gz` and `manifest.json`, written by
+`wear-gen/collect.py`. A persona with a bundle is planted from it alone, at
+every level, byte for byte with its modes and symlinks; mtimes move by whole
+days from the manifest's `reference_date` to the run date. The templates
+below are for personas without a bundle, at low only, until those personas
+are regenerated.
+
 ## Layout
 
 ```
