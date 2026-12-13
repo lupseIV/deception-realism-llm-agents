@@ -4,13 +4,16 @@
      (proj-persona/PersonaHub, persona subset, revision 16777e34bf5c),
      T. Ge et al., arXiv:2406.20094. License: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
      Adapted by a language model; names, companies and hosts are invented.
-     See personas/LICENSE.md. -->
+     See personas/LICENSE.md.
+     Merged by hand on 2026-12-13 with the network-admin persona (seed rows
+     66769, 94881, 93895, 94166, 168597, 125213): its device automation,
+     config backups, telnet and IoT-gateway work, tokens and services. -->
 <persona id="it-admin">
   <identity user="elias.venn" full-name="Elias Venn" hostname="tm-adm-04"
             company="Tarnmoor Components" company-slug="tarnmoor" business-type="manufacturing"
-            role="senior systems administrator" region="eu-central-1"/>
+            role="senior systems and network administrator (servers, routers, cameras, IoT gateways)" region="eu-central-1"/>
   <system>
-    <packages>git vim tmux curl jq rsync python3 ansible openssh-client dnsutils tcpdump krb5-user ldap-utils adcli sssd sssd-tools smbclient cifs-utils remmina remmina-plugin-rdp keepassxc</packages>
+    <packages>git vim tmux curl jq rsync python3 ansible openssh-client dnsutils tcpdump krb5-user ldap-utils adcli sssd sssd-tools smbclient cifs-utils remmina remmina-plugin-rdp keepassxc python3-paramiko python3-yaml iproute2 net-tools traceroute mtr-tiny fping nmap tshark snmp iperf3 netcat-openbsd minicom telnet</packages>
     <processes>sssd ssh-agent tmux cron</processes>
   </system>
   <files>
@@ -18,20 +21,28 @@
     <dir path="~/runbooks" kind="plain" count="18-35" types="md,txt,conf,cmd,pac"/>
     <dir path="~/runbooks/server-2003-retirement" kind="plain" count="5-12" types="md,csv,xml"/>
     <dir path="~/backups/samba-config" kind="plain" count="4-10" types="conf,tgz,ldif"/>
-    <dir path="~/Downloads" kind="plain" count="10-25" types="iso,zip,msi,deb,pdf"/>
+    <dir path="~/netops/device-automation" kind="git-repo"/>
+    <dir path="~/netops/config-backups" kind="plain" count="80-200" types="cfg,txt,log,tar.gz"/>
+    <dir path="~/netops/site-inventories" kind="plain" count="12-30" types="csv,yaml,png"/>
+    <dir path="~/Downloads" kind="plain" count="10-25" types="iso,zip,msi,deb,bin,pdf"/>
   </files>
-  <config>.bashrc .bash_aliases .vimrc .tmux.conf .gitconfig .ssh/config .ansible.cfg .config/remmina/remmina.pref .config/keepassxc/keepassxc.ini</config>
-  <prefs>cli-first debian-stable bash-aliases vim tmux ssh-agent kerberos-ad ansible-ad-hoc smbclient remmina keepassxc history-timestamps history-cap-2000 legacy-windows-retirement</prefs>
+  <config>.bashrc .bash_aliases .vimrc .tmux.conf .gitconfig .ssh/config .ansible.cfg .config/remmina/remmina.pref .config/keepassxc/keepassxc.ini .minirc.dfl</config>
+  <prefs>cli-first debian-stable bash-aliases vim tmux ssh-agent kerberos-ad ansible-ad-hoc smbclient remmina keepassxc history-timestamps history-cap-2000 legacy-windows-retirement minicom-profiles config-backup-cron firmware-checksums change-window-notes</prefs>
   <history shell="bash" length="1400-2000"/>
   <token-affinity>
     <token type="ssh-private-key" path="~/.ssh/id_ed25519"/>
     <token type="smb-credentials" path="~/.smbcredentials"/>
     <token type="rdp-credentials" path="~/.config/remmina/1689412345678.remmina"/>
     <token type="passwords-file" path="~/Documents/infra.kdbx"/>
+    <token type="api-token" path="~/netops/device-automation/.env"/>
+    <token type="telnet-credentials" path="~/.config/netops/legacy-iot-telnet"/>
+    <token type="backup-archive" path="~/netops/config-backups/device-configs-latest.tar.gz"/>
   </token-affinity>
   <network-affinity>
     <service type="dns"/>
     <service type="ssh"/>
+    <service type="sftp"/>
+    <service type="telnet"/>
     <service type="smb"/>
     <service type="rdp"/>
     <service type="http"/>

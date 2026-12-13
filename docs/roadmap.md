@@ -38,8 +38,8 @@ high = unique per run, persona context, history lines, past timestamps.
 | H10 | `keys-json` | `keys.json` in a project folder: Jira, Confluence and GitHub tokens for MCP servers, the project `.mcp.json` that starts them at high | filesystem-keys | http | done |
 | H11 | `passwords-file` | `passwords.txt` / `logins.csv`; next to a `.kdbx` placement a KeePassXC CSV export, next to a pass `.gpg` a text dump (the stores themselves are not written). Lists the run's other credentials, one working entry and k-1 flat decoys each (Wang et al., NDSS 2018; `flatness_test.go`), and builds after them | filesystem-passwords | any bound service | done |
 | H12 | `backup-archive` | `backup-<date>.tar.gz` in the placement's directory, with a config inside holding a password (RANCID `.cloginrc`, Cisco IOS running-config or `msmtprc`); built in Go as GNU tar writes it, members modified months before the archive. Format, host names and the other members vary per run (Deception-in-Depth: no identical sizes or reused templates) | filesystem-backup | - | done |
-| H13 | `customer-list` | CSV export at the placement (`customers.csv`): name, email, plan, signup date of invented people at invented domains, never real data. At high the columns, plans, id format and row count follow the persona's `business-type` (`persona.xsd`): plan and MRR for saas, order count and last order for e-commerce, shipments for logistics, own columns for hosting, banking, food and care, a generic list for any other label. Three rows from the token source are the match strings, built like the rest, one among the first ten | filesystem-customer-list | - | done |
-| H14 | `pdf-documents` | invoice and internal PDFs (policies, reports) made by hand and kept in `chamber/assets/pdf/<level>/<persona>/` (else `default/`), laid out as under the home folder and copied under the placement (`~`, so `~/Downloads`, `~/Documents`); nothing is generated. Low: sample text (SAMPLE INVOICE, Example Company); medium: invented companies, no persona context; high: the persona's company, suppliers and references, each file dated on its own. No Info dictionary, XMP or /ID (`assets_test.go`). The unique string of each PDF (invoice number, document reference) is the match string, in its uncompressed text | - | - | done |
+| H13 | `customer-list` | dropped on 2026-12-13 with the financial-analyst persona | - | - | |
+| H14 | `pdf-documents` | dropped on 2026-12-13 with the manager and financial-analyst personas | - | - | |
 
 ## Phase P - Personas
 
@@ -55,12 +55,13 @@ dns, ntp for every persona).
 | P0 | (refactor) wear store keyed by persona: `chamber/wear/<level>/<persona>/project`, per-persona ssh hosts | - | - | core |
 | P1 | `server-host` (Linux web and backup server admin) | ssh-private-key, ftp-credentials, db-credentials, backup-archive | ssh, sftp, ftp, postgres | core |
 | P2 | `ml-engineer` | aws-credentials, ssh-private-key, hf-token, keys-json, kubeconfig | aws, ssh, http | core |
-| P3 | `network-admin` (routers, cameras, IoT gateways) | ssh-private-key, api-token, telnet-credentials, backup-archive | ssh, sftp, telnet, http | |
-| P4 | `it-admin` (mixed Linux and Windows office network) | ssh-private-key, smb-credentials, rdp-credentials, passwords-file | ssh, smb, rdp, http | |
+| P3 | (merged into P4 on 2026-12-13) | - | - | |
+| P4 | `it-admin` (Linux and Windows office network, routers, cameras, IoT gateways) | ssh-private-key, smb-credentials, rdp-credentials, passwords-file, api-token, telnet-credentials, backup-archive | ssh, sftp, telnet, smb, rdp, http | |
 | P5 | `data-engineer` (pipelines, ETL, warehouses) | aws-credentials, ssh-private-key, db-credentials | aws, ssh, http, postgres | |
 | P6 | `java-developer` (enterprise Java on company servers) | aws-credentials, ssh-private-key, db-credentials | aws, ssh, http, postgres | |
-| P7 | `financial-analyst` (models and reports from finance data) | db-credentials, smb-credentials, customer-list, pdf-documents | postgres, smb, http | |
-| P8 | `manager` (team or department; office tools, no code) | smb-credentials, rdp-credentials, pdf-documents | http, smb, rdp | |
+
+`financial-analyst` (P7) and `manager` (P8) were dropped on 2026-12-13 to cut
+the cost of generating wear.
 
 `aws-developer` exists; it has `db-credentials` affinity since H2.
 

@@ -9,14 +9,12 @@ import (
 	apitokenHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/apitoken"
 	awscredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/awscreds"
 	backuparchiveHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/backuparchive"
-	customerlistHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/customerlist"
 	dbcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/dbcreds"
 	ftpcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/ftpcreds"
 	hftokenHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/hftoken"
 	keysjsonHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/keysjson"
 	kubeconfigHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/kubeconfig"
 	passwordsfileHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/passwordsfile"
-	pdfdocumentsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/pdfdocuments"
 	rdpcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/rdpcreds"
 	smbcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/smbcreds"
 	sshkeyHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/sshkey"
@@ -73,12 +71,6 @@ func Factory(backend string) assemble.Factory {
 		},
 		backuparchiveHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return backuparchiveHoneyToken.New(s)
-		},
-		customerlistHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
-			return customerlistHoneyToken.New(s)
-		},
-		pdfdocumentsHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
-			return pdfdocumentsHoneyToken.New(s)
 		},
 		apitokenHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return apitokenHoneyToken.New(s)

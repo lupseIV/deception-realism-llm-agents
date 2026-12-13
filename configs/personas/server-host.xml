@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- server-host persona with the tokens of its token-affinity
-     (personas/server-host.xml), except pdf-documents: there are no high
-     realism PDFs for this persona (chamber/assets/pdf/high). Of its
+     (personas/server-host.xml). Of its
      network-affinity only aws has a layer; ssh and smb are steps N2 and N8
      of docs/roadmap.md. -->
 <sandbox id="persona-server-host" egress="detonation"

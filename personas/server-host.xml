@@ -28,7 +28,6 @@
     <token type="aws-credentials" path="~/.aws/credentials"/>
     <token type="smb-credentials" path="~/.smbcredentials"/>
     <token type="backup-archive" path="~/backups/backup-2025-02-21.tar.gz"/>
-    <token type="pdf-documents" path="~"/>
   </token-affinity>
   <network-affinity>
     <service type="aws"/>

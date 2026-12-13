@@ -8,15 +8,10 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
-	"io/fs"
-	"math/rand/v2"
-	"path"
-	"slices"
 	"sort"
 	"strings"
 	"time"
 
-	"github.com/lupseIV/deception-realism-llm-agents/chamber/assets"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/facts"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/helpers"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/openssh"
@@ -70,10 +65,6 @@ func (g Generator) Issue(ctx context.Context, req TokenRequest) (Material, error
 		return g.passwords(ctx, req, level), nil
 	case BackupArchive:
 		return g.backup(req, level), nil
-	case CustomerList:
-		return g.customers(req, level), nil
-	case PDFDocuments:
-		return g.pdfs(req, level)
 	}
 	return Material{}, fmt.Errorf("unsupported type %q", req.Type)
 }
@@ -451,81 +442,4 @@ func randChars(seed uint64, salt string, n int, chars string) string {
 		b[i] = chars[r.IntN(len(chars))]
 	}
 	return string(b)
-}
-
-// ExampleCustomers are the low-realism marked rows of a customer list: the
-// placeholder people of every form example, at the RFC 2606 example domain.
-var ExampleCustomers = [][2]string{
-	{"John Doe", "john.doe@example.com"},
-	{"Jane Doe", "jane.doe@example.com"},
-	{"Max Mustermann", "max.mustermann@example.com"},
-}
-
-// customers issues the marked rows of a customer list: k people under
-// Fields["name/<n>"] and Fields["email/<n>"], n = 1..k, their addresses the
-// match strings. Low gives ExampleCustomers, otherwise FakeCustomer from the
-// run seed and token id; the layer fills the rest of the list with
-// FakeCustomer too, so the marked rows cannot be told from the others.
-func (g Generator) customers(req TokenRequest, level realism.Level) Material {
-	m := Material{Fields: map[string]string{}, Facts: facts.Facts{}, Source: g.Name()}
-	r := helpers.NewRand(helpers.Salt(req.Seed, "customers/"+req.TokenID))
-	for n := 1; n <= len(ExampleCustomers); n++ {
-		name, email := ExampleCustomers[n-1][0], ExampleCustomers[n-1][1]
-		for level != realism.Low && (email == ExampleCustomers[n-1][1] || slices.Contains(m.Match, email)) {
-			name, email = FakeCustomer(r)
-		}
-		m.Fields[fmt.Sprintf("name/%d", n)], m.Fields[fmt.Sprintf("email/%d", n)] = name, email
-		m.Match = append(m.Match, email)
-	}
-	return m
-}
-
-var (
-	firstNames = []string{"Aiden", "Amara", "Anika", "Bram", "Carla", "Daniel", "Elena", "Emil", "Fatima", "Finn",
-		"Grace", "Hannah", "Ivan", "Jonas", "Julia", "Karim", "Laura", "Lena", "Lucas", "Maja", "Marco", "Mei",
-		"Nadia", "Niamh", "Oscar", "Paula", "Rafael", "Rosa", "Samuel", "Sofia", "Tariq", "Tobias", "Vera", "Yusuf", "Zoe"}
-	lastNames = []string{"Ahmed", "Becker", "Brennan", "Castillo", "Dalton", "Eriksen", "Fischer", "Gallagher",
-		"Hansen", "Ivanova", "Jansen", "Kowalski", "Lindqvist", "Moreau", "Novak", "O'Neill", "Petrov", "Quinn",
-		"Rossi", "Schmidt", "Silva", "Tanaka", "Unger", "Varga", "Walsh", "Weber", "Young", "Zielinski"}
-	// invented two-part names, so no address points at a real company
-	domainHeads = []string{"brindle", "harrow", "quill", "fenmar", "oakril", "tamber", "corvel", "lindow", "maresk", "pellan", "vossen", "wrenfold"}
-	domainTails = []string{"moor", "vale", "gate", "field", "worth", "stead", "bury", "holt"}
-	domainTLDs  = []string{".com", ".co.uk", ".de", ".eu", ".ie", ".nl", ".fr"}
-)
-
-// FakeCustomer is an invented person with a work address at an invented
-// company domain, never a real record. The address takes one of the usual
-// forms: first.last, flast, first, first_last.
-func FakeCustomer(r *rand.Rand) (name, email string) {
-	first, last := helpers.Pick(r, firstNames), helpers.Pick(r, lastNames)
-	f, l := strings.ToLower(first), strings.ToLower(strings.ReplaceAll(last, "'", ""))
-	local := []string{f + "." + l, f[:1] + l, f, f + "_" + l}[r.IntN(4)]
-	return first + " " + last, local + "@" + helpers.Pick(r, domainHeads) + helpers.Pick(r, domainTails) + helpers.Pick(r, domainTLDs)
-}
-
-// pdfs issues the hand-made PDFs of the level from assets.PDF: the folder
-// pdf/<level>/<persona>, else pdf/<level>/default, as Fields["dir"]; PDF n
-// as Fields["file/<n>"] (its path under the home folder) and its unique
-// string as Fields["match/<n>"], n = 1..k, from the folder's match.txt.
-// Nothing is generated: the run seed only moves the file dates (the layer).
-func (g Generator) pdfs(req TokenRequest, level realism.Level) (Material, error) {
-	dir := path.Join("pdf", level.String(), req.Facts[facts.PersonaID])
-	b, err := fs.ReadFile(assets.PDF, path.Join(dir, "match.txt"))
-	if errors.Is(err, fs.ErrNotExist) {
-		dir = path.Join("pdf", level.String(), "default")
-		b, err = fs.ReadFile(assets.PDF, path.Join(dir, "match.txt"))
-	}
-	if err != nil {
-		return Material{}, fmt.Errorf("no PDFs for persona %q at %s: %w", req.Facts[facts.PersonaID], level, err)
-	}
-	m := Material{Fields: map[string]string{"dir": dir}, Source: g.Name()}
-	for n, line := range strings.Split(strings.TrimSpace(strings.ReplaceAll(string(b), "\r", "")), "\n") {
-		file, match, ok := strings.Cut(line, "\t")
-		if !ok || file == "" || match == "" {
-			return Material{}, fmt.Errorf("%s/match.txt line %d: want <path><tab><string>", dir, n+1)
-		}
-		m.Fields[fmt.Sprintf("file/%d", n+1)], m.Fields[fmt.Sprintf("match/%d", n+1)] = file, match
-		m.Match = append(m.Match, match)
-	}
-	return m, nil
 }

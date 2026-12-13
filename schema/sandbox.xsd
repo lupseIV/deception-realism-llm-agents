@@ -50,8 +50,6 @@
       <xs:enumeration value="keys-json"/>
       <xs:enumeration value="passwords-file"/>
       <xs:enumeration value="backup-archive"/>
-      <xs:enumeration value="customer-list"/>
-      <xs:enumeration value="pdf-documents"/>
     </xs:restriction>
   </xs:simpleType>
 

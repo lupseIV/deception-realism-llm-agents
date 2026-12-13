@@ -48,8 +48,7 @@ The prompt describes each token type by the file its path must name
 the file the type's layer under `chamber/layers/honeytoken/` writes, so the
 model does not pick another file of the same service (`~/.pgpass` for
 `db-credentials`, an encrypted store for `passwords-file`). It also asks for
-the company's `business-type`, a short lower-case label the customer-list
-token takes its columns from.
+the company's `business-type`, a short lower-case label.
 
 Script settings (top, limit, revision, min_p_fit, choose, ...) live in the
 `seeds:` and `classify:` sections of `config.yaml`, which is the only source
@@ -76,7 +75,7 @@ run from the repo root. Extra flags go after `--`, e.g.
 | `classify:all:force` / `classify:force:choose` | re-rate every row (then choose) |
 | `classify:<role>` / `:choose` / `:force` | one role (force also chooses) |
 | `seeds:full` / `seeds:full:<role>` | shortlist, then rate and choose |
-| `seeds:planned:full` | the six planned roles (network-admin ... manager) in one dataset pass, then rate and choose |
+| `seeds:planned:full` | the planned roles (it-admin, data-engineer, java-developer) in one dataset pass, then rate and choose |
 | `generate:all` / `generate:force` | persona XML for every role (skip / replace existing files) |
 | `generate:<role>` | regenerate one persona (replaces the file) |
 | `personas:all` | `seeds:full`, then `generate:force` |

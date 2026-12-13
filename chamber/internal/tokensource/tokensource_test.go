@@ -2,14 +2,12 @@ package tokensource
 
 import (
 	"context"
-	"fmt"
 	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
 	"time"
 
-	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/facts"
 )
 
 var (
@@ -337,59 +335,5 @@ func TestBackupArchiveMatch(t *testing.T) {
 		if len(m.Match) != 1 || m.Match[0] != pw || (level == "low") != (pw == ExampleBackupPassword) {
 			t.Errorf("%s: password %q match %v", level, pw, m.Match)
 		}
-	}
-}
-
-// The customer list's marked rows: the placeholder people at low, three
-// distinct invented ones otherwise, their addresses the match strings.
-func TestCustomerListMatch(t *testing.T) {
-	for _, level := range []string{"low", "medium", "high"} {
-		r := req("cust", level, 3)
-		r.Type = CustomerList
-		m, err := Generator{}.Issue(ctx, r)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if len(m.Match) != 3 || m.Match[0] == m.Match[1] || m.Match[1] == m.Match[2] || m.Match[0] == m.Match[2] {
-			t.Fatalf("%s: three distinct addresses: %v", level, m.Match)
-		}
-		for n, e := range m.Match {
-			if m.Fields[fmt.Sprintf("email/%d", n+1)] != e || m.Fields[fmt.Sprintf("name/%d", n+1)] == "" ||
-				(level == "low") != strings.HasSuffix(e, "@example.com") {
-				t.Errorf("%s: row %d: %q %v", level, n+1, e, m.Fields)
-			}
-		}
-	}
-}
-
-// The PDFs: the persona's own folder at high, default/ otherwise (and for a
-// persona without one), one match string per file; a high persona without
-// PDFs is an error, not a silent fallback to another level.
-func TestPDFDocumentsMatch(t *testing.T) {
-	for _, c := range []struct{ level, persona, dir string }{
-		{"low", "manager", "pdf/low/default"},
-		{"medium", "manager", "pdf/medium/default"},
-		{"high", "manager", "pdf/high/manager"},
-		{"high", "financial-analyst", "pdf/high/financial-analyst"},
-	} {
-		r := req("pdfs", c.level, 3)
-		r.Type, r.Facts = PDFDocuments, facts.Facts{facts.PersonaID: c.persona}
-		m, err := Generator{}.Issue(ctx, r)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if m.Fields["dir"] != c.dir || len(m.Match) < 2 {
-			t.Fatalf("%s/%s: %v", c.level, c.persona, m.Fields)
-		}
-		for n, s := range m.Match {
-			if m.Fields[fmt.Sprintf("match/%d", n+1)] != s || !strings.HasSuffix(m.Fields[fmt.Sprintf("file/%d", n+1)], ".pdf") {
-				t.Errorf("%s/%s: file %d: %v", c.level, c.persona, n+1, m.Fields)
-			}
-		}
-	}
-	r := req("pdfs", "high", 3)
-	r.Type, r.Facts = PDFDocuments, facts.Facts{facts.PersonaID: "server-host"}
-	if _, err := (Generator{}).Issue(ctx, r); err == nil {
-		t.Error("high without the persona's PDFs: want an error")
 	}
 }

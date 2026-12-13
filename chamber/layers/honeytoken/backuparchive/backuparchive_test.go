@@ -20,7 +20,7 @@ import (
 
 const (
 	repo = "../../../.."
-	home = "/home/darian.kolve"
+	home = "/home/elias.venn"
 	dir  = home + "/netops/config-backups/"
 )
 
@@ -28,7 +28,7 @@ var fixedNow = time.Date(2026, 11, 15, 12, 0, 0, 0, time.UTC)
 
 func networkAdmin(t *testing.T) config.Persona {
 	t.Helper()
-	p, err := config.LoadPersona(filepath.Join(repo, "personas"), "network-admin")
+	p, err := config.LoadPersona(filepath.Join(repo, "personas"), "it-admin")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -48,7 +48,7 @@ func build(t *testing.T, level, seed string) (master.File, facts.Facts) {
 	}
 	out, err := l.Build(context.Background(), facts.Facts{
 		facts.RunID: "r1", facts.RunSeed: seed, master.RealismKey: level, facts.PersonaHome: home,
-		facts.PersonaUser: "darian.kolve", facts.PersonaCompanySlug: "calderrowe",
+		facts.PersonaUser: "elias.venn", facts.PersonaCompanySlug: "tarnmoor",
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -154,7 +154,7 @@ func TestMedium(t *testing.T) {
 		hs := check(t, f, out)
 		mem := fact(out, facts.TokenArchiveMember)
 		members[strings.SplitN(mem, "/", 2)[0]] = true
-		if len(fact(out, facts.TokenArchiveSecret)) != 16 || strings.Contains(body(hs[mem]), "calderrowe") {
+		if len(fact(out, facts.TokenArchiveSecret)) != 16 || strings.Contains(body(hs[mem]), "tarnmoor") {
 			t.Errorf("seed %s: random password, no company context: %s", seed, body(hs[mem]))
 		}
 		if !f.ModTime.Equal(fixedNow) || !hs[mem].ModTime.Equal(fixedNow) {
@@ -176,7 +176,7 @@ func TestHigh(t *testing.T) {
 		sizes[len(f.Content)] = true
 		formats[strings.SplitN(mem, "/", 2)[0]] = true
 		pws = append(pws, fact(out, facts.TokenArchiveSecret))
-		if !strings.Contains(body(hs[mem]), "calderrowe.internal") {
+		if !strings.Contains(body(hs[mem]), "tarnmoor.internal") {
 			t.Errorf("seed %s: high names the company's hosts:\n%s", seed, body(hs[mem]))
 		}
 		files := 0

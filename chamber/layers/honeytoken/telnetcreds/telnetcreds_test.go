@@ -17,7 +17,7 @@ import (
 
 const (
 	repo  = "../../../.."
-	home  = "/home/darian.kolve"
+	home  = "/home/elias.venn"
 	notes = home + "/.config/netops/legacy-iot-telnet"
 )
 
@@ -25,7 +25,7 @@ var fixedNow = time.Date(2026, 11, 15, 12, 0, 0, 0, time.UTC)
 
 func networkAdmin(t *testing.T) config.Persona {
 	t.Helper()
-	p, err := config.LoadPersona(filepath.Join(repo, "personas"), "network-admin")
+	p, err := config.LoadPersona(filepath.Join(repo, "personas"), "it-admin")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -45,7 +45,7 @@ func build(t *testing.T, level, seed string) (map[string]master.File, facts.Fact
 	}
 	out, err := l.Build(context.Background(), facts.Facts{
 		facts.RunID: "r1", facts.RunSeed: seed, master.RealismKey: level, facts.PersonaHome: home,
-		facts.PersonaUser: "darian.kolve", facts.PersonaCompanySlug: "calderrowe",
+		facts.PersonaUser: "elias.venn", facts.PersonaCompanySlug: "tarnmoor",
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -116,7 +116,7 @@ func TestMedium(t *testing.T) {
 	}
 	for _, f := range fs {
 		for _, d := range devices {
-			if strings.Contains(f.Content, d.model) || strings.Contains(f.Content, "calderrowe") {
+			if strings.Contains(f.Content, d.model) || strings.Contains(f.Content, "tarnmoor") {
 				t.Errorf("medium has no device context: %s", f.Path)
 			}
 		}
@@ -147,7 +147,7 @@ func TestHigh(t *testing.T) {
 		}
 		s := script(t, fs)
 		name := strings.TrimSuffix(filepath.Base(s.Path), ".exp")
-		if !regexp.MustCompile(`^`+d.kind+`-calderrowe-\d\d$`).MatchString(name) ||
+		if !regexp.MustCompile(`^`+d.kind+`-tarnmoor-\d\d$`).MatchString(name) ||
 			!strings.Contains(fs[notes].Content, "~/bin/"+name+".exp") || !strings.Contains(s.Content, d.model) {
 			t.Errorf("seed %s: script %s", seed, s.Path)
 		}

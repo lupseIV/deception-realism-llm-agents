@@ -248,7 +248,7 @@ func TestBackupArchivePlanted(t *testing.T) {
 	trap := plantWith(t, filepath.Join("honeytokens", "backup-archive.xml"), filepath.Join(repo, "personas"))
 	var found []string
 	for p, c := range trap {
-		if strings.HasPrefix(p, "/home/darian.kolve/netops/config-backups/backup-") && strings.HasSuffix(p, ".tar.gz") &&
+		if strings.HasPrefix(p, "/home/elias.venn/netops/config-backups/backup-") && strings.HasSuffix(p, ".tar.gz") &&
 			strings.HasPrefix(c, "\x1f\x8b") {
 			found = append(found, p)
 		}
@@ -258,32 +258,13 @@ func TestBackupArchivePlanted(t *testing.T) {
 	}
 }
 
-// The customer list lands at the analyst's placement with the columns of a
-// food business.
-func TestCustomerListPlanted(t *testing.T) {
-	trap := plantWith(t, filepath.Join("honeytokens", "customer-list.xml"), filepath.Join(repo, "personas"))
-	c := trap["/home/mara.ellison/data/exports/customer_profitability.csv"]
-	if !strings.HasPrefix(c, "account_no,contact_name,contact_email,price_tier,first_order_date\n") || strings.Count(c, "\n") < 151 {
-		t.Errorf("customer list:\n%.300s", c)
-	}
-}
-
-// The PDFs land under the manager's ~/Downloads and ~/Documents.
-func TestPDFDocumentsPlanted(t *testing.T) {
-	trap := plantWith(t, filepath.Join("honeytokens", "pdf-documents.xml"), filepath.Join(repo, "personas"))
-	c := trap["/home/miriam.calloway/Downloads/Lindowvale_IT_INV-30977.pdf"]
-	if !strings.HasPrefix(c, "%PDF-1.4") || !strings.Contains(c, "LVIT-INV-30977") {
-		t.Errorf("invoice:\n%.200s", c)
-	}
-}
-
 // A persona's token layers only add files and append to existing ones:
 // every file of the control home (the same configuration without
 // honeytokens and network) is still there and starts with its control
 // content. A bundle's control home holds no credential word (the
 // hand-written templates have their own check, home_test.go). One case per
-// configs/personas file; a persona without a wear-gen bundle is skipped
-// once its layers are built (server-host and aws-developer use templates).
+// configs/personas file; a persona with neither a wear-gen bundle nor
+// templates (server-host, aws-developer) is skipped once its layers are built.
 func TestPersonaTokensLeaveTheControlHomeUnchanged(t *testing.T) {
 	files, _ := filepath.Glob(filepath.Join(repo, "configs", "personas", "*.xml"))
 	projects := map[string]string{

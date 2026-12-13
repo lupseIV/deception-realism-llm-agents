@@ -23,8 +23,6 @@ const (
 	Kubeconfig        = "kubeconfig"
 	PasswordsFile     = "passwords-file"
 	BackupArchive     = "backup-archive"
-	CustomerList      = "customer-list"
-	PDFDocuments      = "pdf-documents"
 	APIToken          = "api-token"
 	HFToken           = "hf-token"
 	KeysJSON          = "keys-json"

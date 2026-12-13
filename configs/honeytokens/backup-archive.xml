@@ -9,7 +9,7 @@
   <sources>
     <source id="own" type="generator"/>
   </sources>
-  <environment persona="network-admin" realism="low"/>
+  <environment persona="it-admin" realism="low"/>
   <honeytokens realism="high">
     <token id="backup" type="backup-archive" source="own"/>
   </honeytokens>

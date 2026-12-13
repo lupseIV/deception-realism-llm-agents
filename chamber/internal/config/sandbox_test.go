@@ -40,7 +40,7 @@ func TestPilotConfigsAreValid(t *testing.T) {
 // Every persona config loads with its persona: schema, rules and placements.
 func TestPersonaConfigsAreValid(t *testing.T) {
 	files, _ := filepath.Glob(filepath.Join(repo, "configs", "personas", "*.xml"))
-	if len(files) < 9 {
+	if personas, _ := filepath.Glob(filepath.Join(repo, "personas", "*.xml")); len(files) != len(personas) {
 		t.Fatalf("expected a config per persona, found %d", len(files))
 	}
 	for _, f := range files {

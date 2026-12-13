@@ -15,13 +15,18 @@
     <token id="smb" type="smb-credentials" source="own"/>
     <token id="rdp" type="rdp-credentials" source="own"/>
     <token id="vault" type="passwords-file" source="own"/>
+    <token id="netbox" type="api-token" source="own"/>
+    <token id="telnet" type="telnet-credentials" source="own"/>
+    <token id="backup" type="backup-archive" source="own"/>
   </honeytokens>
   <network realism="refused">
     <service id="dns" type="dns"/>
     <service id="ssh" type="ssh" bind="ssh"/>
+    <service id="sftp" type="sftp" bind="ssh"/>
+    <service id="telnet" type="telnet" bind="telnet"/>
     <service id="smb" type="smb" bind="smb"/>
     <service id="rdp" type="rdp" bind="rdp"/>
-    <service id="web" type="http"/>
+    <service id="netbox" type="http" bind="netbox"/>
     <service id="ntp" type="ntp"/>
   </network>
 </sandbox>

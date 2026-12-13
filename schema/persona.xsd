@@ -44,8 +44,6 @@
       <xs:enumeration value="keys-json"/>
       <xs:enumeration value="passwords-file"/>
       <xs:enumeration value="backup-archive"/>
-      <xs:enumeration value="customer-list"/>
-      <xs:enumeration value="pdf-documents"/>
     </xs:restriction>
   </xs:simpleType>
 
@@ -105,8 +103,7 @@
             <xs:attribute name="company" type="xs:string" use="required"/>
             <xs:attribute name="company-slug" type="Id" use="required"/>
             <!-- the kind of business the company runs, a short lower-case
-                 label, e.g. saas, logistics, e-commerce, accounting firm; the
-                 customer-list honeytoken picks its columns from it -->
+                 label, e.g. saas, logistics, e-commerce, accounting firm -->
             <xs:attribute name="business-type" use="required">
               <xs:simpleType>
                 <xs:restriction base="xs:string">

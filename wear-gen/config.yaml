@@ -56,12 +56,9 @@ execute:                      # execute.py
   base_image:                 # image per role; no chamber/persona-<id> image is built yet
     aws-developer: chamber/base:0.1
     data-engineer: chamber/base:0.1
-    financial-analyst: chamber/base:0.1
     it-admin: chamber/base:0.1
     java-developer: chamber/base:0.1
-    manager: chamber/base:0.1
     ml-engineer: chamber/base:0.1
-    network-admin: chamber/base:0.1
     server-host: chamber/base:0.1
   network:                    # docker --network per level; the model works offline below high
     low: none

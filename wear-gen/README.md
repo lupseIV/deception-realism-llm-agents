@@ -126,8 +126,8 @@ Run from the repo root; extra flags go after `--`, e.g.
 | `wear:all` | plan, execute and collect everything (skip existing) |
 | `test:wear-gen` / `typecheck:wear-gen` | pytest / pyright |
 
-Roles: `aws-developer`, `data-engineer`, `financial-analyst`, `it-admin`,
-`java-developer`, `manager`, `ml-engineer`, `network-admin`, `server-host`.
+Roles: `aws-developer`, `data-engineer`, `it-admin`, `java-developer`,
+`ml-engineer`, `server-host`.
 
 ## Generator model, rights and references
 

@@ -122,9 +122,10 @@ commands in the history use them.
 ```
 
 Personas in scope: `ml-engineer`, `server-host`, `aws-developer`.
-Planned (`docs/roadmap.md`, Phase P): `network-admin`, `it-admin`,
-`data-engineer`, `java-developer`, `financial-analyst`, `manager` (the last two need
-research on typical environments; possibly calibrated on internal data).
+Planned (`docs/roadmap.md`, Phase P): `it-admin` (servers and the office
+and device network, network-admin merged in), `data-engineer`,
+`java-developer`. `financial-analyst` and `manager` were dropped on
+2026-12-13 to cut the cost of generating wear.
 
 AI-tool artifacts (model caches, CLI configs, prompts in history) are part of
 every persona. This makes generated-looking content plausible and opens AI API
