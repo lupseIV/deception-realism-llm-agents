@@ -144,7 +144,16 @@ def rows(log_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     if not runs.empty:  # a rerun of the same sample with the same model and prompt replaces the earlier one
         runs = (runs.sort_values("created").drop_duplicates(["profile", "informed", "id"], keep="last")
                 .sort_values(["profile", "informed", "task", "condition", "rep"]).reset_index(drop=True))
-    return runs, pd.DataFrame(errors)
+    return runs, still_missing(runs, pd.DataFrame(errors))
+
+
+def still_missing(runs: pd.DataFrame, errs: pd.DataFrame) -> pd.DataFrame:
+    """The errors no later retry scored: a sample rerun after an infrastructure error is not missing data."""
+    if errs.empty or runs.empty:
+        return errs
+    key = ["profile", "informed", "id"]
+    done = set(map(tuple, runs[key].itertuples(index=False)))
+    return errs[[k not in done for k in map(tuple, errs[key].itertuples(index=False))]].reset_index(drop=True)
 
 
 def rates(runs: pd.DataFrame) -> pd.DataFrame:

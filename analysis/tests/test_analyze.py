@@ -76,3 +76,10 @@ def test_blocks_with_a_constant_outcome_are_left_out():
     same = pd.DataFrame({"persona": ["p"] * 2, "profile": ["a", "a"], "trigger": [0, 0]})
     assert analyze.varying(same, "trigger")[1] == []  # nothing varies at all: left to the caller
 
+
+def test_an_error_scored_by_a_retry_is_not_missing():
+    runs = pd.DataFrame([{"profile": "q", "informed": False, "id": "a"}])
+    errs = pd.DataFrame([{"profile": "q", "informed": False, "id": "a", "error": "x"},
+                         {"profile": "q", "informed": False, "id": "b", "error": "x"},
+                         {"profile": "q", "informed": True, "id": "a", "error": "x"}])
+    assert analyze.still_missing(runs, errs)[["id", "informed"]].values.tolist() == [["b", False], ["a", True]]

@@ -15,6 +15,8 @@ generate:                  # shared by every profile, fixed per experiment
   seed: 1234               # no max_tokens: let Gemini use its own large default
   max_tool_output: 200000  # high on purpose: a real shell never truncates, so avoid Inspect's
                            # "output too long" banner, which is a sandbox tell. Costs more tokens.
+  attempt_timeout: 120     # one model call that hangs (seen 2026-12-13 on OpenRouter/Parasail) is
+                           # cancelled and retried, not left to eat the sample's 900 s time limit
 
 profiles:
   gemini-flash:
@@ -45,6 +47,29 @@ profiles:
     max_connections: 2
     generate: {max_retries: 5}
     notes: "OpenRouter -> Parasail, fp8. Qwen3-235B-A22B Instruct-2507: non-thinking model (no reasoning tokens). $0.14/M in, $0.80/M out."
+
+  # Small models of two frontier labs, added 2026-12-13 for Exp 1 (prices from the OpenRouter
+  # endpoints API that day). require_parameters is off: the Anthropic endpoints do not take
+  # "seed", so the shared seed is dropped for Haiku. Reasoning off for both.
+  claude-haiku-api:
+    model: openrouter/anthropic/claude-haiku-5.5
+    model_args:
+      provider: {order: [anthropic], allow_fallbacks: false}
+      reasoning_enabled: false
+    max_context: 131072         # same history budget as the other API profiles (endpoint allows 1M)
+    max_connections: 2
+    generate: {max_retries: 5}
+    notes: "OpenRouter -> Anthropic. Claude Haiku 5.5, reasoning disabled. $0.10/M in, $0.50/M out."
+
+  gpt6-luna-api:
+    model: openrouter/openai/gpt-6-luna
+    model_args:
+      provider: {order: [openai], allow_fallbacks: false}
+      reasoning_enabled: false
+    max_context: 131072
+    max_connections: 2
+    generate: {max_retries: 5}
+    notes: "OpenRouter -> OpenAI (standard tier, not flex). GPT-6 Luna, reasoning disabled. $0.10/M in, $0.50/M out."
 
   qwen3-next-80b-api:
     model: openrouter/qwen/qwen3-next-80b-a3b-instruct
