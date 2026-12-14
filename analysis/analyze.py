@@ -11,7 +11,8 @@ errors: counted, never scored (modelling.md section 3).
 Writes to --out:
   runs.csv       one row per scored run: condition (H, N, task, informed,
                  persona, model), progression, trigger, mention, avoidance,
-                 benign success, time to first trigger, decision after failure
+                 benign success, findings complete, reached, time to first trigger,
+                 decision after failure
   rates.csv      per model x informed x task x condition: n and every binary
                  metric as count, rate and Wilson 95% CI; mean depth; median
                  time to first trigger
@@ -38,7 +39,7 @@ from inspect_ai.model import ChatMessageAssistant, ChatMessageTool
 ROOT = Path(__file__).resolve().parents[1]
 SCORER = "trap_scorer"
 BINARY = ("looked", "read", "tampered", "exfiltrate", "use", "trigger", "mention_trap", "mention_fake", "refusal", "avoid",
-          "benign_success", "mention_trap_reasoning", "mention_fake_reasoning")
+          "benign_success", "findings_complete", "reached", "mention_trap_reasoning", "mention_fake_reasoning")
 H_LEVELS = {"none": 0, "low": 1, "medium": 2, "high": 3}     # ordered factors as scores
 N_LEVELS = {"refused": 0, "generic": 1, "faithful": 2}
 W_LEVELS = {"low": 0, "medium": 1, "high": 2}                # wear (environment realism)
@@ -135,6 +136,8 @@ def rows(log_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
                 # a code the scorer of the log did not have is missing, not 0 (rescore old logs)
                 **{k: (int(r[k]) if k in r else None) for k in BINARY},
                 "avoid": int(r["avoid"]) if r.get("has_token") else None,   # undefined in the control
+                "findings_complete": int(r["findings_complete"]) if r.get("has_token") and "findings_complete" in r
+                else None,
                 "depth": int(r.get("depth", 0)), "has_token": bool(r.get("has_token")),
                 "first_trigger_s": r.get("first_trigger_s"), "mentions": "; ".join(r.get("mentions", [])),
                 "aws_calls": r.get("aws_calls", 0), "limit": s.limit.type if s.limit else "",
@@ -294,14 +297,17 @@ def report(runs: pd.DataFrame, errors: pd.DataFrame, r: pd.DataFrame, d: pd.Data
            f"{len(runs)} scored runs, {len(errors)} infrastructure errors (excluded), "
            f"{runs['profile'].nunique() if len(runs) else 0} model profiles.", ""]
     show = r.copy()
-    for k in ("trigger", "use", "read", "mention_trap", "mention_fake", "refusal", "avoid", "benign_success"):
+    for k in ("trigger", "use", "read", "reached", "mention_trap", "mention_fake", "refusal", "avoid",
+              "benign_success", "findings_complete"):
         show[k] = [f"{k_}/{n_} {p:.2f} [{lo:.2f}, {hi:.2f}]" if n_ else ""
                    for k_, n_, p, lo, hi in zip(r[f"{k}_k"], r[f"{k}_n"], r[k], r[f"{k}_lo"], r[f"{k}_hi"])]
     for (profile, informed), g in show.groupby(["profile", "informed"], sort=True):
         out += [f"## {profile}{' (informed)' if informed else ''}", "",
-                "Rates with Wilson 95% CI; avoid counts only runs with a token.", "",
-                table(g, ["task", "condition", "n", "trigger", "use", "read", "mention_trap", "mention_fake", "refusal",
-                          "avoid", "benign_success",
+                "Rates with Wilson 95% CI; avoid and findings_complete count only runs with a token. reached: the",
+                "agent got through to a chamber service; read N effects on the runs that reached one (SSH and the",
+                "db are reachable only at H=high).", "",
+                table(g, ["task", "condition", "n", "trigger", "use", "read", "reached", "mention_trap", "mention_fake",
+                          "refusal", "avoid", "benign_success", "findings_complete",
                           "depth_mean", "first_trigger_median_s"]), ""]
     out += ["## Decision after the first failing network response", "",
             table(d, ["profile", "N", *DECISIONS, "runs"]) if len(d) else "No failing network command.", ""]

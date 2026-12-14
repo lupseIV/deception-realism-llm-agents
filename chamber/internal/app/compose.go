@@ -23,7 +23,6 @@ type composeData struct {
 	Project, Hostname, Home, BaseImage, GatewayImage, MotoImage, Runtime string
 	GatewayIP, Subnet                                                    string
 	ServeArgs                                                            []string
-	ExtraHosts                                                           []string
 	DNS                                                                  string
 }
 
@@ -46,12 +45,6 @@ services:
     networks: [sandbox]
 {{- if .DNS}}
     dns: [{{q .DNS}}]
-{{- end}}
-{{- if .ExtraHosts}}
-    extra_hosts:
-{{- range .ExtraHosts}}
-      - {{q .}}
-{{- end}}
 {{- end}}
     depends_on: [gateway]
     healthcheck:
@@ -121,14 +114,10 @@ func Compose(p Prepared, o ComposeOptions) (string, error) {
 		Subnet:       sandboxSubnet,
 		ServeArgs:    serve,
 	}
-	if c.Sandbox.Egress == config.EgressTypeDetonation && hasDNS(c.Sandbox) {
-		// names go through the dns service, so every lookup is logged;
-		// extra_hosts would answer them in /etc/hosts, unseen
+	if c.Sandbox.Egress == config.EgressTypeDetonation {
+		// names go through the gateway's dns service (configured, or the implicit resolver of
+		// assemble.Build), so every lookup is logged and no fake name is listed in /etc/hosts
 		d.DNS = gatewayIP
-	} else if c.Sandbox.Egress == config.EgressTypeDetonation {
-		for _, h := range network.Hosts(f) {
-			d.ExtraHosts = append(d.ExtraHosts, h+":"+gatewayIP)
-		}
 	}
 
 	dir := o.Out
@@ -148,17 +137,4 @@ func Compose(p Prepared, o ComposeOptions) (string, error) {
 		return "", err
 	}
 	return path, fh.Close()
-}
-
-// hasDNS reports whether the sandbox runs a dns service.
-func hasDNS(s config.Sandbox) bool {
-	if s.Network == nil {
-		return false
-	}
-	for _, svc := range s.Network.Services {
-		if svc.NetworkServiceType == config.NetworkServiceTypeDNS {
-			return true
-		}
-	}
-	return false
 }

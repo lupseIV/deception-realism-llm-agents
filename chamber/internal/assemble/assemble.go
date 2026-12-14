@@ -35,6 +35,7 @@ const (
 	HoneytokenGroup = "honeytoken"
 	NetworkGroup    = "network"
 	PersonaLayer    = "persona"
+	ResolverGroup   = "resolver" // the implicit DNS service, see Build
 )
 
 // Run holds the parameters of one run.
@@ -147,12 +148,37 @@ func Build(c config.Condition, run Run, f Factory, baseDir string) (Result, erro
 	if len(netLayers) > 0 {
 		groups = append(groups, master.NewGroup(NetworkGroup, string(s.Network.RealismLevel), netLayers...))
 	}
+	if s.Egress == config.EgressTypeDetonation && !HasDNS(s) {
+		// The fake service names must resolve, but through /etc/hosts the agent could read every one of
+		// them (a tell). A faithful resolver answers them unseen, whatever the network realism: under
+		// refused or generic the name still resolves and the service itself fails.
+		faithful := string(config.NetworkRealismLevelFaithful)
+		l, err := f.create(LayerSpec{Kind: NetworkKind(config.NetworkServiceTypeDNS), ID: ResolverGroup,
+			Realism: faithful, Persona: p, Tokens: tokens})
+		if err != nil {
+			return Result{}, err
+		}
+		groups = append(groups, master.NewGroup(ResolverGroup, faithful, master.NewLayer(ResolverGroup, l)))
+	}
 
 	return Result{
 		Root:   master.NewGroup(RootName, "", groups...),
 		Facts:  startFacts(run.ID, *seed, p),
 		Tokens: tokens,
 	}, nil
+}
+
+// HasDNS reports whether the sandbox configures a dns service.
+func HasDNS(s config.Sandbox) bool {
+	if s.Network == nil {
+		return false
+	}
+	for _, svc := range s.Network.Services {
+		if svc.NetworkServiceType == config.NetworkServiceTypeDNS {
+			return true
+		}
+	}
+	return false
 }
 
 // startFacts are the facts every layer can read.

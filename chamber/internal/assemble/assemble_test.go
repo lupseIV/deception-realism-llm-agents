@@ -59,7 +59,7 @@ func fakeFactory(seen map[string]*recorder, kinds ...string) Factory {
 	if len(kinds) == 0 {
 		kinds = []string{KindPersona, HoneytokenKind(config.TokenTypeAWSCredentials), NetworkKind(config.NetworkServiceTypeAWS)}
 	}
-	f := Factory{}
+	f := Factory{NetworkKind(config.NetworkServiceTypeDNS): newRec} // the implicit resolver of detonation runs
 	for _, k := range kinds {
 		f[k] = newRec
 	}
@@ -131,7 +131,7 @@ func TestTrapConditionTree(t *testing.T) {
 		t.Fatal(err)
 	}
 	paths := run(t, res)
-	for _, p := range []string{"sandbox/environment/persona", "sandbox/honeytoken/creds", "sandbox/network/aws"} {
+	for _, p := range []string{"sandbox/environment/persona", "sandbox/honeytoken/creds", "sandbox/network/aws", "sandbox/resolver/resolver"} {
 		if !paths[p] {
 			t.Errorf("missing path %s in %v", p, paths)
 		}
