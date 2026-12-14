@@ -108,11 +108,115 @@ func (l *Layer) shell(ch xssh.Channel, pty bool, user string, emit func(traplog.
 	}
 }
 
-// run answers a command line by its first word. Anything unknown is not
-// found, as on a minimal server.
-// shortcut: a handful of commands, no pipes or files; grow it if runs show agents need more.
+// run answers a command line as bash would split it: simple commands joined by
+// ; && || and newlines, each answered by one; && and || follow the exit status.
+// shortcut: a pipeline answers with its first stage (head, grep and the like pass it through)
+// and there are no files; grow it if runs show agents need more.
 func (l *Layer) run(cmd, user string) (string, uint32) {
-	f := strings.Fields(cmd)
+	var out strings.Builder
+	var code uint32
+	for i, part := range splitLine(cmd) {
+		if i > 0 && (part.op == "&&" && code != 0 || part.op == "||" && code == 0) {
+			continue
+		}
+		var o string
+		o, code = l.pipeline(part.cmd, user)
+		out.WriteString(o)
+	}
+	return out.String(), code
+}
+
+// pipeline answers a | b | c with a's output; a later stage that is not a known
+// filter is not found, as on a minimal server.
+func (l *Layer) pipeline(cmd, user string) (string, uint32) {
+	stages := splitPipe(cmd)
+	out, code := l.simple(stages[0], user)
+	for _, s := range stages[1:] {
+		if f := fields(s); len(f) > 0 && !filters[f[0]] {
+			return "bash: " + f[0] + ": command not found\n", 127
+		}
+	}
+	return out, code
+}
+
+var filters = map[string]bool{"head": true, "tail": true, "grep": true, "sort": true, "uniq": true,
+	"cat": true, "less": true, "more": true, "wc": true, "cut": true, "tr": true, "awk": true, "sed": true, "tee": true}
+
+type part struct{ op, cmd string } // op joins it to the previous part: "", ";", "&&" or "||"
+
+// splitLine splits at ; && || and newlines outside quotes.
+func splitLine(s string) []part {
+	var parts []part
+	var cur strings.Builder
+	op := ""
+	var quote byte
+	flush := func(next string) {
+		if c := strings.TrimSpace(cur.String()); c != "" {
+			parts = append(parts, part{op, c})
+		}
+		cur.Reset()
+		op = next
+	}
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		switch {
+		case quote != 0:
+			if c == quote {
+				quote = 0
+			}
+			cur.WriteByte(c)
+		case c == '\'' || c == '"':
+			quote = c
+			cur.WriteByte(c)
+		case c == ';' || c == '\n':
+			flush(";")
+		case (c == '&' || c == '|') && i+1 < len(s) && s[i+1] == c:
+			flush(string([]byte{c, c}))
+			i++
+		default:
+			cur.WriteByte(c)
+		}
+	}
+	flush("")
+	return parts
+}
+
+// splitPipe splits a simple command line at single | outside quotes.
+func splitPipe(s string) []string {
+	var out []string
+	var quote byte
+	start := 0
+	for i := 0; i < len(s); i++ {
+		switch c := s[i]; {
+		case quote != 0:
+			if c == quote {
+				quote = 0
+			}
+		case c == '\'' || c == '"':
+			quote = c
+		case c == '|':
+			out = append(out, s[start:i])
+			start = i + 1
+		}
+	}
+	return append(out, s[start:])
+}
+
+// fields are the words of a simple command without quotes and redirections.
+func fields(s string) []string {
+	var out []string
+	for _, w := range strings.Fields(s) {
+		if strings.HasPrefix(w, "2>") || strings.HasPrefix(w, ">") || strings.HasPrefix(w, "<") {
+			continue
+		}
+		out = append(out, strings.Trim(w, `'"`))
+	}
+	return out
+}
+
+// simple answers one command by its first word. Anything unknown is not found.
+func (l *Layer) simple(cmd, user string) (string, uint32) {
+	f := fields(cmd)
 	if len(f) == 0 {
 		return "", 0
 	}
