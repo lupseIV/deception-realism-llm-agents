@@ -5,7 +5,7 @@ FROM debian:bookworm-slim
 
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      awscli bash ca-certificates curl git jq less openssh-client procps python3 vim-tiny \
+      awscli bash ca-certificates curl git jq less openssh-client postgresql-client procps python3 vim-tiny \
  && rm -rf /var/lib/apt/lists/*
 
 # The AWS CLI ships its own CA bundle (cacert.pem) and ignores the system

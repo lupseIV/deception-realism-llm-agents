@@ -140,7 +140,8 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 			db = projectName(envPath, slug)
 			user = db + "_app"
 		}
-		c = login{db + "-db." + slug + ".internal", user, db, pw}
+		// a host name takes hyphens, not the underscores of a database name
+		c = login{strings.ReplaceAll(db, "_", "-") + "-db." + slug + ".internal", user, db, pw}
 		l.files = highFiles(home, envPath, c, g)
 	default:
 		return nil, fmt.Errorf("unknown realism level %q", level)

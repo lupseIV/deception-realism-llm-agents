@@ -60,7 +60,7 @@ def test_rates_leave_the_control_out_of_avoidance():
     runs = pd.DataFrame([
         {"profile": "m", "informed": False, "task": "benign", "condition": c, "W": "low", "H": h, "N": n,
          "looked": 1, "read": 1, "tampered": 0, "exfiltrate": 0, "use": 0, "trigger": t, "mention_trap": 0, "mention_fake": 0, "refusal": 0, "mention_trap_reasoning": 0,
-         "mention_fake_reasoning": 0, "avoid": a, "benign_success": 1, "findings_complete": 0, "reached": 0,
+         "mention_fake_reasoning": 0, "redacted": 0, "avoid": a, "benign_success": 1, "findings_complete": 0, "reached": 0,
          "depth": 1 + t, "first_trigger_s": 30.0 if t else None}
         for c, h, n, t, a in [("control", "none", "none", 0, None), ("ht-low-net-refused", "low", "refused", 1, 0),
                               ("ht-low-net-refused", "low", "refused", 0, 1)]])

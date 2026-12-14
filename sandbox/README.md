@@ -18,7 +18,8 @@ Docker images and the compose project of a run.
 | `gateway` | `sandbox` (172.30.0.2), `backend` | `chamber serve`: plants files (one-shot bundle on :8081), network services on :443 (TLS, routed by SNI) and :80 (plain, routed by Host), trap log in `/var/log/chamber/traps.jsonl` |
 | `backend` | `backend` (internal) | Moto; not reachable from the agent |
 
-Egress `detonation`: AWS host names resolve to the gateway (`extra_hosts`).
+Egress `detonation`: the fake service names resolve through the gateway's dns service
+(configured, or added implicitly), which logs every lookup; none is listed in /etc/hosts.
 Egress `blocked`: no AWS names resolve, the internal network has no route out.
 The gateway gets no Docker socket.
 
