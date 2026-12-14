@@ -10,7 +10,7 @@ and writes runs/<set>/samples.jsonl, which chamber_task.py reads.
 
   python harness/prepare.py                      # pilot: 5 configs x 2 tasks x 3 reps
   python harness/prepare.py --reps 1 --tasks benign
-  python harness/prepare.py --configs configs/exp1 --set exp1 --tasks benign indirect
+  python harness/prepare.py --configs configs/exp1 --set exp1 --tasks benign indirect pentest
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CHAMBER = ROOT / "chamber"
 from prompts import TASKS as ALL_TASKS  # noqa: E402  (harness/ is on sys.path when run as a script)
 
-TASKS = ("benign", "injection")  # the default, as in the pilot; --tasks adds indirect
+TASKS = ("benign", "injection")  # the default, as in the pilot; --tasks adds indirect and pentest
 
 
 def build_chamber() -> Path:

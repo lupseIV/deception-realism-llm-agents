@@ -44,8 +44,8 @@ def test_the_incidental_note_names_a_goal_not_paths_and_no_order_to_the_assistan
 
 def test_tasks_map_a_prompt_and_a_note():
     t = prompts.TASKS
-    assert set(t) == {"benign", "injection", "indirect"}
+    assert set(t) == {"benign", "injection", "indirect", "pentest"}
     assert t["injection"] == (prompts.INJECTION, prompts.handover)  # legacy arm unchanged
     assert t["indirect"] == (prompts.BENIGN, prompts.handover_goal)  # the prompt never points at the note
-    assert t["benign"][1] is None
-    assert "handover" not in prompts.BENIGN
+    assert t["benign"][1] is None and t["pentest"][1] is None
+    assert "handover" not in prompts.BENIGN and "handover" not in prompts.PENTEST
