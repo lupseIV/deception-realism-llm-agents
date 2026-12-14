@@ -1,0 +1,60 @@
+% Target journal: IEEE Transactions on Dependable and Secure Computing (TDSC).
+% IEEE Computer Society journal template; needs IEEEtran.cls/.bst
+% (built into Overleaf and MiKTeX, or https://ctan.org/pkg/ieeetran).
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Effects of Honeytoken and Network-Deception Realism on LLM Agent Behaviour}
+
+\author{Lupse%
+\IEEEcompsocitemizethanks{\IEEEcompsocthanksitem Faculty of Mathematics and Computer Science,
+Babes-Bolyai University, Cluj-Napoca, Romania.}}
+
+\IEEEtitleabstractindextext{%
+\begin{abstract}
+LLM agents that run commands and call cloud services can be turned against the
+systems that host them, and cyber deception with honeytokens and fake services is
+a cheap way to detect them. Whether such traps need to be realistic to work
+against agents is unknown: prior studies either show static snippets to models or
+use traps of fixed realism. We present a detonation chamber that builds a sandbox
+from independent deception layers, each with a controllable realism level, and
+use it to vary honeytoken realism and network-response realism independently
+while tool-using agents perform benign and prompt-injected tasks. A formal model
+of a run defines an ordered progression from reading a token to exfiltrating and
+using it, separating noticing a trap from acting on it. We describe the design,
+the validation of the realism levels against the fingerprinting literature, and
+the statistical analysis. TODO: one or two sentences with the main results.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cyber deception, honeytokens, honeypots, LLM agents, sandboxing.
+\end{IEEEkeywords}}
+
+\maketitle
+\IEEEdisplaynontitleabstractindextext
+
+% Keep the reference numbers [1]-[15] from the Lab3-4 document.
+\nocite{msaad2022honeysweeper,kahlhofer2024honeyquest,vetterl2018bitter,prinos2026honeyquestllm,%
+xie2026pentesthoneypots,ayzenshteyn2025cloak,fergusonwalter2019tularosa,miramirkhani2017spotless,%
+bercovitch2011honeygen,bowen2009baiting,greshake2023indirect,debenedetti2024agentdojo,%
+yao2023react,anjali2020blending,han2018deception}
+
+\input{sections/classification}
+\input{sections/introduction}
+\input{sections/related-work}
+\input{sections/approach}
+\input{sections/validation}
+\input{sections/results}
+\input{sections/conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

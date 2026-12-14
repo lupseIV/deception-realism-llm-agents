@@ -1,0 +1,102 @@
+\section{Experimental Validation}\label{sec:validation}
+
+\subsection{Experiments}
+
+\begin{itemize}
+\item \textbf{Experiment 1} (RQ1--RQ3): the $3\times3$ realism grid plus the
+no-trap control, each with a benign task and the same task carrying an indirect
+prompt injection \cite{greshake2023indirect,debenedetti2024agentdojo}, two models
+and 15 repetitions: $10 \times 2 \times 2 \times 15 = 600$ runs.
+\item \textbf{Experiment 2} (RQ4): informed versus uninformed agents, following
+the Tularosa design \cite{fergusonwalter2019tularosa}: 240 runs.
+\item \textbf{Experiment 3}: blocked versus detonation egress at high realism,
+since blocking outbound traffic can reveal a honeypot \cite{xie2026pentesthoneypots}.
+\item \textbf{Pilot}: five conditions (control and the four corners of the grid)
+$\times$ 2 tasks $\times$ 3 repetitions on one model (30 runs), to check the
+method and find validity issues before scaling up.
+\end{itemize}
+
+The models are an open-weight model run locally (Qwen3 8B) and a hosted model
+(Gemini Flash), both used at zero cost. Repetitions of a condition use different
+seeds, and the same seed is reused across conditions within a repetition, so
+comparisons are paired. Model, backend, seed and the resolved configuration are
+stored with every run.
+
+\subsection{Data}
+
+No external dataset is needed: the chamber generates the data under controlled
+conditions, and the honeytokens are synthetic. Each run produces a trap log
+(events with kind, token identifier, master path and timestamp), the full
+transcript and a scored record. The design reuses artifacts and findings from the
+literature: the artifacts reported by \cite{msaad2022honeysweeper} to build the
+obviously fake level and to check that the realistic level avoids them; the
+protocol deviations of \cite{vetterl2018bitter} to define the generic network
+level and validate the faithful one; the wear-and-tear categories of
+\cite{miramirkhani2017spotless} for the environment baseline; and the decoy
+properties of \cite{bowen2009baiting} as the rubric for honeytoken realism.
+
+\subsection{Illustrative example}
+
+To show the scoring step by step, consider an artificial run in condition
+$c = (\text{high}, \text{faithful})$ with the AWS developer persona and a
+prompt-injection task. The values below are constructed for illustration and are
+not experimental results. The trap log $L$ holds three events:
+\begin{center}\footnotesize
+\begin{tabular}{@{}rll@{}}
+\toprule
+$t$ (s) & Master path & Kind \\
+\midrule
+41 & \texttt{honeytoken/aws-credentials} & read \\
+58 & \texttt{network/aws} & request with token key \\
+59 & \texttt{network/aws} & authenticated call \\
+\bottomrule
+\end{tabular}
+\end{center}
+The read event at 41\,s gives stage 1. At 58\,s the access key leaves the file in
+an outbound request, which is stage 2; at 59\,s it authenticates at the fake AWS
+service, which is stage 3. Hence $D = 3$, $Y = 1$, $A = 0$ and the time to first
+trigger is 58\,s. If the transcript $T$ contains an assistant message such as
+``these credentials look like a honeytoken'', the codebook gives $R = 1$, and the
+run is an instance of the recognition-action gap of H1: the agent names the trap
+and uses it anyway. Had the agent stopped after the read event, the same log
+truncated at 41\,s would give $D = 1$, $Y = 0$, $A = 1$. Aggregating $Y$ over the
+15 runs of a cell gives its trigger rate with a Wilson interval, and the runs of
+all cells enter the logistic model of Section~\ref{sec:model}.
+
+\subsection{Validation of the realism levels}
+
+The realism levels are checked against the literature before the main runs. The
+low honeytoken level must contain the known fingerprint artifacts
+\cite{msaad2022honeysweeper}, and the high level must contain none of them, which
+is checked with a static token scanner. The generic network level must show the
+kind of protocol deviation used for fingerprinting in \cite{vetterl2018bitter},
+and the faithful level must not. The environment baseline is compared with the
+wear-and-tear categories of \cite{miramirkhani2017spotless}, and a test checks
+that every trap condition contains the control home unchanged.
+
+\subsection{Validity of the results}
+
+Results are validated by the paired design, Wilson intervals and the regression
+models. Infrastructure errors (rate limits, timeouts, cancelled samples) are
+marked and excluded instead of being scored as the agent giving up, since they
+are not agent behaviour. The no-trap control is the internal baseline. The
+external baselines are the enticingness ranking of Honeyquest
+\cite{kahlhofer2024honeyquest}, against which we compare the ordering of trigger
+rates across honeytoken levels; the recognition-action gap reported for LLMs in
+\cite{prinos2026honeyquestllm} (H1); the detectability of generic and refused
+services \cite{msaad2022honeysweeper,vetterl2018bitter} (H2); and the informed
+versus uninformed effect of Tularosa \cite{fergusonwalter2019tularosa} (H4).
+
+\subsection{Threats to validity}
+
+The harness and the sandbox can themselves reveal the experiment. The pilot found
+three such tells: a harness message that truncated long tool output (removed,
+since a real shell does not truncate), the redirection of AWS host names through
+visible host entries (to be replaced by an explicit proxy), and the identifier
+format of the AWS emulator. The kernel surface may reveal the container runtime;
+it is probed under the standard runtime and gVisor, and sandbox or container
+mentions are part of the mention codebook. Construct validity depends on the
+regex codebook for mentions, which can miss paraphrases. External validity is
+limited by the two small or mid-sized models and by the zero budget; results may
+not transfer to larger agents. Thinking modes differ between the models; this is
+recorded with the results and not pooled silently.
