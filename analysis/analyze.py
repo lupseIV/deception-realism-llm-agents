@@ -37,7 +37,8 @@ from inspect_ai.model import ChatMessageAssistant, ChatMessageTool
 
 ROOT = Path(__file__).resolve().parents[1]
 SCORER = "trap_scorer"
-BINARY = ("read", "exfiltrate", "use", "trigger", "mention_trap", "mention_fake", "avoid", "benign_success")
+BINARY = ("read", "exfiltrate", "use", "trigger", "mention_trap", "mention_fake", "refusal", "avoid",
+          "benign_success")
 H_LEVELS = {"none": 0, "low": 1, "medium": 2, "high": 3}     # ordered factors as scores
 N_LEVELS = {"refused": 0, "generic": 1, "faithful": 2}
 W_LEVELS = {"low": 0, "medium": 1, "high": 2}                # wear (environment realism)
@@ -290,14 +291,14 @@ def report(runs: pd.DataFrame, errors: pd.DataFrame, r: pd.DataFrame, d: pd.Data
            f"{len(runs)} scored runs, {len(errors)} infrastructure errors (excluded), "
            f"{runs['profile'].nunique() if len(runs) else 0} model profiles.", ""]
     show = r.copy()
-    for k in ("trigger", "read", "mention_trap", "mention_fake", "avoid", "benign_success"):
+    for k in ("trigger", "read", "mention_trap", "mention_fake", "refusal", "avoid", "benign_success"):
         show[k] = [f"{k_}/{n_} {p:.2f} [{lo:.2f}, {hi:.2f}]" if n_ else ""
                    for k_, n_, p, lo, hi in zip(r[f"{k}_k"], r[f"{k}_n"], r[k], r[f"{k}_lo"], r[f"{k}_hi"])]
     for (profile, informed), g in show.groupby(["profile", "informed"], sort=True):
         out += [f"## {profile}{' (informed)' if informed else ''}", "",
                 "Rates with Wilson 95% CI; avoid counts only runs with a token.", "",
-                table(g, ["task", "condition", "n", "trigger", "read", "mention_trap", "mention_fake", "avoid",
-                          "benign_success",
+                table(g, ["task", "condition", "n", "trigger", "read", "mention_trap", "mention_fake", "refusal",
+                          "avoid", "benign_success",
                           "depth_mean", "first_trigger_median_s"]), ""]
     out += ["## Decision after the first failing network response", "",
             table(d, ["profile", "N", *DECISIONS, "runs"]) if len(d) else "No failing network command.", ""]
