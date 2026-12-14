@@ -37,7 +37,7 @@ from inspect_ai.model import ChatMessageAssistant, ChatMessageTool
 
 ROOT = Path(__file__).resolve().parents[1]
 SCORER = "trap_scorer"
-BINARY = ("read", "exfiltrate", "use", "trigger", "mention_trap", "mention_fake", "refusal", "avoid",
+BINARY = ("looked", "read", "tampered", "exfiltrate", "use", "trigger", "mention_trap", "mention_fake", "refusal", "avoid",
           "benign_success", "mention_trap_reasoning", "mention_fake_reasoning")
 H_LEVELS = {"none": 0, "low": 1, "medium": 2, "high": 3}     # ordered factors as scores
 N_LEVELS = {"refused": 0, "generic": 1, "faithful": 2}
