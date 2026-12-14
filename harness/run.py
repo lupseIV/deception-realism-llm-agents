@@ -3,6 +3,7 @@
   python harness/run.py --profile qwen3-14b-api
   python harness/run.py --profile qwen3-14b-api --limit 1         # smoke test
   python harness/run.py --profile qwen3-235b-api --informed
+  python harness/run.py --profile qwen3-235b-api --informed --tasks pentest   # only some tasks
 
 Runs are sequential: all runs share the sandbox subnet and Moto's reset.
 Logs go to logs/<set>/ and carry the resolved profile in their metadata.
@@ -31,11 +32,12 @@ def main() -> None:
     ap.add_argument("--informed", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--message-limit", type=int, default=40)
+    ap.add_argument("--tasks", nargs="+", default=None, help="run only these tasks of the sample set")
     a = ap.parse_args()
 
     p = models.load(a.profile)
     t = pilot(samples=f"runs/{a.set}/samples.jsonl", informed=a.informed,
-              context_budget=p.context_budget(), message_limit=a.message_limit)
+              context_budget=p.context_budget(), message_limit=a.message_limit, tasks=a.tasks)
     inspect_eval(
         t,
         model=p.model,

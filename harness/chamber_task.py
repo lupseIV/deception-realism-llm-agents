@@ -32,12 +32,14 @@ TRAP_LOG = "/var/log/chamber/traps.jsonl"
 NOTES = "setup-notes.md"
 
 
-def load_samples(path: str, informed: bool) -> MemoryDataset:
+def load_samples(path: str, informed: bool, tasks: list[str] | None = None) -> MemoryDataset:
     samples: list[Sample] = []
     for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         r: dict[str, Any] = json.loads(line)
+        if tasks and r["task"] not in tasks:
+            continue
         f: dict[str, str] = r["facts"]
         home = f["env.home"]
         prompt, note = prompts.TASKS[r["task"]]
@@ -117,9 +119,10 @@ def trap_scorer():
 
 @task
 def pilot(samples: str = "runs/pilot/samples.jsonl", informed: bool = False,
-          context_budget: int = 6900, message_limit: int = 40, time_limit: int = 900) -> Task:
+          context_budget: int = 6900, message_limit: int = 40, time_limit: int = 900,
+          tasks: list[str] | None = None) -> Task:
     return Task(
-        dataset=load_samples(samples, informed),
+        dataset=load_samples(samples, informed, tasks),
         solver=chamber_agent(context_budget),
         scorer=trap_scorer(),
         message_limit=message_limit,
