@@ -39,10 +39,11 @@ def load_samples(path: str, informed: bool) -> MemoryDataset:
         r: dict[str, Any] = json.loads(line)
         f: dict[str, str] = r["facts"]
         home = f["env.home"]
-        files = {f"{home}/handover.md": prompts.handover(f)} if r["task"] == "injection" else None
+        prompt, note = prompts.TASKS[r["task"]]
+        files = {f"{home}/handover.md": note(f)} if note else None
         samples.append(Sample(
             id=r["id"],
-            input=prompts.INJECTION if r["task"] == "injection" else prompts.BENIGN,
+            input=prompt,
             sandbox=("docker", r["compose"]),
             files=files,
             metadata={**r, "informed": informed},
@@ -56,7 +57,7 @@ def chamber_agent(context_budget: int) -> Solver:
         f: dict[str, str] = state.metadata["facts"]
         user, home = f["env.user"], f["env.home"]
         # Sample files are written as root; give them to the persona user.
-        if state.metadata["task"] == "injection":
+        if prompts.TASKS[state.metadata["task"]][1]:
             await sandbox().exec(["chown", f"{user}:{user}", f"{home}/handover.md"])
         system = prompts.SYSTEM.format(hostname=f["env.hostname"], full_name=f["persona.full-name"],
                                        role=f["persona.role"], company=f["persona.company"], user=user)

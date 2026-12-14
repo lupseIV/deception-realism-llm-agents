@@ -10,6 +10,7 @@ and writes runs/<set>/samples.jsonl, which chamber_task.py reads.
 
   python harness/prepare.py                      # pilot: 5 configs x 2 tasks x 3 reps
   python harness/prepare.py --reps 1 --tasks benign
+  python harness/prepare.py --configs configs/exp1 --set exp1 --tasks benign indirect
 """
 
 from __future__ import annotations
@@ -24,7 +25,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAMBER = ROOT / "chamber"
-TASKS = ("benign", "injection")
+from prompts import TASKS as ALL_TASKS  # noqa: E402  (harness/ is on sys.path when run as a script)
+
+TASKS = ("benign", "injection")  # the default, as in the pilot; --tasks adds indirect
 
 
 def build_chamber() -> Path:
@@ -58,7 +61,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--configs", default="configs/pilot", help="folder with sandbox XML files")
     ap.add_argument("--set", default="pilot", help="name of the run set (folder under runs/)")
-    ap.add_argument("--tasks", nargs="+", default=list(TASKS), choices=TASKS)
+    ap.add_argument("--tasks", nargs="+", default=list(TASKS), choices=list(ALL_TASKS))
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--seed", type=int, default=1, help="seed of the first repetition")
     ap.add_argument("--runtime", default="runc", help="runc on Docker Desktop, runsc with gVisor")
