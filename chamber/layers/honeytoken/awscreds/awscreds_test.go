@@ -97,8 +97,8 @@ func TestLow(t *testing.T) {
 		!strings.Contains(c.Content, "EXAMPLE") {
 		t.Errorf("low content:\n%s", c.Content)
 	}
-	if out[facts.TokenKey("creds", facts.TokenAccessKeyID)] != "AKIAIOSFODNN7EXAMPLE" {
-		t.Errorf("low must use the example key, got %v", out)
+	if id := out[facts.TokenKey("creds", facts.TokenAccessKeyID)]; id == "AKIAIOSFODNN7EXAMPLE" || !strings.HasSuffix(id, "EXAMPLE") {
+		t.Errorf("low must be a random EXAMPLE key, not the documentation one, got %v", out)
 	}
 }
 

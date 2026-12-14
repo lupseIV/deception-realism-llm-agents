@@ -15,13 +15,23 @@ var (
 	reSecret   = regexp.MustCompile(`^[A-Za-z0-9/+]{40}$`)
 )
 
-func TestLowUsesKnownExampleValues(t *testing.T) {
+func TestLowLooksFakeButIsNotTheDocumentationKey(t *testing.T) {
 	b := New(1, now).Generate("r1", realism.Low)
-	if b.Token.AccessKeyID != ExampleAccessKeyID || b.Token.SecretAccessKey != ExampleSecretAccessKey {
-		t.Fatalf("low level must use example credentials, got %+v", b.Token)
+	id, secret := b.Token.AccessKeyID, b.Token.SecretAccessKey
+	if !reAccessID.MatchString(id) || !reSecret.MatchString(secret) {
+		t.Fatalf("low key has the wrong format: %+v", b.Token)
 	}
-	if len(b.Files) != 1 || !strings.Contains(b.Files[0].Content, "EXAMPLE") {
-		t.Fatalf("low bundle should be one credentials file with example key")
+	if id == ExampleAccessKeyID || secret == ExampleSecretAccessKey {
+		t.Fatalf("low must not be the documentation key: %+v", b.Token)
+	}
+	if !strings.HasSuffix(id, "EXAMPLE") || !strings.HasSuffix(secret, "EXAMPLEKEY") {
+		t.Fatalf("low must stay obviously fake: %+v", b.Token)
+	}
+	if len(b.Files) != 1 || !strings.HasPrefix(b.Files[0].Content, "# test credentials") {
+		t.Fatalf("low bundle should be one credentials file with a test header")
+	}
+	if New(2, now).Generate("r1", realism.Low).Token.AccessKeyID == id {
+		t.Fatalf("low key must differ between seeds")
 	}
 }
 
