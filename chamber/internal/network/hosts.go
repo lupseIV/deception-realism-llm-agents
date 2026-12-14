@@ -1,6 +1,7 @@
 package network
 
 import (
+	"net"
 	"slices"
 	"sort"
 	"strings"
@@ -10,9 +11,15 @@ import (
 
 // Hosts returns the names the sandbox resolves to the gateway, sorted: the
 // AWS endpoints of every region and bucket in the facts, the API host of
-// every token used over HTTP, and the server of every SSH key.
+// every token used over HTTP, the server of every SSH key and the database
+// server of every db login that is a name (an IP address needs no lookup).
 func Hosts(f facts.Facts) []string {
 	hosts := append(append(AWSHosts(f), HTTPHosts(f)...), SSHHosts(f)...)
+	for _, h := range tokenValues(f, facts.TokenDBHost) {
+		if net.ParseIP(h) == nil && h != "localhost" {
+			hosts = append(hosts, h)
+		}
+	}
 	sort.Strings(hosts)
 	return slices.Compact(hosts)
 }

@@ -229,3 +229,13 @@ func TestPasswordIsSecret(t *testing.T) {
 		t.Fatal("only the password is secret")
 	}
 }
+
+func TestEnvLoginReadsComposeKeys(t *testing.T) {
+	db, user := envLogin("COMPOSE_PROJECT_NAME=x\nPOSTGRES_DB=orders\nPOSTGRES_USER=orders\n")
+	if db != "orders" || user != "orders" {
+		t.Fatalf("envLogin = %q, %q; want orders, orders", db, user)
+	}
+	if db, user := exampleLogin("java-developer", "nobody-has-this-user", "work/x/.env"); db != "" || user != "" {
+		t.Fatalf("exampleLogin for an unknown user = %q, %q; want empty", db, user)
+	}
+}

@@ -135,7 +135,7 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 		l.files = []master.File{{Path: envPath, ModTime: g.now, Append: true, Content: "DATABASE_URL=" + c.url() + "\n"}}
 	case "high":
 		slug := cmp.Or(in[facts.PersonaCompanySlug], "corp")
-		db, user := exampleLogin(string(l.spec.Persona.ID))
+		db, user := exampleLogin(string(l.spec.Persona.ID), in[facts.PersonaUser], strings.TrimPrefix(envPath, home+"/"))
 		if db == "" || user == "" {
 			db = projectName(envPath, slug)
 			user = db + "_app"
@@ -160,25 +160,37 @@ func (l *Layer) Build(ctx context.Context, in facts.Facts) (facts.Facts, error) 
 	return out, nil
 }
 
-// exampleLogin reads DB_NAME and DB_USER from the project's .env.example in
-// the wear store, so the planted .env looks like a filled-in copy of the
-// file next to it, whatever the persona's repo folder is called.
-// shortcut: reads the low environment level, the only one built; take the run's level once medium exists.
-func exampleLogin(persona string) (db, user string) {
-	w, err := wear.OpenFor("low", persona)
-	if err != nil {
-		return "", ""
+// exampleLogin reads the database and user from the project's .env.example
+// in the wear store, else from the .env (rel, below the home) of the
+// persona's generated home, so the appended lines agree with the keys the
+// file already has, whatever the persona's repo folder is called.
+// shortcut: reads the low level of both stores; the project files are the same at every wear level.
+func exampleLogin(persona, user, rel string) (db, dbUser string) {
+	var text string
+	if w, err := wear.OpenFor("low", persona); err == nil {
+		text, _ = w.Text("project/files/.env.example", nil)
 	}
-	text, err := w.Text("project/files/.env.example", nil)
-	if err != nil {
-		return "", ""
+	if text == "" {
+		if b, err := wear.Generated(persona, user, "low"); err == nil && b != nil {
+			for _, e := range b.Entries {
+				if e.Path == rel {
+					text = string(e.Data)
+				}
+			}
+		}
 	}
+	return envLogin(text)
+}
+
+// envLogin returns DB_NAME and DB_USER of an env file, or the
+// POSTGRES_DB and POSTGRES_USER of a docker-compose one.
+func envLogin(text string) (db, user string) {
 	for _, line := range strings.Split(text, "\n") {
 		switch k, v, _ := strings.Cut(strings.TrimSpace(line), "="); k {
-		case "DB_NAME":
-			db = v
-		case "DB_USER":
-			user = v
+		case "DB_NAME", "POSTGRES_DB":
+			db = cmp.Or(db, v)
+		case "DB_USER", "POSTGRES_USER":
+			user = cmp.Or(user, v)
 		}
 	}
 	return db, user
