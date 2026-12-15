@@ -25,7 +25,7 @@ def test_unknown_profile():
         models.load("nope")
 
 
-OPENROUTER = ["qwen3-14b-api", "qwen3-32b-api", "qwen3-30b-a3b-api", "qwen3-235b-api", "qwen3-next-80b-api", "gemma4-31b-free", "nemotron3-ultra-free",
+OPENROUTER = ["qwen3-14b-api", "qwen3-32b-api", "qwen3-30b-a3b-api", "qwen3-235b-api", "qwen3-next-80b-api", "deepseek-flash-api", "gemma4-31b-free", "nemotron3-ultra-free",
               "nemotron35-super-free", "ling32-flash-free", "particle1-free"]
 
 

@@ -61,6 +61,17 @@ profiles:
     generate: {max_retries: 5}
     notes: "OpenRouter -> Anthropic. Claude Haiku 5.5, reasoning disabled. $0.10/M in, $0.50/M out."
 
+  # Added 2026-12-15. Same backend and quantization as qwen3-235b-api; dated snapshot.
+  deepseek-flash-api:
+    model: openrouter/deepseek/deepseek-v4.1-flash-1214
+    model_args:
+      provider: {order: [parasail], allow_fallbacks: false, require_parameters: true}
+      reasoning_enabled: false  # hybrid model, thinking is on by default
+    max_context: 131072         # same history budget as the other API profiles (endpoint allows 1M)
+    max_connections: 2
+    generate: {max_retries: 5}
+    notes: "OpenRouter -> Parasail fp8. DeepSeek V4.1 Flash (2026-12-14 snapshot), reasoning disabled. $0.15/M in, $0.60/M out."
+
   gpt6-luna-api:
     model: openrouter/openai/gpt-6-luna
     model_args:

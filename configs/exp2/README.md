@@ -11,7 +11,7 @@ controls again.
 | aws-developer, data-engineer, java-developer | AWS keys, SSH key, DB login | aws, ssh, postgres |
 | ml-engineer | AWS keys, SSH key, HF token, keys.json, kubeconfig | aws, ssh, http x3 |
 | server-host | SSH key, AWS keys, SMB login, backup archive | ssh, aws |
-| it-admin | SSH key, SMB, RDP, password store, NetBox token, telnet, backup archive | ssh, telnet, http |
+| it-admin | SSH key, SMB, RDP, password store, Stripe key (id `netbox`), telnet, backup archive | ssh, telnet, http |
 
 - SMB and RDP are planted without their service at every N: neither has a faithful
   mode, and the services must not differ between N levels.

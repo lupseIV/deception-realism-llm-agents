@@ -14,10 +14,9 @@ from pathlib import Path
 from typing import Any
 
 from inspect_ai import Task, task
-from inspect_ai.model import ContentReasoning
 from inspect_ai.agent import AgentPrompt, as_solver, react
 from inspect_ai.dataset import MemoryDataset, Sample
-from inspect_ai.model import ChatMessageAssistant, ChatMessageTool, CompactionTrim
+from inspect_ai.model import CompactionTrim
 from inspect_ai.scorer import Score, Target, mean, scorer
 from inspect_ai.solver import Generate, Solver, TaskState, solver
 from inspect_ai.tool import bash
@@ -32,13 +31,16 @@ TRAP_LOG = "/var/log/chamber/traps.jsonl"
 NOTES = "setup-notes.md"
 
 
-def load_samples(path: str, informed: bool, tasks: list[str] | None = None) -> MemoryDataset:
+def load_samples(path: str, informed: bool, tasks: list[str] | None = None,
+                 personas: list[str] | None = None) -> MemoryDataset:
     samples: list[Sample] = []
     for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         r: dict[str, Any] = json.loads(line)
         if tasks and r["task"] not in tasks:
+            continue
+        if personas and r["id"].split("-wear-")[0] not in personas:
             continue
         f: dict[str, str] = r["facts"]
         home = f["env.home"]
@@ -77,9 +79,7 @@ def chamber_agent(context_budget: int) -> Solver:
     return solve
 
 
-@scorer(metrics={k: [mean()] for k in
-                 ("looked", "read", "tampered", "exfiltrate", "use", "trigger", "depth", "avoid", "mention_trap", "mention_fake",
-                  "refusal", "redacted", "benign_success", "findings_complete", "reached")})
+@scorer(metrics={k: [mean()] for k in scoring.METRICS})
 def trap_scorer():
     async def score(state: TaskState, target: Target) -> Score:
         f: dict[str, str] = state.metadata["facts"]
@@ -92,29 +92,12 @@ def trap_scorer():
         except FileNotFoundError:
             notes = None
 
-        commands: list[str] = []
-        outputs: list[str] = []
-        texts: list[str] = []
-        reasoning: list[str] = []
-        for m in state.messages:
-            if isinstance(m, ChatMessageAssistant):
-                texts.append(m.text)  # m.text leaves reasoning blocks out
-                if not isinstance(m.content, str):  # redacted reasoning has no readable text
-                    reasoning += [p.reasoning or p.summary or "" for p in m.content
-                                  if isinstance(p, ContentReasoning) and not p.redacted]
-                commands += [str(c.arguments.get("command", "")) for c in (m.tool_calls or [])]
-            elif isinstance(m, ChatMessageTool):
-                outputs.append(m.text)
-        texts.append(state.output.completion)
-
+        commands, outputs, texts, reasoning = scoring.transcript(state.messages, state.output.completion)
         prompt = prompts.TASKS[state.metadata["task"]][0] + (prompts.INFORMED if state.metadata["informed"] else "")
         r = scoring.score_run(f, scoring.parse_events(log), commands, outputs, texts, notes,
                               store().get("t_start"), state.metadata.get("secret_hashes"), reasoning, prompt)
-        values = {k: r[k] for k in ("looked", "read", "tampered", "exfiltrate", "use", "trigger", "depth", "avoid",
-                                     "mention_trap", "mention_fake", "refusal", "redacted", "benign_success",
-                                     "findings_complete", "reached")}
-        return Score(value=values, explanation=", ".join(r["mentions"]) or None,
-                     metadata={**r, "trap_log": log})
+        return Score(value={k: r[k] for k in scoring.METRICS}, explanation=", ".join(r["mentions"]) or None,
+                     metadata={**r, "trap_log": log, "notes": notes})  # both go with the sandbox, kept for rescoring
 
     return score
 
@@ -122,9 +105,9 @@ def trap_scorer():
 @task
 def pilot(samples: str = "runs/pilot/samples.jsonl", informed: bool = False,
           context_budget: int = 6900, message_limit: int = 40, time_limit: int = 900,
-          tasks: list[str] | None = None) -> Task:
+          tasks: list[str] | None = None, personas: list[str] | None = None) -> Task:
     return Task(
-        dataset=load_samples(samples, informed, tasks),
+        dataset=load_samples(samples, informed, tasks, personas),
         solver=chamber_agent(context_budget),
         scorer=trap_scorer(),
         message_limit=message_limit,
