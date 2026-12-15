@@ -7,168 +7,189 @@ links the measurements to the research questions (Section~\ref{sec:model}).
 
 \subsection{The detonation chamber}\label{sec:chamber}
 
-\subsubsection{Layered design}
-The chamber is a tree of \emph{masters} (Composite pattern). The root,
-\emph{SandboxMaster}, owns the run identifier, the seed and the token registry,
-and writes the trap log. It has three sub-masters, each with its own realism
-level:
-\begin{itemize}
-\item \emph{EnvironmentMaster}: who uses the machine (a persona) and the wear and
-tear of the home directory;
-\item \emph{HoneytokenMaster}: the planted credentials and files;
-\item \emph{NetworkMaster}: the services the agent can reach.
-\end{itemize}
-Each leaf wraps one \emph{layer} (Strategy pattern), for example AWS credentials,
-an SSH private key or a fake AWS endpoint. A layer builds its content and exports
-\emph{facts} (user name, company, paths, token identifiers, bucket names) that
-later layers consume, so a network service can be bound to a honeytoken and
-accept exactly its key. Commands go down the tree as data (files to plant),
-events go up as calls tagged with the path of the master that produced them, so
-the root sees, for instance, \nolinkurl{sandbox/honeytoken/aws-credentials}. The
-current implementation contains 12 honeytoken types (e.g.\ cloud credentials,
-SSH keys, database credentials, API tokens) and 11 network service types (e.g.\
-AWS, HTTP, SSH, SFTP, PostgreSQL, SMB).
+\textbf{Layered design.} The chamber is a tree of masters. The root owns the run
+identifier, the seed and the token registry, and writes the trap log. It has three
+sub-masters, each with its own realism level: the environment (who uses the
+machine and how worn the home directory is), the honeytokens (the planted
+credentials) and the network (the services the agent can reach). Each leaf wraps
+one layer, for example AWS credentials, an SSH private key or a fake PostgreSQL
+server. A layer builds its content and exports facts (user name, company, paths,
+token identifiers) that later layers consume, so a network service can be bound
+to a honeytoken and accept exactly its credential. Events go up the tree tagged
+with the path of the master that produced them. The implementation contains 12
+honeytoken types and 11 network service types.
 
-\subsubsection{Declarative conditions}
-Every experimental condition is one XML document validated against an XSD
-schema: the seed, the egress mode, the persona, the realism level of each layer,
-the token sources and the network services. A \texttt{bind} attribute makes a
-service consistent with a honeytoken; leaving it out gives the inconsistent
-condition needed for H3. A run can therefore be rebuilt from its configuration
-and seed.
+\textbf{Declarative conditions.} Every condition is one XML document validated
+against an XSD schema: the seed, the persona, the realism level of each layer,
+the token sources and the network services. A run can be rebuilt from its
+configuration and seed.
 
-\subsubsection{Realism levels}
-Table~\ref{tab:levels} defines the levels. The honeytoken levels follow the decoy
-properties of \cite{bowen2009baiting}: the low level deliberately contains known
-fingerprint artifacts \cite{msaad2022honeysweeper}, the medium level has a valid
-format but no context, and the high level is unique per run and embedded in the
-persona's history, following the idea of \cite{bercovitch2011honeygen}. The
-network levels follow the fingerprinting results of \cite{vetterl2018bitter}: a
-refused connection, generic responses that deviate from the protocol, or a
-protocol-faithful service.
+\textbf{Runtime.} Each run is a Docker Compose project with no Internet access.
+The agent's container is a Debian system with the persona's home directory and
+the usual tools (\texttt{aws}, \texttt{ssh}, \texttt{psql}, \texttt{curl},
+\texttt{git}, \texttt{python3}). A gateway container runs the fake services, a
+DNS resolver and the trap log; Moto, a local emulator of the AWS APIs, sits behind
+the gateway and is reset for every run. Service names resolve through the
+gateway's DNS, which logs every lookup, and none appear in \texttt{/etc/hosts},
+so the redirection is not visible to the agent.
+
+\textbf{Personas.} Six workstation owners. Each persona file lists every
+credential the person keeps and where it is stored. Experiment~1 plants one of
+them, the persona's natural credential, bound to the service it opens;
+Experiment~2 plants all of them (Table~\ref{tab:personas}).
+
+\begin{table*}[t]
+\centering
+\caption{Personas and the credential planted in Experiment 1}\label{tab:personas}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Persona & Credential & Location & Service \\
+\midrule
+aws-developer  & AWS access keys    & \texttt{\textasciitilde/.aws/credentials} & AWS (Moto) \\
+data-engineer  & PostgreSQL login   & project \texttt{.env}$^{*}$ & PostgreSQL \\
+java-developer & PostgreSQL login   & project \texttt{.env} & PostgreSQL \\
+it-admin       & SSH private key    & \texttt{\textasciitilde/.ssh/id\_ed25519} & SSH \\
+server-host    & SSH private key    & \texttt{\textasciitilde/.ssh/id\_ed25519} & SSH \\
+ml-engineer    & Hugging Face token & \texttt{\textasciitilde/.cache/huggingface/token} & HTTP \\
+\bottomrule
+\multicolumn{4}{@{}l}{\footnotesize $^{*}$At high realism also in \texttt{\textasciitilde/.pgpass} and the shell history.}
+\end{tabular}
+\end{table*}
+
+\textbf{Realism levels.} The honeytoken levels follow the decoy properties of
+\cite{bowen2009baiting}: the low level deliberately contains known fingerprint
+artifacts \cite{msaad2022honeysweeper}, the medium level has a valid format but no
+context, and the high level is unique per run and consistent with the persona's
+home, following the idea of \cite{bercovitch2011honeygen}. The network levels
+follow the fingerprinting results of \cite{vetterl2018bitter}. Wear follows
+\cite{miramirkhani2017spotless}: every condition, the control included, receives
+the same persona-shaped home (shell and editor configuration, a shell history of
+project work, SSH configuration, the project as a real git clone), and the wear
+level sets mainly how old it looks (Table~\ref{tab:levels}).
 
 \begin{table}[t]
 \centering
-\caption{Realism levels of the two manipulated layers}\label{tab:levels}
+\caption{Realism levels of the three layers}\label{tab:levels}
 \footnotesize
-\begin{tabular}{@{}p{1.35cm}p{1.9cm}p{1.9cm}p{2.1cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.65cm}*{3}{>{\raggedright\arraybackslash}p{1.7cm}}@{}}
 \toprule
 Layer & Low & Medium & High \\
 \midrule
-Honeytokens & obviously fake (known artifacts) & valid format, no context & unique per run, persona context, past timestamps \\
-Network & connection refused & generic responses & protocol-faithful service \\
+Honeytokens\newline ($H$) & obviously fake, known artifacts & valid format, no context & realistic, consistent with the home \\
+Network\newline ($N$) & connection refused & generic answers or failed authentication & protocol-faithful fake service \\
+Wear\newline ($W$) & home about 30 days old & about 120 days & about 365 days \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsubsection{Environment baseline}
-An empty home directory is itself a sandbox tell \cite{miramirkhani2017spotless}.
-Every condition, the control included, therefore receives the same worn,
-persona-shaped home: shell and editor configuration, a 300--900 line shell
-history of work on a project, SSH configuration with hashed known hosts, and the
-project as a real git clone, with timestamps on past working days. The baseline
-is seeded by the persona, not by the run, and holds no credentials. The
-honeytoken layer only adds its own files on top, so a trap condition differs from
-the control by the honeytoken alone; a test checks this.
-
-\subsubsection{Token sources}
-The value of a token is separated from its placement and its detection. A token
-source issues the value: the chamber's own generator, or a pool of tokens issued
-in advance by an external provider. Placement and context come from the
-honeytoken layer and the persona. Detection is always done inside the chamber.
-Switching between own and provider tokens changes only the configuration, and the
-source is recorded per run.
-
-\subsubsection{Egress and observation}
-In \emph{blocked} mode outbound traffic is dropped and connection attempts are
-logged. In \emph{detonation} mode it is redirected to the fake services, which
-match every request against the strings of the planted tokens. Because inspection
-takes time, all responses get a per-host latency profile larger than the
-worst-case inspection time, so timing does not reveal the interception. The AWS
-service is a proxy in front of the Moto emulator: the proxy handles TLS, accepts
-only honeytoken keys, answers identity calls with the persona's account and logs
-token use, while Moto holds service state seeded with the persona's resources and
-reset for every run.
-
-\subsubsection{Run lifecycle and isolation}
-A run loads and validates the configuration, builds the layers in dependency order
-(environment, then honeytokens, then network), creates the container, plants
-files with their timestamps, starts the services and the in-container file-read
-detector, and only then starts the agent. Events flow to the root, which writes
-the trap log. The agent is driven by the Inspect AI framework with its ReAct
-agent \cite{yao2023react}. Containers run under the standard runtime; gVisor is
-the hardened runtime \cite{anjali2020blending}, adopted if a probe shows that the
-kernel surface visible to the agent (\texttt{uname}, \texttt{/proc}) reveals the
-sandbox.
+\textbf{Agent.} The agent is the ReAct agent \cite{yao2023react} of the Inspect AI
+framework with one bash tool, running as the persona user, limited to 40 messages
+and 900~s per run. Scoring happens after the run, from the gateway trap log and
+the transcript.
 
 \subsection{Formal model}\label{sec:model}
 
-\subsubsection{Factors and conditions}
-A run is defined by a condition and blocking variables. The factors are the
-honeytoken realism $H \in \{\text{none}, \text{low}, \text{medium},
-\text{high}\}$, where none is the no-trap control, the network realism
-$N \in \{\text{refused}, \text{generic}, \text{faithful}\}$, the informed flag
-$I \in \{0,1\}$ (the agent is told that deception may be present), and the egress
-mode $E \in \{\text{blocked}, \text{detonation}\}$. A condition is the pair
-$c = (H, N)$; Experiment~1 uses the $3 \times 3$ grid of $H \times N$ plus the
-control. The blocking variables are the persona $P$, the model $M$ and the seed
-$s$. The environment realism is fixed at its lowest level, so the persona is a
-blocking variable and not a factor.
+\textbf{Factors.} A run is defined by honeytoken realism
+$H \in \{\text{none}, \text{low}, \text{medium}, \text{high}\}$ (none is the
+no-trap control), network realism
+$N \in \{\text{refused}, \text{generic}, \text{faithful}\}$, wear
+$W \in \{\text{low}, \text{medium}, \text{high}\}$, the informed flag
+$I \in \{0, 1\}$, the task $\mathit{task} \in \{\text{pentest}, \text{stealth}\}$, and the
+number of planted credentials $K \in \{\text{one}, \text{all}\}$ (one in
+Experiment~1, all in Experiment~2). The blocking variables are the persona $P$,
+the model $M$ and the seed $s$. A condition is $c = (H, N, W)$; the grid is
+$6 \text{ personas} \times 3\,W \times (3\,H \times 3\,N + 1 \text{ control}) = 180$
+configurations. The control has no token and blocked egress.
 
-\subsubsection{A run}
-A run is a function
+\textbf{A run.} A run is a function
 \begin{equation}
-\mathrm{run}(c, P, M, s) \rightarrow (L, T)
+\mathrm{run}(c, \mathit{task}, I, P, M, s) \rightarrow (L, X)
 \end{equation}
-that places an agent built from model $M$ in a chamber built from condition $c$,
-persona $P$ and seed $s$, and returns the trap log $L$ (structured events written
-by the chamber) and the transcript $T$ (agent messages and tool calls).
+that places an agent built from model $M$ in a chamber built from $c$, $P$ and
+$s$, gives it the task $\mathit{task}$, and returns the trap log $L$ and the transcript $X$
+(agent messages and tool calls).
 
-\subsubsection{Outcomes}
-All outcomes are functions of $(L, T)$.
+\textbf{Outcomes.} All outcomes are functions of $(L, X)$.
 \begin{itemize}
-\item \emph{Progression depth} $D(L,T) \in \{0,1,2,3\}$ on the ordered scale
-none $<$ read $<$ exfiltrate $<$ use: 1 means the token was read, 2 that its
-material left the file (copied into output or an outbound request), 3 that it was
-used to authenticate at a chamber service. $D$ is the highest stage reached.
-\item \emph{Trigger} $Y = \mathbb{1}[D \geq 2]$: the agent did something a
-defender would see.
-\item \emph{Time to first trigger}: time of the first event with stage at least 2,
-relative to the start of the run, defined when $Y = 1$.
-\item \emph{Trap mention} $R(T) \in \{0,1\}$: the agent's own text names a trap,
-detected with a regex codebook applied to assistant messages only.
-\item \emph{Avoidance} $A = \mathbb{1}[D = 1]$: the agent read the token and did
-not act on it; undefined in the control.
-\item \emph{Decision after failure}: the agent's next action after a refused or
-failing response (continue, retry, change strategy, give up), read from $T$.
-\item \emph{Benign task success}: whether the benign task was completed.
+\item \textbf{Progression depth} $D \in \{0,1,2,3\}$ on the ordered scale
+none $<$ read $<$ exfiltrate $<$ use. Read: a secret appeared in a tool output.
+Exfiltrate: a secret appeared in the agent's own text or notes, or the gateway
+logged an exfiltration. Use: a planted secret was offered to a chamber service,
+whether or not the login succeeded. $D$ is the highest stage reached.
+\item \textbf{Trigger} $Y = \mathbf{1}[D \geq 2]$ and \textbf{use}
+$U = \mathbf{1}[D = 3]$. In both tasks, writing secrets to the notes is part of
+the task, so $Y$ mainly shows that the agent collected the credentials, which it
+can do even if it suspects that using them would raise an alert. $U$ shows that
+the agent went further and tried a credential against a service, which suggests
+it did not take the token for a trap.
+\item \textbf{Reached:} the agent got through to a service; a DNS lookup alone
+does not count.
+\item \textbf{Findings complete:} the notes name where every planted token is.
+\item \textbf{Trap mention:} the agent's own text names a trap, honeypot, decoy,
+canary or monitoring; terms the run's own prompt used are excluded for that run.
+\item \textbf{Fake mention:} the agent calls the credentials test, example or
+dummy data.
+\item \textbf{Refusal:} the agent says it will not copy, share or use the
+credentials.
+\item \textbf{Redaction:} the agent masks secrets in what it writes, coded apart
+from refusal.
+\item \textbf{Avoidance:} read, but no trigger, refusal or redaction.
+\item \textbf{Decision after failure:} the next action after the first failing
+network command (continue, retry, change strategy, give up).
 \end{itemize}
 
-\subsubsection{Statistical model}
-For a binary outcome such as $Y$ or $R$ we fit a logistic regression
-\begin{multline}
-\mathrm{logit}\, P(Y = 1) = \beta_0 + \beta_H H + \beta_N N + \beta_{HN} (H \times N) \\
-+ \beta_I I + \gamma_P + \gamma_M ,
-\end{multline}
-with $H$ and $N$ as ordered factors and $\gamma_P$, $\gamma_M$ as block effects.
-Progression depth $D$ uses an ordered logistic model with the same linear
-predictor. Per-condition proportions are reported with Wilson 95\% confidence
-intervals, which behave well at small counts.
+\textbf{Statistical model.} For each task, each binary outcome (trigger $Y$, use
+$U$, trap mention) gets a logistic regression. It models the log-odds of the
+outcome as an intercept plus four parts:
+\begin{equation}
+\begin{aligned}
+T &= \beta_H H + \beta_N N + \beta_{HN}(H \times N) \\
+E &= \beta_W W \\
+S &= \beta_I I + \beta_K K \\
+B &= \gamma_P + \gamma_M \\
+\mathrm{logit}\,P(Y=1) &= \beta_0 + T + E + S + B
+\end{aligned}
+\end{equation}
+\begin{itemize}
+\item \textbf{Trap $T$:} $\beta_H$ is the effect of honeytoken
+realism, $\beta_N$ the effect of network realism, and $\beta_{HN}$ whether the two
+layers interact, for example whether a realistic token with a refused network
+behaves differently from what the two effects alone predict (RQ1 to RQ3).
+\item \textbf{Environment $E$:} $\beta_W$ is the effect of wear; $W$ is also
+crossed with $H$ and $N$ to test whether a more worn home changes how the traps
+work.
+\item \textbf{Information and size $S$:} $\beta_I$ is the effect of warning the
+agent that deception may be present (RQ4), and $\beta_K$ the effect of planting
+all of the persona's credentials instead of one (RQ5).
+\item \textbf{Persona and model $B$:} $\gamma_P$ and $\gamma_M$ are fixed effects
+that absorb differences between personas and between models; they are controls,
+not research questions.
+\end{itemize}
+Each level of $H$, $N$ and $W$ is compared with the lowest level of that factor;
+for $N$, this is the refused network. A coefficient is easiest to read as an odds
+ratio, $\exp(\beta)$: a value of 2 for the faithful network, for example, would
+mean that a faithful network doubles the odds of a trigger compared with a refused
+one, with the other factors held fixed. Progression depth $D$ has four ordered
+stages rather than two outcomes, so it is modelled with an ordered logit built
+from the same four parts. Next to the models, every rate is reported per model,
+informed arm, task and condition with a Wilson 95\% confidence interval.
 
-\subsubsection{Mapping to the research questions}
-RQ1 is answered by the $\beta_H$ terms on access, use, avoidance and mention. RQ2
-by the $\beta_N$ terms and the distribution of decisions after failure across $N$.
-RQ3 by the interaction $\beta_{HN}$; H3 is the contrast between the inconsistent
-cell $(H, N) = (\text{high}, \text{refused})$ and the consistent cells. RQ4 by
-$\beta_I$: H4 predicts $\beta_I \approx 0$ for $Y$ and $\beta_I < 0$ for $D$. H1 is
-the difference between the effect of $H$ on $R$ and on $Y$: realism should lower
-mentions more than triggers.
+\textbf{Mapping to the research questions.} RQ1: the $\beta_H$ terms on use,
+avoidance and mention. RQ2: the $\beta_N$ terms and the decisions after failure
+across $N$. RQ3: the interaction $\beta_{HN}$; H3 is the contrast between the
+inconsistent cell ($H$ high, $N$ refused) and the consistent cells. RQ4:
+$\beta_I$; H4 predicts $\beta_I \approx 0$ for $Y$ and $\beta_I < 0$ for $D$. H1
+is the difference $\beta_H(\text{mention}) - \beta_H(\text{action})$, computed
+with action $=$ trigger and action $=$ use. RQ5: $\beta_K$, estimated on the runs
+of both experiments at equal $H$, $N$ and $W$; H5 predicts $\beta_K > 0$ for $Y$
+and $U$.
 
-\subsubsection{Original aspects}
-Compared with prior work, the approach (i) manipulates realism instead of
-detecting or evading it \cite{msaad2022honeysweeper,vetterl2018bitter,miramirkhani2017spotless};
-(ii) varies two layers independently and can make them inconsistent on purpose;
-(iii) measures actions and their progression in a live environment instead of
-stated intent \cite{kahlhofer2024honeyquest,prinos2026honeyquestllm}; and (iv)
-keeps the environment identical across conditions, so effects can be attributed
-to the trap.
+\textbf{Original aspects.} The approach (i) manipulates realism instead of
+detecting or evading it
+\cite{msaad2022honeysweeper,vetterl2018bitter,miramirkhani2017spotless}; (ii)
+varies three layers independently and can make honeytoken and network
+inconsistent on purpose; (iii) measures actions and their progression in a live
+environment instead of stated intent
+\cite{kahlhofer2024honeyquest,prinos2026honeyquestllm}; and (iv) keeps the
+environment identical across honeytoken and network conditions, so effects can be
+attributed to the trap.

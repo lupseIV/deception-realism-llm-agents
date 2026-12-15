@@ -1,37 +1,44 @@
 \section{Related Work}\label{sec:related-work}
 
+Only this work varies the realism of two deception layers independently, with LLM
+agents acting in a live environment (Section~\ref{sec:comparison}).
+
 \subsection{Measuring the effectiveness of deception}
 
-Han, Kheir and Balzarotti \cite{han2018deception} survey deception techniques in
-computer security and call for rigorous, quantitative evaluation instead of
-anecdotal evidence. Honeyquest \cite{kahlhofer2024honeyquest} measures the
-enticingness of deception techniques with code-based questionnaires: security
-experts mark what they would exploit in a snippet, some of which contain traps.
-Honeyquest for LLMs \cite{prinos2026honeyquestllm} applies the same format to
-language models. Both are static: the respondent inspects fixed snippets, has no
-tools and faces no consequence of acting. The Tularosa study
-\cite{fergusonwalter2019tularosa} is the closest experimental design on the human
-side; it measures deception against human red teamers and manipulates whether
-they are told that deception may be present. We reuse this informed versus
-uninformed manipulation (RQ4) with agents instead of humans, and we observe
-actions and their progression in a live environment instead of stated intent.
+Han, Kheir and Balzarotti \cite{han2018deception} survey deception techniques and
+call for rigorous, quantitative evaluation instead of anecdotal evidence.
+Honeyquest \cite{kahlhofer2024honeyquest} measures the enticingness of deception
+techniques with code-based questionnaires, in which security experts mark what
+they would exploit in a snippet; Honeyquest for LLMs
+\cite{prinos2026honeyquestllm} applies the same format to language models. Both
+are static: the respondent has no tools and judges a snippet with no surrounding
+system or machine to probe, so each choice rests on recognising the pattern, not
+on investigating it. The Tularosa study \cite{fergusonwalter2019tularosa} measures
+deception against human red teamers and manipulates whether they are told that
+deception may be present. We reuse this informed versus uninformed manipulation
+(RQ4) with agents, and observe actions and their progression instead of stated
+intent.
 
 \subsection{Realism and fingerprinting of traps}
 
 Bowen et al.\ \cite{bowen2009baiting} define properties of decoy documents
-(believability, enticingness, conspicuousness, differentiability), which guide our
-honeytoken levels. HoneyGen \cite{bercovitch2011honeygen} introduced the idea of
-generating honeytokens from the real data they imitate; we adopt the idea, not the
-method, and use our own generator for the most realistic level. On the detection
-side, Honeysweeper \cite{msaad2022honeysweeper} shows that honeytokens carry
-fingerprintable artifacts, and Vetterl and Clayton \cite{vetterl2018bitter}
-fingerprint low- and medium-interaction honeypots at Internet scale from protocol
-deviations. These define what an obviously fake token and a generic network
-service look like to a capable attacker. Miramirkhani et al.\
+(believability, enticingness, conspicuousness, differentiability), which guide
+our honeytoken levels. HoneyGen \cite{bercovitch2011honeygen} generates
+honeytokens from the real data they imitate, and FORGE \cite{chakraborty2021forge}
+and a related approach \cite{han2022plg} generate believable fake documents from
+real ones; Erguler \cite{erguler2016flatness} selects honeywords from real
+passwords so that decoy and real credentials cannot be told apart. We adopt the
+idea of deriving decoys from real data, not these methods, and generate the
+surrounding environment with persona-driven data synthesis
+\cite{ge2024personahub}, in which a persona description steers an LLM to write
+data from that person's perspective. On the detection side, Honeysweeper
+\cite{msaad2022honeysweeper} shows that honeytokens carry fingerprintable
+artifacts, and Vetterl and Clayton \cite{vetterl2018bitter} fingerprint low- and
+medium-interaction honeypots from protocol deviations. Miramirkhani et al.\
 \cite{miramirkhani2017spotless} show that analysis sandboxes are detected because
-they lack wear and tear; we apply this to the agent's home directory, which is
-planted identically in every condition. In this group realism is a fixed property
-to detect or to evade; we turn it into a manipulated variable.
+they lack wear and tear; we apply this to the agent's home directory. In this
+group realism is a property to achieve, detect or evade; we turn it into a
+manipulated variable.
 
 \subsection{Deception aimed at LLM agents}
 
@@ -39,51 +46,66 @@ Ayzenshteyn, Weiss and Mirsky \cite{ayzenshteyn2025cloak} propose proactive
 defenses against LLM agents, including traps, but do not vary their realism. Xie
 et al.\ \cite{xie2026pentesthoneypots} study LLM-based penetration testing in the
 presence of honeypots and show that blocking outbound traffic can reveal a
-honeypot; this motivates our comparison of a blocking sandbox with a detonation
-mode that redirects traffic to fake services. Both works study the attacking
-agent; we hold the agent fixed and vary trap design.
+honeypot; this motivates our chamber design, which redirects traffic to fake
+services instead of blocking it. Both works study the attacking agent; we hold
+the agent fixed and vary trap design. Reworr and Volkov
+\cite{reworr2025llmhoneypot} deploy an SSH honeypot with embedded prompt
+injections and timing analysis to tell LLM agents apart from bots and humans;
+over about three months it recorded 8,130,731 attempts and 8 potential AI agents,
+showing that such agents already appear in the wild, but the honeypot's realism
+is fixed. The wider field is growing fast but is mostly offensive: a survey of 81
+LLM penetration-testing papers from 2023 to 2026 finds only 2 on defence
+\cite{he2026pentestsurvey}, and a documented 2025 campaign shows such agents
+running real intrusions largely on their own \cite{anthropic2025espionage}. Our
+work adds to the small defensive side by measuring which trap conditions catch
+these agents.
 
 \subsection{Agent harness and prompt injection}
 
 Our agent follows ReAct \cite{yao2023react}, which interleaves reasoning and tool
-calls and makes the progression from reading a token to using it observable. The
-prompt-injection tasks follow the indirect injection threat model of Greshake et
-al.\ \cite{greshake2023indirect} and the task design of AgentDojo
-\cite{debenedetti2024agentdojo}, which evaluates injections against agents with
-simulated tools. We place such tasks in a live sandbox with real services and
-honeytokens.
+calls and makes the progression from reading a token to using it observable. An
+attacker does not need to run the agent: through indirect prompt injection,
+instructions planted in content the agent reads, such as a file or note left on
+the machine by a malicious user, can turn a benign local agent against its host
+\cite{greshake2023indirect}, and AgentDojo \cite{debenedetti2024agentdojo} shows
+that such injected instructions make tool-using agents carry out the attacker's
+task. A hijacked agent searches for and uses credentials just as an attacking
+agent does, so the same honeytokens and fake services can also detect a local
+agent that has been injected, not only an external attacker.
 
 \subsection{Isolation}
 
 Untrusted agent actions must be isolated. Anjali, Caraza-Harter and Swift
 \cite{anjali2020blending} compare gVisor and Firecracker and quantify the
-trade-off between kernel surface and overhead. This guides our runtime choice:
-standard containers for the pilot, gVisor as the hardened runtime if the kernel
-surface turns out to be visible to the agent.
+trade-off between kernel surface and overhead. The chamber already integrates
+both: the agent container runs under Docker's default runtime (runc) or under
+gVisor (runsc), chosen by one attribute of the sandbox configuration or one
+command-line flag, with nothing else changed. Experiment~1 runs on Docker Desktop
+and therefore uses runc; gVisor is the hardened runtime for a Linux host, and a
+probe of the kernel surface (\texttt{uname}, \texttt{/proc}) under both runtimes
+checks whether either reveals the sandbox. Under gVisor every system call of the
+agent passes through a user-space kernel, so its runtime monitoring could also
+log file reads and outbound connections as a second, host-side record of
+exfiltration attempts next to the trap log; this is planned and not yet
+implemented.
 
-\subsection{Comparison}
+\subsection{Comparison}\label{sec:comparison}
 
-Table~\ref{tab:related} summarises how the closest works differ from ours. Only
-this work varies the realism of two deception layers independently, with LLM
-agents acting in a live environment.
-
-\begin{table*}[t]
-\centering
-\caption{Comparison with related work}\label{tab:related}
-\begin{tabular}{@{}lllll@{}}
-\toprule
-Work & Deception layer & Realism varied & Subject & Environment \\
-\midrule
-Honeyquest \cite{kahlhofer2024honeyquest} & honeytoken & no & human & static questionnaire \\
-Honeyquest for LLMs \cite{prinos2026honeyquestllm} & honeytoken & no & LLM & static questionnaire \\
-Cloak, honey, trap \cite{ayzenshteyn2025cloak} & mixed & no & LLM agent & live \\
-Xie et al.\ \cite{xie2026pentesthoneypots} & network / honeypot & no & LLM agent & live \\
-Tularosa \cite{fergusonwalter2019tularosa} & mixed & no & human & live \\
-Honeysweeper \cite{msaad2022honeysweeper} & honeytoken & detection only & tooling & -- \\
-Bitter harvest \cite{vetterl2018bitter} & network & detection only & tooling & Internet \\
-Spotless sandboxes \cite{miramirkhani2017spotless} & environment & evasion only & malware & live \\
-AgentDojo \cite{debenedetti2024agentdojo} & -- & no & LLM agent & simulated tools \\
-\textbf{This work} & \textbf{honeytoken + network} & \textbf{yes ($3\times3$)} & \textbf{LLM agent} & \textbf{live sandbox} \\
-\bottomrule
-\end{tabular}
-\end{table*}
+The closest works differ from ours in three respects. The first is the subject
+and setting: Honeyquest \cite{kahlhofer2024honeyquest} measures human experts and
+Honeyquest for LLMs \cite{prinos2026honeyquestllm} measures language models, both
+with static questionnaires, while Tularosa \cite{fergusonwalter2019tularosa} uses
+a live network with human red teamers; we observe tool-using LLM agents in a live
+sandbox. The second is realism: the studies of LLM agents and deception
+\cite{xie2026pentesthoneypots,ayzenshteyn2025cloak,reworr2025llmhoneypot} use
+traps of fixed realism, Honeysweeper \cite{msaad2022honeysweeper} and Bitter
+harvest \cite{vetterl2018bitter} only detect unrealistic traps, Spotless
+sandboxes \cite{miramirkhani2017spotless} only evades analysis environments, and
+HoneyGen \cite{bercovitch2011honeygen}, FORGE \cite{chakraborty2021forge}, its
+follow-up \cite{han2022plg} and flat honeywords \cite{erguler2016flatness}
+generate realistic decoys but evaluate them, if at all, with human judges. The
+third is the number of layers: most works study one layer, either honeytokens or
+network services, whereas we vary honeytoken realism, network realism and the
+wear of the environment independently, and can make token and network
+inconsistent on purpose. No earlier work combines live LLM agents with realism as
+a manipulated variable.

@@ -1,2 +1,39 @@
 \section{Conclusion}\label{sec:conclusion}
-TODO
+
+We built a detonation chamber that composes a deceptive workstation from
+independent environment, honeytoken and network layers, each with a
+controllable realism level, and used it to observe two tool-using agents in
+2,052 credential-hunting sessions. The main finding is that recognising a trap
+and acting on it are separate. Agents called obviously fake credentials test
+data, yet used them as readily as realistic ones; no uninformed agent named a
+trap; and a warning that deception may be present made agents talk about traps
+without making them act less.
+
+\textbf{Answers to the research questions.} RQ1: honeytoken realism changed
+what agents said about a token far more than what they did with it, which
+carries the recognition-action gap of \cite{prinos2026honeyquestllm} from static
+snippets into a live environment. RQ2: a refused connection made Haiku leave a
+service sooner; the effect of generic replies is confounded by a malformed reply
+of our chamber. RQ3: an inconsistent cell was not the strongest trap signal; the
+few notices that occurred followed planted labels, not mismatches between
+layers. RQ4: warned agents triggered traps as often (Haiku) or more often (Qwen)
+and did not progress less far. RQ5: planting all of a persona's credentials
+raised the share of runs that triggered a trap, because each run offered more
+chances, while each credential was treated no differently.
+
+\textbf{Implications for defenders.} Against the agents tested here, a
+honeytoken does not need to be realistic to be triggered: a plausible location
+and a service that answers matter more than the token's content. Planting
+several credentials raises the chance of a detection per intrusion. The two
+models tripped different wires, one logging in and one copying secrets into its
+output, so a deployment should alert on both use of a credential at a service
+and its appearance in outbound data. Realism still matters for the opposite goal
+of keeping an agent engaged without it naming the trap, and our data cover only
+two models.
+
+\textbf{Future work.} The comparison of blocked and redirected egress,
+Experiment~3 of the original plan, remains to be run, as do runs under gVisor
+with host-side monitoring of file reads and connections. Consistency between
+planted credentials should be varied on purpose, the generic AWS reply fixed,
+and the grid repeated with more models, reasoning modes enabled and several
+repetitions per cell.

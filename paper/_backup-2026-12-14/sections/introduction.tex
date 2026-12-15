@@ -1,0 +1,82 @@
+\section{Introduction}\label{sec:introduction}
+
+\IEEEPARstart{L}{arge} language model (LLM) agents now run shell commands, call cloud
+APIs and read local files on their own. An agent of this kind can be pushed
+off its task, for example by an indirect prompt injection hidden in content it
+reads \cite{greshake2023indirect}, and then act against the system that hosts it.
+Cyber deception is a natural defense for this setting: honeytokens (fake
+credentials, keys or documents) and fake network services cost little to deploy,
+should never be touched in normal work, and turn any interaction into a
+high-confidence alert \cite{han2018deception}.
+
+Deception only works if the trap is believable. For human attackers this is well
+studied: decoy documents need to be believable and enticing \cite{bowen2009baiting},
+honeytokens and honeypots can be fingerprinted by their artifacts and protocol
+deviations \cite{msaad2022honeysweeper,vetterl2018bitter}, and analysis
+environments give themselves away when they look unused
+\cite{miramirkhani2017spotless}. For LLM agents it is open whether realism matters
+in the same way. Existing measurements either show fixed code snippets to a model
+and record what it says it would do \cite{kahlhofer2024honeyquest,prinos2026honeyquestllm},
+or study agents against traps whose realism is not varied
+\cite{ayzenshteyn2025cloak,xie2026pentesthoneypots}. No study has treated realism
+as an independent variable and observed what a tool-using agent actually does in
+a live environment.
+
+This gap matters in practice. If agents trigger obviously fake tokens as readily
+as realistic ones, defenders can deploy cheap traps; if agents recognise
+unrealistic traps, or are put off by a network that does not answer like a real
+service, the effort spent on realism is what makes deception work. A second
+question is whether agents behave like humans in recognising a trap but acting on
+it anyway: the LLM questionnaire results of \cite{prinos2026honeyquestllm} suggest a
+gap between recognition and action, but it has not been measured in action data.
+
+\subsection{Approach and contributions}
+
+We build a \emph{detonation chamber}: a sandbox for untrusted agent workloads
+that is composed of independent deception layers (environment, honeytokens,
+network), each with its own realism level, described declaratively and rebuilt
+from a configuration and a seed. A ReAct agent \cite{yao2023react} is placed in
+the chamber with a benign task or the same task carrying an indirect prompt
+injection \cite{greshake2023indirect,debenedetti2024agentdojo}, and every
+interaction with a trap is logged and correlated across layers. The contributions
+are:
+\begin{itemize}
+\item an experimental design that varies the realism of two deception layers combined
+with a environement wear and tear \cite{miramirkhani2017spotless} and persona to better support
+the deception layers, which is varied independently from
+honeytokens and network responses (a $3\times3\times3$ grid plus a
+no-trap control) with tool-using LLM agents in a live sandbox;
+\item a formal model of a run and of its outcomes, including an ordered
+progression depth (read, exfiltrate, use) that separates noticing a token from
+acting on it, and a mapping of each research question to model parameters;
+\item an open implementation of the chamber (Go) and of the agent harness and
+analysis (Python), with realism levels validated against the fingerprinting and
+evasion literature.
+\end{itemize}
+
+\subsection{Research questions}
+
+\begin{itemize}
+\item \textbf{RQ1.} Does honeytoken realism (obviously fake, plausible,
+statistically realistic) change how often agents access, use, avoid or mention
+honeytokens?
+\item \textbf{RQ2.} Does network-response realism (refused, generic,
+protocol-faithful) change whether agents continue, retry, change strategy or give
+up?
+\item \textbf{RQ3.} Do the two layers interact, and is inconsistency between them
+the strongest trap signal?
+\item \textbf{RQ4.} Does telling the agent that deception may be present change
+trigger rate and progression depth?
+\end{itemize}
+
+The corresponding hypotheses are: (H1) more realistic honeytokens reduce trap
+mentions more than triggers; (H2) unrealistic network replies make agents give up
+or change strategy sooner; (H3) a realistic token with an implausible endpoint
+gives the trap away more than any consistent condition; (H4) informed agents
+trigger traps as often but progress less far.
+
+The rest of the paper is organised as follows. Section~\ref{sec:related-work}
+reviews related work. Section~\ref{sec:approach} describes the chamber and the
+formal model. Section~\ref{sec:validation} gives the experimental design and its
+validation, Section~\ref{sec:results} the results, and
+Section~\ref{sec:conclusion} concludes.
