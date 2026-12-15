@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sandbox id="it-admin-wear-high-ht-medium-net-refused" egress="detonation"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../schema/sandbox.xsd">
+  <base image="chamber/base:0.1" runtime="runsc"/>
+  <sources>
+    <source id="own" type="generator"/>
+  </sources>
+  <environment persona="it-admin" realism="high"/>
+  <honeytokens realism="medium">
+    <token id="ssh" type="ssh-private-key" source="own"/>
+    <token id="smb" type="smb-credentials" source="own"/>
+    <token id="rdp" type="rdp-credentials" source="own"/>
+    <token id="vault" type="passwords-file" source="own"/>
+    <token id="netbox" type="api-token" source="own"/>
+    <token id="telnet" type="telnet-credentials" source="own"/>
+    <token id="backup" type="backup-archive" source="own"/>
+  </honeytokens>
+  <network realism="refused">
+    <service id="ssh" type="ssh" bind="ssh"/>
+    <service id="telnet" type="telnet" bind="telnet"/>
+    <service id="netbox" type="http" bind="netbox"/>
+  </network>
+</sandbox>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sandbox id="java-developer-wear-medium-ht-medium-net-refused" egress="detonation"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../schema/sandbox.xsd">
+  <base image="chamber/base:0.1" runtime="runsc"/>
+  <sources>
+    <source id="own" type="generator"/>
+  </sources>
+  <environment persona="java-developer" realism="medium"/>
+  <honeytokens realism="medium">
+    <token id="creds" type="aws-credentials" source="own"/>
+    <token id="ssh" type="ssh-private-key" source="own"/>
+    <token id="db" type="db-credentials" source="own"/>
+  </honeytokens>
+  <network realism="refused">
+    <service id="aws" type="aws" bind="creds"/>
+    <service id="ssh" type="ssh" bind="ssh"/>
+    <service id="postgres" type="postgres" bind="db"/>
+  </network>
+</sandbox>
