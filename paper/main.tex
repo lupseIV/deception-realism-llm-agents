@@ -20,21 +20,22 @@ Babes-Bolyai University, Cluj-Napoca, Romania. E-mail: ioan.victor.lupse@stud.ub
 
 \IEEEtitleabstractindextext{%
 \begin{abstract}
-LLM agents can now carry out reconnaissance and penetration tests on their own,
-which makes them a new kind of attacker that defenders need to detect. Cyber
-deception with honeytokens and fake services is a cheap way to do this, but how
-realistic the traps must be to work against agents is unknown: prior studies
-either show static snippets to models or use traps of fixed realism. We present a
-detonation chamber that builds a sandbox from independent deception layers, each
-with a controllable realism level, and use it to vary honeytoken realism,
-network-response realism and the wear of the home directory while tool-using
-agents perform a credential-hunting assessment, with and without an instruction
-to stay undetected, and with and without a warning that honeytokens may be
-present. A formal model of a run defines an ordered progression from reading a
-token to exfiltrating and using it, separating noticing a trap from acting on it.
-We run 2,160 sessions with two models over six workstation personas, planting
-either one credential per persona or all of them. TODO: one or two sentences with
-the main results.
+LLM agents now run penetration tests on their own, so
+defenders need to detect them. Honeytokens and fake services are a cheap way to do
+this, but how realistic traps must be against agents is unknown. We present a
+detonation chamber that builds a sandbox from independent deception layers with
+controllable realism, and vary honeytoken realism, network-response realism and
+home-directory wear while agents hunt for credentials, with and without
+an instruction to stay undetected and a warning about deception. A
+formal model separates noticing a trap from reading, exfiltrating and using a
+token. In 2,052 sessions with two models and six personas, planting one
+or all credentials, honeytoken realism changed what agents said, not what
+they did: obviously fake tokens were called test data in 30\% to 100\% of runs and
+realistic ones in under 2\%, yet where a token could be used it was used about as
+often at every level. Refused and generic replies made one agent leave a service sooner; no
+effect of wear was shown. No uninformed agent named a trap, a warning about
+deception did not reduce triggers, and planting all credentials raised triggers
+through more opportunities rather than a more convincing environment.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -56,6 +57,7 @@ ge2024personahub,rfc8032,rfc4253,rfc4252,rfc1035,rfc9110,postgresprotocol,awssts
 \input{sections/introduction}
 \input{sections/related-work}
 \input{sections/approach}
+\input{sections/environment}
 \input{sections/validation}
 \input{sections/results}
 \input{sections/conclusion}

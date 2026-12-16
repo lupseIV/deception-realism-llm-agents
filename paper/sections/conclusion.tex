@@ -12,12 +12,12 @@ without making them act less.
 \textbf{Answers to the research questions.} RQ1: honeytoken realism changed
 what agents said about a token far more than what they did with it, which
 carries the recognition-action gap of \cite{prinos2026honeyquestllm} from static
-snippets into a live environment. RQ2: a refused connection made Haiku leave a
-service sooner; the effect of generic replies is confounded by a malformed reply
-of our chamber. RQ3: an inconsistent cell was not the strongest trap signal; the
+snippets into a live environment. RQ2: refused connections and generic replies both made
+Haiku leave a service sooner than faithful replies did, clearly in the pentest and
+informed arms. RQ3: an inconsistent cell was not the strongest trap signal; the
 few notices that occurred followed planted labels, not mismatches between
-layers. RQ4: warned agents triggered traps as often (Haiku) or more often (Qwen)
-and did not progress less far. RQ5: planting all of a persona's credentials
+layers. RQ4: warned agents triggered traps as often as unwarned ones and did not
+progress less far. RQ5: planting all of a persona's credentials
 raised the share of runs that triggered a trap, because each run offered more
 chances, while each credential was treated no differently.
 
@@ -34,6 +34,6 @@ two models.
 \textbf{Future work.} The comparison of blocked and redirected egress,
 Experiment~3 of the original plan, remains to be run, as do runs under gVisor
 with host-side monitoring of file reads and connections. Consistency between
-planted credentials should be varied on purpose, the generic AWS reply fixed,
-and the grid repeated with more models, reasoning modes enabled and several
+planted credentials should be varied on purpose, the runs with reachable SMB,
+RDP and telnet services completed, and the grid repeated with more models, reasoning modes enabled and several
 repetitions per cell.

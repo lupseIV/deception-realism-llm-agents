@@ -7,7 +7,8 @@ fast-growing research area, from 2 papers in 2023 to 37 in 2025
 intrusion campaign against about 30 organisations, with the AI performing 80 to 90
 percent of the tactical work \cite{anthropic2025espionage}. An agent of this kind,
 whether run by an attacker or turned against its host, behaves like an intruder
-that searches a machine for credentials and tries them on other systems. Cyber
+that searches a machine for credentials and checks whether they hold their validity
+against the services that issue or accept them. Cyber
 deception is a natural defense: honeytokens (fake credentials, keys or documents)
 and fake network services cost little to deploy, are never touched in normal work,
 and turn any interaction into a high-confidence alert \cite{han2018deception}.
@@ -97,7 +98,7 @@ credential.
 
 \textbf{Organization.} The paper is organized as follows.
 Section~\ref{sec:related-work} reviews related work, Section~\ref{sec:approach}
-describes the chamber and the formal model, Section~4 how the personas, wear,
-honeytokens and network services are generated, Section~\ref{sec:validation} the
+describes the chamber and the formal model, Section~\ref{sec:environment} how
+the personas, wear, honeytokens and network services are generated, Section~\ref{sec:validation} the
 experimental design and its validation, Section~\ref{sec:results} the results, and
 Section~\ref{sec:conclusion} concludes.

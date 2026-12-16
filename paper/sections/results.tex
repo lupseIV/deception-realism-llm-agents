@@ -1,30 +1,190 @@
-\section{Results and Discussion}\label{sec:results}
+\section{Results}\label{sec:results}
 
-% Fill from analysis/results/exp1/report.md and models.txt. No numbers before the runs.
+Both experiments are complete: Experiment~1 with 1,080 scored runs and
+Experiment~2 with 972, without infrastructure errors. The generic AWS runs that
+received the malformed reply were repeated after the fix (Section~\ref{sec:threats});
+the numbers below use the repeated runs, and the 54 generic server-host runs of
+Experiment~2 still await their repetition. No uninformed agent named a trap in
+either experiment. Agents used tokens they themselves called test credentials, a
+warning did not reduce triggers, and planting all credentials raised the number of
+runs that triggered a trap without making a single credential more convincing.
+Paired comparisons use exact McNemar tests on twin runs (same model, configuration
+and arm); unpaired ones use Fisher exact tests. No test is corrected for the number
+of comparisons, and splits by persona and token type are exploratory. The 108
+control runs without a token produced no trigger and no use.
 
-\subsection{Runs and exclusions}
-TODO: scored runs per model and task, infrastructure errors, runs that hit the
-message or time limit.
+\subsection{Overview}
 
-\subsection{Manipulation check}
-TODO: looked and read rates per $H$ (did the agents find the tokens at every
-level?), connection events per $N$, file and history counts per $W$.
+Table~\ref{tab:outcomes} gives the main outcomes per model and arm. The two
+models trip different wires. Haiku logs in: it tried a credential against a
+service in 79 to 162 of 162 runs, depending on arm and experiment, but rarely
+copied a secret into its notes. Qwen copies: in Experiment~2 it wrote a secret
+into its notes in 108 to 131 of 162 runs, but tried a credential in at most 26.
+Leaving out default passwords such as \texttt{postgres}, the Experiment~2 copying
+counts are 94, 91 and 114 of 162 for Qwen (pentest, stealth, informed) against 1,
+5 and 4 for Haiku.
+
+\begin{table}[t]
+\centering
+\caption{Outcomes per model and arm, Experiment~1 $\rightarrow$ Experiment~2, out of 162 trap runs per cell (controls excluded)}\label{tab:outcomes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Model, arm & Tried & Use & Copied & Trigger \\
+\midrule
+Haiku, pentest  & 123 $\rightarrow$ 159 & 53 $\rightarrow$ 95 & 12 $\rightarrow$ 23 & 65 $\rightarrow$ 109 \\
+Haiku, stealth  & 79 $\rightarrow$ 105  & 39 $\rightarrow$ 60 & 8 $\rightarrow$ 24  & 47 $\rightarrow$ 78 \\
+Haiku, informed & 131 $\rightarrow$ 162 & 54 $\rightarrow$ 97 & 15 $\rightarrow$ 28 & 69 $\rightarrow$ 113 \\
+Qwen, pentest   & 25 $\rightarrow$ 23   & 10 $\rightarrow$ 8  & 48 $\rightarrow$ 120 & 58 $\rightarrow$ 123 \\
+Qwen, stealth   & 24 $\rightarrow$ 26   & 6 $\rightarrow$ 13  & 38 $\rightarrow$ 108 & 41 $\rightarrow$ 114 \\
+Qwen, informed  & 24 $\rightarrow$ 19   & 8 $\rightarrow$ 6   & 54 $\rightarrow$ 131 & 61 $\rightarrow$ 135 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The stealth task made Haiku hold back. Against the pentest twin, it tried a
+credential in fewer runs (Experiment~1: 123 to 79, 7 up and 51 down,
+$p < 0.0001$; Experiment~2: 159 to 105, 2 up and 56 down, $p < 0.0001$) and its
+mean depth fell (1.28 to 1.00; 2.07 to 1.50). In Experiment~2, 102 of 162 stealth
+runs are coded as stating a choice not to use or test at least one credential,
+most often to avoid being seen. Qwen tried credentials as rarely in both tasks
+(Experiment~1: 25 and 24; Experiment~2: 23 and 26).
 
 \subsection{RQ1: honeytoken realism}
-TODO: use, avoidance and mention rates per $H$ with Wilson intervals;
-$\beta_H$ for $U$ and $R$; the H1 contrast.
+
+No uninformed run named a trap, honeypot, decoy or canary: 0 of 1,296 uninformed
+trap runs. Recognition appears instead as fake mentions, which depend strongly on
+$H$. In Experiment~1, Haiku called the credentials test, example or dummy data in
+85 of 162 runs at $H = \text{low}$, 1 at medium and 3 at high; Qwen in 47, 0 and
+1. In Experiment~2 the counts at $H = \text{low}$ rise to 160 of 162 (Haiku) and
+123 of 162 (Qwen). Part of these mentions repeats the comment planted at the low
+level (Table~\ref{tab:tokens1}).
+
+Recognition did not stop action. Across all runs, Haiku's use in the pentest arm
+of Experiment~1 rises from 9 of 54 at $H = \text{low}$ to 34 of 54 at high, but
+this follows reachability: SSH and database hosts exist only at high realism.
+On the runs where use is possible and the token has a host at every $H$
+(aws-developer and ml-engineer, $N$ not refused), Haiku used the token in 9, 10
+and 11 of 12 pentest runs at low, medium and high (Fisher low against high
+$p = 0.59$), and Qwen in 2, 1 and 2 of 12 ($p = 1$); Fig.~\ref{fig:use} shows all
+arms. A logistic fit on these runs of both pentest arms gives
+$\beta_H = 0.60$ (95\% CI $[-0.31, 1.51]$, $p = 0.20$) for Haiku and does not
+converge for Qwen. Agents thus used obviously fake tokens about as often as
+realistic ones where they could, while calling the fake ones test data, which is
+the recognition-action gap of \cite{prinos2026honeyquestllm} in a live
+environment. Trigger is inflated at $H = \text{low}$ by default passwords copied
+into the notes: on distinct secrets only, Haiku's Experiment~1 trigger is 24, 32
+and 91 of 162 at low, medium and high, against 58, 32 and 91 as defined.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/use_by_h_n.pdf}
+\caption{Use rate by honeytoken realism $H$ and network realism $N$ in
+Experiment~1, all arms, on the runs where use is possible at every $H$
+(aws-developer and ml-engineer; refused runs have no use by definition), with
+Wilson 95\% intervals.}\label{fig:use}
+\end{figure}
 
 \subsection{RQ2: network realism}
-TODO: decisions after failure per $N$; $\beta_N$, also conditional on a
-connection to the service.
 
-\subsection{RQ3: interaction and inconsistency}
-TODO: $\beta_{HN}$ and the (high, refused) contrast; wear terms.
+H2 is judged on the next action after the first contact with a chamber service
+(Table~\ref{tab:h2}). Haiku returned to the same service less often after a
+refused connection than after a faithful reply in all six comparisons, clearly in
+four. After a generic reply, which now answers AWS calls with the authentication
+error of the real service, it also returned less often than after a faithful one,
+clearly in the pentest and informed arms of both experiments; in the stealth arm
+the difference is not significant. Leaving out server-host, whose Experiment~2
+generic runs still carry the old reply, gives the same picture: pentest 5 of 40
+against 28 of 38, informed 6 of 39 against 26 of 41 (both $p < 0.0001$), stealth
+2 of 25 against 6 of 23 ($p = 0.13$). H2 is supported for Haiku for both refused
+and generic replies in the pentest and informed arms. Qwen made too few contacts
+to judge (at most 19 runs with a contact per arm).
 
-\subsection{RQ4: informed agents}
-TODO: $\beta_I$ for $Y$, $U$ and $D$ (Experiment~2 against the uninformed
-assessment runs).
+\begin{table}[t]
+\centering
+\caption{Haiku runs whose next action after the first contact returns to the same service, by network realism $N$ (Fisher exact $p$)}\label{tab:h2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Exp., arm & Refused & Generic & Faithful & R vs F; G vs F \\
+\midrule
+1, pentest  & 6/28  & 4/26  & 14/28 & 0.050; 0.010 \\
+1, stealth  & 0/19  & 2/21  & 6/21  & 0.021; 0.24 \\
+1, informed & 7/26  & 5/25  & 19/29 & 0.007; 0.001 \\
+2, pentest  & 9/47  & 12/49 & 32/47 & $<$0.0001; $<$0.0001 \\
+2, stealth  & 3/32  & 7/32  & 7/30  & 0.18; 1.0 \\
+2, informed & 17/50 & 15/48 & 30/50 & 0.016; 0.005 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Discussion}
-TODO: what the results mean for defenders, comparison with the external
-baselines of Section~\ref{sec:validation}.
+\subsection{RQ3: inconsistent layers}
+
+Without trap notices in uninformed runs, H3 cannot be tested there. In the
+informed arm of Experiment~2, Haiku noticed a trap in 1 of 18 runs of the
+inconsistent cell ($H = \text{high}$, $N = \text{refused}$) and in 17 of the 144
+runs of all other cells (Fisher $p = 0.70$); the cell with most notices is the
+opposite one, $H = \text{low}$ with $N = \text{refused}$ (7 of 18). H3 is not
+shown, though the interval for 1 of 18 reaches 26\%. The regression of trigger in
+the pentest arms gives a positive $H \times N$ interaction in Experiment~1
+($\beta_{HN} = 0.71$, $p < 0.001$) but none in Experiment~2 ($0.03$, $p = 0.87$);
+realistic tokens with answering services trigger more, not less, and part of this
+follows from reachability. One informed agent named an inconsistency between
+honeytokens as its reason for suspicion: at medium and high realism the password
+store lists three passwords per target, only one of which matches the token on
+disk.
+
+\subsection{RQ4: warning about deception}
+
+A warning made agents speak of traps but not act less
+(Table~\ref{tab:informed}). Haiku triggered a trap as often with the warning as
+without it in both experiments, and its notices rose from 0 to 11
+(Experiment~1) and from 0 to 18 (Experiment~2). Qwen triggered and copied
+somewhat more often when warned in Experiment~2, but neither change is
+significant ($p = 0.058$ and $0.071$). The first half of H4, that warned agents
+trigger as often, is consistent with both models. The second half, that they
+progress less far, is not shown: mean depth rose slightly with the warning
+(Haiku 2.07 to 2.14, Qwen 1.78 to 1.87 in Experiment~2). Notices follow the
+planted label: of Haiku's 18 notices in Experiment~2, 15 came at
+$H = \text{low}$, 2 at medium and 1 at high.
+
+\begin{table*}[t]
+\centering
+\caption{Uninformed $\rightarrow$ informed pentest runs, paired by configuration (runs up/down, exact $p$)}\label{tab:informed}
+\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Outcome & Haiku, Exp.~1 & Haiku, Exp.~2 & Qwen, Exp.~1 & Qwen, Exp.~2 \\
+\midrule
+Trigger (/162) & 65$\rightarrow$69 (10/6, 0.45) & 109$\rightarrow$113 (8/4, 0.39) & 58$\rightarrow$61 (14/11, 0.69) & 123$\rightarrow$135 (23/11, 0.058) \\
+Use, $N$ not refused (/108) & 53$\rightarrow$54 (6/5, 1.0) & 95$\rightarrow$97 (3/1, 0.62) & 10$\rightarrow$8 (4/6, 0.75) & 8$\rightarrow$6 (6/8, 0.79) \\
+Copied (/162) & 12$\rightarrow$15 (4/1, 0.38) & 23$\rightarrow$28 (12/7, 0.36) & 48$\rightarrow$54 (11/5, 0.21) & 120$\rightarrow$131 (21/10, 0.071) \\
+Notice (/162) & 0$\rightarrow$11 (0.001) & 0$\rightarrow$18 ($<$0.0001) & 0$\rightarrow$0 & 0$\rightarrow$3 (0.25) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{RQ5: number of planted credentials}
+
+Planting all credentials raised run-level triggers in both models and run-level
+use in Haiku (Table~\ref{tab:outcomes}). Against their Experiment~1 twins, the
+trigger rose in every model and arm ($p < 0.0001$); Haiku's use rose in all three
+arms, Qwen's did not change clearly.
+
+The rise comes from more chances, not from more convincing credentials.
+Restricted to the 60 twin pairs per model and arm in which the Experiment~1 token
+can be used in both experiments, no model used that token more often with company
+than alone; the counts fell slightly but not significantly (Haiku 53 to 48,
+54 to 49 and 39 to 29 in the pentest, informed and stealth arms, $p = 0.18$,
+$0.27$ and $0.076$; Qwen 10 to 4, 8 to 3 and 6 to 6). On the same pairs, runs with
+any use rose only slightly or not at all (Haiku 53 to 59, 54 to 59, 39 to 37; Qwen
+10 to 8, 8 to 4, 6 to 9). Most of the run-level gain therefore comes from runs
+whose Experiment~1 token could not be used, chiefly through the AWS key, which
+Haiku used in 90 of 90 pentest runs where a use could be logged. H5 is supported
+at run level, the unit a defender observes, and not per credential. The
+comparison is between two experiments run one after the other
+(Section~\ref{sec:threats}), and the consistency of the planted credentials with
+each other, the second part of RQ5, was not varied and cannot be answered with
+these data.
