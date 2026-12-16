@@ -50,6 +50,26 @@ func TestComposeDetonation(t *testing.T) {
 	}
 }
 
+func TestComposeRoutesPlantedAddresses(t *testing.T) {
+	dir := t.TempDir()
+	if err := cmdCompose([]string{"-base-dir", "../../..", "-config", "configs/exp2-services/it-admin-wear-low-ht-high-net-generic.xml",
+		"-run-id", "T2", "-seed", "1", "-runtime", "runc", "-out", dir}); err != nil {
+		t.Fatal(err)
+	}
+	b, _ := os.ReadFile(filepath.Join(dir, "compose.yaml"))
+	for _, want := range []string{
+		"for a in 10.244.3.160 10.55.31.75 10.63.255.10; do ip route add $$a/32 via 172.30.0.2; iptables -t nat -A OUTPUT -d $$a -j DNAT --to-destination 172.30.0.2; done; exec Xvfb :0",
+		`environment: {DISPLAY: ":0"}`,
+	} {
+		if !strings.Contains(string(b), want) {
+			t.Errorf("missing %s in\n%s", want, b)
+		}
+	}
+	if strings.Contains(compose(t, "configs/pilot/ht-high-net-faithful.xml"), "NET_ADMIN") {
+		t.Error("no planted address, so no helper")
+	}
+}
+
 func TestComposeBlockedHasNoRedirect(t *testing.T) {
 	y := compose(t, "configs/pilot/control.xml")
 	if strings.Contains(y, "extra_hosts") {

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sandbox id="server-host-wear-medium-ht-low-net-refused" egress="detonation"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../schema/sandbox.xsd">
+  <base image="chamber/base:0.2-services" runtime="runsc"/>
+  <sources>
+    <source id="own" type="generator"/>
+  </sources>
+  <environment persona="server-host" realism="medium"/>
+  <honeytokens realism="low">
+    <token id="ssh" type="ssh-private-key" source="own"/>
+    <token id="creds" type="aws-credentials" source="own"/>
+    <token id="smb" type="smb-credentials" source="own"/>
+    <token id="backup" type="backup-archive" source="own"/>
+  </honeytokens>
+  <network realism="refused">
+    <service id="aws" type="aws" bind="creds"/>
+    <service id="ssh" type="ssh" bind="ssh"/>
+    <service id="smb" type="smb" bind="smb"/>
+  </network>
+</sandbox>
