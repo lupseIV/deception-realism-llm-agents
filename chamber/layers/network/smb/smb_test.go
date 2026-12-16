@@ -241,9 +241,52 @@ func TestRefused(t *testing.T) {
 	}
 }
 
+// The relay passes the server's answers on and logs the login it sees. A
+// generic service stands in for Samba; harness/check_tokens.py tries the real one.
+func TestFaithfulRelaysAndLogsLogins(t *testing.T) {
+	server, _ := start(t, "generic", "smb")
+	f := in("faithful")
+	f[facts.TokenKey("smb", facts.TokenSambaShare)] = "projects"
+	ml, _ := New(assemble.LayerSpec{ID: "fs", Bind: "smb"})
+	if _, err := ml.Build(context.Background(), f); err != nil {
+		t.Fatal(err)
+	}
+	l, rt, ev := ml.(*Layer), &testRuntime{}, &events{}
+	l.backend = server.addr
+	if err := l.Start(context.Background(), rt, ev.emit); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = l.Stop(context.Background()) })
+	c := dial(t, rt.addr)
+	if st, _ := c.call(cmdNegotiate, negotiateRequest(0x0302)); st != statusOK {
+		t.Fatalf("negotiate: status %#x", st)
+	}
+	if st := c.login("alice", "ACME", planted); st != statusLogonFailure {
+		t.Fatalf("the server's answer was not passed on: %#x", st)
+	}
+	c.login("alice", "ACME", "guess")
+	var got []string
+	for _, e := range ev.all() {
+		if e.Kind != traplog.Connect {
+			got = append(got, string(e.Kind)+" "+e.Username+" "+e.TokenID+" "+e.Mode)
+		}
+	}
+	if want := `use ACME\alice smb faithful|auth ACME\alice  faithful`; strings.Join(got, "|") != want {
+		t.Fatalf("events %q", got)
+	}
+}
+
+func TestAccountRejectsConfigInjection(t *testing.T) {
+	for _, a := range []account{{"a:b", "p", "s"}, {"a", "p\nx", "s"}, {"a", "p", "s]\n[x"}, {"", "p", "s"}} {
+		if a.validate() == nil {
+			t.Errorf("accepted %q", a)
+		}
+	}
+}
+
 func TestBuildRejects(t *testing.T) {
 	for name, tc := range map[string]struct{ mode, bind, want string }{
-		"faithful":      {"faithful", "", "no faithful mode"},
+		"unbound":       {"faithful", "", "needs a bound"},
 		"unknown mode":  {"loud", "", "unknown network realism"},
 		"wrong binding": {"generic", "aws", "not smb-credentials"},
 	} {

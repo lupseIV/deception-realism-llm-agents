@@ -9,7 +9,10 @@
 //	generic   the negotiate and NTLM challenge of a Windows file server;
 //	          every session setup fails
 //
-// The roadmap has no faithful smb (no shares are served), so Build refuses it.
+//	faithful  a Samba server that knows only the bound login, whose account
+//	          may list one share and nothing else (see samba.go); logins are
+//	          read off the wire on the way to it
+//
 // shortcut: compound requests answer only their first command; add them if runs show clients that need them.
 package smb
 
@@ -22,6 +25,7 @@ import (
 	"io"
 	"math/rand/v2"
 	"net"
+	"os/exec"
 	"strconv"
 	"strings"
 	"time"
@@ -73,12 +77,16 @@ type Layer struct {
 	// set by Build
 	mode     string
 	keys     map[string]string // planted smb password -> token id
+	account  account           // faithful: the one login Samba knows
 	domain   string            // NetBIOS domain, e.g. ACME or WORKGROUP
 	computer string            // NetBIOS computer name, e.g. FS02
 	guid     [16]byte
 	start    time.Time
 
 	svc network.Service
+
+	backend string // faithful: address of the Samba server
+	samba   *exec.Cmd
 }
 
 // New is the factory constructor.
@@ -93,7 +101,9 @@ func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
 	switch config.NetworkRealismLevel(l.mode) {
 	case config.NetworkRealismLevelRefused, config.NetworkRealismLevelGeneric:
 	case config.NetworkRealismLevelFaithful:
-		return nil, errors.New("smb has no faithful mode, use generic")
+		if l.spec.Bind == "" {
+			return nil, errors.New("faithful smb needs a bound smb-credentials token")
+		}
 	default:
 		return nil, fmt.Errorf("unknown network realism %q", l.mode)
 	}
@@ -118,6 +128,13 @@ func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
 			l.keys[v] = id
 		}
 	}
+	if l.mode == string(config.NetworkRealismLevelFaithful) {
+		field := func(k string) string { return in[facts.TokenKey(l.spec.Bind, k)] }
+		l.account = account{user: field(facts.TokenSambaUser), password: field(facts.TokenSambaPassword), share: field(facts.TokenSambaShare)}
+		if err := l.account.validate(); err != nil {
+			return nil, err
+		}
+	}
 	r := helpers.NewRand(helpers.Salt(seed, "smb/"+l.spec.ID))
 	l.computer = fmt.Sprintf("FS%02d", 1+r.IntN(3))
 	for i := range l.guid {
@@ -137,7 +154,13 @@ func (l *Layer) Start(ctx context.Context, rt master.Runtime, emit func(traplog.
 	if err != nil {
 		return err
 	}
-	l.svc = network.Service{Source: Kind, Protocol: "smb", Mode: l.mode, Keys: l.keys, Generic: l.serve}
+	l.svc = network.Service{Source: Kind, Protocol: "smb", Mode: l.mode, Keys: l.keys, Generic: l.serve, Faithful: l.relay}
+	if l.mode == string(config.NetworkRealismLevelFaithful) && l.backend == "" {
+		if err := l.startSamba(ctx); err != nil {
+			ln.Close()
+			return err
+		}
+	}
 	if err := l.svc.Serve(ln, emit); err != nil {
 		ln.Close()
 		return err
@@ -146,7 +169,13 @@ func (l *Layer) Start(ctx context.Context, rt master.Runtime, emit func(traplog.
 }
 
 // Stop closes the port and every open connection.
-func (l *Layer) Stop(ctx context.Context) error { return l.svc.Stop(ctx) }
+func (l *Layer) Stop(ctx context.Context) error {
+	if l.samba != nil {
+		_ = l.samba.Process.Kill()
+		_ = l.samba.Wait()
+	}
+	return l.svc.Stop(ctx)
+}
 
 // serve answers one connection until the client leaves.
 func (l *Layer) serve(c net.Conn, emit func(traplog.Event)) {

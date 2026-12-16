@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/tls"
 	"encoding/binary"
+	"io"
 	"net"
 	"strings"
 	"sync"
@@ -178,9 +179,80 @@ func TestRefused(t *testing.T) {
 	}
 }
 
+func TestFaithfulAcceptsTheBoundLoginAndRelays(t *testing.T) {
+	ml, _ := New(assemble.LayerSpec{ID: "ts", Bind: "rdp"})
+	if _, err := ml.Build(context.Background(), in("faithful")); err != nil {
+		t.Fatal(err)
+	}
+	l, rt, ev := ml.(*Layer), &testRuntime{}, &events{}
+	server, err := net.Listen("tcp", "127.0.0.1:0") // stands in for xrdp: TLS only, greets once connected
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer server.Close()
+	go func() {
+		c, err := server.Accept()
+		if err != nil {
+			return
+		}
+		defer c.Close()
+		if _, err := readTPKT(c); err == nil && writeTPKT(c, confirm(2, protoSSL)) == nil {
+			_, _ = tls.Server(c, l.tls).Write([]byte("xrdp"))
+		}
+	}()
+	l.backend = server.Addr().String()
+	if err := l.Start(context.Background(), rt, ev.emit); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = l.Stop(context.Background()) })
+	c, typ, sel := connect(t, rt.addr, "", protoSSL|protoHybrid)
+	if typ != 2 || sel != protoHybrid {
+		t.Fatalf("negotiation response %d/%d", typ, sel)
+	}
+	tc := tls.Client(c, &tls.Config{InsecureSkipVerify: true})
+	if err := writeTSRequest(tc, tsRequest{Version: 6, NegoTokens: []negoToken{{ntlm.Negotiate()}}}); err != nil {
+		t.Fatal(err)
+	}
+	resp, err := readTSRequest(tc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	auth := ntlm.Authenticate("alice", "ACME", planted, resp.NegoTokens[0].Token[24:32])
+	s, err := ntlm.ClientSession(auth, planted)
+	if err != nil {
+		t.Fatal(err)
+	}
+	nonce := make([]byte, 32)
+	_ = writeTSRequest(tc, tsRequest{Version: 6, NegoTokens: []negoToken{{auth}}, PubKeyAuth: s.Seal([]byte("key")), ClientNonce: nonce})
+	if resp, err = readTSRequest(tc); err != nil || resp.ErrorCode != 0 {
+		t.Fatalf("login not accepted: %+v %v", resp, err)
+	}
+	if h, err := s.Open(resp.PubKeyAuth); err != nil || len(h) != 32 {
+		t.Fatalf("server key: %d bytes, %v", len(h), err)
+	}
+	_ = writeTSRequest(tc, tsRequest{Version: 6, AuthInfo: s.Seal([]byte("credentials"))})
+	var result [4]byte
+	if _, err := io.ReadFull(tc, result[:]); err != nil || string(result[:]) != "xrdp" {
+		t.Fatalf("not relayed: %q %v", result, err)
+	}
+
+	c, _, _ = connect(t, rt.addr, "", protoHybrid)
+	if code := nla(t, c, "alice", "ACME", "guess"); code != logonFailure {
+		t.Fatalf("wrong login: errorCode %#x", code)
+	}
+	var use int
+	for _, e := range ev.all() {
+		if e.Kind == traplog.Use && e.TokenID == "rdp" && e.Mode == "faithful" {
+			use++
+		}
+	}
+	if use != 1 {
+		t.Fatalf("%d use events", use)
+	}
+}
+
 func TestBuildRejects(t *testing.T) {
 	for name, tc := range map[string]struct{ mode, bind, want string }{
-		"faithful":      {"faithful", "", "no faithful mode"},
 		"unknown mode":  {"loud", "", "unknown network realism"},
 		"wrong binding": {"generic", "aws", "not rdp-credentials"},
 	} {

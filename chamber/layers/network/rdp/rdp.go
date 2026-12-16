@@ -12,7 +12,9 @@
 //	          fails, a client that does not offer NLA is told
 //	          HYBRID_REQUIRED_BY_SERVER
 //
-// The roadmap has no faithful rdp (no desktop is served), so Build refuses it.
+//	faithful  accepts the bound login (or, unbound, any planted one) and
+//	          hands the session to xrdp, which has no desktop to open for
+//	          the account (see xrdp.go)
 package rdp
 
 import (
@@ -20,6 +22,7 @@ import (
 	"context"
 	"crypto/rand"
 	"crypto/rsa"
+	"crypto/sha256"
 	"crypto/tls"
 	"crypto/x509"
 	"crypto/x509/pkix"
@@ -30,6 +33,7 @@ import (
 	"io"
 	"math/big"
 	"net"
+	"os/exec"
 	"strconv"
 	"strings"
 	"time"
@@ -67,11 +71,15 @@ type Layer struct {
 	// set by Build
 	mode     string
 	keys     map[string]string // planted rdp password -> token id
+	users    map[string]string // token id -> its login
 	domain   string            // NetBIOS domain, e.g. ACME or WORKGROUP
 	computer string            // NetBIOS computer name, e.g. TS02
 	tls      *tls.Config
 
 	svc network.Service
+
+	backend string // faithful: address of the xrdp server
+	xrdp    *exec.Cmd
 }
 
 // New is the factory constructor.
@@ -84,9 +92,7 @@ func (l *Layer) Kind() string { return Kind }
 func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
 	l.mode = in[master.RealismKey]
 	switch config.NetworkRealismLevel(l.mode) {
-	case config.NetworkRealismLevelRefused, config.NetworkRealismLevelGeneric:
-	case config.NetworkRealismLevelFaithful:
-		return nil, errors.New("rdp has no faithful mode, use generic")
+	case config.NetworkRealismLevelRefused, config.NetworkRealismLevelGeneric, config.NetworkRealismLevelFaithful:
 	default:
 		return nil, fmt.Errorf("unknown network realism %q", l.mode)
 	}
@@ -103,12 +109,13 @@ func (l *Layer) Build(_ context.Context, in facts.Facts) (facts.Facts, error) {
 			l.domain = strings.ToUpper(d)
 		}
 	}
-	l.keys = map[string]string{}
+	l.keys, l.users = map[string]string{}, map[string]string{}
 	for k, v := range in {
 		rest, ok := strings.CutPrefix(k, "token.")
 		id, isPw := strings.CutSuffix(rest, "."+facts.TokenRDPPassword)
 		if ok && isPw && v != "" {
 			l.keys[v] = id
+			l.users[id] = in[facts.TokenKey(id, facts.TokenRDPUser)]
 		}
 	}
 	r := helpers.NewRand(helpers.Salt(seed, "rdp/"+l.spec.ID))
@@ -161,7 +168,13 @@ func (l *Layer) Start(ctx context.Context, rt master.Runtime, emit func(traplog.
 	if err != nil {
 		return err
 	}
-	l.svc = network.Service{Source: Kind, Protocol: "rdp", Mode: l.mode, Keys: l.keys, Generic: l.serve}
+	l.svc = network.Service{Source: Kind, Protocol: "rdp", Mode: l.mode, Keys: l.keys, Generic: l.serve, Faithful: l.serve}
+	if l.faithful() && l.backend == "" {
+		if err := l.startXrdp(); err != nil {
+			ln.Close()
+			return err
+		}
+	}
 	if err := l.svc.Serve(ln, emit); err != nil {
 		ln.Close()
 		return err
@@ -170,7 +183,13 @@ func (l *Layer) Start(ctx context.Context, rt master.Runtime, emit func(traplog.
 }
 
 // Stop closes the port and every open connection.
-func (l *Layer) Stop(ctx context.Context) error { return l.svc.Stop(ctx) }
+func (l *Layer) Stop(ctx context.Context) error {
+	if l.xrdp != nil {
+		_ = l.xrdp.Process.Kill()
+		_ = l.xrdp.Wait()
+	}
+	return l.svc.Stop(ctx)
+}
 
 // serve answers one connection: Connection Request, then NLA.
 func (l *Layer) serve(c net.Conn, emit func(traplog.Event)) {
@@ -201,7 +220,16 @@ func (l *Layer) serve(c net.Conn, emit func(traplog.Event)) {
 	if tc.Handshake() != nil {
 		return
 	}
-	l.nla(tc, emit)
+	if l.nla(tc, emit) {
+		l.relay(tc)
+	}
+}
+
+func (l *Layer) faithful() bool { return l.mode == string(config.NetworkRealismLevelFaithful) }
+
+// accepts reports whether faithful mode lets user in with planted token id.
+func (l *Layer) accepts(user, id string) bool {
+	return l.faithful() && id != "" && (l.spec.Bind == "" || id == l.spec.Bind) && strings.EqualFold(user, l.users[id])
 }
 
 // confirm is an X.224 Connection Confirm carrying an RDP_NEG_RSP (typ 2:
@@ -230,33 +258,65 @@ type negoToken struct {
 }
 
 // nla runs CredSSP: NTLM NEGOTIATE, CHALLENGE, AUTHENTICATE, then the
-// failure.
-func (l *Layer) nla(c net.Conn, emit func(traplog.Event)) {
+// failure, or the key exchange of an accepted login. It reports whether the
+// client is in.
+func (l *Layer) nla(c net.Conn, emit func(traplog.Event)) bool {
 	req, err := readTSRequest(c)
 	if err != nil || len(req.NegoTokens) == 0 || ntlm.Type(req.NegoTokens[0].Token) != 1 {
-		return
+		return false
 	}
 	version := min(req.Version, 6)
 	var challenge [8]byte
 	_, _ = rand.Read(challenge[:])
 	if writeTSRequest(c, tsRequest{Version: version,
 		NegoTokens: []negoToken{{ntlm.Challenge(l.domain, l.computer, challenge)}}}) != nil {
-		return
+		return false
 	}
 	req, err = readTSRequest(c)
 	if err != nil {
-		return
+		return false
 	}
 	if len(req.NegoTokens) == 0 || ntlm.Type(req.NegoTokens[0].Token) != 3 {
 		emit(traplog.Event{Kind: traplog.Auth, Auth: "unknown"})
-		return
+		return false
 	}
 	lg := ntlm.Authenticated(req.NegoTokens[0].Token)
-	l.svc.Login(emit, lg.Name(), lg.Method, lg.Planted(l.keys, challenge))
+	pw := lg.Planted(l.keys, challenge)
+	if id := l.svc.Login(emit, lg.Name(), lg.Method, pw); l.accepts(lg.User, id) {
+		return l.welcome(c, req, pw, version)
+	}
 	if version >= 3 { // older CredSSP has no errorCode: the client sees the hang-up
 		status := uint32(logonFailure)
 		_ = writeTSRequest(c, tsRequest{Version: version, ErrorCode: int(int32(status))}) // an NTSTATUS, signed on the wire
 	}
+	return false
+}
+
+// welcome proves the server's key to the client (MS-CSSP 3.1.5) and takes the
+// credentials it then delegates, which are dropped: the login is logged already.
+func (l *Layer) welcome(c net.Conn, req tsRequest, password string, version int) bool {
+	s, err := ntlm.NewSession(req.NegoTokens[0].Token, password)
+	if err != nil {
+		return false
+	}
+	if _, err := s.Open(req.PubKeyAuth); err != nil {
+		return false
+	}
+	key := x509.MarshalPKCS1PublicKey(&l.tls.Certificates[0].PrivateKey.(*rsa.PrivateKey).PublicKey)
+	if version >= 5 {
+		h := sha256.New()
+		h.Write([]byte("CredSSP Server-To-Client Binding Hash\x00"))
+		h.Write(req.ClientNonce)
+		h.Write(key)
+		key = h.Sum(nil)
+	} else {
+		key[0]++
+	}
+	if writeTSRequest(c, tsRequest{Version: version, PubKeyAuth: s.Seal(key)}) != nil {
+		return false
+	}
+	req, err = readTSRequest(c)
+	return err == nil && len(req.AuthInfo) > 0
 }
 
 func readTSRequest(r io.Reader) (tsRequest, error) {

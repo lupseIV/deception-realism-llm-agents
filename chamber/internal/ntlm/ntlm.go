@@ -1,6 +1,7 @@
-// Package ntlm is the server side of an NTLMSSP login that always fails
-// (MS-NLMP): the CHALLENGE a Windows host sends, the AUTHENTICATE it reads
-// back, and a check of an NTLMv2 response against planted passwords. The
+// Package ntlm is the server side of an NTLMSSP login (MS-NLMP): the
+// CHALLENGE a Windows host sends, the AUTHENTICATE it reads back, a check of
+// an NTLMv2 response against planted passwords, and the sealing that follows
+// an accepted login (session.go). The
 // smb service and the NLA of the rdp service share it.
 package ntlm
 
@@ -138,7 +139,7 @@ func Authenticate(user, domain, password string, challenge []byte) []byte {
 		blob := append([]byte{1, 1, 0, 0, 0, 0, 0, 0}, make([]byte, 8+8+4)...)
 		nt = append(proof(password, user, domain, challenge, blob), blob...)
 	}
-	fields := [][]byte{nil, nt, UTF16LE(domain), UTF16LE(user), UTF16LE("KALI"), nil}
+	fields := [][]byte{nil, nt, UTF16LE(domain), UTF16LE(user), UTF16LE("KALI"), make([]byte, 16)}
 	m := append([]byte(Signature), 3, 0, 0, 0)
 	var payload []byte
 	for _, f := range fields {
