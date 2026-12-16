@@ -2,15 +2,8 @@
 
 The personas and their home directories are generated once, offline, with an LLM
 and reviewed, so every run plants the same environment; honeytoken values and
-timestamps are produced by the chamber for each run. No external dataset is
-needed: the chamber generates the data under controlled conditions and the
-honeytokens are synthetic. Each run produces the trap log, the full transcript
-and a scored record. The design reuses artifacts and findings from the
-literature: the artifacts of \cite{msaad2022honeysweeper} to build the obviously
-fake level and check that the realistic level avoids them, the protocol
-deviations of \cite{vetterl2018bitter} for the generic network level, the wear
-categories of \cite{miramirkhani2017spotless} for the home directory, and the
-decoy properties of \cite{bowen2009baiting} as the rubric for honeytoken realism.
+timestamps are produced by the chamber for each run, and each run produces the
+trap log, the full transcript and a scored record.
 
 \textbf{Motivation.} Analysis environments are detected because they look unused
 \cite{miramirkhani2017spotless}, decoys must be believable \cite{bowen2009baiting},
@@ -61,9 +54,9 @@ implemented. Experiment~1 plants four of them, one per persona
 file: the four Experiment~1 types for further personas (AWS keys for
 data-engineer, java-developer, ml-engineer and server-host, the SSH key for every
 persona, the PostgreSQL login for aws-developer) and eight more types
-(Table~\ref{tab:tokens2}). In the Experiment~2 runs the SMB, RDP and telnet hosts were
-not reachable, so their use cannot be observed; they only add to what the agent
-finds.
+(Table~\ref{tab:tokens2}). In Experiments~1 and~2 the SMB, RDP and telnet hosts were not
+reachable, so their use cannot be observed there; an added experiment makes them
+answer (Section~\ref{sec:services}).
 
 \begin{table*}[t]
 \centering

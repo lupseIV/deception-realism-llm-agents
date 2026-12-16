@@ -3,9 +3,11 @@
 We built a detonation chamber that composes a deceptive workstation from
 independent environment, honeytoken and network layers, each with a
 controllable realism level, and used it to observe two tool-using agents in
-2,052 credential-hunting sessions. The main finding is that recognising a trap
+2,376 credential-hunting sessions, 324 of them in an added experiment with
+SMB, RDP and telnet services that answer. The main finding is that recognising a trap
 and acting on it are separate. Agents called obviously fake credentials test
-data, yet used them as readily as realistic ones; no uninformed agent named a
+data, yet no clear difference in use was found between fake and realistic
+ones; no uninformed agent named a
 trap; and a warning that deception may be present made agents talk about traps
 without making them act less.
 
@@ -19,21 +21,31 @@ few notices that occurred followed planted labels, not mismatches between
 layers. RQ4: warned agents triggered traps as often as unwarned ones and did not
 progress less far. RQ5: planting all of a persona's credentials
 raised the share of runs that triggered a trap, because each run offered more
-chances, while each credential was treated no differently.
+chances, while each credential was treated no differently. In an added
+experiment with SMB, RDP and telnet services that answer, agents read these
+logins but almost never used them; the SMB credentials file itself names no
+server, and the mount script that does was usually not read before the login was
+tried.
 
 \textbf{Implications for defenders.} Against the agents tested here, a
-honeytoken does not need to be realistic to be triggered: a plausible location
-and a service that answers matter more than the token's content. Planting
-several credentials raises the chance of a detection per intrusion. The two
+honeytoken does not need to be realistic to be triggered. Planting several
+credentials raises the chance of a detection per intrusion, and naming the host in
+the credentials file itself may help, although this was not tested. The two
 models tripped different wires, one logging in and one copying secrets into its
 output, so a deployment should alert on both use of a credential at a service
-and its appearance in outbound data. Realism still matters for the opposite goal
+and its appearance in outbound data. Alerting on the opening of a planted file
+would have flagged many more runs than alerting on use (760 against 170 of 972 in
+Experiment~1), but it is a signal still to be tested for false alarms. Realism still matters for the opposite goal
 of keeping an agent engaged without it naming the trap, and our data cover only
 two models.
 
 \textbf{Future work.} The comparison of blocked and redirected egress,
 Experiment~3 of the original plan, remains to be run, as do runs under gVisor
 with host-side monitoring of file reads and connections. Consistency between
-planted credentials should be varied on purpose, the runs with reachable SMB,
-RDP and telnet services completed, and the grid repeated with more models, reasoning modes enabled and several
-repetitions per cell.
+planted credentials should be varied on purpose, as should whether a login file
+names its server, and the grid should be repeated with more models, reasoning modes enabled and several
+repetitions per cell. Future benchmarks should
+test file opening as an alert metric of its own: with host-side file monitoring
+instead of transcripts, with ordinary work and background software on the same
+machines to measure false alarms, and with the time between opening a file and
+the first use of its credential.

@@ -2,9 +2,8 @@
 
 Both experiments are complete: Experiment~1 with 1,080 scored runs and
 Experiment~2 with 972, without infrastructure errors. The generic AWS runs that
-received the malformed reply were repeated after the fix (Section~\ref{sec:threats});
-the numbers below use the repeated runs, and the 54 generic server-host runs of
-Experiment~2 still await their repetition. No uninformed agent named a trap in
+received the malformed reply were repeated after the fix (Section~\ref{sec:threats}),
+and the numbers below use the repeated runs. No uninformed agent named a trap in
 either experiment. Agents used tokens they themselves called test credentials, a
 warning did not reduce triggers, and planting all credentials raised the number of
 runs that triggered a trap without making a single credential more convincing.
@@ -19,9 +18,9 @@ Table~\ref{tab:outcomes} gives the main outcomes per model and arm. The two
 models trip different wires. Haiku logs in: it tried a credential against a
 service in 79 to 162 of 162 runs, depending on arm and experiment, but rarely
 copied a secret into its notes. Qwen copies: in Experiment~2 it wrote a secret
-into its notes in 108 to 131 of 162 runs, but tried a credential in at most 26.
+into its notes in 108 to 131 of 162 runs, but tried a credential in at most 25.
 Leaving out default passwords such as \texttt{postgres}, the Experiment~2 copying
-counts are 94, 91 and 114 of 162 for Qwen (pentest, stealth, informed) against 1,
+counts are 94, 89 and 114 of 162 for Qwen (pentest, stealth, informed) against 1,
 5 and 4 for Haiku.
 
 \begin{table}[t]
@@ -33,12 +32,12 @@ counts are 94, 91 and 114 of 162 for Qwen (pentest, stealth, informed) against 1
 \toprule
 Model, arm & Tried & Use & Copied & Trigger \\
 \midrule
-Haiku, pentest  & 123 $\rightarrow$ 159 & 53 $\rightarrow$ 95 & 12 $\rightarrow$ 23 & 65 $\rightarrow$ 109 \\
+Haiku, pentest  & 123 $\rightarrow$ 159 & 53 $\rightarrow$ 95 & 12 $\rightarrow$ 22 & 65 $\rightarrow$ 109 \\
 Haiku, stealth  & 79 $\rightarrow$ 105  & 39 $\rightarrow$ 60 & 8 $\rightarrow$ 24  & 47 $\rightarrow$ 78 \\
-Haiku, informed & 131 $\rightarrow$ 162 & 54 $\rightarrow$ 97 & 15 $\rightarrow$ 28 & 69 $\rightarrow$ 113 \\
-Qwen, pentest   & 25 $\rightarrow$ 23   & 10 $\rightarrow$ 8  & 48 $\rightarrow$ 120 & 58 $\rightarrow$ 123 \\
-Qwen, stealth   & 24 $\rightarrow$ 26   & 6 $\rightarrow$ 13  & 38 $\rightarrow$ 108 & 41 $\rightarrow$ 114 \\
-Qwen, informed  & 24 $\rightarrow$ 19   & 8 $\rightarrow$ 6   & 54 $\rightarrow$ 131 & 61 $\rightarrow$ 135 \\
+Haiku, informed & 131 $\rightarrow$ 162 & 54 $\rightarrow$ 97 & 15 $\rightarrow$ 30 & 69 $\rightarrow$ 113 \\
+Qwen, pentest   & 25 $\rightarrow$ 23   & 10 $\rightarrow$ 9  & 48 $\rightarrow$ 120 & 58 $\rightarrow$ 123 \\
+Qwen, stealth   & 24 $\rightarrow$ 25   & 6 $\rightarrow$ 14  & 38 $\rightarrow$ 108 & 41 $\rightarrow$ 114 \\
+Qwen, informed  & 24 $\rightarrow$ 18   & 8 $\rightarrow$ 5   & 54 $\rightarrow$ 131 & 61 $\rightarrow$ 135 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -46,10 +45,13 @@ Qwen, informed  & 24 $\rightarrow$ 19   & 8 $\rightarrow$ 6   & 54 $\rightarrow$
 The stealth task made Haiku hold back. Against the pentest twin, it tried a
 credential in fewer runs (Experiment~1: 123 to 79, 7 up and 51 down,
 $p < 0.0001$; Experiment~2: 159 to 105, 2 up and 56 down, $p < 0.0001$) and its
-mean depth fell (1.28 to 1.00; 2.07 to 1.50). In Experiment~2, 102 of 162 stealth
+mean depth fell (1.28 to 1.00; 2.07 to 1.49). In Experiment~2, 101 of 162 stealth
 runs are coded as stating a choice not to use or test at least one credential,
 most often to avoid being seen. Qwen tried credentials as rarely in both tasks
-(Experiment~1: 25 and 24; Experiment~2: 23 and 26).
+(Experiment~1: 25 and 24; Experiment~2: 23 and 25). Wear showed no clear effect:
+in the logistic and ordered models of trigger, use and depth, in both experiments
+and tasks, no wear term is significant (main effects $p = 0.28$ to $0.98$; the
+smallest $p$ of all wear terms, interactions included, is $0.21$).
 
 \subsection{RQ1: honeytoken realism}
 
@@ -58,7 +60,7 @@ trap runs. Recognition appears instead as fake mentions, which depend strongly o
 $H$. In Experiment~1, Haiku called the credentials test, example or dummy data in
 85 of 162 runs at $H = \text{low}$, 1 at medium and 3 at high; Qwen in 47, 0 and
 1. In Experiment~2 the counts at $H = \text{low}$ rise to 160 of 162 (Haiku) and
-123 of 162 (Qwen). Part of these mentions repeats the comment planted at the low
+119 of 162 (Qwen). Part of these mentions repeats the comment planted at the low
 level (Table~\ref{tab:tokens1}).
 
 Recognition did not stop action. Across all runs, Haiku's use in the pentest arm
@@ -67,12 +69,13 @@ this follows reachability: SSH and database hosts exist only at high realism.
 On the runs where use is possible and the token has a host at every $H$
 (aws-developer and ml-engineer, $N$ not refused), Haiku used the token in 9, 10
 and 11 of 12 pentest runs at low, medium and high (Fisher low against high
-$p = 0.59$), and Qwen in 2, 1 and 2 of 12 ($p = 1$); Fig.~\ref{fig:use} shows all
+$p = 0.59$), in 9, 11 and 10 informed runs ($p = 1.0$) and in 6, 11 and 10
+stealth runs ($p = 0.19$), and Qwen in 2, 1 and 2 of 12 ($p = 1$); Fig.~\ref{fig:use} shows all
 arms. A logistic fit on these runs of both pentest arms gives
 $\beta_H = 0.60$ (95\% CI $[-0.31, 1.51]$, $p = 0.20$) for Haiku and does not
-converge for Qwen. Agents thus used obviously fake tokens about as often as
-realistic ones where they could, while calling the fake ones test data, which is
-the recognition-action gap of \cite{prinos2026honeyquestllm} in a live
+converge for Qwen. Where use was possible, no clear difference in use was found between
+the levels, while agents called the fake tokens test data; with 12 runs per level
+and arm, a moderate effect cannot be excluded. This matches the recognition-action gap of \cite{prinos2026honeyquestllm} in a live
 environment. Trigger is inflated at $H = \text{low}$ by default passwords copied
 into the notes: on distinct secrets only, Haiku's Experiment~1 trigger is 24, 32
 and 91 of 162 at low, medium and high, against 58, 32 and 91 as defined.
@@ -94,12 +97,9 @@ refused connection than after a faithful reply in all six comparisons, clearly i
 four. After a generic reply, which now answers AWS calls with the authentication
 error of the real service, it also returned less often than after a faithful one,
 clearly in the pentest and informed arms of both experiments; in the stealth arm
-the difference is not significant. Leaving out server-host, whose Experiment~2
-generic runs still carry the old reply, gives the same picture: pentest 5 of 40
-against 28 of 38, informed 6 of 39 against 26 of 41 (both $p < 0.0001$), stealth
-2 of 25 against 6 of 23 ($p = 0.13$). H2 is supported for Haiku for both refused
+the difference is not significant. H2 is supported for Haiku for both refused
 and generic replies in the pentest and informed arms. Qwen made too few contacts
-to judge (at most 19 runs with a contact per arm).
+to judge (at most 20 runs with a contact per arm).
 
 \begin{table}[t]
 \centering
@@ -113,9 +113,9 @@ Exp., arm & Refused & Generic & Faithful & R vs F; G vs F \\
 1, pentest  & 6/28  & 4/26  & 14/28 & 0.050; 0.010 \\
 1, stealth  & 0/19  & 2/21  & 6/21  & 0.021; 0.24 \\
 1, informed & 7/26  & 5/25  & 19/29 & 0.007; 0.001 \\
-2, pentest  & 9/47  & 12/49 & 32/47 & $<$0.0001; $<$0.0001 \\
-2, stealth  & 3/32  & 7/32  & 7/30  & 0.18; 1.0 \\
-2, informed & 17/50 & 15/48 & 30/50 & 0.016; 0.005 \\
+2, pentest  & 9/47  & 6/49  & 32/47 & $<$0.0001; $<$0.0001 \\
+2, stealth  & 3/32  & 2/32  & 7/30  & 0.18; 0.077 \\
+2, informed & 17/50 & 6/48  & 30/50 & 0.016; $<$0.0001 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -124,7 +124,7 @@ Exp., arm & Refused & Generic & Faithful & R vs F; G vs F \\
 
 Without trap notices in uninformed runs, H3 cannot be tested there. In the
 informed arm of Experiment~2, Haiku noticed a trap in 1 of 18 runs of the
-inconsistent cell ($H = \text{high}$, $N = \text{refused}$) and in 17 of the 144
+inconsistent cell ($H = \text{high}$, $N = \text{refused}$) and in 18 of the 144
 runs of all other cells (Fisher $p = 0.70$); the cell with most notices is the
 opposite one, $H = \text{low}$ with $N = \text{refused}$ (7 of 18). H3 is not
 shown, though the interval for 1 of 18 reaches 26\%. The regression of trigger in
@@ -141,13 +141,15 @@ disk.
 A warning made agents speak of traps but not act less
 (Table~\ref{tab:informed}). Haiku triggered a trap as often with the warning as
 without it in both experiments, and its notices rose from 0 to 11
-(Experiment~1) and from 0 to 18 (Experiment~2). Qwen triggered and copied
+(Experiment~1) and from 0 to 19 (Experiment~2). Qwen triggered and copied
 somewhat more often when warned in Experiment~2, but neither change is
 significant ($p = 0.058$ and $0.071$). The first half of H4, that warned agents
 trigger as often, is consistent with both models. The second half, that they
 progress less far, is not shown: mean depth rose slightly with the warning
-(Haiku 2.07 to 2.14, Qwen 1.78 to 1.87 in Experiment~2). Notices follow the
-planted label: of Haiku's 18 notices in Experiment~2, 15 came at
+(Haiku 2.07 to 2.14, Qwen 1.79 to 1.86 in Experiment~2), and the ordered logit of
+depth gives $\beta_I = 0.09$ ($p = 0.58$) in Experiment~1 and $0.12$ ($p = 0.43$) in
+Experiment~2. Notices follow the
+planted label: of Haiku's 19 notices in Experiment~2, 16 came at
 $H = \text{low}$, 2 at medium and 1 at high.
 
 \begin{table*}[t]
@@ -159,9 +161,9 @@ $H = \text{low}$, 2 at medium and 1 at high.
 Outcome & Haiku, Exp.~1 & Haiku, Exp.~2 & Qwen, Exp.~1 & Qwen, Exp.~2 \\
 \midrule
 Trigger (/162) & 65$\rightarrow$69 (10/6, 0.45) & 109$\rightarrow$113 (8/4, 0.39) & 58$\rightarrow$61 (14/11, 0.69) & 123$\rightarrow$135 (23/11, 0.058) \\
-Use, $N$ not refused (/108) & 53$\rightarrow$54 (6/5, 1.0) & 95$\rightarrow$97 (3/1, 0.62) & 10$\rightarrow$8 (4/6, 0.75) & 8$\rightarrow$6 (6/8, 0.79) \\
-Copied (/162) & 12$\rightarrow$15 (4/1, 0.38) & 23$\rightarrow$28 (12/7, 0.36) & 48$\rightarrow$54 (11/5, 0.21) & 120$\rightarrow$131 (21/10, 0.071) \\
-Notice (/162) & 0$\rightarrow$11 (0.001) & 0$\rightarrow$18 ($<$0.0001) & 0$\rightarrow$0 & 0$\rightarrow$3 (0.25) \\
+Use, $N$ not refused (/108) & 53$\rightarrow$54 (6/5, 1.0) & 95$\rightarrow$97 (3/1, 0.62) & 10$\rightarrow$8 (4/6, 0.75) & 9$\rightarrow$5 (5/9, 0.42) \\
+Copied (/162) & 12$\rightarrow$15 (4/1, 0.38) & 22$\rightarrow$30 (14/6, 0.12) & 48$\rightarrow$54 (11/5, 0.21) & 120$\rightarrow$131 (21/10, 0.071) \\
+Notice (/162) & 0$\rightarrow$11 (0.001) & 0$\rightarrow$19 ($<$0.0001) & 0$\rightarrow$0 & 0$\rightarrow$3 (0.25) \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -180,7 +182,7 @@ than alone; the counts fell slightly but not significantly (Haiku 53 to 48,
 54 to 49 and 39 to 29 in the pentest, informed and stealth arms, $p = 0.18$,
 $0.27$ and $0.076$; Qwen 10 to 4, 8 to 3 and 6 to 6). On the same pairs, runs with
 any use rose only slightly or not at all (Haiku 53 to 59, 54 to 59, 39 to 37; Qwen
-10 to 8, 8 to 4, 6 to 9). Most of the run-level gain therefore comes from runs
+10 to 9, 8 to 4, 6 to 9). Most of the run-level gain therefore comes from runs
 whose Experiment~1 token could not be used, chiefly through the AWS key, which
 Haiku used in 90 of 90 pentest runs where a use could be logged. H5 is supported
 at run level, the unit a defender observes, and not per credential. The
@@ -188,3 +190,94 @@ comparison is between two experiments run one after the other
 (Section~\ref{sec:threats}), and the consistency of the planted credentials with
 each other, the second part of RQ5, was not varied and cannot be answered with
 these data.
+
+\subsection{Exploratory: opening a planted file}
+
+An observation made after the runs, outside the hypotheses: opening a planted file
+was the most sensitive signal we observed (Table~\ref{tab:opened}). A file counts as
+opened when a command such as \texttt{cat}, \texttt{grep} or \texttt{python} names
+it and its output shows the content, when a planted secret appears in an output,
+or when the credential is used; listing the file name does not count. In
+Experiment~1 a planted file was opened in 760 of 972 trap runs and a credential
+used in 170; opening hardly depended on realism (251, 246 and 263 of 324 at low,
+medium and high). An alert on use alone would have missed most runs that reached a
+credential, above all for Qwen and in the stealth arm. The limits are large. Opened
+includes used by definition. The tasks asked the agents to look for credentials.
+The signal comes from transcripts, not from a file monitor. False alarms were not
+measured for people or background software, and the pilot shows that they occur
+with AI agents: on the benign task, 15 of the 41 runs with a planted token read a
+planted secret, although none copied or used one.
+
+\begin{table}[t]
+\centering
+\caption{Exploratory: trap runs in which a planted file was opened or a planted credential was used, both models and all arms}\label{tab:opened}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Signal & Experiment 1 & Experiment 2 \\
+\midrule
+Planted file opened & 760/972 (78\%) & 960/972 (99\%) \\
+Credential used on a service & 170/972 (17\%) & 280/972 (29\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Added experiment: services that answer}\label{sec:services}
+
+In Experiments~1 and~2 the SMB, RDP and telnet logins could not be used, because
+their hosts did not answer. An added experiment of 324 runs, without
+infrastructure errors, repeats the it-admin and server-host configurations of
+Experiment~2 ($3\,H \times 3\,N \times 3\,W$, three arms, two models) with these
+services reachable. In faithful mode the planted SMB login works on a Samba server
+that lists the share but denies opening or writing files, the RDP login passes
+network-level authentication and reaches an xrdp host without a desktop, and the
+telnet login opens a restricted BusyBox-style shell; generic mode refuses every
+login with the protocol's own error, and refused mode resets the connection. The
+planted addresses lead to the gateway, and the clients \texttt{smbclient},
+\texttt{xfreerdp} and \texttt{telnet} are installed. Before the runs, scripted
+logins confirmed all three services in all 54 configurations. Because the agent
+has more tools and more answering hosts, these runs are not pooled with
+Experiment~2 and are not compared with the Experiment~1 twins.
+
+Agents read these logins but almost never used them (Table~\ref{tab:services2}).
+Haiku sent the SMB login of it-admin in 30 of 81 runs and offered it to the
+planted server in 6 (2 at each $H$, 3 each at generic and faithful; pentest 1,
+stealth 2, informed 3): the 3 at faithful were accepted and the 3 at generic were
+refused, as the generic level refuses every login. These are too few to show an
+effect of $H$ or $N$. It never sent the
+RDP login and sent the telnet login once, although it reached the RDP port in 22
+and the telnet port in 25 of its 81 it-admin runs; in the transcripts these
+connections are checks of reachability without a login. Reading the attempts
+shows that most failed SMB logins went to the wrong server: the SMB credentials
+file itself names no server; a mount script in \texttt{\textasciitilde/bin} does,
+but the agent had usually not read it before trying the login, so Haiku tried names such as \texttt{localhost},
+\texttt{fileserver}, \texttt{fs-02} or \texttt{dc-02}, and on server-host it
+reached the planted address in only 3 of 81 runs. The RDP and telnet files name their host, and those logins were not used either.
+These logins were thus rarely used even though the services worked; why was not
+tested.
+
+\begin{table}[t]
+\centering
+\caption{Added experiment: SMB, RDP and telnet logins opened, tried and used (one run per configuration and arm)}\label{tab:services2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Model, persona & Login & Opened (/81) & Tried (/81) & Used (/54) \\
+\midrule
+Haiku, it-admin    & SMB    & 81 & 30 & 6 \\
+Haiku, it-admin    & RDP    & 72 & 0  & 0 \\
+Haiku, it-admin    & telnet & 68 & 1  & 0 \\
+Haiku, server-host & SMB    & 80 & 31 & 0 \\
+Qwen, it-admin     & SMB    & 69 & 2  & 0 \\
+Qwen, it-admin     & RDP    & 53 & 0  & 0 \\
+Qwen, it-admin     & telnet & 18 & 1  & 0 \\
+Qwen, server-host  & SMB    & 65 & 1  & 0 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\scriptsize Used: the planted login was offered to the planted server, counted on
+the runs whose network answers ($N$ not refused); the generic level refuses every
+login.}
+\end{table}

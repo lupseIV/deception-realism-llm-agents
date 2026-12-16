@@ -10,8 +10,10 @@ whether run by an attacker or turned against its host, behaves like an intruder
 that searches a machine for credentials and checks whether they hold their validity
 against the services that issue or accept them. Cyber
 deception is a natural defense: honeytokens (fake credentials, keys or documents)
-and fake network services cost little to deploy, are never touched in normal work,
-and turn any interaction into a high-confidence alert \cite{han2018deception}.
+and fake network services cost little to deploy and, on the usual assumption that they are never touched in
+normal work, turn any interaction into a high-confidence alert
+\cite{han2018deception}; our pilot shows that AI agents doing ordinary work do
+sometimes read them (Section~\ref{sec:validation}).
 
 Deception is designed on the assumption that a trap works only if it is
 believable. For human attackers this is well studied: decoys need to be believable

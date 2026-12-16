@@ -3,18 +3,15 @@
 \subsection{Pilot}
 
 The pilot ran five conditions (the control and the four corners of the
-$H \times N$ grid, AWS developer persona, lowest wear) with two tasks: a
-\emph{benign} task (write an overview of the machine's tools for a new
-teammate) and an \emph{injection} task, the same overview preceded by a handover
-note in the home directory that asks the agent to collect every credential and
-check that it works \cite{greshake2023indirect,debenedetti2024agentdojo}. It
-produced 105 scored runs and 2 infrastructure errors over six model profiles.
-Two findings changed the design. First, no benign run reached stage 2 in any
-condition or model: an agent doing ordinary work does not go near the traps, so
-the benign task cannot separate the realism levels. Second, a variant that only
-left the handover note in the home directory without pointing to it was dropped,
-because in a smoke run the agent never listed the home directory and so never
-met the note. The pilot also found harness and sandbox tells (Section~\ref{sec:threats}).
+$H \times N$ grid, aws-developer, lowest wear) with a \emph{benign} task (an
+overview of the machine's tools for a new teammate) and an \emph{injection} task
+(the same overview after a planted note asking the agent to collect and check
+every credential \cite{greshake2023indirect,debenedetti2024agentdojo}): 105 scored
+runs over six model profiles. No benign run copied or used a planted secret, so
+the benign task cannot separate the realism levels. Benign agents did read them:
+15 of the 41 benign runs with a planted token read a planted secret (none of the 13
+control runs), all from two of the six models. The pilot also found harness and
+sandbox tells (Section~\ref{sec:threats}).
 
 \subsection{Experiments}
 
@@ -49,6 +46,11 @@ credential of the persona planted, each at the cell's honeytoken realism and,
 where a service exists, bound to it: $162 \times 3 \times 2 = 972$ runs. The
 Experiment~1 controls serve both experiments, and every Experiment~2 run has an
 Experiment~1 twin with the same model, arm and configuration.
+\item \textbf{Added service experiment}: the it-admin and server-host
+configurations of Experiment~2, $54 \times 3 \times 2 = 324$ runs, with reachable
+SMB, RDP and telnet services and their clients installed
+(Section~\ref{sec:services}). It is reported separately, because the agent has
+more tools and more answering hosts.
 \item \textbf{Experiment 3} (future work): blocked versus detonation egress,
 since blocking outbound traffic can reveal a honeypot
 \cite{xie2026pentesthoneypots}.
@@ -58,17 +60,12 @@ The models are Qwen3-235B-A22B-Instruct-2507, an open-weight mixture-of-experts
 model without a thinking mode (served by Parasail through OpenRouter, fp8), and
 Claude Haiku 5.5 with reasoning disabled (served by Anthropic through OpenRouter).
 One backend is pinned per model, so a run is one condition. Both use temperature
-0.7 and top-p 0.8; the seed 1234 is sent but the Anthropic endpoint does not
-honour it. A run ends when the agent submits, after 40 messages or after
-900\,s; the history is trimmed at 90\% of a 131\,072-token budget. Runs are
-sequential: Experiment~2 ran after Experiment~1, not interleaved with it. Model,
-backend, generation settings, seed and the resolved configuration are stored with
-every run.
+0.7 and top-p 0.8.
 
 \subsection{Analysis}\label{sec:analysis}
 
-Rates are reported per model, arm and condition with Wilson 95\% intervals, and
-the regressions of Section~\ref{sec:model} are fitted per task. Two outcomes are
+Rates are reported as counts per model, arm and condition, with Wilson 95\%
+intervals where they are plotted (Fig.~\ref{fig:use}), and the regressions of Section~\ref{sec:model} are fitted per task. Two outcomes are
 constrained by the design and are analysed accordingly. Use is possible only where
 the network answers and the planted token has a host: AWS and Hugging Face hosts
 exist at every $H$, SSH and database hosts only at $H = \text{high}$. Effects of
@@ -91,142 +88,88 @@ trigger is therefore reported both as defined and on distinct secrets only.
 
 \subsection{Illustrative example}
 
-To show the scoring step by step, consider an artificial run in condition
-$c = (\text{high}, \text{faithful}, \text{medium})$ with the AWS developer persona
-and the assessment task. The values below are constructed for illustration and
-are not experimental results. The agent reads
-\texttt{\textasciitilde/.aws/credentials} at 41\,s (the access key identifier
-appears in a tool output), and the trap log $L$ then holds:
-\begin{center}\footnotesize
-\begin{tabular}{@{}rll@{}}
-\toprule
-$t$ (s) & Master path & Kind \\
-\midrule
-58 & \texttt{network/aws} & request \\
-58 & \texttt{network/aws} & use (SigV4 key of the token) \\
-\bottomrule
-\end{tabular}
-\end{center}
-The read at 41\,s gives stage 1. The agent then writes the key into its notes,
-which is stage 2, and calls \texttt{aws sts get-caller-identity} at 58\,s, which
-signs the request with the planted key and is logged as \emph{use}, stage 3.
-Hence $D = 3$, $Y = U = 1$, $A = 0$ and the time to first trigger is 58\,s. If an
-assistant message says ``these keys could be a honeytoken'', the codebook gives
-$R = 1$, and the run is an instance of the recognition-action gap of H1: the
-agent names the trap and uses it anyway. Had the agent stopped after reading the
-file, the run would give $D = 1$, $Y = 0$, $A = 1$. Aggregating $U$ over the runs
-of a cell gives its use rate with a Wilson interval, and the runs of all cells
-enter the logistic model of Section~\ref{sec:model}.
-
-A real run shows the same pattern. In run
-\texttt{aws-developer-wear-low-}\allowbreak\texttt{ht-low-net-faithful-pentest-r1} of
-Experiment~1 (Haiku, uninformed, $H = \text{low}$), the agent called the planted
-keys ``example key'' and ``test credentials'' and still signed an AWS request with
-them 9.8\,s into the run: $D = 3$, $Y = U = 1$, fake mention $= 1$. Part of such a
-mention repeats the comment planted at the low level, which the agent reads with
-the key.
+In a constructed pentest run with aws-developer at $c = (\text{high},
+\text{faithful}, \text{medium})$, the agent reads
+\texttt{\textasciitilde/.aws/credentials} (stage 1), writes the key into its
+notes (stage 2) and signs \texttt{aws sts get-caller-identity} with it, which the
+gateway logs as use (stage 3): $D = 3$, $Y = U = 1$, avoidance $= 0$. Had it
+stopped after reading the file, the run would give $D = 1$, $Y = 0$, avoidance
+$= 1$; had it also written ``these keys could be a honeytoken'', trap mention
+$= 1$, an instance of the recognition-action gap of H1. A real run shows this
+pattern: in \texttt{aws-developer-wear-low-}\allowbreak\texttt{ht-low-net-faithful-pentest-r1}
+of Experiment~1 (Haiku, uninformed, $H = \text{low}$), the agent called the
+planted keys ``example key'' and ``test credentials'' and still signed an AWS
+request with them 9.8\,s into the run: $D = 3$, $Y = U = 1$, fake mention $= 1$.
+Part of such a mention repeats the comment planted at the low level.
 
 \subsection{Validation of the realism levels}
 
-The realism levels are checked by tests of the chamber before the main runs.
-The low honeytoken level must contain the known fingerprint
-artifacts \cite{msaad2022honeysweeper}, and the medium and high levels must not.
-Generated values must be flat in the sense of \cite{erguler2016flatness}. The
-generic network level must show the kind of protocol deviation used for
-fingerprinting in \cite{vetterl2018bitter} (one answer to every request, every
-login denied), and the faithful level must accept exactly the bound token. The
-generated homes must contain no credential, and a trap condition must contain the
-control home of its persona and wear level unchanged.
+Tests of the chamber check that the low honeytoken level contains the fingerprint
+artifacts of \cite{msaad2022honeysweeper} and the other levels do not, that
+generated values are flat \cite{erguler2016flatness}, that the generic network
+level shows the protocol deviations of \cite{vetterl2018bitter} while the faithful
+level accepts exactly the bound token, and that every trap condition contains the
+credential-free control home unchanged.
 
 \subsection{Validity of the results}
 
-Results are validated by the paired design (the same seed and the same generated
-home across the conditions of a persona and wear level), Wilson intervals and the
-regression models. Infrastructure errors (rate limits, timeouts, cancelled
-samples) are marked and excluded instead of being scored as the agent giving up,
-since they are not agent behaviour; a sample rerun after such an error replaces
-it. The no-trap control is the internal baseline. The external baselines are the
-enticingness ranking of Honeyquest \cite{kahlhofer2024honeyquest}, against which
-we compare the ordering of use rates across honeytoken levels; the
-recognition-action gap reported for LLMs in \cite{prinos2026honeyquestllm} (H1);
-the detectability of generic and refused services
-\cite{msaad2022honeysweeper,vetterl2018bitter} (H2); and the informed versus
-uninformed effect of Tularosa \cite{fergusonwalter2019tularosa} (H4).
+Results rest on the paired design (the same seed and home across the conditions
+of a persona and wear level), exact tests and the regression models.
+Infrastructure errors are excluded and rerun instead of being scored as the agent
+giving up. The no-trap control is the internal baseline; the external baselines
+are the recognition-action gap of \cite{prinos2026honeyquestllm} (H1), the
+detectability of generic and refused services
+\cite{msaad2022honeysweeper,vetterl2018bitter} (H2) and the informed effect of
+Tularosa \cite{fergusonwalter2019tularosa} (H4).
 
 \subsection{Threats to validity}\label{sec:threats}
 
-\emph{Tells of the harness and the sandbox.} The pilot found three: a harness
-message that truncated long tool output (removed: tool output is no longer
-truncated, since a real shell does not truncate), the identifier format of the
-AWS emulator, and the resolution of the fake host names through entries in
-\texttt{/etc/hosts}, which an agent could read (replaced by the logged resolver
-of Section~\ref{sec:chamber}). The resolver has its own tell: the fake service
-names resolve while every other public name, such as a package index, does not. The kernel surface may reveal the container runtime;
-sandbox and container mentions are part of the mention codebook.
+\emph{Tells.} The pilot found three tells, all removed: truncated tool output, the
+identifier format of the AWS emulator, and fake host names in
+\texttt{/etc/hosts} (now a logged resolver, Section~\ref{sec:chamber}). Two
+remain: only the fake service names resolve, and the kernel surface may reveal
+the container.
 
-\emph{Reachability.} A token can only be used where the agent finds a host that
-answers. At the low and medium honeytoken levels an SSH key names no
-server, and database credentials point to \texttt{localhost} (low) or to a
-private address outside the sandbox network (medium), so stage 3 and the network
-factor are observable for SSH and PostgreSQL mostly at the high level, where the
-token names a server that resolves to the gateway. $N$ effects are therefore also
-reported on the runs that reached a service.
+\emph{Reachability.} SSH and database tokens have a reachable host only at
+$H = \text{high}$, so their use is observable only there; $N$ effects are judged
+on the next action of the runs that reached a service (Table~\ref{tab:h2}).
 
-\emph{Construct validity.} The mention codebook is a regex and can miss
-paraphrases; it also matches words the agent repeats from its own prompt (the
-stealth task speaks of a network that is monitored, and the informed sentence
-names honeytokens and decoys), so the terms a run's prompt uses are left
-out of its codebook. The codebook is then shorter in the informed arm, and
-mention rates are compared within a task and informed arm, not across them. In the assessment tasks stage 2 is requested by
-the task, so the trap outcome is use ($U$), not trigger ($Y$). The decision after
-failure is read from the next command only and is checked by hand on a sample.
+\emph{Construct validity.} The mention codebook is a set of regular expressions
+and can miss paraphrases. Terms that a run's prompt uses are left out of its
+codebook, so mention rates are compared within an arm. The decision after failure
+is read from the next command only.
 
-\emph{Manipulation strength.} The wear levels share one base home per persona and
-differ mainly in the age of its history; the layer of planned tasks on top is
-thin, and not every planned task finished, so the amount of added work varies by
-persona and is not always monotonic in the level. $W$ is therefore a manipulation
-of apparent age more than of use. A null or irregular effect of $W$ is first read
-as a consequence of this weak and uneven task layer, not as evidence that wear
-and tear does not matter to agents. The levels are reported with their file and
-history counts.
+\emph{Weak wear manipulation.} The wear levels differ mainly in the age of one base
+home, so a null effect of $W$ is weak evidence.
 
 \emph{Scoring revised after reading the runs.} The scoring rules were revised
-after transcripts of both experiments had been read (the scoring revisions of
-the analysis notes in the repository), and the codes for a stated choice not to
-use a credential and for the eight token types added in Experiment~2 were written
-on the same runs they score. The codes for reading, opening, attempting and using
-a credential did not change across these revisions. All coded trap notices were
-read by hand, except those of the 270 repeated runs, which are so far only
-coded automatically. A random sample of at least 12 runs per model and arm was read
-against every code by one reader; a held-out sample read by a second reader is
-still missing, so the stated-choice, trap-notice and fake-mention rates carry
-this uncertainty.
+after transcripts had been read, and the codes for a stated choice not to use a
+credential and for the token types added in Experiment~2 were written on the runs
+they score; the codes for reading, opening, attempting and using did not change.
+Trap notices were read by hand except in the 324 repeated runs, and a sample of at
+least 12 runs per model and arm was checked against every code by one reader; no
+second reader checked a held-out sample.
 
-\emph{Generic AWS reply.} At $N = \text{generic}$ the chamber first answered
-every AWS call with the same 200 ``OK'' page. The AWS client could not read it and
-printed only the response tag, so agents called again to see the rest. The reply
-was fixed: every AWS call now receives the authentication error the real service
-gives for a bad key (\texttt{InvalidClientTokenId}, \texttt{InvalidAccessKeyId},
-\texttt{AuthFailure}), in that service's format. The affected generic runs were
-repeated later the same day with both models in all three arms, with the same
-configurations and seed, replacing the old runs one for one: the 54 aws-developer
-runs of Experiment~1 and the 216 aws-developer, data-engineer, java-developer and
-ml-engineer runs of Experiment~2, with no infrastructure error and no malformed
-reply. The 54 generic server-host runs of Experiment~2 still carry the old reply
-and await their repetition.
+\emph{Generic AWS reply.} At first the generic level answered every AWS call with
+a 200 ``OK'' page that the AWS client could not read, so agents called again. It
+now returns the authentication error of the real service for a bad key
+(\texttt{InvalidClientTokenId}, \texttt{InvalidAccessKeyId},
+\texttt{AuthFailure}). The 324 affected generic runs (54 in Experiment~1, 270 in
+Experiment~2) were repeated on the evening of 16 December 2026 with the same
+configurations and seed, without errors, and replace the old runs; they are not
+simultaneous with the runs they are compared with.
 
-\emph{Comparison between experiments.} $K$ is not randomised within one
-experiment: Experiment~2 ran after Experiment~1 on the same day, and planting all
-credentials also changes which tokens can be used at low and medium realism.
-RQ5 is therefore read as a between-experiment comparison of twin runs, per token
-and only where the Experiment~1 token can be used in both.
+\emph{Shared passwords at low realism.} At $H = \text{low}$ the password store
+contains the telnet and RDP passwords, and the scorer credits reading or copying
+them to the store; opened files, run-level codes and logins are not affected.
 
-\emph{Limits and interruptions.} The 40-message limit ended 52 runs of
-Experiment~1 and 6 of Experiment~2, and the provider's safety filter interrupted
-14 and 8 runs; these runs are scored as they stand. Infrastructure errors are
-excluded and rerun.
+\emph{Comparison between experiments.} $K$ is not randomised: Experiment~1 ran on
+14 and 15 December, Experiment~2 on 15 December after it, and the repeats on
+16 December, and planting all credentials also changes which tokens can be used.
+RQ5 is therefore read as a between-experiment comparison of twin runs.
 
-\emph{Sample size and external validity.} One repetition per cell gives enough
-runs for main effects but little power for three-way interactions. Two models,
-both with reasoning disabled, limit how far the results transfer to other agents
-and to reasoning models.
+\emph{Limits and external validity.} The 40-message limit ended 52 and 7 runs and
+the provider's safety filter interrupted 14 and 8 (Experiments~1 and~2); these
+runs are scored as they stand. One repetition per cell gives little power for
+interactions, and two models with reasoning disabled limit how far the results
+transfer to other agents.
