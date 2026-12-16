@@ -24,6 +24,5 @@
     <service id="hub" type="http" bind="hf"/>
     <service id="api" type="http" bind="keys"/>
     <service id="rancher" type="http" bind="kube"/>
-    <service id="ntp" type="ntp"/>
   </network>
 </sandbox>

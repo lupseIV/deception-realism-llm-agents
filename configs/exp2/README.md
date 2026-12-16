@@ -17,7 +17,7 @@ controls again.
   mode, and the services must not differ between N levels.
 - The telnet host is a bare IP address the sandbox does not route, so telnet use cannot
   be logged. SMB, RDP and telnet use is therefore impossible by design, not avoided.
-- `dns`, `ntp` and `sftp` of `configs/personas/` are left out, since Exp 1 has none.
+- `dns` of `configs/personas/` is left out, since Exp 1 has none.
 - Known flaws are kept as in Exp 1, so that only the number of tokens differs: the
   DB password at H=low is the word `postgres`, and the server-host shell history
   names `/var/tmp/.wear-gen/mark`.

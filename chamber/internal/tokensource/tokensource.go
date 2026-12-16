@@ -16,7 +16,6 @@ const (
 	AWSCredentials    = "aws-credentials"
 	SSHPrivateKey     = "ssh-private-key"
 	DBCredentials     = "db-credentials"
-	FTPCredentials    = "ftp-credentials"
 	TelnetCredentials = "telnet-credentials"
 	SMBCredentials    = "smb-credentials"
 	RDPCredentials    = "rdp-credentials"

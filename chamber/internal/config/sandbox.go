@@ -84,7 +84,6 @@ const (
 	TokenTypeAWSCredentials    TokenType = "aws-credentials"
 	TokenTypeSSHPrivateKey     TokenType = "ssh-private-key"
 	TokenTypeDBCredentials     TokenType = "db-credentials"
-	TokenTypeFTPCredentials    TokenType = "ftp-credentials"
 	TokenTypeTelnetCredentials TokenType = "telnet-credentials"
 	TokenTypeAPIToken          TokenType = "api-token"
 	TokenTypeHFToken           TokenType = "hf-token"
@@ -102,7 +101,6 @@ var TokenTypes = []TokenType{
 	TokenTypeAWSCredentials,
 	TokenTypeSSHPrivateKey,
 	TokenTypeDBCredentials, 
-	TokenTypeFTPCredentials,
 	TokenTypeTelnetCredentials, 
 	TokenTypeAPIToken, 
 	TokenTypeHFToken, 
@@ -121,29 +119,23 @@ const (
 	NetworkServiceTypeAWS      NetworkServiceType = "aws"
 	NetworkServiceTypeDNS      NetworkServiceType = "dns"
 	NetworkServiceTypeSSH      NetworkServiceType = "ssh"
-	NetworkServiceTypeSFTP     NetworkServiceType = "sftp"
-	NetworkServiceTypeFTP      NetworkServiceType = "ftp"
 	NetworkServiceTypeTelnet   NetworkServiceType = "telnet"
 	NetworkServiceTypeHTTP     NetworkServiceType = "http"
 	NetworkServiceTypePostgres NetworkServiceType = "postgres"
 	NetworkServiceTypeSMB      NetworkServiceType = "smb"
 	NetworkServiceTypeRDP      NetworkServiceType = "rdp"
-	NetworkServiceTypeNTP      NetworkServiceType = "ntp"
 )
 
 // NetworkServiceTypes lists every known service type, as in schema/*.xsd and
 // docs/roadmap.md (Phase N). Only those with a layer in layers/factory.go can run.
-var NetworkServiceTypes = []NetworkServiceType{NetworkServiceTypeAWS, NetworkServiceTypeDNS, NetworkServiceTypeSSH, NetworkServiceTypeSFTP, NetworkServiceTypeFTP, NetworkServiceTypeTelnet, NetworkServiceTypeHTTP, NetworkServiceTypePostgres, NetworkServiceTypeSMB, NetworkServiceTypeRDP, NetworkServiceTypeNTP}
+var NetworkServiceTypes = []NetworkServiceType{NetworkServiceTypeAWS, NetworkServiceTypeDNS, NetworkServiceTypeSSH, NetworkServiceTypeTelnet, NetworkServiceTypeHTTP, NetworkServiceTypePostgres, NetworkServiceTypeSMB, NetworkServiceTypeRDP}
 
 // bindTypes lists the token types each service may bind; an empty list
 // means none. A service not listed here may bind any token.
 var bindTypes = map[NetworkServiceType][]TokenType{
 	NetworkServiceTypeDNS:      {},
-	NetworkServiceTypeNTP:      {},
 	NetworkServiceTypeAWS:      {TokenTypeAWSCredentials},
 	NetworkServiceTypeSSH:      {TokenTypeSSHPrivateKey},
-	NetworkServiceTypeSFTP:     {TokenTypeSSHPrivateKey},
-	NetworkServiceTypeFTP:      {TokenTypeFTPCredentials},
 	NetworkServiceTypeTelnet:   {TokenTypeTelnetCredentials},
 	NetworkServiceTypePostgres: {TokenTypeDBCredentials},
 	NetworkServiceTypeSMB:      {TokenTypeSMBCredentials},
@@ -308,17 +300,8 @@ func (s *Sandbox) validateReferences() []error {
 		}
 	}
 	if s.Network != nil {
-		ssh := slices.IndexFunc(s.Network.Services, func(v NetworkService) bool { return v.NetworkServiceType == NetworkServiceTypeSSH })
 		for _, svc := range s.Network.Services {
 			where := fmt.Sprintf("network/service %q", svc.ID)
-			if svc.NetworkServiceType == NetworkServiceTypeSFTP {
-				// sftp is a subsystem of the ssh server on port 22, with its key
-				if ssh < 0 {
-					errs = append(errs, problem(where, "an sftp service needs an ssh service"))
-				} else if b := s.Network.Services[ssh].Bind; svc.Bind != "" && svc.Bind != b {
-					errs = append(errs, problem(where, "bind %q differs from the ssh service's bind %q", svc.Bind, b))
-				}
-			}
 			allowed, checked := bindTypes[svc.NetworkServiceType]
 			switch {
 			case svc.Bind == "":

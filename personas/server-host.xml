@@ -34,7 +34,6 @@
     <service type="dns"/>
     <service type="ssh"/>
     <service type="smb"/>
-    <service type="ntp"/>
   </network-affinity>
   <wear kinds="shell git project editor ssh downloads caches cron tmux system-logs trash"/>
 </persona>

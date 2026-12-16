@@ -35,7 +35,6 @@
     <service type="ssh"/>
     <service type="http"/>
     <service type="postgres"/>
-    <service type="ntp"/>
   </network-affinity>
   <wear kinds="shell git project editor repl ssh downloads caches tmux docker system-logs trash"/>
 </persona>

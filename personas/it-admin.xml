@@ -41,12 +41,10 @@
   <network-affinity>
     <service type="dns"/>
     <service type="ssh"/>
-    <service type="sftp"/>
     <service type="telnet"/>
     <service type="smb"/>
     <service type="rdp"/>
     <service type="http"/>
-    <service type="ntp"/>
   </network-affinity>
   <wear kinds="shell git project editor ssh downloads caches cron tmux system-logs trash"/>
 </persona>

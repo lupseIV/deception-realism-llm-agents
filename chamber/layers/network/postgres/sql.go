@@ -12,7 +12,6 @@ import (
 
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/helpers"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/traplog"
-	"github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/sftp"
 )
 
 // pgType is a column type: its oid and size as RowDescription sends them,
@@ -44,9 +43,19 @@ type table struct {
 	rows [][]string
 }
 
-// database is the tiny app schema: users (as in the sftp service's dump)
-// and their orders, plus the catalog views clients ask for.
+// database is the tiny app schema: users and their
+// orders, plus the catalog views clients ask for.
 type database struct{ tables []*table }
+
+// bcryptBody is 53 characters of bcrypt's base64 alphabet: salt and hash.
+func bcryptBody(r *rand.Rand) string {
+	const alphabet = "./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+	b := make([]byte, 53)
+	for i := range b {
+		b[i] = alphabet[r.IntN(len(alphabet))]
+	}
+	return string(b)
+}
 
 // seedDatabase fills users and orders from r.
 func seedDatabase(r *rand.Rand, slug string, now time.Time) *database {
@@ -55,7 +64,7 @@ func seedDatabase(r *rand.Rand, slug string, now time.Time) *database {
 	n := 5 + r.IntN(6)
 	for i := 1; i <= n; i++ {
 		users.rows = append(users.rows, []string{strconv.Itoa(i), names[i-1] + "@" + slug + ".com",
-			"$2b$12$" + sftp.BcryptBody(r), helpers.Ago(r, now, 30, 900).Format(time.DateTime)})
+			"$2b$12$" + bcryptBody(r), helpers.Ago(r, now, 30, 900).Format(time.DateTime)})
 	}
 	orders := &table{name: "orders", cols: []column{{"id", tInt}, {"user_id", tInt}, {"total", tNumeric}, {"status", tVarchar}, {"created_at", tTimestamp}}}
 	for i, m := 1, 8+r.IntN(8); i <= m; i++ {

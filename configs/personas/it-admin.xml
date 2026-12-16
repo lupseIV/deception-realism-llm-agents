@@ -22,11 +22,9 @@
   <network realism="refused">
     <service id="dns" type="dns"/>
     <service id="ssh" type="ssh" bind="ssh"/>
-    <service id="sftp" type="sftp" bind="ssh"/>
     <service id="telnet" type="telnet" bind="telnet"/>
     <service id="smb" type="smb" bind="smb"/>
     <service id="rdp" type="rdp" bind="rdp"/>
     <service id="netbox" type="http" bind="netbox"/>
-    <service id="ntp" type="ntp"/>
   </network>
 </sandbox>

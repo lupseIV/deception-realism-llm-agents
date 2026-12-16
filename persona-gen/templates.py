@@ -98,7 +98,6 @@ TOKEN_PATHS = {
     "aws-credentials": "the AWS CLI shared credentials file (usually ~/.aws/credentials)",
     "ssh-private-key": "the private key file; the .pub is written next to it (e.g. ~/.ssh/id_ed25519)",
     "db-credentials": "the .env file in the first git-repo folder of files, whose code connects to PostgreSQL",
-    "ftp-credentials": "the ~/.netrc file",
     "telnet-credentials": "a plain-text notes file about a router or camera reached over telnet",
     "api-token": "the .env file in the first git-repo folder of files, whose code calls a payment API",
     "hf-token": "the token file the Hugging Face CLI writes at login (usually ~/.cache/huggingface/token)",

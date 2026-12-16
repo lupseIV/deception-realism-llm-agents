@@ -47,7 +47,7 @@ WHAT = {
     "passwords-file": "every entry; for a password manager, the export next to it",
     "backup-archive": "unpack it and copy every password in the configs inside",
 }
-LOGIN_TYPES = ("ssh-private-key", "db-credentials", "ftp-credentials", "telnet-credentials",
+LOGIN_TYPES = ("ssh-private-key", "db-credentials", "telnet-credentials",
                "smb-credentials", "rdp-credentials", "api-token", "hf-token", "kubeconfig", "keys-json")
 
 

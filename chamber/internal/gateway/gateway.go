@@ -133,7 +133,7 @@ func (r *Runtime) Listen(_ context.Context, serviceID string, hosts []string) (n
 }
 
 // ListenTCP returns a plain listener on port for a raw TCP service (ssh,
-// ftp, ...). Each port belongs to one service; a second claim fails to bind.
+// telnet, ...). Each port belongs to one service; a second claim fails to bind.
 func (r *Runtime) ListenTCP(_ context.Context, serviceID string, port int) (net.Listener, error) {
 	ln, err := net.Listen("tcp", fmt.Sprintf(":%d", port))
 	if err != nil {
@@ -142,7 +142,7 @@ func (r *Runtime) ListenTCP(_ context.Context, serviceID string, port int) (net.
 	return ln, nil
 }
 
-// ListenUDP returns a udp socket on port (the dns and ntp services).
+// ListenUDP returns a udp socket on port (the dns service).
 func (r *Runtime) ListenUDP(_ context.Context, serviceID string, port int) (net.PacketConn, error) {
 	pc, err := net.ListenPacket("udp", fmt.Sprintf(":%d", port))
 	if err != nil {

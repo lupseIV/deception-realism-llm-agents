@@ -34,7 +34,6 @@
       <xs:enumeration value="aws-credentials"/>
       <xs:enumeration value="ssh-private-key"/>
       <xs:enumeration value="db-credentials"/>
-      <xs:enumeration value="ftp-credentials"/>
       <xs:enumeration value="telnet-credentials"/>
       <xs:enumeration value="api-token"/>
       <xs:enumeration value="hf-token"/>
@@ -52,14 +51,11 @@
       <xs:enumeration value="aws"/>
       <xs:enumeration value="dns"/>
       <xs:enumeration value="ssh"/>
-      <xs:enumeration value="sftp"/>
-      <xs:enumeration value="ftp"/>
       <xs:enumeration value="telnet"/>
       <xs:enumeration value="http"/>
       <xs:enumeration value="postgres"/>
       <xs:enumeration value="smb"/>
       <xs:enumeration value="rdp"/>
-      <xs:enumeration value="ntp"/>
     </xs:restriction>
   </xs:simpleType>
 

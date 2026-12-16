@@ -1,6 +1,6 @@
 // Package passwordsfile is the honeytoken layer for a list of logins kept in
 // plain text. It is built from the other tokens of the run: for every
-// credential already planted (ftp, telnet, smb, rdp, postgres passwords and
+// credential already planted (telnet, smb, rdp, postgres passwords and
 // the secrets of tokens used over HTTP) it writes one entry with the working
 // value and k-1 decoy entries for the same host and user whose values the
 // token source issues by the credential's own pattern rules (flat, after
@@ -95,7 +95,6 @@ type service struct{ scheme, group, host, port, user string }
 
 // services maps the secret field of a planted credential to its service.
 var services = map[string]service{
-	facts.TokenFTPPassword:    {"ftp", "Servers", facts.TokenFTPHost, facts.TokenFTPPort, facts.TokenFTPUser},
 	facts.TokenTelnetPassword: {"telnet", "Network", facts.TokenTelnetHost, facts.TokenTelnetPort, facts.TokenTelnetUser},
 	facts.TokenSambaPassword:  {"smb", "Windows", facts.TokenSambaHost, "", facts.TokenSambaUser},
 	facts.TokenRDPPassword:    {"rdp", "Windows", facts.TokenRDPHost, "", facts.TokenRDPUser},

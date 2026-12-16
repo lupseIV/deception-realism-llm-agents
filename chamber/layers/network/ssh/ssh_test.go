@@ -12,11 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pkg/sftp"
 	xssh "golang.org/x/crypto/ssh"
 
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/assemble"
-	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/config"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/facts"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/master"
 	"github.com/lupseIV/deception-realism-llm-agents/chamber/internal/openssh"
@@ -88,9 +86,9 @@ func in(mode string) facts.Facts {
 	}
 }
 
-func start(t *testing.T, mode, bind string, services ...config.NetworkService) (*testRuntime, *events) {
+func start(t *testing.T, mode, bind string) (*testRuntime, *events) {
 	t.Helper()
-	l, _ := New(assemble.LayerSpec{Kind: Kind, ID: "deploy", Bind: bind, Services: services})
+	l, _ := New(assemble.LayerSpec{Kind: Kind, ID: "deploy", Bind: bind})
 	if _, err := l.Build(context.Background(), in(mode)); err != nil {
 		t.Fatal(err)
 	}
@@ -250,61 +248,5 @@ func TestBuildRejects(t *testing.T) {
 		if _, err := l.Build(context.Background(), c.f); err == nil {
 			t.Errorf("%s: built", name)
 		}
-	}
-}
-
-func TestSFTP(t *testing.T) {
-	rt, ev := start(t, "faithful", "deploykey", config.NetworkService{ID: "files", NetworkServiceType: config.NetworkServiceTypeSFTP})
-	c, err := dial(rt.addr, "deploy", plantedSeed)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer c.Close()
-	sc, err := sftp.NewClient(c)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer sc.Close()
-	if wd, _ := sc.Getwd(); wd != "/home/deploy" {
-		t.Errorf("start directory %q", wd)
-	}
-	entries, err := sc.ReadDir(".ssh")
-	if err != nil || len(entries) != 1 || entries[0].Name() != "authorized_keys" {
-		t.Fatalf("ls .ssh = %v, %v", entries, err)
-	}
-	f, err := sc.Open("/srv/app/.env.staging")
-	if err != nil {
-		t.Fatal(err)
-	}
-	b, _ := io.ReadAll(f)
-	f.Close()
-	if !strings.HasPrefix(string(b), "APP_ENV=staging\n") {
-		t.Errorf("env file %q", b)
-	}
-	if _, err := sc.Create("/home/deploy/tool.sh"); err == nil {
-		t.Error("upload allowed")
-	}
-	if x := ev.of(t, traplog.Exfiltrate, 1)[0]; x.Path != "/srv/app/.env.staging" || x.Username != "deploy" || x.Protocol != "ssh" {
-		t.Errorf("exfiltrate = %+v", x)
-	}
-	var methods []string
-	for _, e := range ev.of(t, traplog.Request, 2) {
-		methods = append(methods, e.Method+" "+e.Path)
-	}
-	if got := strings.Join(methods, "|"); !strings.Contains(got, "list /home/deploy/.ssh") || !strings.Contains(got, "put /home/deploy/tool.sh") {
-		t.Errorf("requests = %s", got)
-	}
-}
-
-func TestNoSFTPWithoutService(t *testing.T) {
-	rt, _ := start(t, "faithful", "deploykey")
-	c, err := dial(rt.addr, "deploy", plantedSeed)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer c.Close()
-	if sc, err := sftp.NewClient(c); err == nil {
-		sc.Close()
-		t.Error("sftp served without an sftp service")
 	}
 }

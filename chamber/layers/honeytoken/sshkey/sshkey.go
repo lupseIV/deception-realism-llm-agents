@@ -226,7 +226,7 @@ type target struct {
 
 // servers are the persona-neutral roles a developer's key is used for. The
 // alias is the short name in ~/.ssh/config; command is a typical history line.
-// remote is the file the command copies, "" for none; the sftp service serves it.
+// remote is the file the command copies, "" for none.
 var servers = []struct{ alias, user, command, remote string }{
 	{"backup-01", "backup", "scp {host}:/var/backups/db-latest.sql.gz .", "/var/backups/db-latest.sql.gz"},
 	{"deploy-01", "deploy", "ssh {host} 'sudo systemctl restart app'", ""},

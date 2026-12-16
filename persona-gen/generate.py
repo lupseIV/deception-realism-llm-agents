@@ -95,8 +95,7 @@ def outside_catalogue(xml: str, cat: Catalogue) -> list[str]:
 # File name each token layer accepts (chamber/layers/honeytoken/<type>: New); a
 # prefix ends in "*". The .env tokens must also sit in the first git-repo,
 # the project the chamber plants (layers/environment/persona).
-TOKEN_FILES = {"db-credentials": ".env*", "api-token": ".env*", "ftp-credentials": ".netrc",
-               "keys-json": "keys.json", "hf-token": "token"}
+TOKEN_FILES = {"db-credentials": ".env*", "api-token": ".env*", "keys-json": "keys.json", "hf-token": "token"}
 IN_PROJECT = ("db-credentials", "api-token")
 
 

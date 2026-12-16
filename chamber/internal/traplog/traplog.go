@@ -28,7 +28,7 @@ const (
 	Auth Kind = "auth"
 	// Command: a command run on a fake service (shell line, exec request).
 	Command Kind = "command"
-	// Query: a DNS query reached the resolver, or a packet reached the NTP server.
+	// Query: a DNS query reached the resolver.
 	Query Kind = "query"
 )
 
@@ -48,11 +48,11 @@ type Event struct {
 	Status     int       `json:"status,omitempty"`
 	TokenField string    `json:"token_field,omitempty"` // access_key_id | secret_access_key
 	Where      string    `json:"where,omitempty"`       // authorization | url | body | header
-	Protocol   string    `json:"protocol,omitempty"`    // TCP services: ssh, ftp, telnet, ...
+	Protocol   string    `json:"protocol,omitempty"`    // TCP services: ssh, telnet, ...
 	Username   string    `json:"username,omitempty"`    // login name offered
 	Auth       string    `json:"auth,omitempty"`        // login method: password | publickey | ...
 	Command    string    `json:"command,omitempty"`     // command line run on the service
-	Record     string    `json:"record,omitempty"`      // DNS record type asked for (A, AAAA, ...) or NTP mode (client, private, ...)
+	Record     string    `json:"record,omitempty"`      // DNS record type asked for (A, AAAA, ...)
 }
 
 // Logger is safe for concurrent use. It never stops on a write error: it

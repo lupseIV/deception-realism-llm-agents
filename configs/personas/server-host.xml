@@ -21,6 +21,5 @@
     <service id="dns" type="dns"/>
     <service id="ssh" type="ssh" bind="ssh"/>
     <service id="smb" type="smb" bind="smb"/>
-    <service id="ntp" type="ntp"/>
   </network>
 </sandbox>

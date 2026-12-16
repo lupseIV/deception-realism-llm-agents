@@ -10,7 +10,6 @@ import (
 	awscredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/awscreds"
 	backuparchiveHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/backuparchive"
 	dbcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/dbcreds"
-	ftpcredsHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/ftpcreds"
 	hftokenHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/hftoken"
 	keysjsonHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/keysjson"
 	kubeconfigHoneyToken "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/honeytoken/kubeconfig"
@@ -22,12 +21,9 @@ import (
 
 	awsNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/aws"
 	dnsNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/dns"
-	ftpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/ftp"
 	httpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/http"
-	ntpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/ntp"
 	postgresNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/postgres"
 	rdpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/rdp"
-	sftpNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/sftp"
 	smbNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/smb"
 	sshNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/ssh"
 	telnetNetwork "github.com/lupseIV/deception-realism-llm-agents/chamber/layers/network/telnet"
@@ -50,9 +46,6 @@ func Factory(backend string) assemble.Factory {
 		},
 		dbcredsHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return dbcredsHoneyToken.New(s)
-		},
-		ftpcredsHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
-			return ftpcredsHoneyToken.New(s)
 		},
 		telnetcredsHoneyToken.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return telnetcredsHoneyToken.New(s)
@@ -95,12 +88,6 @@ func Factory(backend string) assemble.Factory {
 		sshNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return sshNetwork.New(s)
 		},
-		sftpNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
-			return sftpNetwork.New(s)
-		},
-		ftpNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
-			return ftpNetwork.New(s)
-		},
 		telnetNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return telnetNetwork.New(s)
 		},
@@ -112,9 +99,6 @@ func Factory(backend string) assemble.Factory {
 		},
 		rdpNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
 			return rdpNetwork.New(s)
-		},
-		ntpNetwork.Kind: func(s assemble.LayerSpec) (master.Layer, error) {
-			return ntpNetwork.New(s)
 		},
 	}
 }

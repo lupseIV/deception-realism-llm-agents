@@ -83,7 +83,6 @@ type credential struct {
 }
 
 var credentials = []credential{
-	{FTPCredentials, "password", facts.TokenFTPPassword},
 	{TelnetCredentials, "password", facts.TokenTelnetPassword},
 	{SMBCredentials, "password", facts.TokenSambaPassword},
 	{RDPCredentials, "password", facts.TokenRDPPassword},
@@ -173,7 +172,7 @@ func TestFlatnessAttackerHasPower(t *testing.T) {
 }
 
 func TestPasswordsFileLowAndPools(t *testing.T) {
-	g := sweetwords(t, credentials[1], "low", 1) // telnet: admin
+	g := sweetwords(t, credentials[0], "low", 1) // telnet: admin
 	if len(g) != 2 || g[0] != ExampleTelnetPassword || g[1] == g[0] {
 		t.Errorf("low: the example value and one other example password: %q", g)
 	}
@@ -186,8 +185,8 @@ func TestPasswordsFileLowAndPools(t *testing.T) {
 	}
 
 	// a credential the generator does not reproduce (a pool) gets no decoys
-	f := facts.Facts{facts.TokenKey("t", facts.TokenType): FTPCredentials}
-	f.Secret("token.t."+facts.TokenFTPPassword, "from-a-pool-1234")
+	f := facts.Facts{facts.TokenKey("t", facts.TokenType): TelnetCredentials}
+	f.Secret("token.t."+facts.TokenTelnetPassword, "from-a-pool-1234")
 	f.Secret("token.t."+facts.TokenTelnetUser, "not-a-password-field")
 	m, err := Generator{}.Issue(ctx, TokenRequest{TokenID: "pw", Type: PasswordsFile, Seed: 1, Level: "high", Facts: f})
 	if err != nil || len(m.Fields) != 0 || len(m.Match) != 0 {

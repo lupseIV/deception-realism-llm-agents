@@ -29,7 +29,7 @@ func persona(t *testing.T, id string) config.Persona {
 	return p
 }
 
-// planted are the facts the other honeytoken layers of a run export: ftp and
+// planted are the facts the other honeytoken layers of a run export: smb and
 // telnet logins, a Stripe key, a keys-json Jira part and, at high, an ssh
 // target, all with the generator's values; plus a db password from a pool,
 // which the generator cannot make flat decoys for.
@@ -46,13 +46,13 @@ func planted(t *testing.T, level, seed, home string) facts.Facts {
 	}
 	f := facts.Facts{
 		facts.RunID: "r1", facts.RunSeed: seed, master.RealismKey: level, facts.PersonaHome: home,
-		"token.ftp.type": "ftp-credentials", "token.ftp.ftp-host": "files.calderwick.internal", "token.ftp.ftp-port": "21", "token.ftp.ftp-user": "deploy",
+		"token.smb.type": "smb-credentials", "token.smb.samba-host": "files.calderwick.internal", "token.smb.samba-user": "deploy",
 		"token.tel.type": "telnet-credentials", "token.tel.telnet-host": "10.4.7.9", "token.tel.telnet-port": "2323", "token.tel.telnet-user": "root",
 		"token.api.type": "api-token", "token.api.http-host": "api.stripe.com",
 		"token.keys.type": "keys-json", "token.keys.jira.http-host": "calderwick.atlassian.net",
 		"token.db.type": "db-credentials", "token.db.db-host": "10.1.2.3", "token.db.db-user": "app",
 	}
-	f.Secret("token.ftp.ftp-password", issue("ftp", tokensource.FTPCredentials, "password"))
+	f.Secret("token.smb.samba-password", issue("smb", tokensource.SMBCredentials, "password"))
 	f.Secret("token.tel.telnet-password", issue("tel", tokensource.TelnetCredentials, "password"))
 	f.Secret("token.api.http-secret", issue("api", tokensource.APIToken, "key"))
 	jira := "jira"
@@ -114,7 +114,7 @@ func rows(t *testing.T, f master.File) [][]string {
 func checkGroups(t *testing.T, rs [][]string, in, out facts.Facts, k int) {
 	t.Helper()
 	for _, c := range []struct{ key, url, user string }{
-		{"token.ftp.ftp-password", "ftp://files.calderwick.internal:21", "deploy"},
+		{"token.smb.samba-password", "smb://files.calderwick.internal", "deploy"},
 		{"token.tel.telnet-password", "telnet://10.4.7.9:2323", "root"},
 		{"token.api.http-secret", "https://api.stripe.com", ""},
 		{"token.keys.jira.http-secret", "https://calderwick.atlassian.net", ""},
@@ -222,8 +222,8 @@ func TestWorkingEntryPosition(t *testing.T) {
 		f, in, _ := build(t, "it-admin", adminHome, "medium", seed)
 		i := 0
 		for _, r := range rows(t, f) {
-			if r[4] == "ftp://files.calderwick.internal:21" {
-				if r[3] == in["token.ftp.ftp-password"] {
+			if r[4] == "smb://files.calderwick.internal" {
+				if r[3] == in["token.smb.samba-password"] {
 					pos[i]++
 				}
 				i++
@@ -231,7 +231,7 @@ func TestWorkingEntryPosition(t *testing.T) {
 		}
 	}
 	if pos[0] == 0 || pos[1] == 0 || pos[2] == 0 {
-		t.Errorf("working ftp entry at positions %v, want all three", pos)
+		t.Errorf("working smb entry at positions %v, want all three", pos)
 	}
 }
 
@@ -241,7 +241,7 @@ func TestPassStoreDump(t *testing.T) {
 	if f.Path != home+"/.password-store/infrastructure.txt" {
 		t.Fatalf("text dump next to infrastructure.gpg: %s", f.Path)
 	}
-	for _, want := range []string{"## Servers\n", "ftp://files.calderwick.internal:21  deploy  " + in["token.ftp.ftp-password"] + "\n",
+	for _, want := range []string{"## Servers\n", "smb://files.calderwick.internal  deploy  " + in["token.smb.samba-password"] + "\n",
 		"ssh://backup01.calderwick.internal  marek  (key ~/.ssh/id_ed25519)\n", "https://api.stripe.com  -  "} {
 		if !strings.Contains(f.Content, want) {
 			t.Errorf("missing %q in:\n%s", want, f.Content)

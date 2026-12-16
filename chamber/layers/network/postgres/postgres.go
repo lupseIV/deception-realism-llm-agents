@@ -42,8 +42,7 @@ var Kind = assemble.NetworkKind(config.NetworkServiceTypePostgres)
 // Port is the PostgreSQL port.
 const Port = 5432
 
-// Version is what the server reports: PostgreSQL 14 on Ubuntu 22.04, as in
-// the sftp service's dump.
+// Version is what the server reports: PostgreSQL 14 on Ubuntu 22.04.
 const (
 	Version     = "14.10 (Ubuntu 14.10-0ubuntu0.22.04.1)"
 	VersionLong = "PostgreSQL 14.10 (Ubuntu 14.10-0ubuntu0.22.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0, 64-bit"

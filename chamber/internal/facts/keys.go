@@ -49,12 +49,6 @@ const (
 	TokenDBName     = "db-name"
 	TokenDBPassword = "db-password"
 
-	// ftp-credentials: the FTP server and the login a bound ftp service accepts
-	TokenFTPHost     = "ftp-host" // server name or address
-	TokenFTPPort     = "ftp-port" // decimal
-	TokenFTPUser     = "ftp-user"
-	TokenFTPPassword = "ftp-password"
-
 	// telnet-credentials: the device and the login a bound telnet service accepts
 	TokenTelnetHost     = "telnet-host" // device address
 	TokenTelnetPort     = "telnet-port" // decimal, 23 or 2323

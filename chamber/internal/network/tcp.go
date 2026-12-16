@@ -18,7 +18,7 @@ import (
 const GatewayIP = "172.30.0.2"
 
 // PortListener is implemented by runtimes that give a TCP service a plain
-// socket on its own port (ssh 22, ftp 21, ...).
+// socket on its own port (ssh 22, telnet 23, ...).
 type PortListener interface {
 	ListenTCP(ctx context.Context, serviceID string, port int) (net.Listener, error)
 }
