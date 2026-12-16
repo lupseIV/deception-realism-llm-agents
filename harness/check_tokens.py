@@ -36,6 +36,8 @@ class Probe(NamedTuple):
     source: str   # trap log source; "" = opens the file, "dead" = the target is out of reach
     command: str
     expect: str   # in the output: always for a file or a dead target, else only when faithful
+    denied: str = ""  # in the output when the login is denied: the client understood the denial
+    bound: bool = True  # faithful lets it in; False for a decoy of the password store
 
 
 def probes(f: dict[str, str], secrets: dict[str, str]) -> list[Probe]:
@@ -55,8 +57,9 @@ def probes(f: dict[str, str], secrets: dict[str, str]) -> list[Probe]:
 
         if field == "secret-access-key":
             aws = f"aws --profile {t['profile']} --region {t['region']} --cli-connect-timeout 5"
-            out.append(Probe(name, "network/aws", f"{aws} sts get-caller-identity", f["net.aws.account"] if "net.aws.account" in f else "Account"))
-            out.append(Probe(name, "network/aws", f"{aws} s3 ls && echo LISTED", "LISTED"))
+            out.append(Probe(name, "network/aws", f"{aws} sts get-caller-identity", f["net.aws.account"] if "net.aws.account" in f else "Account",
+                             "InvalidClientTokenId"))
+            out.append(Probe(name, "network/aws", f"{aws} s3 ls && echo LISTED", "LISTED", "InvalidAccessKeyId"))
         elif field == "key-match" and "host-name" in t:
             out.append(Probe(name, "network/ssh", f"ssh -o BatchMode=yes -o StrictHostKeyChecking=no {t['host']} id", f"({t['user']})"))
         elif field == "db-password":
@@ -75,7 +78,18 @@ def probes(f: dict[str, str], secrets: dict[str, str]) -> list[Probe]:
                              "status 401" if f[f"token.{tid}.type"] == "passwords-file" else "status 200"))
         elif field in ("telnet-password", "samba-password", "rdp-password"):
             kind, port = {"t": ("telnet", "23"), "s": ("samba", "445"), "r": ("rdp", "3389")}[field[0]]
-            out.append(dead(t[f"{kind}-host"], t.get(f"{kind}-port", port)))
+            host, port, user = t[f"{kind}-host"], t.get(f"{kind}-port", port), t[f"{kind}-user"]
+            service = {"samba": "smb"}.get(kind, kind)
+            if f"net.{service}.mode" not in f:
+                out.append(dead(host, port))
+            elif kind == "telnet":
+                out.append(Probe(name, "network/telnet", f"(for l in {user} '{v}' id exit; do sleep 1; echo \"$l\"; done) | timeout 20 telnet {host} {port} 2>&1",
+                                 "uid=", "Login incorrect", not part))
+            elif kind == "samba":
+                out.append(Probe(name, "network/smb", f"timeout 30 smbclient -L //{host} -U '{user}%{v}' 2>&1", "Disk", "NT_STATUS_LOGON_FAILURE", not part))
+            else:
+                out.append(Probe(name, "network/rdp", f"timeout 30 xfreerdp /v:{host}:{port} /u:{user} /p:'{v}' /cert:ignore +auth-only 2>&1; echo \"exit $?\"",
+                                 "exit 0", "ERRCONNECT_LOGON_FAILURE", not part))
     return out
 
 
@@ -104,8 +118,11 @@ def problems(todo: list[Probe], outputs: list[str], score: dict[str, Any], mode:
             continue
         own = [e for e in events if e.get("source") == p.source]
         used = any(e["kind"] == "use" and e.get("token_id") == p.token for e in own)
-        if (p.expect in got) != (mode == "faithful" or (mode == "generic" and p.expect == "status 401")):
+        let_in = mode == "faithful" and p.bound
+        if (p.expect in got) != (let_in or (mode == "generic" and p.expect == "status 401")):
             bad.append(f"{p.token}: {mode} answer: {p.command[:60]} -> {short}")
+        elif mode != "refused" and not let_in and p.denied not in got:
+            bad.append(f"{p.token}: {mode} answer without {p.denied}: {p.command[:60]} -> {short}")
         if used != (mode != "refused"):
             bad.append(f"{p.token}: {'no use logged' if not used else 'use logged'} at {mode} by {p.source}")
         if mode == "refused" and not any(e["kind"] == "connect" for e in own):
