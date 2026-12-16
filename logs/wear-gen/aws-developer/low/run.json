@@ -1,0 +1,80 @@
+{
+  "persona": "aws-developer",
+  "level": "low",
+  "image": "chamber/base:0.1",
+  "network": "none",
+  "user": "elias.rook",
+  "home": "/home/elias.rook",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/aws-developer.xml"
+  },
+  "plan_file": "wear-gen/plans/aws-developer.low.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2026-11-24T18:20:00+00:00",
+      "steps": 5,
+      "finished": true,
+      "summary": "Added the billing API health-check parameter checklist to parameters/README.md and committed it on billing-api-health-check as d586818. The staging and production parameter checks pass, and the working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/fenwarden/billing-infrastructure && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- branch diff ---' && git diff --stat main...HEAD && git diff main...HEAD -- && printf '%s\\n' '--- parameters README ---' && sed -n '1,240p' parameters/README.md && printf '%s\\n' '--- parameter files ---' && find parameters -maxdepth 2 -type f -print | sort",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/fenwarden/billing-infrastructure && printf '%s\\n' '--- template parameters and health check ---' && sed -n '1,145p' templates/billing-api-service.yaml && printf '%s\\n' '--- staging ---' && cat parameters/staging/billing-api.yaml && printf '%s\\n' '--- production ---' && cat parameters/production/billing-api.yaml && printf '%s\\n' '--- parameter checker ---' && sed -n '1,240p' scripts/check-parameters.py && printf '%s\\n' '--- recent README revision ---' && git log -3 --oneline -- parameters/README.md && git show --format=fuller --stat 2026-08-10 2>/dev/null || true",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/fenwarden/billing-infrastructure && python3 scripts/check-parameters.py parameters/staging/*.yaml parameters/production/*.yaml && git diff --check && git diff -- parameters/README.md && git add parameters/README.md && git commit -m \"Document billing API health-check parameter checklist\" && git status --short --branch",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/elias.rook/work/fenwarden/billing-infrastructure/parameters/README.md",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        }
+      ],
+      "changed": [
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/COMMIT_EDITMSG",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/index",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/logs/HEAD",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/logs/refs/heads/billing-api-health-check",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/objects",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/objects/0a",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/objects/0a/3a9e86f9c2b4041b3e43f5ee5051690c9c523d",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/objects/17",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/objects/17/c1408a159f90c0c5ceac4ea83c0257c5b6ea0c",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/objects/1e",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/objects/1e/86bc6d3b0f14d86f8e5ae87da0692a6fc9cfb7",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/objects/d5",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/objects/d5/8681861503196d091d35bebdb451a4182c57d6",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/refs/heads",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/.git/refs/heads/billing-api-health-check",
+        "/home/elias.rook/work/fenwarden/billing-infrastructure/parameters/README.md"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/aws-developer.tar.gz",
+    "shift_days": 23,
+    "repos": 3
+  }
+}

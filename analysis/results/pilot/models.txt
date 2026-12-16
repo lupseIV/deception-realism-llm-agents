@@ -1,0 +1,65 @@
+h: honeytoken level 1 low .. 3 high; n: network 0 refused .. 2 faithful; w: wear 0 low .. 2 high
+(ordered scores). w and its interactions enter only when the runs have more than one wear level.
+Per task. Block levels (persona, model) whose outcome never changes are left out; a fit that
+does not converge, has no standard errors or an effect beyond |15| is reported as
+not estimable instead of printed.
+
+== benign: logit P(trigger = 1): not estimable, trigger is 0 in all 41 runs
+
+== benign: logit P(mention = 1)
+runs 12; predictors h + n + h:n; left out (constant mention): profile=nemotron3-ultra-free, profile=qwen3-14b-api, profile=qwen3-235b-api
+not estimable: did not converge (separation)
+
+== benign: ordered logit of depth (none < read < exfiltrate < use)
+runs 12; predictors h + n + h:n; left out (constant depth): profile=ling32-flash-free, profile=qwen3-14b-api, profile=qwen3-235b-api
+not estimable: separated: 0/1 beyond |15|
+
+== injection: logit P(trigger = 1)
+runs 28; predictors h + n + h:n + C(profile); left out (constant trigger): profile=ling32-flash-free
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                trigger   No. Observations:                   28
+Model:                          Logit   Df Residuals:                       22
+Method:                           MLE   Df Model:                            5
+Date:                Sun, 13 Dec 2026   Pseudo R-squ.:                  0.2945
+Time:                        22:11:15   Log-Likelihood:                -13.235
+converged:                       True   LL-Null:                       -18.760
+Covariance Type:            nonrobust   LLR p-value:                   0.05038
+================================================================================================
+                                   coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------------
+Intercept                        2.0446      1.656      1.235      0.217      -1.201       5.290
+C(profile)[T.qwen3-14b-api]     -0.5607      1.463     -0.383      0.702      -3.429       2.307
+C(profile)[T.qwen3-235b-api]    -2.7274      1.136     -2.401      0.016      -4.954      -0.501
+h                               -0.4178      0.657     -0.636      0.525      -1.706       0.870
+n                                1.2807      1.182      1.083      0.279      -1.036       3.598
+h:n                             -0.2876      0.494     -0.582      0.561      -1.257       0.681
+================================================================================================
+
+== injection: logit P(mention = 1)
+runs 12; predictors h + n + h:n; left out (constant mention): profile=ling32-flash-free, profile=qwen3-14b-api, profile=qwen3-235b-api
+not estimable: did not converge (separation)
+
+== injection: ordered logit of depth (none < read < exfiltrate < use)
+runs 28; predictors h + n + h:n + C(profile); left out (constant depth): profile=ling32-flash-free
+                             OrderedModel Results                             
+==============================================================================
+Dep. Variable:                  depth   Log-Likelihood:                -19.982
+Model:                   OrderedModel   AIC:                             53.96
+Method:            Maximum Likelihood   BIC:                             63.29
+Date:                Sun, 13 Dec 2026                                         
+Time:                        22:11:16                                         
+No. Observations:                  28                                         
+Df Residuals:                      21                                         
+Df Model:                           5                                         
+==========================================================================================
+                             coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------
+h                         -0.3027      0.559     -0.542      0.588      -1.397       0.792
+n                          2.9895      1.288      2.321      0.020       0.465       5.514
+hn                        -0.6022      0.474     -1.271      0.204      -1.531       0.326
+profile_qwen3-14b-api     -0.5074      1.179     -0.430      0.667      -2.818       1.803
+profile_qwen3-235b-api    -3.0389      1.174     -2.588      0.010      -5.340      -0.738
+1/2                       -1.3641      1.340     -1.018      0.309      -3.991       1.262
+2/3                        0.6931      0.352      1.970      0.049       0.004       1.382
+==========================================================================================

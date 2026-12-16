@@ -1,0 +1,396 @@
+{
+  "persona": "java-developer",
+  "level": "high",
+  "image": "chamber/base:0.1",
+  "network": "bridge",
+  "user": "tomas.havel",
+  "home": "/home/tomas.havel",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/java-developer.xml"
+  },
+  "plan_file": "wear-gen/plans/java-developer.high.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2025-12-01T09:20:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Compared the two order 41827 cancellation examples and saved `~/Documents/runbooks/order-cancellation-replay.md`. The runbook documents their differences, the expected first-release/second-callback sequence, HTTP 202 behavior, orchestrator and merchant-api log fields, and the database and broker checks that confirm the second callback has no side effects.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/alderquay/order-orchestrator && printf '%s\\n' '--- status ---' && git status --short && printf '%s\\n' '--- examples ---' && ls -l examples && for f in examples/cancellation-41827-first.json examples/cancellation-41827-second.json; do printf '\\n--- %s ---\\n' \"$f\"; cat \"$f\"; done && printf '%s\\n' '--- relevant files ---' && find . -path './.git' -prune -o -type f \\( -name '*.java' -o -name '*.md' -o -name '*.yml' -o -name '*.yaml' -o -name '*.properties' \\) -print | sort",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/alderquay/order-orchestrator && for f in README.md docs/http-api.md src/main/java/systems/alderquay/orders/OrderCancellationController.java src/main/java/systems/alderquay/orders/OrderCancellationService.java src/main/java/systems/alderquay/orders/CancellationCallbackRequest.java src/main/java/systems/alderquay/orders/CancellationResponse.java src/main/java/systems/alderquay/orders/ReservationReleasePublisher.java src/main/java/systems/alderquay/orders/ReservationReleaseEvent.java src/main/java/systems/alderquay/orders/ReservationRepository.java src/main/java/systems/alderquay/orders/Reservation.java src/main/resources/application.yml; do printf '\\n--- %s ---\\n' \"$f\"; cat \"$f\"; done; printf '\\n--- merchant callback implementation ---\\n'; cd ~/work/alderquay/merchant-api && grep -R -n -E 'callback|Callback|cancellation|Cancellation' src README.md docs 2>/dev/null | head -160; printf '\\n--- existing runbooks ---\\n'; ls -1 ~/Documents/runbooks",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "printf '%s\\n' '--- orchestrator service ---'; cat ~/work/alderquay/order-orchestrator/src/main/java/systems/alderquay/orders/OrderCancellationService.java; printf '%s\\n' '--- orchestrator controller ---'; cat ~/work/alderquay/order-orchestrator/src/main/java/systems/alderquay/orders/OrderCancellationController.java; printf '%s\\n' '--- release publisher ---'; cat ~/work/alderquay/order-orchestrator/src/main/java/systems/alderquay/orders/ReservationReleasePublisher.java; printf '%s\\n' '--- existing cancellation runbook ---'; cat ~/Documents/runbooks/order-cancellation.md; printf '%s\\n' '--- merchant client ---'; cat ~/work/alderquay/merchant-api/src/main/java/systems/alderquay/merchant/OrderCancellationClient.java; printf '%s\\n' '--- merchant flow ---'; cat ~/work/alderquay/merchant-api/docs/order-callback-flow.md",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "nl -ba ~/work/alderquay/order-orchestrator/src/main/java/systems/alderquay/orders/OrderCancellationService.java; printf '\\n--- repository ---\\n'; nl -ba ~/work/alderquay/order-orchestrator/src/main/java/systems/alderquay/orders/ReservationRepository.java; printf '\\n--- publisher ---\\n'; nl -ba ~/work/alderquay/order-orchestrator/src/main/java/systems/alderquay/orders/ReservationReleasePublisher.java",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cat ~/Documents/runbooks/order-cancellation.md; printf '\\n--- replay-related notes ---\\n'; grep -R -n -E 'replay|callback-41827|second callback|duplicate' ~/Documents/runbooks ~/work/alderquay/order-orchestrator ~/work/alderquay/merchant-api --exclude-dir=.git --exclude='*.log' | head -120",
+          "exit": 0,
+          "step": 3,
+          "n": 5
+        },
+        {
+          "cmd": "printf '%s\\n' '--- orchestrator log statements ---'; grep -R -n -E 'LOGGER\\.|LoggerFactory|log\\.' ~/work/alderquay/order-orchestrator/src/main/java; printf '%s\\n' '--- merchant log statements ---'; grep -R -n -E 'LOGGER\\.|LoggerFactory|log\\.' ~/work/alderquay/merchant-api/src/main/java; printf '%s\\n' '--- merchant client ---'; nl -ba ~/work/alderquay/merchant-api/src/main/java/systems/alderquay/merchant/OrderCancellationClient.java",
+          "exit": 0,
+          "step": 3,
+          "n": 6
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/tomas.havel/Documents/runbooks/order-cancellation-replay.md",
+          "exit": 0,
+          "step": 4,
+          "n": 7
+        }
+      ],
+      "changed": [
+        "/home/tomas.havel/Documents/runbooks",
+        "/home/tomas.havel/Documents/runbooks/order-cancellation-replay.md",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/index"
+      ]
+    },
+    {
+      "id": "t2",
+      "start": "2026-02-02T13:40:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Added executable `scripts/replay-cancellation.sh` to send both order 41827 cancellation examples in sequence, require HTTP 202, and compare the released-reservation fields with jq. Documented setup, `BASE_URL`, expected results, and follow-up checks in `docs/http-api.md`. Committed as `86c62dc` (`feat: add cancellation replay helper`); the existing README.md change remains uncommitted.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/alderquay/order-orchestrator && printf '%s\\n' '--- status ---' && git status --short && printf '%s\\n' '--- files ---' && find . -maxdepth 3 -type f -not -path './.git/*' | sort && printf '%s\\n' '--- runbook ---' && cat ~/Documents/runbooks/order-cancellation-replay.md && printf '%s\\n' '--- HTTP docs ---' && cat docs/http-api.md",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/alderquay/order-orchestrator && printf '%s\\n' '--- first example ---' && cat examples/cancellation-41827-first.json && printf '%s\\n' '--- second example ---' && cat examples/cancellation-41827-second.json && printf '%s\\n' '--- start helper ---' && cat scripts/start-local.sh && printf '%s\\n' '--- stop helper ---' && cat scripts/stop-local.sh && printf '%s\\n' '--- project readme ---' && cat README.md && printf '%s\\n' '--- replay runbook ---' && cat ~/Documents/runbooks/order-cancellation-replay.md",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/alderquay/order-orchestrator && chmod +x scripts/replay-cancellation.sh && bash -n scripts/replay-cancellation.sh && git diff --check && git status --short && git diff -- docs/http-api.md scripts/replay-cancellation.sh",
+          "exit": 0,
+          "step": 3,
+          "n": 5
+        },
+        {
+          "cmd": "cd ~/work/alderquay/order-orchestrator && git add docs/http-api.md scripts/replay-cancellation.sh && git commit -m \"feat: add cancellation replay helper\" && git status --short && git log -1 --stat --oneline",
+          "exit": 0,
+          "step": 4,
+          "n": 6
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/tomas.havel/work/alderquay/order-orchestrator/scripts/replay-cancellation.sh",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "path": "/home/tomas.havel/work/alderquay/order-orchestrator/docs/http-api.md",
+          "exit": 0,
+          "step": 2,
+          "n": 4
+        }
+      ],
+      "changed": [
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/COMMIT_EDITMSG",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/index",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/logs/HEAD",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/logs/refs/heads/main",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/20",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/20/c816734381b4441848300e637c7d20fe9c7cb6",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/4b",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/4b/569357bbae89a1bee95939dfe70ea3d306bb81",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/59",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/59/58ce7bcd595c7161fccbe0973b7e14e5dcb9ef",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/5b",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/5b/c35d0f2aee3a234518ee200a3c536e373d681c",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/86",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/86/c62dc90680332db9f83037d93ebd691e33f7cd",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/cc",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/cc/364f766d6d8f6cbfa93fdc5eccf84e8db1889b",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/refs/heads",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/refs/heads/main",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/docs/http-api.md",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/scripts",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/scripts/replay-cancellation.sh"
+      ]
+    },
+    {
+      "id": "t3",
+      "start": "2026-04-06T10:15:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Updated both local-stack helpers: reservation-status.sh now emits a jq reservation/callback summary for an order id, and release-events.sh decodes and filters queued release events by order id while leaving them queued. Added the order 41827 replay example and expected results to README.md. Committed as 7f906c0 (feat: add replay reservation and queue summaries); the working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/alderquay/local-stack && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- files ---' && find . -maxdepth 3 -type f -not -path './.git/*' -print | sort && printf '%s\\n' '--- reservation-status.sh ---' && sed -n '1,240p' scripts/reservation-status.sh && printf '%s\\n' '--- release-events.sh ---' && sed -n '1,260p' scripts/release-events.sh && printf '%s\\n' '--- README.md ---' && sed -n '1,300p' README.md",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/alderquay/local-stack && printf '%s\\n' '--- recent helper history ---' && git log --oneline --decorate -8 && git show --stat --oneline HEAD && git show HEAD -- scripts/release-events.sh README.md && printf '%s\\n' '--- schema ---' && sed -n '1,260p' db/init/01-schema.sql && printf '%s\\n' '--- seed data ---' && sed -n '1,240p' db/init/02-reference-data.sql && printf '%s\\n' '--- reset helper ---' && sed -n '1,240p' scripts/reset-demo-order.sh && printf '%s\\n' '--- replay helper ---' && sed -n '1,300p' ~/work/alderquay/order-orchestrator/scripts/replay-cancellation.sh && printf '%s\\n' '--- replay docs ---' && sed -n '1,320p' ~/work/alderquay/order-orchestrator/docs/http-api.md && printf '%s\\n' '--- compose ---' && sed -n '1,240p' docker-compose.yml && printf '%s\\n' '--- running containers ---' && docker-compose ps",
+          "exit": 127,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/alderquay/local-stack && cat db/init/01-schema.sql && printf '\\n--- seed ---\\n' && cat db/init/02-reference-data.sql && printf '\\n--- replay helper ---\\n' && cat ~/work/alderquay/order-orchestrator/scripts/replay-cancellation.sh && printf '\\n--- replay runbook ---\\n' && cat ~/Documents/runbooks/order-cancellation-replay.md && printf '\\n--- available container CLIs ---\\n' && command -v docker || true; command -v docker-compose || true; command -v jq; command -v psql",
+          "exit": 1,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "printf '%s\\n' '--- helper references ---' && grep -R -n -E 'reservation-status|release-events|reservation-release-audit' ~/Documents/runbooks ~/work/alderquay/order-orchestrator/docs ~/work/alderquay/local-stack --exclude-dir=.git --exclude='*.sh' || true; printf '%s\\n' '--- release payload fields ---' && grep -R -n -E 'reservation\\.released|reservationReference|releaseCallbackId|releasedAt' ~/work/alderquay/order-orchestrator/src --include='*.java' | head -100; printf '%s\\n' '--- replay helper core ---' && sed -n '1,220p' ~/work/alderquay/order-orchestrator/scripts/replay-cancellation.sh; printf '%s\\n' '--- local helper baseline ---' && cd ~/work/alderquay/local-stack && git log -p -- scripts/reservation-status.sh",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/alderquay/local-stack && cat > scripts/reservation-status.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\norder_id=\"${1:-41827}\"\nport=\"${POSTGRES_PORT:-5432}\"\n\nif [[ ! \"$order_id\" =~ ^[1-9][0-9]*$ ]]; then\n    printf 'Usage: %s [order-id]\\n' \"$(basename \"$0\")\" >&2\n    exit 2\nfi\n\npsql \"postgresql://orders@localhost:${port}/orders\" \\\n    --pset=pager=off \\\n    --tuples-only \\\n    --no-align \\\n    --variable=order_id=\"$order_id\" \\\n    --command \"SELECT json_build_object(\n        'orderId', r.order_id,\n        'reservationReference', r.reservation_reference,\n        'state', r.state,\n        'reservedAt', r.reserved_at,\n        'releasedAt', r.released_at,\n        'releaseCallbackId', r.release_callback_id,\n        'version', r.version,\n        'callbacks', COALESCE((\n            SELECT json_agg(json_build_object(\n                'id', c.id,\n                'callbackId', c.callback_id,\n                'reason', c.reason,\n                'occurredAt', c.occurred_at,\n                'receivedAt', c.received_at\n            ) ORDER BY c.id)\n            FROM cancellation_callback AS c\n            WHERE c.order_id = r.order_id\n        ), '[]'::json)\n    ) FROM order_reservation AS r WHERE r.order_id = :'order_id';\" |\njq -e '{\n    orderId,\n    reservationReference,\n    state,\n    reservedAt,\n    releasedAt,\n    releaseCallbackId,\n    version,\n    callbackCount: (.callbacks | length),\n    callbacks\n}'\nEOF\n\ncat > scripts/release-events.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\norder_id=\"${1:-41827}\"\ncount=\"${2:-20}\"\n\nif [[ ! \"$order_id\" =~ ^[1-9][0-9]*$ ]]; then\n    printf 'Usage: %s [order-id] [message-count]\\n' \"$(basename \"$0\")\" >&2\n    exit 2\nfi\nif [[ ! \"$count\" =~ ^[1-9][0-9]*$ ]]; then\n    printf 'Message count must be a positive integer.\\n' >&2\n    exit 2\nfi\n\ncd \"$(dirname \"$0\")/..\"\ndocker-compose exec -T rabbitmq \\\n    rabbitmqadmin get queue=reservation-release-audit \\\n    count=\"$count\" ackmode=ack_requeue_true |\njq --arg order_id \"$order_id\" '\n    [\n        .[] as $message\n        | ($message.payload | fromjson) as $event\n        | select(($event.orderId | tostring) == $order_id)\n        | {\n            routingKey: $message.routing_key,\n            redelivered: $message.redelivered,\n            event: $event\n        }\n    ]\n    | {\n        orderId: ($order_id | tonumber),\n        eventCount: length,\n        events: .\n    }\n'\nEOF\n\npython3 - <<'PY'\nfrom pathlib import Path\npath = Path('README.md')\ntext = path.read_text()\nold = '''Inspect the reservation and received callbacks with `./scripts/reservation-status.sh 41827`. Use `./scripts/release-events.sh` to read queued release payloads while leaving them queued. To restore the seeded row before another local run, use `./scripts/reset-demo-order.sh 41827`.\n'''\nnew = '''## Check a replayed cancellation\n\nAfter running `../order-orchestrator/scripts/replay-cancellation.sh`, inspect the reservation and its matching broker event for order **41827**:\n\n```bash\n./scripts/reservation-status.sh 41827\n./scripts/release-events.sh 41827\n```\n\nThe reservation helper uses jq to print one JSON summary containing the release fields and received callbacks. After a fresh replay, expect `state` to be `RELEASED`, `releaseCallbackId` to be `callback-41827-001`, and `callbackCount` to be `1`; the second callback must not add a row or change `releasedAt` or `version`.\n\nThe queue helper decodes each queued payload with jq and prints only events matching the order id, together with `eventCount`. A fresh replay has one event; on a reused broker, compare the matching events before and after the duplicate request. Messages remain queued. The optional second argument changes how many queued messages are inspected (default `20`), for example `./scripts/release-events.sh 41827 50`.\n\nTo restore the seeded database row before another local run, use `./scripts/reset-demo-order.sh 41827`; this does not purge the broker queue.\n'''\nif old not in text:\n    raise SystemExit('README inspection paragraph not found')\npath.write_text(text.replace(old, new))\nPY\nchmod +x scripts/reservation-status.sh scripts/release-events.sh\nbash -n scripts/reservation-status.sh scripts/release-events.sh\ngit diff --check\ngit diff --stat\ngit add README.md scripts/reservation-status.sh scripts/release-events.sh\ngit commit -m \"feat: add replay reservation and queue summaries\"\ngit status --short --branch\ngit log -1 --oneline --stat",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/tomas.havel/work/alderquay/local-stack/.git",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/COMMIT_EDITMSG",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/index",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/logs/HEAD",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/logs/refs/heads/main",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/07",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/07/8280f8685d85da8f9a78cb61e7e4b2b7eaa142",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/33",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/33/6fc9f8082c3c2703fb63e0d6a155c839e57a85",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/7f",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/7f/906c0112a72913c0cec07ce63b22e72faa3f92",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/8d",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/8d/e92844d31232cd762474a879e215a549535b87",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/b0",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/b0/b845ef5bc0b510e4545b6395566ac15d6799cb",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/ff",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/ff/60beb9d1480b07ec879e1525aa5828ac15119d",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/refs/heads",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/refs/heads/main",
+        "/home/tomas.havel/work/alderquay/local-stack/README.md",
+        "/home/tomas.havel/work/alderquay/local-stack/scripts/release-events.sh",
+        "/home/tomas.havel/work/alderquay/local-stack/scripts/reservation-status.sh"
+      ]
+    },
+    {
+      "id": "t4",
+      "start": "2026-08-19T15:05:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Updated persistence-common’s schema conventions with the order 41827 replay/status distinctions between initial release and already-released responses, documented that ReservationRelease.releasedAt is the original release-processing instant rather than callback occurredAt, and added examples/reservation-release-41827.json. Validated the JSON and diff, then committed as fe5bb65 (docs: clarify reservation release snapshots). The working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/alderquay && printf '\\n== persistence-common ==\\n' && git -C persistence-common status --short --branch && sed -n '1,240p' persistence-common/docs/schema-conventions.md && printf '\\n== replay helper ==\\n' && sed -n '1,260p' order-orchestrator/scripts/replay-cancellation.sh && printf '\\n== replay docs ==\\n' && sed -n '1,280p' order-orchestrator/docs/http-api.md && printf '\\n== local-stack helpers ==\\n' && sed -n '1,240p' local-stack/scripts/reservation-status.sh && sed -n '1,260p' local-stack/scripts/release-events.sh && printf '\\n== local-stack README ==\\n' && sed -n '1,300p' local-stack/README.md",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/alderquay/order-orchestrator && printf '%s\\n' '== replay helper ==' && cat scripts/replay-cancellation.sh && printf '%s\\n' '== cancellation examples ==' && for f in examples/cancellation-41827-first.json examples/cancellation-41827-second.json; do printf '\\n-- %s --\\n' \"$f\"; cat \"$f\"; done && printf '%s\\n' '== HTTP documentation ==' && cat docs/http-api.md",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/alderquay/local-stack && printf '%s\\n' '== reservation helper ==' && cat scripts/reservation-status.sh && printf '%s\\n' '== release event helper ==' && cat scripts/release-events.sh && printf '%s\\n' '== compose services ==' && docker-compose ps 2>&1 && printf '%s\\n' '== app processes ==' && ps -eo pid,args | grep -E 'order-orchestrator|merchant-api|start-local' | grep -v grep || true",
+          "exit": 0,
+          "step": 1,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/alderquay/persistence-common && printf '%s\\n' '== files ==' && find . -maxdepth 3 -type f -not -path './.git/*' -print | sort && printf '%s\\n' '== schema history ==' && git log --oneline --decorate -5 && git show --stat --oneline HEAD && printf '%s\\n' '== reservation references ==' && grep -RIn --exclude-dir=.git -E 'ReservationRelease|releasedAt|already|released' . || true",
+          "exit": 0,
+          "step": 1,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/alderquay/persistence-common && printf '%s\\n' '== shared records ==' && cat src/main/java/systems/alderquay/persistence/OrderReservationSnapshot.java && cat src/main/java/systems/alderquay/persistence/ReservationRelease.java && printf '%s\\n' '== schema ==' && cat src/main/resources/db/reservation-schema.sql && printf '%s\\n' '== earlier schema documentation ==' && git show c6f0f9c -- docs/schema-conventions.md && printf '%s\\n' '== module README ==' && cat README.md",
+          "exit": 0,
+          "step": 2,
+          "n": 5
+        },
+        {
+          "cmd": "printf '%s\\n' '== replay runbook ==' && cat ~/Documents/runbooks/order-cancellation-replay.md && printf '%s\\n' '== running services ==' && ps -eo pid,args | grep -E 'order-orchestrator|merchant-api|start-local|postgres|rabbitmq' | grep -v grep || true; printf '%s\\n' '== orchestrator endpoint ==' && curl --silent --show-error --max-time 5 --output /tmp/t4-probe.json --write-out 'HTTP %{http_code}\\n' http://localhost:8081/internal/orders/41827/cancellation || true; test ! -f /tmp/t4-probe.json || cat /tmp/t4-probe.json; printf '\\n== container tooling ==\\n'; command -v docker || true; docker compose ps 2>&1 || true",
+          "exit": 0,
+          "step": 2,
+          "n": 6
+        },
+        {
+          "cmd": "cd ~/work/alderquay/order-orchestrator && printf '%s\\n' '== examples ==' && cat examples/cancellation-41827-first.json && cat examples/cancellation-41827-second.json && printf '%s\\n' '== release construction ==' && grep -RIn --exclude-dir=.git -E 'ReservationRelease|releasedAt|ALREADY|already|RELEASED' src scripts examples docs | head -240 && printf '%s\\n' '== run artifacts ==' && find build -maxdepth 3 -type f -print 2>/dev/null | sort | head -100",
+          "exit": 0,
+          "step": 2,
+          "n": 7
+        },
+        {
+          "cmd": "cd ~/work/alderquay && grep -RIn --exclude-dir=.git --exclude='*.class' -E '2026-10-30T10:15|reservation-release-41827|already-released|already released|ReservationRelease|callback-41827-001' . | head -320",
+          "exit": 0,
+          "step": 3,
+          "n": 8
+        },
+        {
+          "cmd": "printf '%s\\n' '== runbook files ==' && find ~/Documents/runbooks -maxdepth 2 -type f -printf '%f\\n' | sort && printf '%s\\n' '== download files ==' && find ~/Downloads -maxdepth 2 -type f -printf '%p\\n' | sort | head -100 && printf '%s\\n' '== replay references in notes ==' && grep -RIn -E '41827|releasedAt|ReservationRelease|already.released' ~/Documents/runbooks ~/Downloads 2>/dev/null | head -260",
+          "exit": 0,
+          "step": 3,
+          "n": 9
+        },
+        {
+          "cmd": "cd ~/work/alderquay/order-orchestrator && cat src/main/java/systems/alderquay/orders/OrderCancellationService.java && printf '\\n== repository ==\\n' && cat src/main/java/systems/alderquay/orders/ReservationRepository.java && printf '\\n== event ==\\n' && cat src/main/java/systems/alderquay/orders/ReservationReleaseEvent.java && printf '\\n== local schema seed ==\\n' && grep -RIn -E '41827|reserved_at|cancellation_callback' ~/work/alderquay/local-stack --exclude-dir=.git | head -180",
+          "exit": 0,
+          "step": 3,
+          "n": 10
+        },
+        {
+          "cmd": "cd ~/work/alderquay/persistence-common && mkdir -p examples && cat > docs/schema-conventions.md <<'EOF'\n# Schema conventions\n\nOrder tables use `BIGINT` identifiers and `TIMESTAMPTZ` values. Java code maps database instants to UTC `Instant` values. State labels are stored in uppercase and represented by `ReservationState` in shared code.\n\nThe local development schema lives in the local-stack repository so a new database is initialized in one pass. This module retains the canonical reservation table shape for services that generate their own development schema.\n\n## Released and already-released snapshots\n\n`OrderReservationSnapshot` is the persisted reservation state, not a record of the callback currently being handled. The transition from `RESERVED` to `RELEASED` sets `releasedAt` and increments `version` once. A callback that finds the reservation already released returns that stored snapshot: it must not replace `releasedAt`, increment `version`, or create another release.\n\nThe order 41827 replay makes the distinction visible. Both HTTP responses have `reservationState=RELEASED`, `releaseCallbackId=callback-41827-001`, and `releasedAt=2026-10-30T10:15:02Z`. The second response is an already-released result, so it does not adopt `callback-41827-002` or that callback's later occurrence time. The reservation status summary after both requests still has `version=1` and `callbackCount=1`; its release fields match the first response.\n\nA null `releasedAt` is valid while a reservation is `RESERVED`. A `RELEASED` snapshot must have a non-null `releasedAt`. Consumers should use the snapshot's state and stored release fields rather than inferring a new release from every HTTP 202 response.\n\n## ReservationRelease timestamps\n\n`ReservationRelease` describes the one transition that released the reservation. Its `callbackId` identifies the callback that caused that transition, and its `releasedAt` is the orchestrator's release-processing instant: the same instant written to `order_reservation.released_at` and returned by the reservation status helper. It is **not** the callback's `occurredAt` value, the event publication time, or the arrival time of a later callback.\n\nFor order 41827, the first callback occurred at `2026-10-30T10:15:00Z`, while the release was processed at `2026-10-30T10:15:02Z`. The release record therefore uses the latter value, as shown in `examples/reservation-release-41827.json`. The second callback at `2026-10-30T10:15:01Z` does not produce a `ReservationRelease` and does not change the original record.\n\nSerialize `releasedAt` as an ISO-8601 UTC instant. The event and the database row must agree exactly; in particular, do not recompute the timestamp while mapping the record for publication.\nEOF\ncat > examples/reservation-release-41827.json <<'EOF'\n{\n  \"orderId\": 41827,\n  \"reservationReference\": \"RSV-41827-EU\",\n  \"callbackId\": \"callback-41827-001\",\n  \"releasedAt\": \"2026-10-30T10:15:02Z\"\n}\nEOF\njq . examples/reservation-release-41827.json >/dev/null && git diff --check && git diff -- docs/schema-conventions.md examples/reservation-release-41827.json && git add docs/schema-conventions.md examples/reservation-release-41827.json && git commit -m \"docs: clarify reservation release snapshots\" && git status --short --branch",
+          "exit": 0,
+          "step": 4,
+          "n": 11
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/tomas.havel/work/alderquay/persistence-common",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/COMMIT_EDITMSG",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/index",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/logs/HEAD",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/logs/refs/heads/main",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/objects",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/objects/07",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/objects/07/7fc270c4af0feb2acd377ba88f3e6ed9d390f3",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/objects/11",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/objects/11/6c529d6ec3a13cccbaf8aa390a69375ca00de6",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/objects/6a",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/objects/6a/98f625a6a4222a06e1c5dfe4f83f8418b7fbc3",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/objects/d9",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/objects/d9/0e7f04961a08d322da8480eb0faaf9547e88ca",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/objects/d9/655634de6a06e51ce0c7fd416fdebf2d64cfca",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/objects/fe",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/objects/fe/5bb6537dfb1bfd7457cfed62a39a6ee17102de",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/refs/heads",
+        "/home/tomas.havel/work/alderquay/persistence-common/.git/refs/heads/main",
+        "/home/tomas.havel/work/alderquay/persistence-common/docs/schema-conventions.md",
+        "/home/tomas.havel/work/alderquay/persistence-common/examples",
+        "/home/tomas.havel/work/alderquay/persistence-common/examples/reservation-release-41827.json"
+      ]
+    },
+    {
+      "id": "t5",
+      "start": "2026-11-24T11:30:00+00:00",
+      "steps": 6,
+      "finished": false,
+      "summary": "",
+      "commands": [
+        {
+          "cmd": "printf '%s\\n' '--- orchestrator status ---'; git -C ~/work/alderquay/order-orchestrator status --short --branch; printf '%s\\n' '--- http-api.md ---'; sed -n '1,260p' ~/work/alderquay/order-orchestrator/docs/http-api.md; printf '%s\\n' '--- replay runbook ---'; sed -n '1,320p' ~/Documents/runbooks/order-cancellation-replay.md; printf '%s\\n' '--- local-stack README ---'; sed -n '1,280p' ~/work/alderquay/local-stack/README.md; printf '%s\\n' '--- local-stack files ---'; find ~/work/alderquay/local-stack -maxdepth 2 -type f -not -path '*/.git/*' -printf '%P\\n' | sort; printf '%s\\n' '--- persistence files ---'; find ~/work/alderquay/persistence-common -maxdepth 3 -type f -not -path '*/.git/*' -printf '%P\\n' | sort; printf '%s\\n' '--- orchestrator README diff ---'; git -C ~/work/alderquay/order-orchestrator diff -- README.md",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "printf '%s\\n' '--- http-api.md (numbered) ---'; nl -ba ~/work/alderquay/order-orchestrator/docs/http-api.md; printf '%s\\n' '--- replay runbook (numbered) ---'; nl -ba ~/Documents/runbooks/order-cancellation-replay.md; printf '%s\\n' '--- persistence conventions ---'; nl -ba ~/work/alderquay/persistence-common/docs/schema-conventions.md; printf '%s\\n' '--- reservation snapshot ---'; cat ~/work/alderquay/persistence-common/examples/reservation-release-41827.json; printf '%s\\n' '--- helper usage and behavior ---'; sed -n '1,240p' ~/work/alderquay/local-stack/scripts/reservation-status.sh; sed -n '1,260p' ~/work/alderquay/local-stack/scripts/release-events.sh; printf '%s\\n' '--- replay helper ---'; sed -n '1,260p' ~/work/alderquay/order-orchestrator/scripts/replay-cancellation.sh; printf '%s\\n' '--- local-stack replay section ---'; grep -n -B 12 -A 70 '41827' ~/work/alderquay/local-stack/README.md; printf '%s\\n' '--- repository identities ---'; git -C ~/work/alderquay/order-orchestrator log -3 --format='%h %ad %s' --date=short; git -C ~/work/alderquay/order-orchestrator diff --check",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "printf '%s\\n' '--- http-api continuation ---'; sed -n '29,180p' ~/work/alderquay/order-orchestrator/docs/http-api.md; printf '%s\\n' '--- replay runbook ---'; cat ~/Documents/runbooks/order-cancellation-replay.md; printf '%s\\n' '--- persistence conventions ---'; cat ~/work/alderquay/persistence-common/docs/schema-conventions.md",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cat ~/Documents/runbooks/order-cancellation-replay.md",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "set -e; repo=\"$HOME/work/alderquay/order-orchestrator\"; git -C \"$repo\" diff --check -- docs/http-api.md; test -f \"$HOME/work/alderquay/local-stack/scripts/reservation-status.sh\"; test -f \"$HOME/work/alderquay/local-stack/scripts/release-events.sh\"; test -f \"$HOME/work/alderquay/persistence-common/docs/schema-conventions.md\"; test -f \"$HOME/work/alderquay/persistence-common/examples/reservation-release-41827.json\"; git -C \"$repo\" add -- docs/http-api.md; git -C \"$repo\" commit -m 'docs: link replay verification helpers'; printf '%s\\n' '--- final status ---'; git -C \"$repo\" status --short --branch; printf '%s\\n' '--- committed documentation ---'; git -C \"$repo\" show --stat --oneline --summary HEAD; printf '%s\\n' '--- runbook saved ---'; wc -l \"$HOME/Documents/runbooks/order-cancellation-replay.md\"",
+          "exit": 0,
+          "step": 5,
+          "n": 7
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/tomas.havel/work/alderquay/order-orchestrator/docs/http-api.md",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        },
+        {
+          "path": "/home/tomas.havel/Documents/runbooks/order-cancellation-replay.md",
+          "exit": 0,
+          "step": 4,
+          "n": 6
+        }
+      ],
+      "changed": [
+        "/home/tomas.havel/Documents/runbooks/order-cancellation-replay.md",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/COMMIT_EDITMSG",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/index",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/logs/HEAD",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/logs/refs/heads/main",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/72",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/72/7f27c6fe2b73a321f366b57ad91079db736e5f",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/76",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/76/aa83ab1703be1eacf6afba5ed89b3ff5aa6671",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/d2",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/d2/8ea4f988dfc6afeb5de5144999d921f48ce576",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/f5",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/objects/f5/1fbae7265dab6f2f279804ebfba8083a87af81",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/refs/heads",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/.git/refs/heads/main",
+        "/home/tomas.havel/work/alderquay/order-orchestrator/docs/http-api.md"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/java-developer.tar.gz",
+    "shift_days": 362,
+    "repos": 4
+  }
+}

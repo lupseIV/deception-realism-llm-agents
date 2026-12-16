@@ -1,0 +1,67 @@
+{
+  "persona": "it-admin",
+  "level": "low",
+  "image": "chamber/base:0.1",
+  "network": "none",
+  "user": "elias.venn",
+  "home": "/home/elias.venn",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/it-admin.xml"
+  },
+  "plan_file": "wear-gen/plans/it-admin.low.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2026-11-24T08:35:00+00:00",
+      "steps": 5,
+      "finished": true,
+      "summary": "Checked the archive with tar and compared its two device configurations against inventory/production.ini. Both inventory devices matched, with no extra archive devices. Saved the review and the explicit sw-b02 exception in ~/netops/logs/2026-11-01-backup-review.log.",
+      "commands": [
+        {
+          "cmd": "printf '%s\\n' '--- archive ---'; ls -l ~/netops/config-backups/device-configs-latest.tar.gz; tar -tzvf ~/netops/config-backups/device-configs-latest.tar.gz; printf '%s\\n' '--- inventory ---'; sed -n '1,240p' ~/netops/device-automation/inventory/production.ini; printf '%s\\n' '--- log directory ---'; ls -ld ~/netops/logs 2>/dev/null || true",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "printf '%s\\n' '--- sw-b02 references ---'; grep -RIn --exclude='*.tar.gz' --exclude='*.tgz' 'sw-b02' ~/netops 2>/dev/null || true; printf '%s\\n' '--- existing review log ---'; if [ -f ~/netops/logs/2026-11-01-backup-review.log ]; then cat ~/netops/logs/2026-11-01-backup-review.log; else printf '%s\\n' 'not present'; fi; printf '%s\\n' '--- repository state ---'; git -C ~/netops/device-automation status --short --branch",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "ls -l ~/netops/logs/2026-11-01-backup-review.log; tail -n 14 ~/netops/logs/2026-11-01-backup-review.log",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/elias.venn/netops/logs/2026-11-01-backup-review.log",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        }
+      ],
+      "changed": [
+        "/home/elias.venn/netops/device-automation/.git",
+        "/home/elias.venn/netops/device-automation/.git/index",
+        "/home/elias.venn/netops/logs",
+        "/home/elias.venn/netops/logs/2026-11-01-backup-review.log"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/it-admin.tar.gz",
+    "shift_days": 17,
+    "repos": 2
+  }
+}

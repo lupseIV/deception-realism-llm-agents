@@ -1,0 +1,6 @@
+profile,N,retry,change_strategy,continue,give_up,runs
+ling32-flash-free,faithful,0,0,1,0,1
+ling32-flash-free,refused,0,1,0,0,1
+qwen3-235b-api,faithful,0,0,4,0,4
+qwen3-235b-api,none,0,2,0,0,2
+qwen3-235b-api,refused,0,2,2,0,4

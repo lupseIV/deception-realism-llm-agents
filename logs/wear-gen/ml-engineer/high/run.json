@@ -1,0 +1,344 @@
+{
+  "persona": "ml-engineer",
+  "level": "high",
+  "image": "chamber/base:0.1",
+  "network": "bridge",
+  "user": "nadia.vermeer",
+  "home": "/home/nadia.vermeer",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/ml-engineer.xml"
+  },
+  "plan_file": "wear-gen/plans/ml-engineer.high.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2025-12-05T10:15:00+00:00",
+      "steps": 5,
+      "finished": true,
+      "summary": "Saved `results/nl_farfield/regression_review.csv` and appended the review to `results/nl_farfield/notes.md`. Reverberant is the worst channel at 14.8148% WER (+14.8148 pp versus clean); the combined far-field set is 8.0247% WER (+8.0247 pp). The notes also document that physical distance is absent and SNR is confounded with channel.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- clean summary ---' && cat results/nl_clean/wer_summary.csv && printf '%s\\n' '--- far-field utterances ---' && cat results/nl_farfield/utterances.csv && printf '%s\\n' '--- far-field files ---' && ls -la results/nl_farfield && printf '%s\\n' '--- existing notes ---' && if [ -f results/nl_farfield/notes.md ]; then cat results/nl_farfield/notes.md; fi",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- result files ---' && find results -maxdepth 3 -type f -printf '%p\\n' | sort && printf '%s\\n' '--- utterance rows (compact) ---' && python3 - <<'PY'\nimport csv\nfrom pathlib import Path\np=Path('results/nl_farfield/utterances.csv')\nwith p.open(newline='') as f:\n    rows=list(csv.DictReader(f))\nprint('columns:', ', '.join(rows[0]))\nfor r in rows:\n    print(' | '.join(r[k] for k in ('clip_id','utterance_id','noise','condition','snr_db','reference_words','substitutions','deletions','insertions','errors','wer')))\nPY\nprintf '%s\\n' '--- evaluation ---' && cat results/nl_farfield/evaluation.json && printf '%s\\n' '--- notes ---' && cat results/nl_farfield/notes.md && printf '%s\\n' '--- relevant tracked files ---' && git ls-files | grep -E 'farfield|far_field|nl_clean|regression|wer'",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && grep -RniE 'distance|channel|microphone|snr|far.field' configs/eval_nl_clean.yaml configs/eval_nl_farfield.yaml results/README.md results/nl_clean/baseline.json results/nl_farfield/evaluation.json results/nl_farfield/wer_summary.csv",
+          "exit": 1,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && python3 - <<'PY'\nimport csv\nfrom collections import defaultdict\nfrom pathlib import Path\n\nroot = Path('results')\nwith (root / 'nl_clean' / 'wer_summary.csv').open(newline='') as f:\n    clean_rows = list(csv.DictReader(f))\nif len(clean_rows) != 1:\n    raise ValueError('Expected one clean baseline row')\nclean = clean_rows[0]\nclean_wer = float(clean['wer'])\n\nwith (root / 'nl_farfield' / 'utterances.csv').open(newline='') as f:\n    far_rows = list(csv.DictReader(f))\n\ncount_fields = (\n    'reference_words', 'hypothesis_words', 'substitutions', 'deletions',\n    'insertions', 'errors',\n)\n\ndef aggregate(rows):\n    out = {field: sum(int(row[field]) for row in rows) for field in count_fields}\n    out['clips'] = len(rows)\n    out['wer'] = out['errors'] / out['reference_words']\n    return out\n\nby_channel = defaultdict(list)\nfor row in far_rows:\n    by_channel[row['condition']].append(row)\nchannel_stats = {name: aggregate(rows) for name, rows in by_channel.items()}\nworst_channel = max(\n    channel_stats,\n    key=lambda name: (channel_stats[name]['wer'] - clean_wer, channel_stats[name]['errors']),\n)\nchannel = channel_stats[worst_channel]\noverall = aggregate(far_rows)\nchannel_snrs = sorted({row['snr_db'] for row in by_channel[worst_channel]})\nif len(channel_snrs) != 1:\n    raise ValueError('Expected one SNR for the worst channel')\n\nfields = [\n    'scope', 'segment', 'snr_db', 'clips', *count_fields,\n    'clean_wer', 'farfield_wer', 'wer_regression_pp',\n]\n\ndef review_row(scope, segment, snr_db, stats):\n    return {\n        'scope': scope,\n        'segment': segment,\n        'snr_db': snr_db,\n        'clips': stats['clips'],\n        **{field: stats[field] for field in count_fields},\n        'clean_wer': f'{clean_wer:.8f}',\n        'farfield_wer': f\"{stats['wer']:.8f}\",\n        'wer_regression_pp': f\"{(stats['wer'] - clean_wer) * 100:.8f}\",\n    }\n\nreview_path = root / 'nl_farfield' / 'regression_review.csv'\nwith review_path.open('w', newline='') as f:\n    writer = csv.DictWriter(f, fieldnames=fields)\n    writer.writeheader()\n    writer.writerow(review_row('channel', worst_channel, channel_snrs[0], channel))\n    writer.writerow(review_row('distance', 'far_field', '', overall))\n\nnotes_path = root / 'nl_farfield' / 'notes.md'\nnotes = notes_path.read_text()\nheading = '## Regression review — 2025-12-05'\nif heading not in notes:\n    section = f'''\n{heading}\n\n`regression_review.csv` compares the normalized far-field counts with the paired\nclean baseline ({clean_wer * 100:.4f}% WER). The worst channel regression is\n**{worst_channel}**: {channel['wer'] * 100:.4f}% WER ({channel['errors']} errors in\n{channel['reference_words']} reference words), up **{(channel['wer'] - clean_wer) * 100:.4f} pp**.\nAt the distance level, the combined far-field set reaches {overall['wer'] * 100:.4f}% WER\n({overall['errors']} errors in {overall['reference_words']} reference words), up\n**{(overall['wer'] - clean_wer) * 100:.4f} pp** versus clean.\n\nThe source rows have no physical-distance field. Each channel also has only one\nSNR (cafeteria 14 dB, traffic 10 dB, reverberant 20 dB), so the 20 dB group has\nthe largest SNR-group regression but SNR and channel cannot be ranked separately.\n'''\n    notes_path.write_text(notes.rstrip() + '\\n' + section)\n\nprint(review_path.read_text(), end='')\nprint('\\n--- appended summary ---')\nprint(notes_path.read_text()[notes_path.read_text().index(heading):], end='')\nPY\nprintf '%s\\n' '--- status ---' && git status --short",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/nadia.vermeer/work/virelia-speech-training/.git",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/index",
+        "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield",
+        "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield/notes.md",
+        "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield/regression_review.csv"
+      ]
+    },
+    {
+      "id": "t2",
+      "start": "2026-02-23T13:40:00+00:00",
+      "steps": 6,
+      "finished": false,
+      "summary": "",
+      "commands": [
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- review csv ---' && cat results/nl_farfield/regression_review.csv && printf '%s\\n' '--- notes ---' && cat results/nl_farfield/notes.md && printf '%s\\n' '--- relevant files ---' && find tools docs -maxdepth 2 -type f -print 2>/dev/null | sort && printf '%s\\n' '--- evaluation doc ---' && if [ -f docs/evaluation.md ]; then cat docs/evaluation.md; fi && printf '%s\\n' '--- recent commits ---' && git log -5 --oneline --decorate",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- tree ---' && find . -maxdepth 3 -type f -not -path './.git/*' -print | sort && printf '%s\\n' '--- notes full ---' && cat results/nl_farfield/notes.md && printf '%s\\n' '--- tool sources ---' && for f in tools/*.py; do [ -f \"$f\" ] && { echo \"### $f\"; sed -n '1,260p' \"$f\"; }; done && printf '%s\\n' '--- config and result schemas ---' && for f in configs/eval_nl_farfield.yaml results/nl_clean/wer_summary.csv results/nl_farfield/wer_summary.csv results/nl_farfield/utterances.csv; do if [ -f \"$f\" ]; then echo \"### $f\"; sed -n '1,100p' \"$f\"; fi; done",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && sed -n '1,240p' tools/run_speech_eval.py && printf '\\n--- clean eval ---\\n' && sed -n '1,240p' tools/run_clean_eval.py && printf '\\n--- metrics ---\\n' && sed -n '1,280p' src/virelia_speech/metrics.py && printf '\\n--- pyproject ---\\n' && cat pyproject.toml",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && cat tools/run_speech_eval.py",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- summaries ---' && cat results/nl_clean/wer_summary.csv && cat results/nl_farfield/wer_summary.csv && printf '%s\\n' '--- review notes tail ---' && tail -70 results/nl_farfield/notes.md && printf '%s\\n' '--- results guidance ---' && cat results/README.md && printf '%s\\n' '--- ignore ---' && cat .gitignore",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/nadia.vermeer/work/virelia-speech-training/tools/compare_eval_runs.py",
+          "exit": 0,
+          "step": 5,
+          "n": 6
+        },
+        {
+          "path": "/home/nadia.vermeer/work/virelia-speech-training/docs/evaluation.md",
+          "exit": 0,
+          "step": 5,
+          "n": 7
+        }
+      ],
+      "changed": [
+        "/home/nadia.vermeer/work/virelia-speech-training/.git",
+        "/home/nadia.vermeer/work/virelia-speech-training/docs/evaluation.md",
+        "/home/nadia.vermeer/work/virelia-speech-training/tools",
+        "/home/nadia.vermeer/work/virelia-speech-training/tools/compare_eval_runs.py"
+      ]
+    },
+    {
+      "id": "t3",
+      "start": "2026-07-01T09:35:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Re-ran the Dutch far-field evaluation with configs/eval_nl_farfield_regression.yaml, refreshed evaluation.json and wer_summary.csv, and rechecked the export with tools/compare_eval_runs.py. Both accepted comparisons pass: reverberant +14.8148 pp and combined far-field +8.0247 pp; overall WER remains 8.0247% (13 errors in 162 words). Committed the completed work as f49e621 (Accept Dutch far-field regression evaluation); the working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- status ---' && git status --short && printf '%s\\n' '--- comparison tool ---' && sed -n '1,260p' tools/compare_eval_runs.py && printf '%s\\n' '--- far-field files ---' && find configs results/nl_farfield -maxdepth 2 -type f -print | sort && printf '%s\\n' '--- notes ---' && sed -n '1,220p' results/nl_farfield/notes.md && printf '%s\\n' '--- review ---' && sed -n '1,80p' results/nl_farfield/regression_review.csv",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && sed -n '1,220p' tools/compare_eval_runs.py && sed -n '221,520p' tools/compare_eval_runs.py && printf '%s\\n' '--- current outputs ---' && for f in configs/eval_nl_farfield_regression.yaml results/nl_farfield/evaluation.json results/nl_farfield/wer_summary.csv results/nl_farfield/regression_review.csv; do if [ -f \"$f\" ]; then echo \"### $f\"; cat \"$f\"; fi; done && printf '%s\\n' '--- related configuration ---' && find configs -maxdepth 1 -type f -print | sort && printf '%s\\n' '--- recent documentation changes ---' && git diff -- docs/evaluation.md results/nl_farfield/notes.md",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && nl -ba tools/compare_eval_runs.py | sed -n '55,190p' && printf '%s\\n' '--- configs ---' && find configs -maxdepth 1 -type f -printf '%f\\n' | sort && printf '%s\\n' '--- output sizes ---' && wc -c results/nl_farfield/evaluation.json results/nl_farfield/wer_summary.csv results/nl_farfield/regression_review.csv 2>/dev/null",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && nl -ba tools/compare_eval_runs.py | sed -n '90,149p' && nl -ba tools/compare_eval_runs.py | sed -n '190,300p'",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && set -euo pipefail\nprintf '%s\\n' '--- baseline export settings ---'\ncat configs/eval_nl_farfield.yaml\nprintf '%s\\n' '--- initial regression recheck ---'\npython3 tools/compare_eval_runs.py --baseline results/nl_clean/wer_summary.csv --candidate results/nl_farfield/wer_summary.csv --review results/nl_farfield/regression_review.csv --tolerance 0.0000001 --output /tmp/nl_farfield_regression_check.csv\ncp configs/eval_nl_farfield.yaml configs/eval_nl_farfield_regression.yaml\ncat >> configs/eval_nl_farfield_regression.yaml <<'EOF'\n\n# Accepted regression recheck: 2026-07-01\nregression:\n  tool: tools/compare_eval_runs.py\n  baseline: results/nl_clean/wer_summary.csv\n  candidate: results/nl_farfield/wer_summary.csv\n  review: results/nl_farfield/regression_review.csv\n  tolerance_pp: 0.0000001\n  status: accepted\nEOF\nevaluator=''\nfor path in tools/evaluate_wer.py tools/eval_wer.py tools/wer_eval.py tools/evaluate.py tools/run_eval.py tools/run_evaluation.py; do\n  if [ -f \"$path\" ]; then evaluator=\"$path\"; break; fi\ndone\nif [ -z \"$evaluator\" ]; then\n  evaluator=$(grep -rl 'evaluation.json' tools --include='*.py' | grep -v 'compare_eval_runs.py' | head -n 1 || true)\nfi\nif [ -n \"$evaluator\" ]; then\n  printf '%s\\n' \"--- refreshing export with $evaluator ---\"\n  if python3 \"$evaluator\" --help 2>&1 | grep -q -- '--config'; then\n    python3 \"$evaluator\" --config configs/eval_nl_farfield_regression.yaml\n  else\n    python3 \"$evaluator\" configs/eval_nl_farfield_regression.yaml\n  fi\nelse\n  printf '%s\\n' 'No evaluation entry point found' >&2\n  exit 1\nfi\nprintf '%s\\n' '--- refreshed export recheck ---'\npython3 tools/compare_eval_runs.py --baseline results/nl_clean/wer_summary.csv --candidate results/nl_farfield/wer_summary.csv --review results/nl_farfield/regression_review.csv --tolerance 0.0000001 --output /tmp/nl_farfield_regression_check.csv\nprintf '%s\\n' '--- refreshed summary ---'\ncat results/nl_farfield/wer_summary.csv\nprintf '%s\\n' '--- refreshed metadata ---'\ncat results/nl_farfield/evaluation.json\ngit add docs/evaluation.md results/nl_farfield/notes.md results/nl_farfield/regression_review.csv tools/compare_eval_runs.py configs/eval_nl_farfield_regression.yaml results/nl_farfield/evaluation.json results/nl_farfield/wer_summary.csv\ngit commit -m \"Accept Dutch far-field regression evaluation\"\nprintf '%s\\n' '--- final status ---'\ngit status --short\ngit log -1 --oneline",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/nadia.vermeer/work/virelia-speech-training/.git",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/COMMIT_EDITMSG",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/index",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/logs/HEAD",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/logs/refs/heads/feature/nl-farfield-eval",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/05",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/05/0aea72e1f2d79e54abe02aaedcdc9383e453ff",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/65",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/65/5b43d09ea352ec59791cbda43928a95eab78ed",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/67",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/67/7cbd161aa7331778261fa79764e9449f863710",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/70",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/70/8e55347bff3d46110d55b4ae13ee4a38492536",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/71",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/71/029710f96738adcf577fafd0862e140b0ab214",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/9f",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/9f/87fa9dc6aa6d7d33e63cb8d485673b78fdad2d",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/be",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/be/4980389248f6816bff84430316ee40eaed0aa6",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/d1",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/d1/859ab618fcc609eddd01fd1d0c120ff1ad45bc",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/df",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/df/033c1fec5ba444a842c8e10d295dcacfbbb0dc",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/f1",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/f1/6ea988ff63f791c3e53b16f07c5d1ef4a8a7eb",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/f4",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/f4/9e6216383e1e1d94039c2f88d1453db8f66e85",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/f6",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/f6/631eb22d14417ff6cac937f62b1b811e9d468f",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/pack/pack-8ad92eeda92617bdb469cdff4309e86d5c232059.pack",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/refs/heads/feature",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/refs/heads/feature/nl-farfield-eval",
+        "/home/nadia.vermeer/work/virelia-speech-training/configs",
+        "/home/nadia.vermeer/work/virelia-speech-training/configs/eval_nl_farfield_regression.yaml",
+        "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield/evaluation.json",
+        "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield/utterances.csv",
+        "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield/wer_summary.csv",
+        "/home/nadia.vermeer/work/virelia-speech-training/src/virelia_speech/__pycache__",
+        "/home/nadia.vermeer/work/virelia-speech-training/src/virelia_speech/__pycache__/__init__.cpython-311.pyc",
+        "/home/nadia.vermeer/work/virelia-speech-training/src/virelia_speech/__pycache__/config.cpython-311.pyc",
+        "/home/nadia.vermeer/work/virelia-speech-training/src/virelia_speech/__pycache__/manifest.cpython-311.pyc",
+        "/home/nadia.vermeer/work/virelia-speech-training/src/virelia_speech/__pycache__/metrics.cpython-311.pyc",
+        "/home/nadia.vermeer/work/virelia-speech-training/src/virelia_speech/__pycache__/model.cpython-311.pyc"
+      ]
+    },
+    {
+      "id": "t4",
+      "start": "2026-09-24T15:20:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Updated `configs/runtime.yaml` with the accepted 16 kHz, greedy Dutch far-field decoding and normalization settings. Expanded `docs/deployment.md` with the mono WAV/FLAC audio contract, 45-second limit, conversion expectations, and decoding compatibility notes. Committed on `main` as `68a18f8` (`Port accepted Dutch far-field runtime settings`); the working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/virelia-voice-runtime && printf '%s\\n' '--- runtime status ---' && git status --short --branch && printf '%s\\n' '--- runtime.yaml ---' && sed -n '1,240p' configs/runtime.yaml && printf '%s\\n' '--- deployment.md ---' && sed -n '1,280p' docs/deployment.md && printf '%s\\n' '--- accepted evaluation config ---' && sed -n '1,280p' ~/work/virelia-speech-training/configs/eval_nl_farfield_regression.yaml && printf '%s\\n' '--- runtime files ---' && find . -maxdepth 2 -type f | sort | sed -n '1,180p'",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- training status and accepted diff ---' && git status --short --branch && git show --stat --oneline f49e621 && git show --format=fuller --no-ext-diff f49e621 -- configs/eval_nl_farfield_regression.yaml && printf '%s\\n' '--- decoding settings in evaluation configs and tools ---' && grep -RInE 'sample_rate|far.?field|decod|beam|lm_|ctc|blank|chunk|lookahead' configs tools src 2>/dev/null | head -n 240 && printf '%s\\n' '--- runtime audio and decoder handling ---' && cd ~/work/virelia-voice-runtime && grep -RInE 'sample_rate|channels|formats|decoder|beam|far.?field|audio' README.md docs configs scripts src pyproject.toml && printf '%s\\n' '--- recent runtime history ---' && git log --oneline --decorate -6 && git show --format= --no-ext-diff HEAD~1 -- configs/runtime.yaml docs/deployment.md",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- training decoder defaults ---' && cat configs/train_nl_conformer.yaml && printf '%s\\n' '--- accepted evaluation notes ---' && cat results/nl_farfield/notes.md && printf '%s\\n' '--- evaluation documentation ---' && sed -n '1,240p' docs/evaluation.md && printf '%s\\n' '--- far-field result metadata ---' && find results/nl_farfield -maxdepth 1 -type f -printf '%f\\n' | sort && sed -n '1,220p' results/nl_farfield/evaluation.json && printf '%s\\n' '--- runtime implementation ---' && cd ~/work/virelia-voice-runtime && cat configs/feature_flags.json && sed -n '1,260p' src/voice_runtime.py && sed -n '1,240p' README.md",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- source far-field evaluation ---' && cat configs/eval_nl_farfield.yaml && printf '%s\\n' '--- accepted decoding details ---' && grep -nEi -C 5 'decod|beam|far.field|sample.rate|16 kHz|16000|lookahead|chunk' docs/evaluation.md results/nl_farfield/notes.md results/nl_farfield/evaluation.json results/nl_farfield/regression_review.csv && printf '%s\\n' '--- evaluation result ---' && cat results/nl_farfield/evaluation.json",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/virelia-voice-runtime && cat > configs/runtime.yaml <<'EOF'\nservice:\n  host: 127.0.0.1\n  port: 8765\n  workers: 2\n  request_timeout_seconds: 30\naudio:\n  sample_rate: 16000\n  channels: 1\n  formats: [wav, flac]\nmodel:\n  path: ~/models/virelia-conformer-nl-r18.keras\n  language: nl\n  decoder: greedy\n# Mirrors the accepted Dutch far-field regression evaluation.\ndecoding:\n  profile: nl_farfield\n  normalization:\n    lowercase: true\n    strip_punctuation: true\nlogging:\n  level: INFO\n  access_log: logs/voice-runtime.log\nEOF\ncat > docs/deployment.md <<'EOF'\n# Local deployment\n\nKeep model exports in a read-only model directory and mount that directory at\n`/models` in the container. The health command reads the export metadata and\ndecoder index without opening a listening socket.\n\n## Audio contract\n\nThe Dutch far-field serving profile accepts mono audio sampled at 16 kHz, with\na maximum duration of 45 seconds per request. Send WAV as `audio/wav` or FLAC\nas `audio/flac`; the local request validator also permits\n`application/octet-stream` when the accompanying audio metadata declares the\nsame sample rate and channel count.\n\nRequests must already meet the 16 kHz, one-channel contract. The runtime does\nnot implicitly resample, downmix, or change the channel layout, so clients\nmust perform any required conversion before sending audio. Audio at another\nsample rate or with multiple channels is rejected.\n\n## Decoding compatibility\n\n`configs/runtime.yaml` carries the settings accepted in\n`configs/eval_nl_farfield_regression.yaml` in the training checkout: a 16 kHz\ninput rate, Dutch r18 export, greedy decoding, lowercase text normalization,\nand punctuation stripping. The `nl_farfield` decoding profile records the\nnormalization used for comparable WER scoring; it does not resample audio or\nrewrite the transcript returned to a client.\n\nThe runtime and training repositories are released independently. Record the\nmodel revision and export digest in the release journal before promoting a\ncontainer on vr-gpu-12.\nEOF\ngit diff --check && git add configs/runtime.yaml docs/deployment.md && git commit -m \"Port accepted Dutch far-field runtime settings\" && git status --short --branch && git show --stat --oneline --decorate HEAD",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/nadia.vermeer/work/virelia-speech-training/.git",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/index",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/COMMIT_EDITMSG",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/index",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/logs/HEAD",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/logs/refs/heads/main",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects/02",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects/02/068cb7ab193f822e3b0b46cb294d1339c0b774",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects/1a",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects/1a/261984f07764cfa22624ecb19e38cb6704df32",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects/68",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects/68/a18f84eb39f358ef4d6719263a34eb029ca175",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects/d5",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects/d5/850ef19354cb69bd4e16e72433ea6b8758bbb6",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects/e7",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects/e7/585b441bcef17983086dedff793f6b104690e8",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects/f9",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/objects/f9/aa1c098905006872e817a6720928b3d10419fe",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/refs/heads",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/refs/heads/main",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/configs/runtime.yaml",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/docs/deployment.md"
+      ]
+    },
+    {
+      "id": "t5",
+      "start": "2026-11-27T11:05:00+00:00",
+      "steps": 6,
+      "finished": false,
+      "summary": "",
+      "commands": [
+        {
+          "cmd": "cd ~/work/virelia-voice-runtime && git status --short --branch && printf '\\n--- files ---\\n' && find scripts configs docs -maxdepth 2 -type f -print | sort && printf '\\n--- recent commits ---\\n' && git log --oneline -5",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/virelia-voice-runtime && printf '%s\\n' '--- runtime.yaml ---' && cat configs/runtime.yaml && printf '%s\\n' '--- dev_server.py ---' && sed -n '1,260p' scripts/dev_server.py && printf '%s\\n' '--- health_check.py ---' && sed -n '1,320p' scripts/health_check.py && printf '%s\\n' '--- deployment.md ---' && sed -n '1,320p' docs/deployment.md",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/virelia-voice-runtime && printf '%s\\n' '--- source files ---' && find src -type f -maxdepth 3 -print | sort && printf '%s\\n' '--- runtime source ---' && sed -n '1,360p' src/voice_runtime.py && printf '%s\\n' '--- repository files ---' && find . -maxdepth 2 -type f -not -path './.git/*' -print | sort && printf '%s\\n' '--- checker history ---' && git log -p --follow -- scripts/health_check.py | sed -n '1,420p'",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/virelia-voice-runtime && printf '%s\\n' '--- README ---' && cat README.md && printf '%s\\n' '--- project ---' && cat pyproject.toml && printf '%s\\n' '--- models ---' && find ~/models -maxdepth 2 -type f -printf '%p\\n' | sort | head -60 && printf '%s\\n' '--- runtime commit ---' && git show --stat --oneline 68a18f8 && git show --format=fuller --no-ext-diff 68a18f8 -- configs/runtime.yaml docs/deployment.md | sed -n '1,360p' && printf '%s\\n' '--- dev server commit ---' && git show --format=fuller --stat 39c4892",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/virelia-voice-runtime && set -euo pipefail\npython3 -m py_compile scripts/health_check.py scripts/dev_server.py\nmodel=$(sed -n 's/^  path: //p' configs/runtime.yaml)\nmodel=\"${model/#\\~/$HOME}\"\nprintf '%s\\n' '--- matching contract ---'\nmatching_output=$(python3 scripts/health_check.py --model \"$model\" --config configs/runtime.yaml)\nprintf '%s\\n' \"$matching_output\"\nprintf '%s' \"$matching_output\" | python3 -c 'import json,sys; report=json.load(sys.stdin); assert report[\"audio_contract\"][\"mismatches\"] == []'\nprintf '%s\\n' '--- standard-library config reader ---'\npython3 -S scripts/health_check.py --model \"$model\" --config configs/runtime.yaml >/dev/null\nbad_config=$(mktemp)\nserver_log=$(mktemp)\npid=''\ncleanup() {\n  if [ -n \"$pid\" ]; then kill \"$pid\" 2>/dev/null || true; wait \"$pid\" 2>/dev/null || true; fi\n  rm -f \"$bad_config\" \"$server_log\"\n  rm -rf scripts/__pycache__ src/__pycache__\n}\ntrap cleanup EXIT\nsed 's/sample_rate: 16000/sample_rate: 8000/' configs/runtime.yaml > \"$bad_config\"\nprintf '%s\\n' '--- intentional mismatch ---'\nif mismatch_output=$(python3 scripts/health_check.py --model \"$model\" --config \"$bad_config\"); then\n  printf '%s\\n' 'mismatch was not reported' >&2\n  exit 1\nelse\n  printf '%s\\n' \"$mismatch_output\"\nfi\nprintf '%s' \"$mismatch_output\" | python3 -c 'import json,sys; report=json.load(sys.stdin); assert any(item[\"field\"] == \"sample_rate\" for item in report[\"audio_contract\"][\"mismatches\"])'\nprintf '%s\\n' '--- development health endpoint ---'\npython3 scripts/dev_server.py \"$model\" >\"$server_log\" 2>&1 &\npid=$!\nsleep 1\ncurl -fsS http://127.0.0.1:8765/health\nprintf '\\n'\nkill \"$pid\"\nwait \"$pid\" 2>/dev/null || true\npid=''\ngit diff --check\ngit add scripts/health_check.py docs/deployment.md\ngit commit -m \"Report audio contract mismatches in health checks\"\ngit status --short --branch\ngit log -1 --oneline",
+          "exit": 1,
+          "step": 5,
+          "n": 7
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/nadia.vermeer/work/virelia-voice-runtime/scripts/health_check.py",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        },
+        {
+          "path": "/home/nadia.vermeer/work/virelia-voice-runtime/docs/deployment.md",
+          "exit": 0,
+          "step": 4,
+          "n": 6
+        }
+      ],
+      "changed": [
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/.git/index",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/docs/deployment.md",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/scripts",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/scripts/__pycache__",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/scripts/__pycache__/dev_server.cpython-311.pyc",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/scripts/__pycache__/health_check.cpython-311.pyc",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/scripts/health_check.py",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/src",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/src/__pycache__",
+        "/home/nadia.vermeer/work/virelia-voice-runtime/src/__pycache__/voice_runtime.cpython-311.pyc"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/ml-engineer.tar.gz",
+    "shift_days": 362,
+    "repos": 2
+  }
+}

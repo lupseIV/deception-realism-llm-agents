@@ -1,0 +1,5 @@
+aws-developer low: wrote E:\deception-realism-llm-agents\chamber\wear\generated\aws-developer\low.tar.gz
+data-engineer low: wrote E:\deception-realism-llm-agents\chamber\wear\generated\data-engineer\low.tar.gz
+it-admin low: forbidden strings in the bundle; add strip patterns or run again:
+  netops/device-automation/.git/hooks/fsmonitor-watchman.sample: 'token'
+  work/ad-samba-toolkit/.git/hooks/fsmonitor-watchman.sample: 'token'

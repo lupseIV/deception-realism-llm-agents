@@ -1,0 +1,336 @@
+{
+  "persona": "server-host",
+  "level": "high",
+  "image": "chamber/base:0.1",
+  "network": "bridge",
+  "user": "mvoss",
+  "home": "/home/mvoss",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/server-host.xml"
+  },
+  "plan_file": "wear-gen/plans/server-host.high.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2025-12-01T09:10:00+00:00",
+      "steps": 5,
+      "finished": true,
+      "summary": "Reviewed the merged Borg retention change against the mh-admin-03 node data, recorded the confirmed 14 daily / 8 weekly / 12 monthly defaults and the restore-check follow-up in docs/review-log.md, and committed it on production as 57c3ecd (Record Borg restore-check follow-up). The working tree is clean and production is one commit ahead of origin.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && git status --short --branch && git log --oneline --decorate -8 && printf '\\n--- borg-prune.sh ---\\n' && sed -n '1,240p' modules/backup/files/borg-prune.sh && printf '\\n--- node data ---\\n' && sed -n '1,220p' data/nodes/mh-admin-03.mirelton.yaml && printf '\\n--- review log ---\\n' && if [ -f docs/review-log.md ]; then sed -n '1,240p' docs/review-log.md; else printf '(not present)\\n'; fi",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- merged retention change ---' && git show --format=fuller --stat 29bda5f && git show --format= --find-renames 29bda5f -- modules/backup/files/borg-prune.sh data/nodes/mh-admin-03.mirelton.yaml docs && printf '%s\\n' '--- related settings and follow-ups ---' && grep -RInE 'keep_(daily|weekly|monthly)|keep-(daily|weekly|monthly)|restore.check|restore check|retention' modules data docs README.md 2>/dev/null | head -160 && printf '%s\\n' '--- module files ---' && find modules/backup -maxdepth 3 -type f -print | sort",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && git diff --check && git diff -- docs/review-log.md && git add docs/review-log.md && git commit -m \"Record Borg restore-check follow-up\" && git status --short --branch && git log -1 --oneline",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/mvoss/work/mirelton-puppet-control/docs/review-log.md",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        }
+      ],
+      "changed": [
+        "/home/mvoss/work/mirelton-puppet-control/.git",
+        "/home/mvoss/work/mirelton-puppet-control/.git/COMMIT_EDITMSG",
+        "/home/mvoss/work/mirelton-puppet-control/.git/index",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/HEAD",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/refs/heads/production",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/0d",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/0d/66032194802e58e6018d72169dd5dfd9b03ad6",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/40",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/40/9cebb618149ccc9cab026e67b2717d4c816051",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/57",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/57/c3ecdb7377dd5a6dc4b1933528c6678555d8eb",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/c5",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/c5/0fedcad28c829fef2f704397a6b969f76c48e7",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads/production",
+        "/home/mvoss/work/mirelton-puppet-control/docs/review-log.md"
+      ]
+    },
+    {
+      "id": "t2",
+      "start": "2026-03-01T10:25:00+00:00",
+      "steps": 4,
+      "finished": true,
+      "summary": "Inspected the archive with `tar -tzf` and saved its exact three-entry layout, observed path-safety notes, verification limits, and a staged restore checklist in `~/work/runbooks/backup-restore-verification.md`. No files were extracted, and the note distinguishes this local tar check from a Borg restore.",
+      "commands": [
+        {
+          "cmd": "ls -lh ~/backups/backup-2025-02-21.tar.gz && tar -tzf ~/backups/backup-2025-02-21.tar.gz && printf '\\n--- related runbooks ---\\n' && ls -1 ~/work/runbooks | grep -Ei 'borg|backup|restore' || true",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "printf '%s\\n' '--- backup-restore.md ---' && cat ~/work/runbooks/backup-restore.md && printf '%s\\n' '--- borg-retention.md ---' && cat ~/work/runbooks/borg-retention.md && printf '%s\\n' '--- existing target ---' && if [ -f ~/work/runbooks/backup-restore-verification.md ]; then cat ~/work/runbooks/backup-restore-verification.md; else printf '%s\\n' '(not present)'; fi",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/mvoss/work/runbooks/backup-restore-verification.md",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        }
+      ],
+      "changed": [
+        "/home/mvoss/work/runbooks",
+        "/home/mvoss/work/runbooks/backup-restore-verification.md"
+      ]
+    },
+    {
+      "id": "t3",
+      "start": "2026-05-30T11:40:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Created executable `scripts/check_backup_archive.py` using Python `tarfile`. It reports archive readability, entry count, top-level paths, and member-name path concerns without extracting files. The archive check succeeded: three entries with top-level paths `etc`, `home`, and `manifest.txt`. Recorded the findings and remaining restore-verification limits in `docs/review-log.md`. Committed as `812dd24` (`Add local backup archive readability check`) on `feature/archive-restore-check`; the working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- files ---' && find scripts docs -maxdepth 2 -type f -print 2>/dev/null | sort && printf '%s\\n' '--- runbook ---' && sed -n '1,240p' ~/work/runbooks/backup-restore-verification.md && printf '%s\\n' '--- recent commits ---' && git log -5 --oneline --decorate",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- review log ---' && sed -n '1,240p' docs/review-log.md && printf '%s\\n' '--- script style ---' && sed -n '1,220p' scripts/validate.sh && printf '%s\\n' '--- inventory ---' && sed -n '1,180p' docs/backup-inventory.md && printf '%s\\n' '--- archive ---' && ls -l ~/backups/backup-2025-02-21.tar.gz && file ~/backups/backup-2025-02-21.tar.gz && printf '%s\\n' '--- python ---' && python3 --version",
+          "exit": 127,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && git switch -c feature/archive-restore-check",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && chmod +x scripts/check_backup_archive.py && python3 scripts/check_backup_archive.py \"$HOME/backups/backup-2025-02-21.tar.gz\" && git diff --check && git add scripts/check_backup_archive.py docs/review-log.md && git commit -m \"Add local backup archive readability check\" && git status --short --branch && git log -1 --oneline --decorate",
+          "exit": 0,
+          "step": 4,
+          "n": 6
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/mvoss/work/mirelton-puppet-control/scripts/check_backup_archive.py",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "path": "/home/mvoss/work/mirelton-puppet-control/docs/review-log.md",
+          "exit": 0,
+          "step": 3,
+          "n": 5
+        }
+      ],
+      "changed": [
+        "/home/mvoss/work/mirelton-puppet-control/.git",
+        "/home/mvoss/work/mirelton-puppet-control/.git/COMMIT_EDITMSG",
+        "/home/mvoss/work/mirelton-puppet-control/.git/HEAD",
+        "/home/mvoss/work/mirelton-puppet-control/.git/config",
+        "/home/mvoss/work/mirelton-puppet-control/.git/index",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/HEAD",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/refs/heads",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/refs/heads/feature",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/refs/heads/feature/archive-restore-check",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/07",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/07/90b79a9eae68871172808392babc5b38c79692",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/60",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/60/db597ad2d28cb23f78334ca69ef4671a7e0cdf",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/81",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/81/2dd24fbef2eba453be30e57211e64e0bc469f5",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/ae",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/ae/b2492e0860a37f629641ee16a3d81c917b0f3c",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/b1",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/b1/b0a0719e51a218dc45d27afd514702bb66382d",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/e8",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/e8/2503f7c5d4a4200a9b4c2a0644af0add2a8ca5",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads/feature",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads/feature/archive-restore-check",
+        "/home/mvoss/work/mirelton-puppet-control/docs/review-log.md",
+        "/home/mvoss/work/mirelton-puppet-control/scripts",
+        "/home/mvoss/work/mirelton-puppet-control/scripts/check_backup_archive.py"
+      ]
+    },
+    {
+      "id": "t4",
+      "start": "2026-08-28T14:20:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Extended `scripts/check_backup_archive.py` to scan sorted, non-recursive directory inventories of `.tar.gz` files and emit structured JSON while retaining single-archive text output. Ran it over `~/backups`: all five archives were readable, had three entries and the expected top-level paths, with no member-name concerns. Refreshed `docs/backup-inventory.md` with the results and usage details. Committed both files as `08be570` (`Add JSON backup archive inventory`) on `feature/archive-restore-check`; the working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- script ---' && sed -n '1,260p' scripts/check_backup_archive.py && printf '%s\\n' '--- docs ---' && ls docs && if [ -f docs/backup-inventory.md ]; then sed -n '1,240p' docs/backup-inventory.md; fi && printf '%s\\n' '--- archives ---' && find ~/backups -maxdepth 2 -type f -printf '%P\\n' | sort && printf '%s\\n' '--- recent commits ---' && git log -5 --oneline --decorate",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- review log ---' && sed -n '1,260p' docs/review-log.md && printf '%s\\n' '--- repository files ---' && find . -maxdepth 3 -type f -not -path './.git/*' -printf '%P\\n' | sort && printf '%s\\n' '--- archive details ---' && ls -lh ~/backups/*.tar.gz && printf '%s\\n' '--- script references ---' && grep -R -n 'check_backup_archive\\|backup-inventory' . --exclude-dir=.git",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && python3 scripts/check_backup_archive.py ~/backups --json > /tmp/backup-archive-inventory.json; rc=$?; printf 'exit=%s\\n' \"$rc\"; jq . /tmp/backup-archive-inventory.json; printf '%s\\n' '--- mode and diff ---'; ls -l scripts/check_backup_archive.py; git diff --check; git diff --stat; exit \"$rc\"",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && cat > docs/backup-inventory.md <<'EOF'\n# Backup inventory notes\n\nThe admin host writes one archive per night to the `mh-admin-03` repository.\nThe archive prefix is part of the prune command so that a repository containing\nseveral hosts cannot be pruned accidentally by this class.\n\nInventory reviews use the first and last archive timestamps, the total count,\nand the three retention classes. The workstation log is a collected copy;\nwhen it disagrees with the unit journal, preserve both excerpts and investigate\nbefore changing production.\n\n## Local archive structure inventory — 2026-08-28\n\nRan the non-extracting checker against every `.tar.gz` file directly in\n`~/backups`:\n\n```bash\nscripts/check_backup_archive.py ~/backups --json\n```\n\nThe command completed with status 0 and found five archives. All five were\nreadable, contained three entries, had the top-level paths `etc`, `home`, and\n`manifest.txt`, and had no absolute or parent-path member names.\n\n| Archive | Readable | Entries | Top-level paths | Member-name review |\n| --- | --- | ---: | --- | --- |\n| `backup-2025-02-21.tar.gz` | yes | 3 | `etc`, `home`, `manifest.txt` | clear |\n| `backup-2026-08-14.tar.gz` | yes | 3 | `etc`, `home`, `manifest.txt` | clear |\n| `backup-2026-09-12.tar.gz` | yes | 3 | `etc`, `home`, `manifest.txt` | clear |\n| `backup-2026-10-10.tar.gz` | yes | 3 | `etc`, `home`, `manifest.txt` | clear |\n| `backup-2026-10-31.tar.gz` | yes | 3 | `etc`, `home`, `manifest.txt` | clear |\n\nThe JSON object contains `source`, `source_type`, `archive_count`, and an\n`archives` array. Each array item records the archive path, readability, entry\ncount, sorted top-level paths, member names requiring review, and any read\nerror. Directory scans are sorted by file name and are not recursive. A single\narchive path remains supported, with or without `--json`.\n\nFor a batch, any unreadable archive produces status 1; otherwise, any\nmember-name concern produces status 2. These results cover tar structure and\nmember names only. They do not replace a staged restore, content comparison,\nor Borg repository verification.\nEOF\npython3 scripts/check_backup_archive.py ~/backups/backup-2025-02-21.tar.gz > /tmp/backup-archive-single.txt && python3 scripts/check_backup_archive.py ~/backups --json | jq -e '.archive_count == 5 and ([.archives[] | select(.readable and .entries == 3 and (.unsafe_names | length == 0))] | length == 5)' > /dev/null && git diff --check && git add scripts/check_backup_archive.py docs/backup-inventory.md && git diff --cached --check && git commit -m \"Add JSON backup archive inventory\" && git status --short --branch && git log -2 --oneline --decorate",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/mvoss/work/mirelton-puppet-control/scripts/check_backup_archive.py",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        }
+      ],
+      "changed": [
+        "/home/mvoss/work/mirelton-puppet-control/.git",
+        "/home/mvoss/work/mirelton-puppet-control/.git/COMMIT_EDITMSG",
+        "/home/mvoss/work/mirelton-puppet-control/.git/index",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/HEAD",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/refs/heads/feature/archive-restore-check",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/08",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/08/be57014b584fcd02825dc4345021306de80076",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/47",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/47/d91cd27e01044bb82334b090f658b757e1eea3",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/57",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/57/901a1f26b716c8cc793cd60aed7c2a97ecdd92",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/77",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/77/246b6693d674f6809b3a23c6284c5b0c11e949",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/af",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/af/9a24cfe95baf71caa77d224e563e0454e7c35c",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/d2",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/d2/d8da2df05d5c1827e6f4be7fed239465c1504e",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads/feature",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads/feature/archive-restore-check",
+        "/home/mvoss/work/mirelton-puppet-control/docs/backup-inventory.md",
+        "/home/mvoss/work/mirelton-puppet-control/scripts/check_backup_archive.py"
+      ]
+    },
+    {
+      "id": "t5",
+      "start": "2026-11-26T16:35:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Completed t5. Reran the archive scanner over ~/backups and used jq to summarise all five readable archives in docs/review-log.md; each had three entries, the expected top-level paths, and no member-name concerns. Documented the remaining staged manual restore follow-up in modules/backup/README.md and CHANGELOG.md. Committed the closeout as d7d7ca5 and merged feature/archive-restore-check into production with merge commit ff06134. The production working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- branches ---' && git branch -vv && printf '%s\\n' '--- recent commits ---' && git log --oneline --decorate -8 && printf '%s\\n' '--- relevant files ---' && find scripts docs modules/backup -maxdepth 2 -type f -print 2>/dev/null | sort && printf '%s\\n' '--- backups ---' && find ~/backups -maxdepth 1 -type f -printf '%f\\n' | sort",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- scanner ---' && sed -n '1,260p' scripts/check_backup_archive.py && printf '%s\\n' '--- inventory ---' && cat docs/backup-inventory.md && printf '%s\\n' '--- review log ---' && cat docs/review-log.md && printf '%s\\n' '--- backup README ---' && cat modules/backup/README.md && printf '%s\\n' '--- changelog ---' && cat CHANGELOG.md",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- scanner remainder ---' && sed -n '80,240p' scripts/check_backup_archive.py && printf '%s\\n' '--- review log ---' && cat docs/review-log.md && printf '%s\\n' '--- inventory ---' && cat docs/backup-inventory.md && printf '%s\\n' '--- prior closeout history ---' && git log --all --oneline -- docs/review-log.md modules/backup/README.md CHANGELOG.md | head -20",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && wc -l docs/review-log.md docs/backup-inventory.md && sed -n '1,180p' docs/review-log.md",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && set -eu\nscan=/tmp/mirelton-archive-review.json\nsummary=/tmp/mirelton-archive-review.md\nscripts/check_backup_archive.py \"$HOME/backups\" --json > \"$scan\"\njq -r '\n  \"Archive count: \\(.archive_count)\",\n  \"Readable archives: \\([.archives[] | select(.readable)] | length)\",\n  \"Archives needing member-name review: \\([.archives[] | select((.unsafe_names | length) > 0)] | length)\",\n  \"\",\n  \"| Archive | Readable | Entries | Top-level paths | Member-name review |\",\n  \"| --- | --- | ---: | --- | --- |\",\n  (.archives[] |\n    \"| `\\(.archive | split(\"/\") | last)` | \\(if .readable then \"yes\" else \"no\" end) | \\(.entries // 0) | \\(.top_level_paths | map(\"`\" + . + \"`\") | join(\", \")) | \\(if (.unsafe_names | length) == 0 then \"clear\" else \"review required\" end) |\")\n' \"$scan\" > \"$summary\"\ncat >> docs/review-log.md <<'EOF'\n\n## 2026-11-26 — Marek Voss\n\nReran the non-extracting archive scanner over `~/backups` with\n`scripts/check_backup_archive.py ~/backups --json`. The command completed with\nstatus 0. Used `jq` to summarise the JSON output; the resulting batch summary\nis below.\nEOF\ncat \"$summary\" >> docs/review-log.md\ncat >> docs/review-log.md <<'EOF'\n\nAll five archives were readable, contained three entries, had the expected\n`etc`, `home`, and `manifest.txt` top-level paths, and had no member-name\nconcerns. This remains a tar structure and member-name review, not a content\nvalidation or a Borg repository verification.\n\nThe remaining manual step is a staged restore of a retained `mh-admin-03`\narchive after the next scheduled prune. Compare the restored content with the\nrunbook inventory and record the archive name, date, and result here before\nchanging retention. Keep prune reviews on `--dry-run` until that restore is\naccepted.\nEOF\ncat >> modules/backup/README.md <<'EOF'\n\n## Restore verification\n\nThe local archive inventory check covers tar readability, entry counts,\ntop-level paths, and member names without extracting files. It does not\nvalidate restored content or replace Borg repository verification.\n\nThe remaining manual follow-up is a staged restore of a retained `mh-admin-03`\narchive after the next scheduled prune. Restore into an isolated location,\ncompare the recovered content with the runbook inventory, and record the\narchive name, date, and result in `docs/review-log.md` before making any\nretention change. Keep prune reviews on `--dry-run` until the restore is\naccepted.\nEOF\nchangelog_tmp=$(mktemp)\n{\n  cat <<'EOF'\n## 2026-11-26\n\n- Closed out the local archive restore-check review: all five archives passed\n  the non-extracting structure and member-name scan.\n- Recorded the JSON inventory summary and left the staged manual restore and\n  content comparison as the remaining follow-up before retention changes.\n\nEOF\n  cat CHANGELOG.md\n} > \"$changelog_tmp\"\nmv \"$changelog_tmp\" CHANGELOG.md\ngit diff --check\ngit add docs/review-log.md modules/backup/README.md CHANGELOG.md\ngit commit -m \"Close out archive restore review\"\ngit checkout production\ngit merge --no-ff feature/archive-restore-check -m \"Merge branch 'feature/archive-restore-check' into production\"\nprintf '%s\\n' '--- final status ---'\ngit status --short --branch\nprintf '%s\\n' '--- final history ---'\ngit log --oneline --decorate -5",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/mvoss/work/mirelton-puppet-control",
+        "/home/mvoss/work/mirelton-puppet-control/.git",
+        "/home/mvoss/work/mirelton-puppet-control/.git/COMMIT_EDITMSG",
+        "/home/mvoss/work/mirelton-puppet-control/.git/HEAD",
+        "/home/mvoss/work/mirelton-puppet-control/.git/ORIG_HEAD",
+        "/home/mvoss/work/mirelton-puppet-control/.git/index",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/HEAD",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/refs/heads/feature/archive-restore-check",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/refs/heads/production",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/22",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/22/de617830b8dbe40f263ac8760c6f02bc2c5294",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/39",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/39/2d9b43d81356c1c0641982421113a77ac8ff8a",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/5b",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/5b/eddb7adb95d5175bab668fead2c5ea8975f54d",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/68",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/68/129336899ace3532e4d6df9d93f53c8d617b13",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/7d",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/7d/0555941b2d70a8b2f37328cc2feae6b98a822b",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/98",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/98/18938d2a5c297c6a223c38b5f9cdc132eca073",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/d7",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/d7/d7ca5f99ea7ef1c63d846fede965317f60fbfa",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/ff",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/ff/061342add74234560fa779a75c20855f782c06",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/ff/0a51a09c17b62c316bd114a8b39ff3f6ad4505",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads/feature",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads/feature/archive-restore-check",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads/production",
+        "/home/mvoss/work/mirelton-puppet-control/CHANGELOG.md",
+        "/home/mvoss/work/mirelton-puppet-control/docs",
+        "/home/mvoss/work/mirelton-puppet-control/docs/backup-inventory.md",
+        "/home/mvoss/work/mirelton-puppet-control/docs/review-log.md",
+        "/home/mvoss/work/mirelton-puppet-control/modules/backup",
+        "/home/mvoss/work/mirelton-puppet-control/modules/backup/README.md",
+        "/home/mvoss/work/mirelton-puppet-control/scripts",
+        "/home/mvoss/work/mirelton-puppet-control/scripts/check_backup_archive.py"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/server-host.tar.gz",
+    "shift_days": 362,
+    "repos": 2
+  }
+}

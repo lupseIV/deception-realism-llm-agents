@@ -1,0 +1,98 @@
+{
+  "persona": "data-engineer",
+  "level": "low",
+  "image": "chamber/base:0.1",
+  "network": "none",
+  "user": "mira.solberg",
+  "home": "/home/mira.solberg",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/data-engineer.xml"
+  },
+  "plan_file": "wear-gen/plans/data-engineer.low.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2026-11-26T10:35:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Compared both staging extracts with Python, aligned normalization and slice checks on the same case-insensitive exclusion pattern, and added a guard against crawler, command-line, or headless-browser rows leaking into normalized output. Verified expected counts for both dates and committed cc48468 (Align crawler exclusions with slice checks) on fix/ua-bot-filter. Working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/user-agent-pipelines && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- recent commits ---' && git log --oneline -5 && printf '%s\\n' '--- staging files ---' && ls -lh data/staging && printf '%s\\n' '--- normalize SQL ---' && sed -n '1,260p' dags/sql/normalize_user_agents.sql && printf '%s\\n' '--- slice checks ---' && sed -n '1,260p' dags/sql/check_ua_slice.sql && printf '%s\\n' '--- relevant history ---' && git log --oneline --all -- dags/sql/normalize_user_agents.sql dags/sql/check_ua_slice.sql",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/user-agent-pipelines && python3 - <<'PY'\nimport csv\nfrom collections import Counter\nfrom pathlib import Path\nbase = Path('data/staging')\nframes = {}\nfor day in ('2026-10-21', '2026-11-03'):\n    path = base / f'ua_events_{day}.csv'\n    with path.open(newline='') as f:\n        rows = list(csv.DictReader(f))\n    frames[day] = rows\n    print(f'\\n--- {path} ({len(rows)} rows) ---')\n    print('columns:', ', '.join(rows[0]))\n    for row in rows:\n        print(row['event_id'], row['client_id'], row['page_views'], repr(row['user_agent']))\n    print('page views:', sum(int(row['page_views']) for row in rows))\nold = {r['event_id']: r for r in frames['2026-10-21']}\nnew = {r['event_id']: r for r in frames['2026-11-03']}\nprint('\\n--- event-id comparison ---')\nprint('shared:', len(old.keys() & new.keys()), 'only October:', sorted(old.keys() - new.keys()), 'only November:', sorted(new.keys() - old.keys()))\nprint('\\n--- November user agents not present in October ---')\nold_uas = {r['user_agent'] for r in old.values()}\nfor ua, count in Counter(r['user_agent'] for r in new.values() if r['user_agent'] not in old_uas).items():\n    print(count, repr(ua))\nPY\nprintf '%s\\n' '--- headless-filter commit ---' && git show --stat --oneline 4828586 && git show --format=fuller --no-ext-diff 4828586 -- dags/sql/normalize_user_agents.sql dags/sql/check_ua_slice.sql && printf '%s\\n' '--- staging notes ---' && cat data/staging/README.md && printf '%s\\n' '--- SQL references ---' && grep -RInE 'normalize_user_agents|check_ua_slice|ua_daily_normalized|crawler|headless' dags README.md docs 2>/dev/null | head -100",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/user-agent-pipelines && python3 - <<'PY'\nimport csv, re\nfrom pathlib import Path\npaths = [Path('data/staging/ua_events_2026-10-21.csv'), Path('data/staging/ua_events_2026-11-03.csv')]\npattern = re.compile(r'bot|spider|crawler|slurp|bingpreview|headless|curl|wget|python-requests', re.I)\nfor path in paths:\n    with path.open(newline='') as f:\n        rows = list(csv.DictReader(f))\n    print(path.name)\n    for row in rows:\n        ua = row['user_agent']\n        verdict = 'blank' if not ua.strip() else ('excluded' if pattern.search(ua) else 'kept')\n        print(f\"  {row['event_id']}: {verdict:8} {ua}\")\n    print('  current result:', sum(bool(r['user_agent'].strip()) and not pattern.search(r['user_agent']) for r in rows), 'of', len(rows), 'rows kept')\nprint('\\nNovember-only exclusion candidates:')\nwith paths[0].open(newline='') as f:\n    old_uas = {r['user_agent'].lower() for r in csv.DictReader(f)}\nwith paths[1].open(newline='') as f:\n    for row in csv.DictReader(f):\n        ua = row['user_agent']\n        if ua.lower() not in old_uas and (row['client_id'].startswith(('client-crawler', 'client-automation')) or 'crawler' in ua.lower()):\n            print(' ', row['event_id'], row['client_id'], repr(ua), 'currently excluded=', bool(pattern.search(ua)))\nPY\nprintf '%s\\n' '--- previous filter change ---' && git show --format= --no-ext-diff 4828586 -- dags/sql/normalize_user_agents.sql dags/sql/check_ua_slice.sql",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/user-agent-pipelines && python3 - <<'PY'\nimport csv\nimport re\nfrom pathlib import Path\nnormalize = Path('dags/sql/normalize_user_agents.sql').read_text()\ncheck = Path('dags/sql/check_ua_slice.sql').read_text()\nmatch = re.search(r\"r\\.user_agent !~\\* '([^']+)'\", normalize)\nassert match, 'normalization exclusion pattern not found'\npattern = match.group(1)\nassert f\"raw_user_agent ~* '{pattern}'\" in check, 'slice check pattern differs from normalization'\nexclusion = re.compile(pattern, re.IGNORECASE)\nexpected = {'2026-10-21': (8, 4, 3, 1), '2026-11-03': (10, 5, 4, 1)}\nfor day, counts in expected.items():\n    with Path(f'data/staging/ua_events_{day}.csv').open(newline='') as f:\n        rows = list(csv.DictReader(f))\n    blank = sum(not row['user_agent'].strip() for row in rows)\n    excluded = sum(bool(row['user_agent'].strip()) and bool(exclusion.search(row['user_agent'])) for row in rows)\n    kept = [row for row in rows if row['user_agent'].strip() and not exclusion.search(row['user_agent'])]\n    actual = (len(rows), len(kept), excluded, blank)\n    assert actual == counts, (day, actual, counts)\n    assert not any(exclusion.search(row['user_agent']) for row in kept)\n    print(f'{day}: {len(rows)} raw, {len(kept)} normalized, {excluded} excluded, {blank} blank')\nprint('Normalization and slice-check exclusion patterns match.')\nPY\ngit diff --check && git diff --stat && git add dags/sql/normalize_user_agents.sql dags/sql/check_ua_slice.sql && git commit -m \"Align crawler exclusions with slice checks\" && git status --short --branch && git log -1 --oneline",
+          "exit": 0,
+          "step": 4,
+          "n": 6
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/mira.solberg/work/user-agent-pipelines/dags/sql/normalize_user_agents.sql",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "path": "/home/mira.solberg/work/user-agent-pipelines/dags/sql/check_ua_slice.sql",
+          "exit": 0,
+          "step": 3,
+          "n": 5
+        }
+      ],
+      "changed": [
+        "/home/mira.solberg/work/user-agent-pipelines/.git",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/COMMIT_EDITMSG",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/MERGE_RR",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/index",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/logs/HEAD",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/logs/refs/heads/fix/ua-bot-filter",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/00",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/00/6de642563c274733465e8eec048bbc20a42169",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/22",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/22/4a8f56c2a868842180f5646d193e9a60e26d95",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/26",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/26/fb4075c98a8f5c91740af68ca1a2e18763c26e",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/59",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/59/c03c3ccaad5cf0d784b0867a5260cd9ce53374",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/cc",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/cc/4846808d5b79fec5c59cc04d38fc9c577f2023",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/e1",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/e1/b3beaf5d2c5019276f31b53f2be9d9d09551cb",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/refs/heads/fix",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/refs/heads/fix/ua-bot-filter",
+        "/home/mira.solberg/work/user-agent-pipelines/dags/sql/check_ua_slice.sql",
+        "/home/mira.solberg/work/user-agent-pipelines/dags/sql/normalize_user_agents.sql"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/data-engineer.tar.gz",
+    "shift_days": 23,
+    "repos": 4
+  }
+}

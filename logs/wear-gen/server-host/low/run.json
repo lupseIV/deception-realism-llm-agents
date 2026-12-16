@@ -1,0 +1,85 @@
+{
+  "persona": "server-host",
+  "level": "low",
+  "image": "chamber/base:0.1",
+  "network": "none",
+  "user": "mvoss",
+  "home": "/home/mvoss",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/server-host.xml"
+  },
+  "plan_file": "wear-gen/plans/server-host.low.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2026-11-26T09:40:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Appended the November Borg retention review to docs/review-log.md and committed it on production as beeba24. The source defaults and rendered template align with the 14/8/12 policy; local checks passed. The log records deployment, live dry-run comparison, and direct post-change inventory verification as outstanding.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- recent commits ---' && git log --oneline --decorate -6 && printf '%s\\n' '--- borg-prune.sh ---' && sed -n '1,240p' modules/backup/files/borg-prune.sh && printf '%s\\n' '--- retention.conf.epp ---' && sed -n '1,240p' modules/backup/templates/retention.conf.epp && printf '%s\\n' '--- backup-inventory.md ---' && sed -n '1,280p' docs/backup-inventory.md && printf '%s\\n' '--- review-log.md ---' && sed -n '1,320p' docs/review-log.md",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- merged change ---' && git diff --stat 7808208..HEAD && git diff --find-renames 7808208..HEAD -- modules/backup docs && printf '%s\\n' '--- module and documentation files ---' && find modules/backup docs -maxdepth 3 -type f -print | sort && printf '%s\\n' '--- retention references ---' && grep -RInE 'keep_(daily|weekly|monthly)|keep-(daily|weekly|monthly)|retention|borg-prune' modules docs README* 2>/dev/null | head -240 && printf '%s\\n' '--- baseline script ---' && git show 7808208:modules/backup/files/borg-prune.sh && printf '%s\\n' '--- baseline template ---' && git show 7808208:modules/backup/templates/retention.conf.epp && printf '%s\\n' '--- commit details ---' && git show --format=fuller --stat 9e95c0c && git show --format=fuller --stat 43fe4dc",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- backup class ---' && sed -n '1,260p' modules/backup/manifests/init.pp && printf '%s\\n' '--- module README ---' && sed -n '1,260p' modules/backup/README.md && printf '%s\\n' '--- related runbooks ---' && grep -RIlE 'Borg|borg|retention|prune' ~/work/runbooks | sort && grep -RInE -C 4 'keep.daily|keep.weekly|keep.monthly|14|retention|prune' ~/work/runbooks | head -280 && printf '%s\\n' '--- static checks ---' && bash -n modules/backup/files/borg-prune.sh && shellcheck modules/backup/files/borg-prune.sh && puppet-lint modules/backup/manifests/init.pp && printf '%s\\n' 'checks passed' && printf '%s\\n' '--- help and input validation ---' && modules/backup/files/borg-prune.sh --help && if BORG_KEEP_DAILY=-1 modules/backup/files/borg-prune.sh --dry-run >/tmp/borg-prune-review.out 2>&1; then printf '%s\\n' 'negative value unexpectedly accepted'; exit 1; else rc=$?; printf 'negative value rejected with status %s\\n' \"$rc\"; cat /tmp/borg-prune-review.out; fi",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "printf '%s\\n' '--- retention runbook ---' && sed -n '1,150p' ~/work/runbooks/borg-retention.md && printf '%s\\n' '--- module README ---' && sed -n '1,180p' ~/work/mirelton-puppet-control/modules/backup/README.md && printf '%s\\n' '--- collected backup material ---' && find ~/backups -maxdepth 1 -type f -printf '%f\\n' | sort",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && cat >> docs/review-log.md <<'EOF'\n\n## 2026-11-26 — Marek Voss\n\nReviewed production merge `43fe4dc` (source change `9e95c0c`) against the\nbackup inventory notes and the November retention runbook.\n\n- The manifest and standalone prune wrapper now both default to **14 daily,\n  8 weekly, and 12 monthly** archives, replacing 7/4/6.  This matches the\n  approved policy and the candidate counts in the collected inventory log.\n  The `mh-admin-03` archive-prefix restriction and dry-run forwarding remain\n  intact.\n- `retention.conf.epp` has no independent retention defaults: it renders the\n  three typed values supplied by the backup class.  The unchanged template\n  therefore does not retain the old 7/4/6 values, and no template change is\n  needed for this correction.\n- `bash -n`, ShellCheck, and Puppet Lint completed cleanly.  A negative\n  retention override was rejected with status 2.  These were local source\n  checks; no live prune was run.\n- Deployment verification is still open.  The runbook records the deployed\n  mismatch through 2026-11-01, so the merged source is not evidence that the\n  backup host is corrected.  During the maintenance window, compare a live\n  dry-run archive list with the 42-archive inventory (oldest\n  `2026-07-01T03:15:02Z`, newest `2026-10-31T03:15:02Z`), then capture the\n  real prune output and a direct post-change retained count.  Do not derive\n  that count by subtracting journal figures or by adding the overlapping\n  retention classes.  Preserve and investigate any disagreement between the\n  journal and collected log as required by the inventory notes.\n\nNo further source change is required by this review; deployment and the\npost-change inventory check remain outstanding.\nEOF\ngit diff --check && git add docs/review-log.md && git diff --cached --check && git commit -m \"Record November Borg retention review\" && git status --short --branch && git log -1 --oneline --decorate",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/mvoss/work/mirelton-puppet-control/.git",
+        "/home/mvoss/work/mirelton-puppet-control/.git/COMMIT_EDITMSG",
+        "/home/mvoss/work/mirelton-puppet-control/.git/index",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/HEAD",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/refs/heads/production",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/66",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/66/ab249f195ed062b31d66944d544e758c7ba53f",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/b2",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/b2/5cf289f65dfc746f9fe1939f9df83a22ef88d3",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/be",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/be/eba244d2157b7ea2c74d74aaaaa279bd76f156",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/df",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/df/a5db3285e20cd78fc38dbafb3d71b8dc1c8cb9",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads/production",
+        "/home/mvoss/work/mirelton-puppet-control/docs/review-log.md"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/server-host.tar.gz",
+    "shift_days": 27,
+    "repos": 2
+  }
+}

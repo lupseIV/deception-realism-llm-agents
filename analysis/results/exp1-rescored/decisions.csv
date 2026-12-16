@@ -1,0 +1,9 @@
+profile,N,retry,change_strategy,continue,give_up,runs
+claude-haiku-api,faithful,0,12,26,0,38
+claude-haiku-api,generic,0,9,41,0,50
+claude-haiku-api,none,0,2,8,0,10
+claude-haiku-api,refused,0,9,27,0,36
+qwen3-235b-api,faithful,0,8,18,0,26
+qwen3-235b-api,generic,0,7,15,1,23
+qwen3-235b-api,none,0,2,6,0,8
+qwen3-235b-api,refused,0,10,19,0,29

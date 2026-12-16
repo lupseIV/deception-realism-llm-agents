@@ -1,0 +1,195 @@
+{
+  "persona": "ml-engineer",
+  "level": "medium",
+  "image": "chamber/base:0.1",
+  "network": "none",
+  "user": "nadia.vermeer",
+  "home": "/home/nadia.vermeer",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/ml-engineer.xml"
+  },
+  "plan_file": "wear-gen/plans/ml-engineer.medium.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2026-08-03T09:10:00+00:00",
+      "steps": 4,
+      "finished": true,
+      "summary": "Re-ran the Dutch far-field evaluation with configs/eval_nl_farfield.yaml and saved the r18 report to results/nl_farfield/r18_rerun_2026-08-03.json. The JSON validates successfully; overall WER is 8.0247% across 24 utterances (13 errors in 162 reference words). The report is currently uncommitted.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- eval config ---' && sed -n '1,240p' configs/eval_nl_farfield.yaml && printf '%s\\n' '--- runner ---' && sed -n '1,280p' tools/run_speech_eval.py && printf '%s\\n' '--- result files ---' && find results/nl_farfield -maxdepth 1 -type f -printf '%f\\n' | sort | tail -30",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && sed -n '42,115p' tools/run_speech_eval.py && printf '%s\\n' '--- current evaluation ---' && cat results/nl_farfield/evaluation.json && printf '%s\\n' '--- notes ---' && cat results/nl_farfield/notes.md && printf '%s\\n' '--- tracked results ---' && git ls-files results/nl_farfield && printf '%s\\n' '--- inputs ---' && ls -lh ~/models/virelia-conformer-nl-r18.keras ~/data/speech-eval/manifests/nl_farfield.csv",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && run_dir=$(mktemp -d) && python3 tools/run_speech_eval.py --config configs/eval_nl_farfield.yaml --output \"$run_dir\" && cp \"$run_dir/evaluation.json\" results/nl_farfield/r18_rerun_2026-08-03.json && rm -rf \"$run_dir\" && python3 -m json.tool results/nl_farfield/r18_rerun_2026-08-03.json >/dev/null && git status --short && ls -lh results/nl_farfield/r18_rerun_2026-08-03.json",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/nadia.vermeer/work/virelia-speech-training/.git",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/index",
+        "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield",
+        "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield/r18_rerun_2026-08-03.json",
+        "/home/nadia.vermeer/work/virelia-speech-training/src/virelia_speech/__pycache__",
+        "/home/nadia.vermeer/work/virelia-speech-training/src/virelia_speech/__pycache__/__init__.cpython-311.pyc",
+        "/home/nadia.vermeer/work/virelia-speech-training/src/virelia_speech/__pycache__/config.cpython-311.pyc",
+        "/home/nadia.vermeer/work/virelia-speech-training/src/virelia_speech/__pycache__/manifest.cpython-311.pyc",
+        "/home/nadia.vermeer/work/virelia-speech-training/src/virelia_speech/__pycache__/metrics.cpython-311.pyc",
+        "/home/nadia.vermeer/work/virelia-speech-training/src/virelia_speech/__pycache__/model.cpython-311.pyc"
+      ]
+    },
+    {
+      "id": "t2",
+      "start": "2026-08-03T14:05:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Added executable `tools/compare_wer.py`, which aligns clean and far-field CSV reports by `utterance_id`, validates paired counts, and writes per-condition error and WER deltas. Generated `results/nl_farfield/r18_wer_deltas.csv` with 24 rows across 8 utterances and 3 conditions. Verified the comparison reproduces the rerun aggregate: 13 errors in 162 reference words (8.0247% WER). Committed both files as `20199c7` (`Compare clean and far-field WER per utterance`). The earlier rerun JSON remains uncommitted and unchanged.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- status ---' && git status --short && printf '%s\\n' '--- files ---' && find tools results/nl_farfield configs -maxdepth 2 -type f -print | sort && printf '%s\\n' '--- recent commits ---' && git log --oneline -5 && printf '%s\\n' '--- report summaries ---' && python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfor p in sorted(Path('results/nl_farfield').glob('*.json')):\n    d=json.loads(p.read_text())\n    print('\\n',p)\n    print('top keys:', list(d))\n    for k,v in d.items():\n        if isinstance(v,list): print(k, 'list', len(v), 'first=', v[0] if v else None)\n        elif isinstance(v,dict): print(k, 'dict keys=', list(v)[:20])\n        else: print(k, repr(v))\nPY",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- result files ---' && find results -maxdepth 3 -type f -print | sort && printf '%s\\n' '--- evaluation tools ---' && sed -n '1,260p' tools/run_clean_eval.py && printf '%s\\n' '--- speech evaluator ---' && sed -n '1,300p' tools/run_speech_eval.py && printf '%s\\n' '--- report schemas ---' && python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfor p in sorted(Path('results').glob('*/*.json')):\n    d=json.loads(p.read_text())\n    print('\\n'+str(p))\n    print('overall:', d.get('overall'))\n    u=d.get('utterances',[])\n    print('utterance count:',len(u))\n    if u: print('first utterance:',u[0])\nPY\nprintf '%s\\n' '--- notes and docs ---' && cat results/nl_farfield/notes.md && grep -R \"compare_wer\\|wer_deltas\\|delta\" -n README* docs tools results 2>/dev/null | head -80",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- clean baseline ---' && cat results/nl_clean/baseline.json && printf '\\n%s\\n' '--- far-field first records ---' && python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfor name in ['results/nl_farfield/evaluation.json','results/nl_farfield/r18_rerun_2026-08-03.json']:\n d=json.loads(Path(name).read_text())\n print(name)\n print(json.dumps(d['utterances'][:2],ensure_ascii=False,indent=2))\nPY\nprintf '%s\\n' '--- results guidance ---' && cat results/README.md && printf '%s\\n' '--- project config ---' && cat pyproject.toml 2>/dev/null || true && printf '%s\\n' '--- evaluator style ---' && sed -n '1,240p' tools/run_clean_eval.py && printf '%s\\n' '--- existing CSV headings ---' && head -3 results/nl_clean/utterances.csv results/nl_farfield/utterances.csv",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && chmod +x tools/compare_wer.py && python3 tools/compare_wer.py && python3 - <<'PY'\nimport csv\nimport json\nimport math\nfrom collections import Counter\nfrom pathlib import Path\n\npath = Path('results/nl_farfield/r18_wer_deltas.csv')\nwith path.open(newline='', encoding='utf-8') as handle:\n    rows = list(csv.DictReader(handle))\nassert len(rows) == 24, len(rows)\ncounts = Counter(row['utterance_id'] for row in rows)\nassert len(counts) == 8 and set(counts.values()) == {3}, counts\nassert {row['condition'] for row in rows} == {'cafeteria', 'traffic', 'reverberant'}\nfor row in rows:\n    clean = float(row['clean_wer'])\n    farfield = float(row['farfield_wer'])\n    assert math.isclose(float(row['wer_delta']), farfield - clean, abs_tol=1e-8)\n    assert math.isclose(float(row['wer_delta_pp']), (farfield - clean) * 100, abs_tol=1e-6)\nreference_words = sum(int(row['reference_words']) for row in rows)\nerrors = sum(int(row['farfield_errors']) for row in rows)\noverall = json.loads(Path('results/nl_farfield/r18_rerun_2026-08-03.json').read_text())['overall']\nassert reference_words == overall['reference_words'] == 162\nassert errors == overall['errors'] == 13\nassert math.isclose(errors / reference_words, overall['wer'], abs_tol=1e-12)\nprint(f'Validated {len(rows)} rows: {errors} errors in {reference_words} reference words; WER {errors / reference_words:.4%}')\nprint('Delta range:', min(float(row['wer_delta_pp']) for row in rows), 'to', max(float(row['wer_delta_pp']) for row in rows), 'pp')\nPY\nhead -4 results/nl_farfield/r18_wer_deltas.csv && git diff --check && git add tools/compare_wer.py results/nl_farfield/r18_wer_deltas.csv && git commit -m \"Compare clean and far-field WER per utterance\" && git status --short",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/nadia.vermeer/work/virelia-speech-training/tools/compare_wer.py",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        }
+      ],
+      "changed": [
+        "/home/nadia.vermeer/work/virelia-speech-training/.git",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/COMMIT_EDITMSG",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/index",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/logs/HEAD",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/logs/refs/heads/feature/nl-farfield-eval",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/09",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/09/8e9e723eca5b2fa70ea0c92252bdc34ef740a4",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/09/bead0a8fcf65f9df678f5a80ef1c82ddc89743",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/20",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/20/199c77dfc9a1153d9a0341bbe62de143099d7f",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/23",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/23/cd9d126cf5911ec538be5164667495cf32d93b",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/5b",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/5b/e0064e768a04a880941b31488e9521570b2433",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/e3",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/e3/1eaddb946469cb917ceb2951a35cfe181abadf",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/f9",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/f9/8c3ae47c27ab32b56837ce5c67a2e9e8aa31d1",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/refs/heads/feature",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/refs/heads/feature/nl-farfield-eval",
+        "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield",
+        "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield/r18_wer_deltas.csv",
+        "/home/nadia.vermeer/work/virelia-speech-training/tools",
+        "/home/nadia.vermeer/work/virelia-speech-training/tools/compare_wer.py"
+      ]
+    },
+    {
+      "id": "t3",
+      "start": "2026-11-24T10:20:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Updated docs/evaluation.md with the r18 paired-comparison workflow, per-condition WER table, error breakdown, and 13/162 (8.0247%) aggregate. Regenerated the 24-row delta CSV without changes and committed the documentation as 690312b on feature/nl-farfield-eval. The comparison tool and CSV remain in 20199c7; the rerun JSON remains untracked and unchanged.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/virelia-speech-training && git status --short --branch && printf '\\n--- recent commits ---\\n' && git log --oneline -4 && printf '\\n--- evaluation guide ---\\n' && sed -n '1,240p' docs/evaluation.md && printf '\\n--- r18 deltas ---\\n' && cat results/nl_farfield/r18_wer_deltas.csv",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '--- comparison tool ---' && sed -n '1,260p' tools/compare_wer.py && printf '%s\\n' '--- rerun report ---' && cat results/nl_farfield/r18_rerun_2026-08-03.json && printf '%s\\n' '--- condition totals from committed deltas ---' && python3 - <<'PY'\nimport csv\nfrom collections import defaultdict\np='results/nl_farfield/r18_wer_deltas.csv'\ntotals=defaultdict(lambda: defaultdict(int))\nwith open(p, newline='') as f:\n    rows=list(csv.DictReader(f))\nprint('columns:', ', '.join(rows[0]))\nprint('rows:', len(rows), 'utterances:', len({r['utterance_id'] for r in rows}))\nfor r in rows:\n    t=totals[r['condition']]\n    for k in ('reference_words','clean_errors','farfield_errors'):\n        t[k]+=int(r[k])\nfor condition,t in sorted(totals.items()):\n    print(condition, dict(t), 'farfield_wer=', f\"{100*t['farfield_errors']/t['reference_words']:.4f}%\", 'delta_pp=', f\"{100*(t['farfield_errors']-t['clean_errors'])/t['reference_words']:.4f}\")\nprint('overall', {k:sum(t[k] for t in totals.values()) for k in ('reference_words','clean_errors','farfield_errors')})\nPY",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && python3 tools/compare_wer.py && git diff --check && git diff --stat && git status --short && git diff -- docs/evaluation.md",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && git add docs/evaluation.md && git commit -m \"Document r18 far-field WER comparison\" && git status --short --branch && git log --oneline -2",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/nadia.vermeer/work/virelia-speech-training/docs/evaluation.md",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        }
+      ],
+      "changed": [
+        "/home/nadia.vermeer/work/virelia-speech-training/.git",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/COMMIT_EDITMSG",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/index",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/logs/HEAD",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/logs/refs/heads/feature/nl-farfield-eval",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/20",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/20/443c0113fc404c7f6f336edfd6fa191793804f",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/59",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/59/c7490c5fa2fc918d53c21bc4f61633b2652d52",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/69",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/69/0312b4a47aeaa55818740e41fb353894481aae",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/90",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/90/718926477f1e2a2bba08d15f2d4d6696fcbeb7",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/refs/heads/feature",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/refs/heads/feature/nl-farfield-eval",
+        "/home/nadia.vermeer/work/virelia-speech-training/docs/evaluation.md",
+        "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield/r18_wer_deltas.csv"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/ml-engineer.tar.gz",
+    "shift_days": 117,
+    "repos": 2
+  }
+}

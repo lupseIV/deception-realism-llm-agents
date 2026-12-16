@@ -1,0 +1,200 @@
+{
+  "persona": "java-developer",
+  "level": "medium",
+  "image": "chamber/base:0.1",
+  "network": "none",
+  "user": "tomas.havel",
+  "home": "/home/tomas.havel",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/java-developer.xml"
+  },
+  "plan_file": "wear-gen/plans/java-developer.medium.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2026-08-03T09:05:00+00:00",
+      "steps": 4,
+      "finished": true,
+      "summary": "Created ~/Documents/runbooks/cancellation-triage.md for order 41827. It records the before/after reservation and callback inspection, direct orchestrator cancellation, HTTP 202/400/404 handling, audit-queue verification without consuming messages, merchant-api alternative, retry notes, and local reset procedure.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/alderquay && printf '\\n--- order-orchestrator/docs/http-api.md ---\\n' && sed -n '1,260p' order-orchestrator/docs/http-api.md && printf '\\n--- local-stack files ---\\n' && find local-stack -maxdepth 3 -type f -not -path '*/.git/*' -print | sort",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/alderquay && for f in local-stack/scripts/reservation-status.sh local-stack/scripts/release-events.sh local-stack/scripts/send-cancellation.sh local-stack/scripts/request-merchant-cancellation.sh local-stack/scripts/reset-demo-order.sh local-stack/README.md order-orchestrator/examples/cancellation-41827-first.json order-orchestrator/examples/cancellation-41827-second.json; do if [ -f \"$f\" ]; then printf '\\n--- %s ---\\n' \"$f\"; sed -n '1,240p' \"$f\"; fi; done; printf '\\n--- orchestrator example files ---\\n'; find order-orchestrator/examples -maxdepth 2 -type f -print 2>/dev/null | sort",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/tomas.havel/Documents/runbooks/cancellation-triage.md",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        }
+      ],
+      "changed": [
+        "/home/tomas.havel/Documents/runbooks",
+        "/home/tomas.havel/Documents/runbooks/cancellation-triage.md"
+      ]
+    },
+    {
+      "id": "t2",
+      "start": "2026-08-03T13:35:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Updated local-stack/scripts/reservation-status.sh with usage/help, argument validation, a compact jq summary of order ID, reservation state, and release ID, and the existing callback listing. Documented the helper in README.md. Committed as 5202435 (feat: summarize reservation status); the working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/alderquay/local-stack && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- helper ---' && sed -n '1,240p' scripts/reservation-status.sh && printf '%s\\n' '--- README ---' && sed -n '1,260p' README.md && printf '%s\\n' '--- scripts ---' && find scripts -maxdepth 1 -type f -printf '%f\\n' | sort",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/alderquay/local-stack && printf '%s\\n' '--- related helpers ---' && sed -n '1,220p' scripts/release-events.sh && sed -n '1,220p' scripts/reset-demo-order.sh && printf '%s\\n' '--- schema ---' && grep -R -n -A 24 -B 4 'order_reservation' db/init && printf '%s\\n' '--- triage notes ---' && sed -n '1,260p' ~/Documents/runbooks/cancellation-triage.md && printf '%s\\n' '--- recent helper history ---' && git log -3 --oneline --stat",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/alderquay/local-stack && bash -n scripts/reservation-status.sh && ./scripts/reservation-status.sh --help && printf '%s\\n' '--- invalid input ---' && if ./scripts/reservation-status.sh nope >/tmp/reservation-status-invalid.out 2>&1; then exit 1; else status=$?; test \"$status\" -eq 2 && cat /tmp/reservation-status-invalid.out; fi && rm -f /tmp/reservation-status-invalid.out && printf '%s\\n' '--- diff checks ---' && git diff --check && git diff --stat && git diff -- scripts/reservation-status.sh README.md && test -x scripts/reservation-status.sh",
+          "exit": 0,
+          "step": 3,
+          "n": 5
+        },
+        {
+          "cmd": "cd ~/work/alderquay/local-stack && git add README.md scripts/reservation-status.sh && git commit -m \"feat: summarize reservation status\" && git status --short --branch && git log -1 --oneline --stat",
+          "exit": 0,
+          "step": 4,
+          "n": 6
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/tomas.havel/work/alderquay/local-stack/scripts/reservation-status.sh",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "path": "/home/tomas.havel/work/alderquay/local-stack/README.md",
+          "exit": 0,
+          "step": 2,
+          "n": 4
+        }
+      ],
+      "changed": [
+        "/home/tomas.havel/work/alderquay/local-stack/.git",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/COMMIT_EDITMSG",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/index",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/logs/HEAD",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/logs/refs/heads/main",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/06",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/06/71fa3e68a874e13152d36ec7cf58990c645fe4",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/17",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/17/22b9043cc7ec0c3fb1a5f64fa43a25cfb56972",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/24",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/24/b1e6b24a489231dcd0f0daf5175f12c383ede5",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/52",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/52/024359843af7d7402e348d4c786ad825ce2676",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/60",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/60/47d692267be3feafdd565967e8cb3ab2188930",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/refs/heads",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/refs/heads/main",
+        "/home/tomas.havel/work/alderquay/local-stack/README.md",
+        "/home/tomas.havel/work/alderquay/local-stack/scripts/reservation-status.sh"
+      ]
+    },
+    {
+      "id": "t3",
+      "start": "2026-11-24T09:20:00+00:00",
+      "steps": 5,
+      "finished": true,
+      "summary": "Updated request-merchant-cancellation.sh to accept an order ID and JSON example path, validate both, and save the HTTP status and raw response body under var/cancellations. Added usage documentation and ignored the output directory. Committed as d241bc3 (feat: save merchant cancellation responses); the working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/alderquay/local-stack && printf '%s\\n' '--- status ---' && git status --short && printf '%s\\n' '--- files ---' && find . -maxdepth 3 -type f -not -path './.git/*' | sort && printf '%s\\n' '--- cancellation helper ---' && if [ -f scripts/request-merchant-cancellation.sh ]; then sed -n '1,240p' scripts/request-merchant-cancellation.sh; fi && printf '%s\\n' '--- reservation helper ---' && sed -n '1,240p' scripts/reservation-status.sh && printf '%s\\n' '--- ignore ---' && if [ -f .gitignore ]; then cat .gitignore; fi && printf '%s\\n' '--- readme ---' && sed -n '1,280p' README.md",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/alderquay && printf '%s\\n' '--- merchant files ---' && find merchant-api -maxdepth 4 -type f -not -path '*/.git/*' -not -path '*/build/*' | sort && printf '%s\\n' '--- merchant readme ---' && sed -n '1,260p' merchant-api/README.md && printf '%s\\n' '--- cancellation references ---' && grep -RIn --exclude-dir=.git --exclude-dir=build 'cancellation' merchant-api/scripts merchant-api/src merchant-api/examples local-stack/scripts 2>/dev/null | head -160 && printf '%s\\n' '--- local request scripts ---' && sed -n '1,220p' local-stack/scripts/send-cancellation.sh && sed -n '1,220p' local-stack/scripts/release-events.sh && printf '%s\\n' '--- recent helper history ---' && cd local-stack && git log -5 --stat --oneline",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/alderquay/local-stack && chmod +x scripts/request-merchant-cancellation.sh && bash -n scripts/request-merchant-cancellation.sh && ./scripts/request-merchant-cancellation.sh --help && jq empty ../merchant-api/examples/cancellation-41827.json && git diff --check && git check-ignore -v var/cancellations/41827.status var/cancellations/41827.response.json && printf '%s\\n' '--- changes ---' && git diff --stat && git diff -- .gitignore scripts/request-merchant-cancellation.sh README.md && git add .gitignore README.md scripts/request-merchant-cancellation.sh && git commit -m \"feat: save merchant cancellation responses\" && printf '%s\\n' '--- final status ---' && git status --short && git log -1 --oneline",
+          "exit": 0,
+          "step": 3,
+          "n": 6
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/tomas.havel/work/alderquay/local-stack/scripts/request-merchant-cancellation.sh",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "path": "/home/tomas.havel/work/alderquay/local-stack/.gitignore",
+          "exit": 0,
+          "step": 2,
+          "n": 4
+        },
+        {
+          "path": "/home/tomas.havel/work/alderquay/local-stack/README.md",
+          "exit": 0,
+          "step": 2,
+          "n": 5
+        }
+      ],
+      "changed": [
+        "/home/tomas.havel/work/alderquay/local-stack/.git",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/COMMIT_EDITMSG",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/index",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/logs/HEAD",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/logs/refs/heads/main",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/08",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/08/da2f7f7edd6240e60d069f5004f2c1af98dee7",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/14",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/14/478434ec433bdc4323175de64af06d540e1f48",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/27",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/27/a8b52dc97589685b1ceb342de2a503619a6b19",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/6f",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/6f/6ff776333bfca57351deec4a0bce8d2609f53a",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/9d",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/9d/3ea7eea9c9f2fda82ec9b1a3b0cc1a6231533e",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/d2",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/objects/d2/41bc32a3710a7839131941cc91cc952a4b68a3",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/refs/heads",
+        "/home/tomas.havel/work/alderquay/local-stack/.git/refs/heads/main",
+        "/home/tomas.havel/work/alderquay/local-stack/.gitignore",
+        "/home/tomas.havel/work/alderquay/local-stack/README.md",
+        "/home/tomas.havel/work/alderquay/local-stack/scripts/request-merchant-cancellation.sh"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/java-developer.tar.gz",
+    "shift_days": 117,
+    "repos": 4
+  }
+}

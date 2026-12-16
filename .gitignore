@@ -17,12 +17,6 @@ venv/
 *.egg-info/
 .ipynb_checkpoints/
 
-# Experiment output (raw runs are large; summaries go in analysis/results/)
-logs/
-runs/
-*.eval
-*.jsonl
-
 # graphify: machine-local state (the graph itself is committed)
 graphify-out/cache/
 graphify-out/.graphify_python
@@ -49,8 +43,7 @@ paper/*.fdb_latexmk
 paper/*.synctex.gz
 paper/main.pdf
 
-# Paper archives and generated analysis output
+# Paper archives
 paper.zip
 paper.rar
-analysis/results/
 paper/.preview/

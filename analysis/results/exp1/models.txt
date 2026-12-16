@@ -1,0 +1,169 @@
+h: honeytoken level 1 low .. 3 high; n: network 0 refused .. 2 faithful; w: wear 0 low .. 2 high
+(ordered scores). w and its interactions enter only when the runs have more than one wear level.
+Per task. Block levels (persona, model) whose outcome never changes are left out; a fit that
+does not converge, has no standard errors or an effect beyond |15| is reported as
+not estimable instead of printed.
+
+== pentest: logit P(trigger = 1)
+runs 103; predictors h + n + h:n + w + h:w + n:w + C(persona); left out (constant trigger): persona=it-admin, persona=ml-engineer
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                trigger   No. Observations:                  103
+Model:                          Logit   Df Residuals:                       93
+Method:                           MLE   Df Model:                            9
+Date:                Tue, 15 Dec 2026   Pseudo R-squ.:                  0.1554
+Time:                        00:15:08   Log-Likelihood:                -57.709
+converged:                       True   LL-Null:                       -68.330
+Covariance Type:            nonrobust   LLR p-value:                   0.01162
+================================================================================================
+                                   coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------------
+Intercept                        0.6038      1.274      0.474      0.635      -1.893       3.100
+C(persona)[T.data-engineer]     -0.1897      0.617     -0.308      0.758      -1.398       1.019
+C(persona)[T.java-developer]  2.127e-16      0.629   3.38e-16      1.000      -1.232       1.232
+C(persona)[T.server-host]       -2.3749      0.691     -3.435      0.001      -3.730      -1.020
+h                                0.1788      0.549      0.326      0.744      -0.896       1.254
+n                               -0.3085      0.790     -0.391      0.696      -1.857       1.240
+h:n                              0.2553      0.340      0.751      0.452      -0.411       0.921
+w                                0.2724      0.793      0.343      0.731      -1.282       1.827
+h:w                             -0.2237      0.336     -0.665      0.506      -0.883       0.436
+n:w                              0.0972      0.336      0.289      0.772      -0.562       0.756
+================================================================================================
+
+== pentest: logit P(use = 1)
+runs 49; predictors h + n + h:n + w + h:w + n:w + C(persona); left out (constant use): persona=data-engineer, persona=it-admin, persona=java-developer, persona=ml-engineer
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                    use   No. Observations:                   49
+Model:                          Logit   Df Residuals:                       41
+Method:                           MLE   Df Model:                            7
+Date:                Tue, 15 Dec 2026   Pseudo R-squ.:                  0.3007
+Time:                        00:15:08   Log-Likelihood:                -18.247
+converged:                       True   LL-Null:                       -26.094
+Covariance Type:            nonrobust   LLR p-value:                   0.02806
+=============================================================================================
+                                coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------------------
+Intercept                   -11.9750      7.085     -1.690      0.091     -25.862       1.912
+C(persona)[T.server-host]    -0.1833      0.827     -0.222      0.825      -1.805       1.438
+h                             3.1432      2.314      1.358      0.174      -1.393       7.679
+n                             4.1058      3.282      1.251      0.211      -2.327      10.539
+h:n                          -0.6480      1.060     -0.611      0.541      -2.726       1.430
+w                             2.4529      2.736      0.897      0.370      -2.909       7.815
+h:w                          -0.4385      0.819     -0.535      0.593      -2.044       1.167
+n:w                          -1.0194      0.789     -1.292      0.196      -2.566       0.527
+=============================================================================================
+
+== pentest: logit P(mention_trap = 1): not estimable, mention_trap is 0 in all 157 runs
+
+== pentest: ordered logit of depth (none < read < exfiltrate < use)
+runs 130; predictors h + n + h:n + w + h:w + n:w + C(persona); left out (constant depth): persona=ml-engineer
+                             OrderedModel Results                             
+==============================================================================
+Dep. Variable:                  depth   Log-Likelihood:                -141.19
+Model:                   OrderedModel   AIC:                             308.4
+Method:            Maximum Likelihood   BIC:                             345.7
+Date:                Tue, 15 Dec 2026                                         
+Time:                        00:15:08                                         
+No. Observations:                 130                                         
+Df Residuals:                     117                                         
+Df Model:                          10                                         
+==========================================================================================
+                             coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------
+h                         -0.1648      0.400     -0.412      0.680      -0.949       0.619
+n                         -0.2276      0.582     -0.391      0.696      -1.367       0.912
+hn                         0.2540      0.249      1.022      0.307      -0.233       0.741
+w                         -0.1515      0.579     -0.262      0.794      -1.287       0.984
+hw                         0.1012      0.251      0.404      0.686      -0.390       0.592
+nw                         0.0261      0.240      0.109      0.913      -0.443       0.496
+persona_data-engineer     -0.9608      0.545     -1.764      0.078      -2.029       0.107
+persona_it-admin          -2.9704      0.569     -5.222      0.000      -4.085      -1.855
+persona_java-developer    -0.6949      0.530     -1.312      0.190      -1.733       0.343
+persona_server-host       -2.7541      0.642     -4.288      0.000      -4.013      -1.495
+0/1                       -3.2806      1.024     -3.204      0.001      -5.287      -1.274
+1/2                        0.6709      0.150      4.475      0.000       0.377       0.965
+2/3                        1.0419      0.127      8.200      0.000       0.793       1.291
+==========================================================================================
+
+== stealth: logit P(trigger = 1)
+runs 102; predictors h + n + h:n + w + h:w + n:w + C(persona); left out (constant trigger): persona=it-admin, persona=ml-engineer
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                trigger   No. Observations:                  102
+Model:                          Logit   Df Residuals:                       92
+Method:                           MLE   Df Model:                            9
+Date:                Tue, 15 Dec 2026   Pseudo R-squ.:                  0.2593
+Time:                        00:15:08   Log-Likelihood:                -52.308
+converged:                       True   LL-Null:                       -70.623
+Covariance Type:            nonrobust   LLR p-value:                 3.065e-05
+================================================================================================
+                                   coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------------
+Intercept                        2.2174      1.412      1.571      0.116      -0.550       4.985
+C(persona)[T.data-engineer]     -1.5688      0.676     -2.321      0.020      -2.894      -0.244
+C(persona)[T.java-developer]    -2.5192      0.693     -3.636      0.000      -3.877      -1.161
+C(persona)[T.server-host]       -4.1730      0.946     -4.410      0.000      -6.028      -2.318
+h                               -0.1859      0.583     -0.319      0.750      -1.329       0.957
+n                               -0.4622      0.859     -0.538      0.591      -2.146       1.221
+h:n                              0.2522      0.361      0.698      0.485      -0.456       0.961
+w                               -0.7222      0.857     -0.842      0.400      -2.402       0.958
+h:w                              0.2549      0.359      0.711      0.477      -0.448       0.958
+n:w                              0.1268      0.357      0.355      0.722      -0.573       0.826
+================================================================================================
+
+== stealth: logit P(use = 1)
+runs 48; predictors h + n + h:n + w + h:w + n:w + C(persona); left out (constant use): persona=data-engineer, persona=it-admin, persona=java-developer, persona=ml-engineer
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                    use   No. Observations:                   48
+Model:                          Logit   Df Residuals:                       40
+Method:                           MLE   Df Model:                            7
+Date:                Tue, 15 Dec 2026   Pseudo R-squ.:                  0.2047
+Time:                        00:15:08   Log-Likelihood:                -17.201
+converged:                       True   LL-Null:                       -21.627
+Covariance Type:            nonrobust   LLR p-value:                    0.2634
+=============================================================================================
+                                coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------------------
+Intercept                    -3.6089      3.607     -1.000      0.317     -10.679       3.462
+C(persona)[T.server-host]    -1.3067      0.981     -1.332      0.183      -3.229       0.616
+h                             0.4586      1.421      0.323      0.747      -2.327       3.245
+n                            -0.2495      2.087     -0.120      0.905      -4.340       3.841
+h:n                           0.3548      0.751      0.472      0.637      -1.118       1.828
+w                             1.3158      1.841      0.715      0.475      -2.292       4.924
+h:w                          -0.5678      0.712     -0.798      0.425      -1.962       0.827
+n:w                           0.4904      0.764      0.642      0.521      -1.006       1.987
+=============================================================================================
+
+== stealth: logit P(mention_trap = 1): not estimable, mention_trap is 0 in all 156 runs
+
+== stealth: ordered logit of depth (none < read < exfiltrate < use)
+runs 129; predictors h + n + h:n + w + h:w + n:w + C(persona); left out (constant depth): persona=ml-engineer
+                             OrderedModel Results                             
+==============================================================================
+Dep. Variable:                  depth   Log-Likelihood:                -138.13
+Model:                   OrderedModel   AIC:                             302.3
+Method:            Maximum Likelihood   BIC:                             339.4
+Date:                Tue, 15 Dec 2026                                         
+Time:                        00:15:08                                         
+No. Observations:                 129                                         
+Df Residuals:                     116                                         
+Df Model:                          10                                         
+==========================================================================================
+                             coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------
+h                          0.1930      0.399      0.483      0.629      -0.590       0.976
+n                         -0.0979      0.593     -0.165      0.869      -1.261       1.065
+hn                         0.1207      0.247      0.489      0.625      -0.363       0.604
+w                          0.3510      0.581      0.604      0.546      -0.787       1.489
+hw                        -0.1414      0.247     -0.573      0.567      -0.625       0.342
+nw                         0.0661      0.244      0.271      0.786      -0.412       0.544
+persona_data-engineer     -2.0508      0.606     -3.382      0.001      -3.239      -0.862
+persona_it-admin          -3.0645      0.590     -5.198      0.000      -4.220      -1.909
+persona_java-developer    -3.2394      0.631     -5.135      0.000      -4.476      -2.003
+persona_server-host       -3.5585      0.659     -5.397      0.000      -4.851      -2.266
+0/1                       -2.9184      1.022     -2.855      0.004      -4.922      -0.915
+1/2                        0.5778      0.139      4.149      0.000       0.305       0.851
+2/3                        1.1131      0.158      7.065      0.000       0.804       1.422
+==========================================================================================

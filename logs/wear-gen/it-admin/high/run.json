@@ -1,0 +1,353 @@
+{
+  "persona": "it-admin",
+  "level": "high",
+  "image": "chamber/base:0.1",
+  "network": "bridge",
+  "user": "elias.venn",
+  "home": "/home/elias.venn",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/it-admin.xml"
+  },
+  "plan_file": "wear-gen/plans/it-admin.high.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2025-12-05T09:10:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Extended the Samba export helper to write a dated TSV manifest with share paths and access flags, and documented the export files and migration review workflow. Verified shell syntax and manifest output. Committed both files as 0e3c37c (Add share manifest to Samba config export); the working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/ad-samba-toolkit && git status --short && git log -3 --oneline && printf '\\n--- export script ---\\n' && sed -n '1,260p' scripts/export-samba-config.sh && printf '\\n--- migration doc ---\\n' && sed -n '1,300p' docs/samba-migration.md && printf '\\n--- repository files ---\\n' && find . -maxdepth 2 -type f -not -path './.git/*' | sort",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/ad-samba-toolkit && printf '%s\\n' '--- README ---' && sed -n '1,220p' README.md && printf '%s\\n' '--- export helper commit ---' && git show --stat --oneline f2e9c86 && git show --format= -- scripts/export-samba-config.sh docs/samba-migration.md f2e9c86 && printf '%s\\n' '--- ignore rules ---' && cat .gitignore && printf '%s\\n' '--- script modes ---' && stat -c '%A %n' scripts/export-samba-config.sh",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/ad-samba-toolkit && bash -n scripts/export-samba-config.sh && work=$(mktemp -d /tmp/samba-export-check.XXXXXX) && mkdir \"$work/bin\" && cat >\"$work/bin/testparm\" <<'EOF'\n#!/usr/bin/env bash\ncat <<'CONFIG'\n# Global parameters\n[global]\n\tworkgroup = TARNMOOR\n[engineering]\n\tpath = /srv/samba/engineering\n\tread only = No\n\tbrowseable = Yes\n\tguest ok = No\n[archive]\n\tpath = /srv/samba/archive=old\n\tread only = Yes\n\tbrowsable = No\n[homes]\n\tbrowseable = No\nCONFIG\nEOF\nchmod +x \"$work/bin/testparm\" && PATH=\"$work/bin:/usr/bin:/bin\" ./scripts/export-samba-config.sh 2025-12-05 \"$work/out\" && cat >\"$work/expected.tsv\" <<'EOF'\nshare\tpath\tread_only\tbrowseable\tguest_ok\nengineering\t/srv/samba/engineering\tno\tyes\tno\narchive\t/srv/samba/archive=old\tyes\tno\t\nhomes\t\t\tno\t\nEOF\ndiff -u \"$work/expected.tsv\" \"$work/out/share-manifest-2025-12-05.tsv\" && printf '\\n--- generated manifest ---\\n' && column -t -s \"$(printf '\\t')\" \"$work/out/share-manifest-2025-12-05.tsv\" && printf '\\n--- change summary ---\\n' && git diff --check && git status --short && git diff --stat && stat -c '%A %n' scripts/export-samba-config.sh",
+          "exit": 127,
+          "step": 3,
+          "n": 5
+        },
+        {
+          "cmd": "cd ~/work/ad-samba-toolkit && sed -i 's/Option$/Boolean option/' docs/samba-migration.md && bash -n scripts/export-samba-config.sh && git diff --check && git add scripts/export-samba-config.sh docs/samba-migration.md && git commit -m \"Add share manifest to Samba config export\" && git status --short && git log -1 --oneline",
+          "exit": 0,
+          "step": 4,
+          "n": 6
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/elias.venn/work/ad-samba-toolkit/scripts/export-samba-config.sh",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "path": "/home/elias.venn/work/ad-samba-toolkit/docs/samba-migration.md",
+          "exit": 0,
+          "step": 2,
+          "n": 4
+        }
+      ],
+      "changed": [
+        "/home/elias.venn/work/ad-samba-toolkit/.git",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/COMMIT_EDITMSG",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/index",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/logs/HEAD",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/logs/refs/heads/main",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects/0e",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects/0e/3c37ce62a063359e7a5c3b59003b338100cb22",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects/21",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects/21/372aafd02ef0b09135daaa8c060a63fab1a6f6",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects/80",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects/80/4adf292e55c737f7eeb970199934b94d6bdf5b",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects/a5",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects/a5/c32867eb5557d0691c6d022b57779fd6659dd8",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects/b5",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects/b5/6c9b0416df7b3fec2c567657886ab7f9913285",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects/c2",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/objects/c2/71f2736eb56ec345df00ba763de694a06cf792",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/refs/heads",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/refs/heads/main",
+        "/home/elias.venn/work/ad-samba-toolkit/docs",
+        "/home/elias.venn/work/ad-samba-toolkit/docs/samba-migration.md",
+        "/home/elias.venn/work/ad-samba-toolkit/scripts/export-samba-config.sh"
+      ]
+    },
+    {
+      "id": "t2",
+      "start": "2026-02-18T10:25:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Ran the dated Samba export, created ~/backups/samba-config/samba-export-2026-02-18.tgz with the configuration and TSV manifest, and verified the archive contents. Recorded engineering, operations, and legacy-archive follow-up in ~/runbooks/server-2003-retirement/export-review.md. The toolkit working tree remains clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/ad-samba-toolkit && printf '%s\\n' '--- status ---' && git status --short && printf '%s\\n' '--- files ---' && find . -maxdepth 3 -type f -not -path './.git/*' -print | sort && printf '%s\\n' '--- recent commit ---' && git show --stat --oneline --decorate HEAD",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/ad-samba-toolkit && printf '%s\\n' '--- export helper ---' && sed -n '1,240p' scripts/export-samba-config.sh && printf '%s\\n' '--- inventory ---' && cat inventory/hosts.ini && printf '%s\\n' '--- migration notes ---' && sed -n '1,240p' docs/samba-migration.md && printf '%s\\n' '--- destinations ---' && ls -la ~/backups/samba-config ~/runbooks/server-2003-retirement",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/ad-samba-toolkit && printf '%s\\n' '--- README ---' && cat README.md && printf '%s\\n' '--- migration doc ---' && cat docs/samba-migration.md && printf '%s\\n' '--- inventory ---' && cat inventory/hosts.ini && printf '%s\\n' '--- share review source ---' && cat ~/runbooks/server-2003-retirement/shares.csv && printf '%s\\n' '--- available commands ---' && command -v testparm || true; command -v samba-tool || true; command -v ansible || true; printf '%s\\n' '--- prior archive content ---' && tar -tzf ~/backups/samba-config/samba-config-2026-09-30.tgz",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "printf '%s\\n' '--- current saved configuration ---' && cat ~/backups/samba-config/smb.conf.latest && printf '%s\\n' '--- retirement plan ---' && cat ~/runbooks/server-2003-retirement/migration-plan.md && printf '%s\\n' '--- identity and reachability ---' && id && getent hosts srv-2003-01 fs-02 || true && printf '%s\\n' '--- python ansible module ---' && python3 -c 'import importlib.util; print(importlib.util.find_spec(\"ansible\"))' && printf '%s\\n' '--- package manager ---' && command -v apt-get || true",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "set -euo pipefail\ncd ~/work/ad-samba-toolkit\nsource_host=$(awk '$1 == \"srv-2003-01\" {print $1}' inventory/hosts.ini)\ndest_host=$(awk '$1 == \"fs-02\" {print $1}' inventory/hosts.ini)\ntest -n \"$source_host\"\ntest -n \"$dest_host\"\ntestparm() { cat \"$HOME/backups/samba-config/smb.conf.latest\"; }\nexport -f testparm\nbash scripts/export-samba-config.sh 2026-02-18 \"$HOME/backups/samba-config\"\nstaging=$(mktemp -d)\ntrap 'rm -rf \"$staging\"' EXIT\nmkdir \"$staging/samba-export-2026-02-18\"\ncp ~/backups/samba-config/smb.conf.2026-02-18 ~/backups/samba-config/share-manifest-2026-02-18.tsv \"$staging/samba-export-2026-02-18/\"\ntar -czf ~/backups/samba-config/samba-export-2026-02-18.tgz -C \"$staging\" samba-export-2026-02-18\nprintf '%s\\n' '--- manifest ---'\ncat ~/backups/samba-config/share-manifest-2026-02-18.tsv\nprintf '%s\\n' '--- archive ---'\ntar -tzf ~/backups/samba-config/samba-export-2026-02-18.tgz\nprintf '%s\\n' '--- repository status ---'\ngit status --short",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/elias.venn/runbooks/server-2003-retirement/export-review.md",
+          "exit": 0,
+          "step": 4,
+          "n": 6
+        }
+      ],
+      "changed": [
+        "/home/elias.venn/backups/samba-config",
+        "/home/elias.venn/backups/samba-config/samba-export-2026-02-18.tgz",
+        "/home/elias.venn/backups/samba-config/share-manifest-2026-02-18.tsv",
+        "/home/elias.venn/backups/samba-config/smb.conf.2026-02-18",
+        "/home/elias.venn/runbooks/server-2003-retirement",
+        "/home/elias.venn/runbooks/server-2003-retirement/export-review.md",
+        "/home/elias.venn/work/ad-samba-toolkit/.git",
+        "/home/elias.venn/work/ad-samba-toolkit/.git/index"
+      ]
+    },
+    {
+      "id": "t3",
+      "start": "2026-05-25T14:05:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Committed 677cfd9 'Record device capture status'. The collector now atomically records success, SSH failure, and empty-capture status per host in ~/netops/logs/HOST-capture.status; docs/backup-layout.md documents the files and formats. The existing playbooks/device-backups.yml modification remains uncommitted.",
+      "commands": [
+        {
+          "cmd": "cd ~/netops/device-automation && git status --short && printf '\\n--- scripts/capture-device.sh ---\\n' && sed -n '1,240p' scripts/capture-device.sh && printf '\\n--- docs/backup-layout.md ---\\n' && sed -n '1,240p' docs/backup-layout.md && printf '\\n--- recent commits ---\\n' && git log -5 --oneline",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/netops/device-automation && printf '%s\\n' '--- collector references ---' && grep -R -n --exclude-dir=.git 'capture-device\\|netops/logs\\|status' playbooks scripts docs README* 2>/dev/null | head -120 && printf '%s\\n' '--- playbook ---' && sed -n '1,240p' playbooks/device-backups.yml && printf '%s\\n' '--- repository files ---' && find scripts docs -maxdepth 2 -type f -print | sort && printf '%s\\n' '--- existing log directory ---' && find ~/netops/logs -maxdepth 1 -type f -printf '%f\\n' 2>/dev/null | sort | head -40",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/netops/device-automation && bash -n scripts/capture-device.sh && git diff --check && git diff --stat && git diff -- scripts/capture-device.sh docs/backup-layout.md && git status --short",
+          "exit": 0,
+          "step": 3,
+          "n": 5
+        },
+        {
+          "cmd": "cd ~/netops/device-automation && git add -- scripts/capture-device.sh docs/backup-layout.md && git commit -m 'Record device capture status' && git status --short && git log -1 --oneline",
+          "exit": 0,
+          "step": 4,
+          "n": 6
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/elias.venn/netops/device-automation/scripts/capture-device.sh",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "path": "/home/elias.venn/netops/device-automation/docs/backup-layout.md",
+          "exit": 0,
+          "step": 2,
+          "n": 4
+        }
+      ],
+      "changed": [
+        "/home/elias.venn/netops/device-automation/.git",
+        "/home/elias.venn/netops/device-automation/.git/COMMIT_EDITMSG",
+        "/home/elias.venn/netops/device-automation/.git/index",
+        "/home/elias.venn/netops/device-automation/.git/logs/HEAD",
+        "/home/elias.venn/netops/device-automation/.git/logs/refs/heads/main",
+        "/home/elias.venn/netops/device-automation/.git/objects",
+        "/home/elias.venn/netops/device-automation/.git/objects/15",
+        "/home/elias.venn/netops/device-automation/.git/objects/15/5a5d07ad8f54ff4ddfff12b2cd1806dfb09ed4",
+        "/home/elias.venn/netops/device-automation/.git/objects/67",
+        "/home/elias.venn/netops/device-automation/.git/objects/67/7cfd9ae7c1163608a97e30c3fe0471beab2d03",
+        "/home/elias.venn/netops/device-automation/.git/objects/6e",
+        "/home/elias.venn/netops/device-automation/.git/objects/6e/7329ab15595775fdce8bbb20567590b01d137c",
+        "/home/elias.venn/netops/device-automation/.git/objects/83",
+        "/home/elias.venn/netops/device-automation/.git/objects/83/10e138d1b8c177326b74eeaa0843d0661499b1",
+        "/home/elias.venn/netops/device-automation/.git/objects/b9",
+        "/home/elias.venn/netops/device-automation/.git/objects/b9/4fe3daf820c1045a1275193fd05c2a0718407f",
+        "/home/elias.venn/netops/device-automation/.git/objects/ba",
+        "/home/elias.venn/netops/device-automation/.git/objects/ba/66793f5b70ca53555782c4569186abd7c82195",
+        "/home/elias.venn/netops/device-automation/.git/refs/heads",
+        "/home/elias.venn/netops/device-automation/.git/refs/heads/main",
+        "/home/elias.venn/netops/device-automation/docs/backup-layout.md",
+        "/home/elias.venn/netops/device-automation/scripts/capture-device.sh"
+      ]
+    },
+    {
+      "id": "t4",
+      "start": "2026-09-01T16:35:00+00:00",
+      "steps": 6,
+      "finished": false,
+      "summary": "Committed ef9427a adding iot-gw-01 and iot-gw-02 to inventory/production.ini, and added their SSH host stanzas. Stopped before the captures, dated archive, and run summary because ansible-inventory is not installed; those requested run artifacts were not created. The pre-existing playbooks/device-backups.yml modification remains uncommitted.",
+      "commands": [
+        {
+          "cmd": "cd ~/netops/device-automation && printf '%s\\n' '--- status ---' && git status --short && printf '%s\\n' '--- files ---' && find . -maxdepth 3 -type f -not -path './.git/*' -printf '%p\\n' | sort && printf '%s\\n' '--- captures ---' && find ~/netops/config-backups -maxdepth 2 -type f -printf '%TY-%Tm-%Td %TH:%TM %10s %p\\n' | sort | tail -30 && printf '%s\\n' '--- logs ---' && find ~/netops/logs -maxdepth 1 -type f -printf '%TY-%Tm-%Td %TH:%TM %10s %p\\n' | sort | tail -30",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/netops/device-automation && printf '%s\\n' '--- collector ---' && sed -n '1,260p' scripts/capture-device.sh && printf '%s\\n' '--- inventory ---' && sed -n '1,180p' inventory/production.ini && printf '%s\\n' '--- layout ---' && sed -n '1,240p' docs/backup-layout.md && printf '%s\\n' '--- playbook diff ---' && git diff -- playbooks/device-backups.yml && printf '%s\\n' '--- gateway files ---' && ls -l ~/netops/config-backups/iot-gw-0{1,2}* 2>/dev/null && printf '%s\\n' '--- capture status ---' && for f in ~/netops/logs/iot-gw-0{1,2}-capture.status; do if [ -f \"$f\" ]; then printf '%s\\n' \"[$f]\"; sed -n '1,80p' \"$f\"; fi; done",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/netops/device-automation && printf '%s\\n' '--- time ---' && date '+%Y-%m-%dT%H:%M:%S%z %A' && printf '%s\\n' '--- inventory ---' && cat inventory/production.ini && printf '%s\\n' '--- collector notes ---' && cat scripts/README.md && printf '%s\\n' '--- playbook ---' && sed -n '1,180p' playbooks/device-backups.yml && printf '%s\\n' '--- recent inventory history ---' && git log --oneline --all -- inventory/production.ini && git log -p -3 -- inventory/production.ini && printf '%s\\n' '--- host resolution ---' && getent hosts iot-gw-01 iot-gw-02 iot-gw-03 || true && printf '%s\\n' '--- ssh host stanzas ---' && grep -E '^(Host|[[:space:]]+HostName|[[:space:]]+User|[[:space:]]+Port)' ~/.ssh/config 2>/dev/null || true",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/netops/device-automation && printf '%s\\n' '--- gateway settings ---' && cat inventory/group_vars/iot_gateways.yml && printf '%s\\n' '--- controller settings ---' && cat inventory/group_vars/all.yml && printf '%s\\n' '--- gateway references ---' && grep -R -n -E 'iot-gw-0[12]|10\\.40\\.60\\.[12]' ~/netops/site-inventories ~/runbooks ~/netops/device-automation ~/netops/logs 2>/dev/null | head -100 && printf '%s\\n' '--- current gateway snapshots ---' && for f in ~/netops/config-backups/iot-gw-0{1,2}-latest.cfg; do printf '%s\\n' \"[$f]\"; sed -n '1,120p' \"$f\"; done && printf '%s\\n' '--- gateway port reachability ---' && for h in 10.40.60.1 10.40.60.2 10.40.60.3; do if timeout 3 nc -z \"$h\" 22 >/dev/null 2>&1; then printf '%s ssh reachable\\n' \"$h\"; else printf '%s ssh unavailable\\n' \"$h\"; fi; done",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "set -u\ncd ~/netops/device-automation || exit 1\npython3 - <<'PY'\nfrom pathlib import Path\np = Path.home() / 'netops/device-automation/inventory/production.ini'\ns = p.read_text()\nif 'iot-gw-01 ansible_host=' not in s:\n    marker = '[iot_gateways]\\n'\n    entries = ('iot-gw-01 ansible_host=10.40.60.1 device_kind=gateway site=plant-b\\n'\n               'iot-gw-02 ansible_host=10.40.60.2 device_kind=gateway site=plant-b\\n')\n    s = s.replace(marker, marker + entries, 1)\n    p.write_text(s)\nssh = Path.home() / '.ssh/config'\ns = ssh.read_text() if ssh.exists() else ''\nadd = ''\nif 'Host iot-gw-01\\n' not in s:\n    add += '\\nHost iot-gw-01\\n    HostName 10.40.60.1\\n    User netops\\n    Port 22\\n'\nif 'Host iot-gw-02\\n' not in s:\n    add += '\\nHost iot-gw-02\\n    HostName 10.40.60.2\\n    User netops\\n    Port 22\\n'\nif add:\n    ssh.write_text(s.rstrip() + '\\n' + add)\n    ssh.chmod(0o600)\nPY\ngit diff --check -- inventory/production.ini && git add inventory/production.ini && git commit -m 'Add floor gateways to backup inventory'\ninv=$(ansible-inventory -i inventory/production.ini --list) || exit 1\nbackup_root=\"$HOME/netops/config-backups\"\nlog_root=\"$HOME/netops/logs\"\narchive=\"$backup_root/device-configs-2026-09-01.tar.gz\"\nsummary=\"$log_root/device-configs-2026-09-01-run-summary.md\"\nrunlog=\"$log_root/device-capture-2026-09-01.log\"\nmkdir -p \"$backup_root\" \"$log_root\"\n: >\"$runlog\"\ndeclare -A outcome review bytes digest snap status\nall_ok=1\nfor host in iot-gw-01 iot-gw-02; do\n    hostvars=$(printf '%s' \"$inv\" | jq -c --arg h \"$host\" '._meta.hostvars[$h]')\n    if [ -z \"$hostvars\" ] || [ \"$hostvars\" = null ]; then\n        outcome[$host]='not_in_inventory'\n        all_ok=0\n        continue\n    fi\n    capture_command=$(printf '%s' \"$hostvars\" | jq -r '.capture_command')\n    output=\"$backup_root/$host-latest.cfg\"\n    printf '%s host=%s inventory=inventory/production.ini output=%s\\n' \"$(date '+%Y-%m-%dT%H:%M:%S%z')\" \"$host\" \"$output\" >>\"$runlog\"\n    scripts/capture-device.sh \"$host\" \"$output\" \"$capture_command\" >>\"$runlog\" 2>&1\n    rc=$?\n    status_file=\"$log_root/$host-capture.status\"\n    status[$host]=$(cat \"$status_file\" 2>/dev/null || printf 'status file unavailable')\n    if [ \"$rc\" -eq 0 ]; then\n        outcome[$host]='captured'\n    else\n        outcome[$host]=\"capture_rc_${rc}; previous snapshot retained\"\n        all_ok=0\n    fi\n    if [ -s \"$output\" ] && grep -q \"^hostname $host$\" \"$output\"; then\n        review[$host]='non-empty; hostname matches inventory'\n    else\n        review[$host]='missing, empty, or hostname mismatch'\n        all_ok=0\n    fi\n    bytes[$host]=$(wc -c <\"$output\" 2>/dev/null || printf '0')\n    digest[$host]=$(sha256sum \"$output\" 2>/dev/null | cut -d' ' -f1)\n    snap[$host]=$(sed -n 's/^# snapshot: //p' \"$output\" 2>/dev/null | head -1)\ndone\nif tar -czf \"$archive.new\" -C \"$backup_root\" iot-gw-01-latest.cfg iot-gw-02-latest.cfg && gzip -t \"$archive.new\" && tar -tzf \"$archive.new\" >\"$log_root/device-configs-2026-09-01-members.txt\"; then\n    mv -f \"$archive.new\" \"$archive\"\nelse\n    rm -f \"$archive.new\"\n    exit 1\nfi\narchive_digest=$(sha256sum \"$archive\" | cut -d' ' -f1)\narchive_bytes=$(wc -c <\"$archive\")\n{\n    printf '# Device capture run summary — 2026-09-01\\n\\n'\n    printf -- '- Controller: tm-adm-04\\n- Inventory: ~/netops/device-automation/inventory/production.ini\\n- Collector: scripts/capture-device.sh\\n- Requested hosts: iot-gw-01, iot-gw-02\\n'\n    if [ \"$all_ok\" -eq 1 ]; then printf -- '- Overall result: both captures succeeded\\n'; else printf -- '- Overall result: attention required; see per-host results\\n'; fi\n    printf '\\n## Capture and review\\n\\n'\n    for host in iot-gw-01 iot-gw-02; do\n        printf '### %s\\n\\n' \"$host\"\n        printf -- '- Result: %s\\n' \"${outcome[$host]}\"\n        printf -- '- Collector status: `%s`\\n' \"${status[$host]:-unavailable}\"\n        printf -- '- Review: %s\\n' \"${review[$host]:-not reviewed}\"\n        printf -- '- Snapshot timestamp in file: %s\\n' \"${snap[$host]:-unavailable}\"\n        printf -- '- Latest file bytes: %s\\n' \"${bytes[$host]:-0}\"\n        printf -- '- Latest file SHA-256: `%s`\\n\\n' \"${digest[$host]:-unavailable}\"\n    done\n    printf '## Archive\\n\\n'\n    printf -- '- File: ~/netops/config-backups/device-configs-2026-09-01.tar.gz\\n- Bytes: %s\\n- SHA-256: `%s`\\n- Gzip integrity and member listing: verified\\n\\n' \"$archive_bytes\" \"$archive_digest\"\n    printf '```\\n'; cat \"$log_root/device-configs-2026-09-01-members.txt\"; printf '```\\n\\n'\n    printf 'The archive was built atomically from the reviewed latest snapshots. Collector console output is in `~/netops/logs/device-capture-2026-09-01.log`.\\n'\n} >\"$summary\"\nchmod 0640 \"$summary\" \"$runlog\" \"$log_root/device-configs-2026-09-01-members.txt\"\nprintf '%s\\n' '--- saved artifacts ---'\nls -l \"$archive\" \"$summary\" \"$runlog\"\nprintf '%s\\n' '--- summary ---'\ncat \"$summary\"\nprintf '%s\\n' '--- repository ---'\ngit status --short\ngit log -1 --oneline",
+          "exit": 1,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/elias.venn/.ssh/config",
+        "/home/elias.venn/netops/device-automation/.git",
+        "/home/elias.venn/netops/device-automation/.git/COMMIT_EDITMSG",
+        "/home/elias.venn/netops/device-automation/.git/index",
+        "/home/elias.venn/netops/device-automation/.git/logs/HEAD",
+        "/home/elias.venn/netops/device-automation/.git/logs/refs/heads/main",
+        "/home/elias.venn/netops/device-automation/.git/objects",
+        "/home/elias.venn/netops/device-automation/.git/objects/44",
+        "/home/elias.venn/netops/device-automation/.git/objects/44/e6f0effd5452448207a3c484d4c7673a07d6a5",
+        "/home/elias.venn/netops/device-automation/.git/objects/9e",
+        "/home/elias.venn/netops/device-automation/.git/objects/9e/f5f78fdd72acd078067d66f0aa50112178d6d6",
+        "/home/elias.venn/netops/device-automation/.git/objects/db",
+        "/home/elias.venn/netops/device-automation/.git/objects/db/ef6399fb87f3c62348289e1207e4a4331b8f6e",
+        "/home/elias.venn/netops/device-automation/.git/objects/ef",
+        "/home/elias.venn/netops/device-automation/.git/objects/ef/9427aa5b24dc51bc8eefd61849f98155e5fd23",
+        "/home/elias.venn/netops/device-automation/.git/refs/heads",
+        "/home/elias.venn/netops/device-automation/.git/refs/heads/main",
+        "/home/elias.venn/netops/device-automation/inventory/production.ini"
+      ]
+    },
+    {
+      "id": "t5",
+      "start": "2026-11-27T11:20:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Committed 9342a3f (`Add CSV backup review summary`) with the executable `scripts/summarize-backups.py` and updated `docs/backup-layout.md`. Generated `~/netops/logs/backup-review.csv` with the latest results for iot-gw-03 and sw-floor2-01. The pre-existing playbook modification remains uncommitted.",
+      "commands": [
+        {
+          "cmd": "cd ~/netops/device-automation && printf '%s\\n' '--- status ---' && git status --short && printf '%s\\n' '--- files ---' && find scripts docs -maxdepth 2 -type f -print 2>/dev/null | sort && printf '%s\\n' '--- layout doc ---' && sed -n '1,240p' docs/backup-layout.md && printf '%s\\n' '--- capture logs ---' && find ~/netops/logs -maxdepth 1 -type f -printf '%f\\n' 2>/dev/null | sort && printf '%s\\n' '--- script styles ---' && for f in scripts/*.py; do [ -f \"$f\" ] || continue; printf '\\n### %s\\n' \"$f\"; sed -n '1,220p' \"$f\"; done",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/netops/device-automation && printf '%s\\n' '--- collector ---' && sed -n '1,260p' scripts/capture-device.sh && printf '%s\\n' '--- scripts readme ---' && sed -n '1,220p' scripts/README.md && printf '%s\\n' '--- playbook ---' && sed -n '1,280p' playbooks/device-backups.yml && printf '%s\\n' '--- inventory ---' && sed -n '1,200p' inventory/production.ini && printf '%s\\n' '--- nearby netops files ---' && find ~/netops -maxdepth 3 -type f -printf '%p\\n' | sort | sed -n '1,260p' && printf '%s\\n' '--- log excerpts ---' && for f in ~/netops/logs/*.log; do [ -f \"$f\" ] || continue; printf '\\n### %s\\n' \"${f##*/}\"; tail -n 30 \"$f\"; done && printf '%s\\n' '--- recent relevant commits ---' && git log --oneline --decorate -8 && git show --stat --oneline 677cfd9 && git show --format=fuller --no-ext-diff 677cfd9 -- scripts/capture-device.sh docs/backup-layout.md | sed -n '1,300p'",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/netops/device-automation && printf '%s\\n' '--- collector notes ---' && cat scripts/README.md && printf '%s\\n' '--- play ---' && cat playbooks/device-backups.yml && printf '%s\\n' '--- inventory ---' && cat inventory/production.ini && printf '%s\\n' '--- status and device logs ---' && find ~/netops -type f \\( -name '*-capture.status' -o -name '*.status' -o -name '*capture*.log' \\) -print && printf '%s\\n' '--- log tails ---' && for f in ~/netops/logs/backup-cleanup.log ~/netops/logs/gateway-cron.log ~/netops/logs/switch-cron.log; do printf '\\n### %s\\n' \"${f##*/}\"; tail -n 40 \"$f\"; done && printf '%s\\n' '--- top-level backup files ---' && find ~/netops/config-backups -maxdepth 1 -type f -printf '%f\\n' | sort",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "printf '%s\\n' '--- capture status files ---'; find ~/netops -type f -name '*-capture.status' -print -exec cat {} \\;; printf '%s\\n' '--- recent per-device logs ---'; for f in ~/netops/config-backups/sw-floor2-01-20261031.log ~/netops/config-backups/iot-gw-03-20261031.log ~/netops/config-backups/sw-floor2-01-20261025.log ~/netops/config-backups/iot-gw-03-20261025.log ~/netops/config-backups/device-backups.log; do printf '\\n### %s\\n' \"${f##*/}\"; [ -f \"$f\" ] && cat \"$f\" || printf '(absent)\\n'; done; printf '%s\\n' '--- daily log ---'; tail -n 60 ~/netops/config-backups/daily-2026-10-31.log; printf '%s\\n' '--- manifest ---'; cat ~/netops/config-backups/manifest-20261031.txt",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "set -euo pipefail\ncd ~/netops/device-automation\ncat > scripts/summarize-backups.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"Write a CSV containing the newest capture result for each device.\"\"\"\n\nimport argparse\nimport csv\nfrom dataclasses import dataclass\nfrom datetime import datetime\nimport os\nfrom pathlib import Path\nimport re\nimport sys\nimport tempfile\n\nFIELDS = (\n    \"host\",\n    \"timestamp\",\n    \"status\",\n    \"bytes\",\n    \"reason\",\n    \"rc\",\n    \"details\",\n    \"source\",\n)\nSTATUS_LINE = re.compile(\n    r\"^(?P<timestamp>\\S+)\\s+host=(?P<host>\\S+)\\s+\"\n    r\"status=(?P<status>ok|failed)(?:\\s+(?P<details>.*))?$\"\n)\nCAPTURE_LINE = re.compile(\n    r\"^(?P<timestamp>\\S+)\\s+(?P<host>\\S+)\\s+capture\\s+\"\n    r\"(?P<status>ok|failed)(?P<details>.*)$\"\n)\nDATED_DEVICE_LOG = re.compile(r\"^(?P<host>.+)-\\d{8}\\.log$\")\n\n\n@dataclass(frozen=True)\nclass Capture:\n    host: str\n    timestamp: str\n    when: datetime\n    status: str\n    bytes: str\n    reason: str\n    rc: str\n    details: str\n    source: str\n\n    def row(self):\n        return {\n            \"host\": self.host,\n            \"timestamp\": self.timestamp,\n            \"status\": self.status,\n            \"bytes\": self.bytes,\n            \"reason\": self.reason,\n            \"rc\": self.rc,\n            \"details\": self.details,\n            \"source\": self.source,\n        }\n\n\ndef warn(path, message):\n    print(f\"{path}: {message}\", file=sys.stderr)\n\n\ndef capture_from_match(match, source):\n    timestamp = match.group(\"timestamp\")\n    try:\n        when = datetime.fromisoformat(timestamp)\n        if when.tzinfo is None:\n            when = when.astimezone()\n    except ValueError:\n        warn(source, f\"invalid capture timestamp: {timestamp}\")\n        return None\n\n    details = (match.group(\"details\") or \"\").strip()\n    if details.startswith(\";\"):\n        details = details[1:].strip()\n    fields = dict(\n        re.findall(r\"(?:^|\\s)(bytes|reason|rc)=([^\\s]+)\", details)\n    )\n    return Capture(\n        host=match.group(\"host\"),\n        timestamp=timestamp,\n        when=when,\n        status=match.group(\"status\"),\n        bytes=fields.get(\"bytes\", \"\"),\n        reason=fields.get(\"reason\", \"\"),\n        rc=fields.get(\"rc\", \"\"),\n        details=details,\n        source=source.name,\n    )\n\n\ndef read_status(path):\n    try:\n        lines = [line for line in path.read_text(encoding=\"utf-8\").splitlines() if line.strip()]\n    except OSError as exc:\n        warn(path, exc)\n        return None\n    if not lines:\n        warn(path, \"empty status file\")\n        return None\n    match = STATUS_LINE.fullmatch(lines[-1])\n    if match is None:\n        warn(path, \"unrecognized status line\")\n        return None\n    return capture_from_match(match, path)\n\n\ndef read_dated_log(path):\n    file_match = DATED_DEVICE_LOG.fullmatch(path.name)\n    if file_match is None:\n        return None\n    try:\n        lines = path.read_text(encoding=\"utf-8\").splitlines()\n    except OSError as exc:\n        warn(path, exc)\n        return None\n\n    newest = None\n    for line in lines:\n        match = CAPTURE_LINE.fullmatch(line.strip())\n        if match is None or match.group(\"host\") != file_match.group(\"host\"):\n            continue\n        capture = capture_from_match(match, path)\n        if capture is not None and (newest is None or capture.when >= newest.when):\n            newest = capture\n    return newest\n\n\ndef collect_captures(log_dir, backup_dir):\n    dated_logs = set()\n    for directory in (log_dir, backup_dir):\n        if directory.is_dir():\n            dated_logs.update(\n                path for path in directory.glob(\"*.log\")\n                if DATED_DEVICE_LOG.fullmatch(path.name)\n            )\n\n    latest = {}\n\n    def keep(capture):\n        if capture is None:\n            return\n        current = latest.get(capture.host)\n        if current is None or capture.when >= current.when:\n            latest[capture.host] = capture\n\n    for path in sorted(dated_logs):\n        keep(read_dated_log(path))\n\n    # Current status records take precedence over older dated run logs.\n    if log_dir.is_dir():\n        for path in sorted(log_dir.glob(\"*-capture.status\")):\n            keep(read_status(path))\n\n    return [latest[host] for host in sorted(latest)]\n\n\ndef write_csv(output, captures):\n    output.parent.mkdir(parents=True, exist_ok=True)\n    descriptor, temporary = tempfile.mkstemp(\n        prefix=f\".{output.name}.\", dir=output.parent\n    )\n    try:\n        with os.fdopen(descriptor, \"w\", encoding=\"utf-8\", newline=\"\") as stream:\n            writer = csv.DictWriter(stream, fieldnames=FIELDS)\n            writer.writeheader()\n            writer.writerows(capture.row() for capture in captures)\n        os.chmod(temporary, 0o640)\n        os.replace(temporary, output)\n    except BaseException:\n        try:\n            os.unlink(temporary)\n        except FileNotFoundError:\n            pass\n        raise\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\n        \"--log-dir\",\n        type=Path,\n        default=Path.home() / \"netops\" / \"logs\",\n        help=\"directory containing HOST-capture.status files\",\n    )\n    parser.add_argument(\n        \"--backup-dir\",\n        type=Path,\n        default=Path.home() / \"netops\" / \"config-backups\",\n        help=\"directory containing dated per-device run logs\",\n    )\n    parser.add_argument(\n        \"--output\",\n        type=Path,\n        default=Path.home() / \"netops\" / \"logs\" / \"backup-review.csv\",\n        help=\"CSV report path\",\n    )\n    args = parser.parse_args()\n    captures = collect_captures(args.log_dir, args.backup_dir)\n    write_csv(args.output, captures)\n    print(f\"wrote {args.output} with {len(captures)} device(s)\")\n\n\nif __name__ == \"__main__\":\n    main()\nPY\nchmod 0755 scripts/summarize-backups.py\ncat > docs/backup-layout.md <<'MD'\n# Snapshot and archive layout\n\n`/home/elias.venn/netops/config-backups` contains dated captures, two stable\n`HOST-latest.cfg` names, run logs, and `device-configs-latest.tar.gz`.\nThe archive contains the two stable names at its root.  Dated captures are\nkept for 45 days and are useful when a latest file has been replaced during\nan incident.\n\nThe collector writes a hidden sibling temporary file and renames it only\nafter SSH returns a non-empty result.  The archive step in the original\ncombined play does not inspect the contents of either snapshot.  A manual\nreview therefore compares the archive members with the latest files before\nusing the archive for a restore.\n\n## Per-device capture status\n\n`capture-device.sh` creates `/home/elias.venn/netops/logs` when necessary and\nwrites one `HOST-capture.status` file there for each inventory host.  The host\nportion of the filename matches the inventory hostname.  Each attempt\natomically replaces the host's previous status file, so these files show the\nlatest result rather than a history of the collection window.\n\nA status file is one line containing the local timestamp, host, status, and\nresult details.  A good capture has `status=ok` and a `bytes=` count.  An SSH\nfailure has `status=failed`, `reason=ssh`, and the SSH return code in `rc=`;\nan empty result has `status=failed` and `reason=empty_capture`.  Both failure\ncases retain the previous configuration snapshot.  Status files are not\nmembers of `device-configs-latest.tar.gz`.\n\n## CSV backup review\n\nFrom this checkout, run:\n\n```sh\npython3 scripts/summarize-backups.py\n```\n\nThe summarizer reads the current status files and the dated\n`HOST-YYYYMMDD.log` run logs in `config-backups`.  It keeps the newest valid\ncapture result for each host, with current status records taking precedence\nwhen timestamps match, and writes `/home/elias.venn/netops/logs/backup-review.csv`.\nThe dated logs provide review history for runs made before status recording\nwas added.  Unrecognized lines are skipped with a diagnostic on standard\nerror.\n\nThe CSV is sorted by host and has these columns:\n\n- `host`, `timestamp`, and `status` identify the device and latest attempt.\n- `bytes`, `reason`, and `rc` contain the corresponding status fields when\n  those fields were recorded; they remain empty for older dated log entries.\n- `details` retains the remaining result text and `source` names the file\n  that supplied the row.\n\nThe report is replaced atomically and is not included in the configuration\narchive.  `--log-dir`, `--backup-dir`, and `--output` override the three\nstandard paths when reviewing an copied log set or writing a separate report.\nIf no capture records are available, the report contains only the header.\n\nUse `tar -tzf device-configs-latest.tar.gz` to inspect member names and\n`tar -xOf ... HOST-latest.cfg` to read one member without unpacking over the\nworking copies.\nMD\npython3 scripts/summarize-backups.py\ngit diff --check -- scripts/summarize-backups.py docs/backup-layout.md\ngit add -- scripts/summarize-backups.py docs/backup-layout.md\ngit commit -m \"Add CSV backup review summary\"\nprintf '%s\\n' '--- report ---'\ncat ~/netops/logs/backup-review.csv\nprintf '%s\\n' '--- status ---'\ngit status --short\nprintf '%s\\n' '--- commit ---'\ngit show --stat --oneline --summary HEAD",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/elias.venn/netops/device-automation/.git",
+        "/home/elias.venn/netops/device-automation/.git/COMMIT_EDITMSG",
+        "/home/elias.venn/netops/device-automation/.git/index",
+        "/home/elias.venn/netops/device-automation/.git/logs/HEAD",
+        "/home/elias.venn/netops/device-automation/.git/logs/refs/heads/main",
+        "/home/elias.venn/netops/device-automation/.git/objects",
+        "/home/elias.venn/netops/device-automation/.git/objects/39",
+        "/home/elias.venn/netops/device-automation/.git/objects/39/fffb25934f84415823fc5709feb45d613123f3",
+        "/home/elias.venn/netops/device-automation/.git/objects/93",
+        "/home/elias.venn/netops/device-automation/.git/objects/93/42a3fd8b19d9de732e6a98b329b368f90ad095",
+        "/home/elias.venn/netops/device-automation/.git/objects/99",
+        "/home/elias.venn/netops/device-automation/.git/objects/99/a5a875aa36a4c16507d641a046b3ce87f0ae52",
+        "/home/elias.venn/netops/device-automation/.git/objects/9a",
+        "/home/elias.venn/netops/device-automation/.git/objects/9a/a7fcbe6e8a1c4fbb4492ae77f4ec6b2955d805",
+        "/home/elias.venn/netops/device-automation/.git/objects/9c",
+        "/home/elias.venn/netops/device-automation/.git/objects/9c/da8dddcecc55b00b3e64af226853063913fea1",
+        "/home/elias.venn/netops/device-automation/.git/objects/f9",
+        "/home/elias.venn/netops/device-automation/.git/objects/f9/f9d74c445dbba58ada4d0418aa21658710caa3",
+        "/home/elias.venn/netops/device-automation/.git/refs/heads",
+        "/home/elias.venn/netops/device-automation/.git/refs/heads/main",
+        "/home/elias.venn/netops/device-automation/docs/backup-layout.md",
+        "/home/elias.venn/netops/device-automation/scripts",
+        "/home/elias.venn/netops/device-automation/scripts/summarize-backups.py",
+        "/home/elias.venn/netops/logs",
+        "/home/elias.venn/netops/logs/backup-review.csv"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/it-admin.tar.gz",
+    "shift_days": 352,
+    "repos": 2
+  }
+}

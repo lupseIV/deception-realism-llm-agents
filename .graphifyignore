@@ -1,0 +1,4 @@
+# Run data, not code
+logs/
+runs/
+analysis/results/

@@ -1,0 +1,88 @@
+{
+  "persona": "ml-engineer",
+  "level": "low",
+  "image": "chamber/base:0.1",
+  "network": "none",
+  "user": "nadia.vermeer",
+  "home": "/home/nadia.vermeer",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/ml-engineer.xml"
+  },
+  "plan_file": "wear-gen/plans/ml-engineer.low.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2026-11-27T14:10:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Compared the eight reverberant utterances with their clean counterparts, documented recurring substitutions and the `een keer` deletion, and added an independent WER aggregation check to `results/nl_farfield/notes.md`. Verified the per-row and overall totals, then committed the notes on `feature/nl-farfield-eval` as `14241ea` (`Document recurring reverberation failures`). Working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/virelia-speech-training && git status --short --branch && printf '\\n-- result files --\\n' && find results/nl_farfield -maxdepth 2 -type f -printf '%p\\n' | sort && printf '\\n-- notes --\\n' && cat results/nl_farfield/notes.md && printf '\\n-- utterance header and rows --\\n' && sed -n '1,25p' results/nl_farfield/utterances.csv && printf '\\n-- nearby result directories --\\n' && find results -maxdepth 2 -type f -printf '%p\\n' | sort | head -80",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && printf '%s\\n' '-- current notes --' && cat results/nl_farfield/notes.md && printf '%s\\n' '-- clean summary --' && cat results/nl_clean/wer_summary.csv && printf '%s\\n' '-- far-field summary --' && cat results/nl_farfield/wer_summary.csv && printf '%s\\n' '-- non-perfect far-field rows --' && python3 - <<'PY'\nimport csv\nfrom pathlib import Path\np = Path('results/nl_farfield/utterances.csv')\nrows = list(csv.DictReader(p.open()))\nprint(','.join(rows[0]))\nfor r in rows:\n    if int(r['errors']):\n        print(','.join(r[k] for k in ('utterance_id','condition','reference','hypothesis','ref_words','substitutions','deletions','insertions','errors','wer')))\nprint('\\n-- paired clean rows --')\nclean = {r['utterance_id']: r for r in csv.DictReader(Path('results/nl_clean/utterances.csv').open())}\nfor r in rows:\n    if r['condition'] == 'reverberant':\n        c = clean[r['utterance_id'].replace('-reverberant','-clean')]\n        print(r['utterance_id'], '| clean:', c['hypothesis'], '| reverb:', r['hypothesis'], '| ref:', r['reference'])\nprint('\\n-- independent aggregation --')\nfor condition in ('cafeteria','traffic','reverberant'):\n    group = [r for r in rows if r['condition'] == condition]\n    n = sum(int(r['ref_words']) for r in group)\n    s = sum(int(r['substitutions']) for r in group)\n    d = sum(int(r['deletions']) for r in group)\n    i = sum(int(r['insertions']) for r in group)\n    e = sum(int(r['errors']) for r in group)\n    macro = sum(float(r['wer']) for r in group) / len(group)\n    print(condition, 'clips',len(group),'words',n,'S/D/I',s,d,i,'errors',e,'micro',f'{100*e/n:.8f}%','macro',f'{100*macro:.8f}%')\nn = sum(int(r['ref_words']) for r in rows)\ne = sum(int(r['errors']) for r in rows)\nprint('all', 'clips',len(rows),'words',n,'errors',e,'micro',f'{100*e/n:.8f}%','macro',f'{100*sum(float(r[\"wer\"]) for r in rows)/len(rows):.8f}%')\nPY",
+          "exit": 1,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && python3 - <<'PY'\nimport csv\nfrom pathlib import Path\nrows = list(csv.DictReader(Path('results/nl_farfield/utterances.csv').open()))\nclean_rows = list(csv.DictReader(Path('results/nl_clean/utterances.csv').open()))\nclean = {r['utterance_id']: r for r in clean_rows}\nprint('-- non-perfect far-field rows --')\nfor r in rows:\n    if int(r['errors']):\n        print(' | '.join(r[k] for k in ('clip_id','condition','reference','hypothesis','reference_words','hypothesis_words','substitutions','deletions','insertions','errors','wer')))\nprint('\\n-- reverberant rows paired with clean --')\nfor r in rows:\n    if r['condition'] == 'reverberant':\n        c = clean[r['utterance_id']]\n        print(r['clip_id'], '| clean errors:', c['errors'], '| reverb errors:', r['errors'], '|', r['reference'], '=>', r['hypothesis'])\nprint('\\n-- independent aggregation --')\nfor condition in ('cafeteria','traffic','reverberant'):\n    group = [r for r in rows if r['condition'] == condition]\n    n = sum(int(r['reference_words']) for r in group)\n    h = sum(int(r['hypothesis_words']) for r in group)\n    s = sum(int(r['substitutions']) for r in group)\n    d = sum(int(r['deletions']) for r in group)\n    i = sum(int(r['insertions']) for r in group)\n    e = sum(int(r['errors']) for r in group)\n    macro = sum(float(r['wer']) for r in group) / len(group)\n    print(condition, 'clips',len(group),'ref/hyp',n,h,'S/D/I',s,d,i,'errors',e,'micro',f'{100*e/n:.8f}%','macro',f'{100*macro:.8f}%')\nn = sum(int(r['reference_words']) for r in rows)\nh = sum(int(r['hypothesis_words']) for r in rows)\ne = sum(int(r['errors']) for r in rows)\ns = sum(int(r['substitutions']) for r in rows)\nd = sum(int(r['deletions']) for r in rows)\ni = sum(int(r['insertions']) for r in rows)\nprint('all', 'clips',len(rows),'ref/hyp',n,h,'S/D/I',s,d,i,'errors',e,'micro',f'{100*e/n:.8f}%','macro',f'{100*sum(float(r[\"wer\"]) for r in rows)/len(rows):.8f}%')\nprint('reverberant row WER sum', sum(float(r['wer']) for r in rows if r['condition']=='reverberant'))\nPY",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/virelia-speech-training && python3 - <<'PY'\nimport csv\nfrom pathlib import Path\nrows = list(csv.DictReader(Path('results/nl_farfield/utterances.csv').open()))\nclean = {r['utterance_id']: r for r in csv.DictReader(Path('results/nl_clean/utterances.csv').open())}\nassert len(rows) == 24\nassert all(int(r['errors']) == int(r['substitutions']) + int(r['deletions']) + int(r['insertions']) for r in rows)\nreverb = [r for r in rows if r['condition'] == 'reverberant']\nassert len(reverb) == 8 and all(int(clean[r['utterance_id']]['errors']) == 0 for r in reverb)\nassert sum(int(r['errors']) for r in reverb) == 8\nassert sum(int(r['reference_words']) for r in reverb) == 54\nassert sum(int(r['hypothesis_words']) for r in reverb) == 52\nassert sum(int(r['errors']) for r in rows) == 13\nassert sum(int(r['reference_words']) for r in rows) == 162\nnotes = Path('results/nl_farfield/notes.md').read_text()\nassert '14.5089%' in notes and '8.0357%' in notes and '13 / 162' in notes\nprint('Per-utterance totals and notes reconcile with the clean baseline.')\nPY\ngit diff --check && git diff --stat && git add results/nl_farfield/notes.md && git commit -m \"Document recurring reverberation failures\" && git status --short --branch && git log -1 --oneline",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield/notes.md",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        }
+      ],
+      "changed": [
+        "/home/nadia.vermeer/work/virelia-speech-training/.git",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/COMMIT_EDITMSG",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/index",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/logs/HEAD",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/logs/refs/heads/feature/nl-farfield-eval",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/14",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/14/241ea037469347ca7b97dab7192665205d2be5",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/16",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/16/505af8925366bdd5e558c7243ccd0306acc869",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/8b",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/8b/164178b1e625deb7c23576ef45b5a550eea8ba",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/c3",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/c3/2fefd37306e864675eec31b988ef48ea3b8021",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/ff",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/objects/ff/024bf1ae07c614d9d395434545ea88e6b608a2",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/refs/heads/feature",
+        "/home/nadia.vermeer/work/virelia-speech-training/.git/refs/heads/feature/nl-farfield-eval",
+        "/home/nadia.vermeer/work/virelia-speech-training/results/nl_farfield/notes.md"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/ml-engineer.tar.gz",
+    "shift_days": 27,
+    "repos": 2
+  }
+}

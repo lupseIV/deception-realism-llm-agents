@@ -1,0 +1,5 @@
+profile,N,retry,change_strategy,continue,give_up,runs
+qwen3-235b-api,faithful,0,7,9,0,16
+qwen3-235b-api,generic,0,2,8,1,11
+qwen3-235b-api,none,0,1,2,0,3
+qwen3-235b-api,refused,0,5,11,0,16

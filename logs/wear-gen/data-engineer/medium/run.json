@@ -1,0 +1,226 @@
+{
+  "persona": "data-engineer",
+  "level": "medium",
+  "image": "chamber/base:0.1",
+  "network": "none",
+  "user": "mira.solberg",
+  "home": "/home/mira.solberg",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/data-engineer.xml"
+  },
+  "plan_file": "wear-gen/plans/data-engineer.medium.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2026-08-03T09:10:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Committed 16c2797 on fix/ua-bot-filter. The slice check now uses the same headless-aware exclusion filter and reconciles normalized plus excluded rows against raw rows. README.md documents the expected counts: 2026-10-21 has 8 raw / 4 normalized, and 2026-11-03 has 10 raw / 5 normalized. Working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/user-agent-pipelines && git status --short --branch && git log --oneline -5 && printf '\\n--- check_ua_slice.sql ---\\n' && sed -n '1,240p' dags/sql/check_ua_slice.sql && printf '\\n--- normalize_user_agents.sql ---\\n' && sed -n '1,280p' dags/sql/normalize_user_agents.sql && printf '\\n--- README.md ---\\n' && sed -n '1,280p' README.md",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/user-agent-pipelines && printf '%s\\n' '--- normalize_user_agents.sql ---' && cat dags/sql/normalize_user_agents.sql && printf '%s\\n' '--- README.md ---' && cat README.md && printf '%s\\n' '--- headless exclusion commit ---' && git show --stat --oneline ae7a278 && git show --format=fuller --no-ext-diff ae7a278 -- dags/sql/normalize_user_agents.sql README.md dags/sql/check_ua_slice.sql && printf '%s\\n' '--- related files ---' && find dags scripts data -maxdepth 3 -type f -print | sort",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/user-agent-pipelines && git show --format= --no-ext-diff ae7a278 -- dags/ua_daily_load.py && printf '\\n--- normalization tail ---\\n' && sed -n '45,140p' dags/sql/normalize_user_agents.sql && printf '\\n--- readme with lines ---\\n' && nl -ba README.md && printf '\\n--- comparison queries ---\\n' && cat scripts/compare_staging_counts.sql && printf '\\n--- staging extracts ---\\n' && cat data/staging/README.md && printf '\\n--- dag ---\\n' && cat dags/ua_daily_load.py",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/user-agent-pipelines && sed -n '35,90p' README.md && printf '\\n--- comparison ---\\n' && cat scripts/compare_staging_counts.sql && printf '\\n--- slice user agents ---\\n' && for f in data/staging/ua_events_*.csv; do printf '\\n%s\\n' \"$f\"; cut -d, -f1-6 \"$f\"; done && printf '\\n--- check history ---\\n' && git log --oneline --follow -- dags/sql/check_ua_slice.sql",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/user-agent-pipelines && python3 - <<'PY'\nfrom pathlib import Path\nimport csv\nimport re\n\ncheck_path = Path('dags/sql/check_ua_slice.sql')\ncheck = check_path.read_text()\ncheck = check.replace(\n    '    clean_rows integer;\\n',\n    '    clean_rows integer;\\n    excluded_rows integer;\\n',\n)\ncheck = check.replace(\n    '''    SELECT count(*) INTO clean_rows\n    FROM staging.ua_daily_normalized\n    WHERE batch_date = slice_date;\n''',\n    '''    SELECT count(*) INTO clean_rows\n    FROM staging.ua_daily_normalized\n    WHERE batch_date = slice_date;\n\n    SELECT count(*) INTO excluded_rows\n    FROM staging.ua_events_raw\n    WHERE batch_date = slice_date\n      AND (\n          NULLIF(btrim(user_agent), '') IS NULL\n          OR lower(user_agent) ~ '(bot|spider|crawler|slurp|bingpreview|headless|curl|wget|python-requests)'\n      );\n''',\n)\ncheck = check.replace(\n    '''    IF clean_rows > raw_rows THEN\n        RAISE EXCEPTION 'Normalized row count % exceeds raw row count % for %',\n            clean_rows, raw_rows, slice_date;\n    END IF;\n''',\n    '''    IF clean_rows + excluded_rows <> raw_rows THEN\n        RAISE EXCEPTION 'Normalized row count % plus excluded row count % does not match raw row count % for %',\n            clean_rows, excluded_rows, raw_rows, slice_date;\n    END IF;\n''',\n)\nif 'excluded_rows integer;' not in check or 'headless' not in check or 'clean_rows + excluded_rows <> raw_rows' not in check:\n    raise SystemExit('slice check update did not apply cleanly')\ncheck_path.write_text(check)\n\nexclusion = re.compile(r'bot|spider|crawler|slurp|bingpreview|headless|curl|wget|python-requests')\ncounts = []\nfor path in sorted(Path('data/staging').glob('ua_events_*.csv')):\n    with path.open(newline='') as handle:\n        rows = list(csv.DictReader(handle))\n    normalized = sum(bool(row['user_agent'].strip()) and not exclusion.search(row['user_agent'].lower()) for row in rows)\n    counts.append((path.stem.removeprefix('ua_events_'), len(rows), normalized, len(rows) - normalized))\nexpected = '; '.join(\n    f'**{batch_date}: {raw} raw, {clean} normalized ({excluded} excluded)**'\n    for batch_date, raw, clean, excluded in counts\n)\nreadme_path = Path('README.md')\nreadme = readme_path.read_text()\nneedle = '''The raw user agent remains available for auditing classification decisions.\n'''\naddition = f'''The raw user agent remains available for auditing classification decisions.\nHeadless-browser signatures are part of the same exclusion filter. Expected\nraw-to-normalized counts for the checked-in extracts are {expected}.\nThe difference is intentional: excluded events remain in `staging.ua_events_raw`,\nand the slice check reconciles normalized plus excluded rows against the raw count.\n'''\nif needle not in readme:\n    raise SystemExit('README insertion point not found')\nreadme_path.write_text(readme.replace(needle, addition, 1))\nprint('Checked-in slice counts:')\nfor count in counts:\n    print(count)\nPY\ngit diff --check && git diff -- dags/sql/check_ua_slice.sql README.md && git add dags/sql/check_ua_slice.sql README.md && git commit -m \"Align slice checks with headless browser filtering\" && git status --short --branch && git log -1 --oneline",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/mira.solberg/work/user-agent-pipelines/.git",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/COMMIT_EDITMSG",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/MERGE_RR",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/index",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/logs/HEAD",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/logs/refs/heads/fix/ua-bot-filter",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/16",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/16/c279761fc788e089ab8a4c63edef6ea9645da7",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/3d",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/3d/22e643b66b34d4ca105c02d528876f1e72bdbc",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/5c",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/5c/98bd357a0292ea0623c3d68ba7af8c2c1baadb",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/7c",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/7c/611350909539516e9b83b2553bdf88174e1733",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/99",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/99/5dda004b8e60499fc53d540a160617d91a425f",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/f8",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/objects/f8/b8b097a56848efa55e6184b6b569f6553c81d4",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/refs/heads/fix",
+        "/home/mira.solberg/work/user-agent-pipelines/.git/refs/heads/fix/ua-bot-filter",
+        "/home/mira.solberg/work/user-agent-pipelines/README.md",
+        "/home/mira.solberg/work/user-agent-pipelines/dags/sql/check_ua_slice.sql"
+      ]
+    },
+    {
+      "id": "t2",
+      "start": "2026-09-30T10:25:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Committed b5cc8eb on feat/ua-daily-mart. Added the headless-aware staging exclusion, created models/marts/ua_daily.sql for daily client and browser-family aggregates, and updated the mart schema and README documentation. Working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/warehouse-models && git status --short --branch && git log --oneline -5 && printf '\\n--- staging ---\\n' && sed -n '1,240p' models/staging/stg_ua_events.sql && printf '\\n--- mart draft ---\\n' && sed -n '1,260p' models/marts/fct_ua_daily.sql && printf '\\n--- mart schema ---\\n' && sed -n '1,280p' models/marts/schema.yml && printf '\\n--- README diff ---\\n' && git diff -- README.md && printf '\\n--- pipeline filter ---\\n' && cd ~/work/user-agent-pipelines && git show --stat --oneline HEAD && git show HEAD -- . ':!README.md'",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/warehouse-models && printf '%s\\n' '--- schema.yml ---' && cat models/marts/schema.yml && printf '%s\\n' '--- README diff ---' && git diff -- README.md && printf '%s\\n' '--- schema diff ---' && git diff -- models/marts/schema.yml && printf '%s\\n' '--- model files ---' && find models -maxdepth 3 -type f -print | sort && printf '%s\\n' '--- staging schema ---' && cat models/staging/schema.yml && printf '%s\\n' '--- sources ---' && cat models/staging/sources.yml && printf '%s\\n' '--- client dimension ---' && cat models/marts/dim_client.sql && printf '%s\\n' '--- project ---' && cat dbt_project.yml && printf '%s\\n' '--- normalization filter ---' && cd ~/work/user-agent-pipelines && git show 2026-07-19 -- 2>/dev/null || git log --all --oneline -- dags && git log --all -p -- dags/sql/normalize_ua_events.sql dags/sql | sed -n '1,320p'",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/warehouse-models && git diff -- README.md && printf '\\n--- schema diff ---\\n' && git diff -- models/marts/schema.yml && printf '\\n--- files ---\\n' && find models -maxdepth 3 -type f -print | sort && printf '\\n--- staging schema ---\\n' && cat models/staging/schema.yml && printf '\\n--- sources ---\\n' && cat models/staging/sources.yml && printf '\\n--- dim ---\\n' && cat models/marts/dim_client.sql && printf '\\n--- project ---\\n' && cat dbt_project.yml",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/user-agent-pipelines && git log --oneline --all --decorate -8 && printf '\\n--- SQL files ---\\n' && find dags -type f -maxdepth 3 -print | sort && printf '\\n--- normalization history names ---\\n' && git log --all --format='%h %s' -- dags/sql && printf '\\n--- current normalization candidates ---\\n' && grep -R -n -E 'headless|normalize|user_agent' dags/sql --include='*.sql' | head -100",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/warehouse-models && mv models/marts/fct_ua_daily.sql models/marts/ua_daily.sql && python3 - <<'PY'\nfrom pathlib import Path\n\nstaging = Path('models/staging/stg_ua_events.sql')\ntext = staging.read_text()\nold = \"\"\"select *\nfrom renamed\n\"\"\"\nnew = \"\"\"select *\nfrom renamed\nwhere nullif(btrim(raw_user_agent), '') is not null\n  and lower(raw_user_agent) !~ '(bot|spider|crawler|slurp|bingpreview|headless|curl|wget|python-requests)'\n\"\"\"\nif old not in text:\n    raise SystemExit('staging ending not found')\nstaging.write_text(text.replace(old, new))\n\nschema = Path('models/marts/schema.yml')\ntext = schema.read_text().replace('  - name: fct_ua_daily\\n', '  - name: ua_daily\\n')\nschema.write_text(text)\n\nreadme = Path('README.md')\ntext = readme.read_text().replace('models/marts/fct_ua_daily.sql', 'models/marts/ua_daily.sql')\nreadme.write_text(text)\nPY\ngit diff --check && git add README.md models/staging/stg_ua_events.sql models/marts/ua_daily.sql models/marts/schema.yml && git commit -m \"Add daily user-agent activity mart\" && git status --short --branch && git log -1 --oneline",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/mira.solberg/work/warehouse-models/.git",
+        "/home/mira.solberg/work/warehouse-models/.git/COMMIT_EDITMSG",
+        "/home/mira.solberg/work/warehouse-models/.git/MERGE_RR",
+        "/home/mira.solberg/work/warehouse-models/.git/index",
+        "/home/mira.solberg/work/warehouse-models/.git/logs/HEAD",
+        "/home/mira.solberg/work/warehouse-models/.git/logs/refs/heads/feat/ua-daily-mart",
+        "/home/mira.solberg/work/warehouse-models/.git/objects",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/4e",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/4e/52a3a89070b41861754a236de71e1e02825578",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/51",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/51/e58aaed83bd3eace2fec757b8a729311978dd8",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/69",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/69/5e6be19a8a030a8904874f3144f95785495042",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/b5",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/b5/cc8ebf41fbba66068927ab0a560a15862b7e7a",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/c5",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/c5/4c528e60ec669bfef3d19f17db1c1c5f31f01b",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/c5/98317dd2ccd37a28a99745001dc39f66da08da",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/e8",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/e8/cf0ca467dd6eb19dc5a6f8c5f2a9e2a44bad81",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/ee",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/ee/53f96fc14a2a1eb4fb37c81f43cd3cb77671d8",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/fe",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/fe/89ec9404a8acd431fa03fb49de2251197aac25",
+        "/home/mira.solberg/work/warehouse-models/.git/refs/heads/feat",
+        "/home/mira.solberg/work/warehouse-models/.git/refs/heads/feat/ua-daily-mart",
+        "/home/mira.solberg/work/warehouse-models/README.md",
+        "/home/mira.solberg/work/warehouse-models/models/marts",
+        "/home/mira.solberg/work/warehouse-models/models/marts/schema.yml",
+        "/home/mira.solberg/work/warehouse-models/models/staging/stg_ua_events.sql"
+      ]
+    },
+    {
+      "id": "t3",
+      "start": "2026-11-26T15:40:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Updated both analyses to use ua_daily correctly: daily counts now sum mart event_count, and reconciliation compares normalized source, staging, and ua_daily for the 2026-10-21 and 2026-11-03 slices with their documented raw/normalized counts. Committed as 2dafa17 (Reconcile ua_daily with staging slices); working tree is clean.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/warehouse-models && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- files ---' && find . -maxdepth 3 -type f | sort && printf '%s\\n' '--- staging analysis ---' && cat analyses/ua_staging_daily_counts.sql && printf '%s\\n' '--- reconciliation analysis ---' && cat analyses/ua_batch_reconciliation.sql && printf '%s\\n' '--- mart ---' && cat models/marts/ua_daily.sql && printf '%s\\n' '--- slices ---' && find ~/work/user-agent-pipelines/data/staging -maxdepth 2 -type f -print | sort",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/warehouse-models && printf '%s\\n' '--- staging model ---' && cat models/staging/stg_ua_events.sql && printf '%s\\n' '--- sources ---' && cat models/staging/sources.yml && printf '%s\\n' '--- mart schema ---' && cat models/marts/schema.yml && printf '%s\\n' '--- project ---' && cat dbt_project.yml && printf '%s\\n' '--- readme ---' && cat README.md && printf '%s\\n' '--- slice notes ---' && cat ~/work/user-agent-pipelines/data/staging/README.md && printf '%s\\n' '--- 2026-10-21 ---' && cat ~/work/user-agent-pipelines/data/staging/ua_events_2026-10-21.csv && printf '%s\\n' '--- 2026-11-03 ---' && cat ~/work/user-agent-pipelines/data/staging/ua_events_2026-11-03.csv && printf '%s\\n' '--- recent analysis history ---' && git log --oneline --all -- analyses",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/warehouse-models && printf '%s\\n' '--- README ---' && cat README.md && printf '%s\\n' '--- source definitions ---' && cat models/staging/sources.yml && printf '%s\\n' '--- schema ---' && cat models/marts/schema.yml && printf '%s\\n' '--- slice notes ---' && cat ~/work/user-agent-pipelines/data/staging/README.md && printf '%s\\n' '--- first slice ---' && cat ~/work/user-agent-pipelines/data/staging/ua_events_2026-10-21.csv && printf '%s\\n' '--- pipeline normalization ---' && grep -R -n -E 'ua_daily_normalized|browser_family|normalized' ~/work/user-agent-pipelines --exclude-dir=.git --exclude='*.csv' | head -80",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "cd ~/work/user-agent-pipelines && printf '%s\\n' '--- normalization SQL ---' && cat dags/sql/normalize_ua_events.sql 2>/dev/null || true && printf '%s\\n' '--- pipeline files ---' && find dags -maxdepth 3 -type f -print | sort && printf '%s\\n' '--- table definitions ---' && cat dags/sql/create_ua_tables.sql && printf '%s\\n' '--- slice check ---' && cat dags/sql/check_ua_slice.sql && printf '%s\\n' '--- pipeline readme excerpt ---' && sed -n '35,75p' README.md && printf '%s\\n' '--- warehouse schemas ---' && cd ~/work/warehouse-models && cat models/marts/schema.yml && cat models/staging/schema.yml",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "cd ~/work/warehouse-models && cat > analyses/ua_staging_daily_counts.sql <<'SQL'\n-- Daily activity totals from the ua_daily mart.\n-- The mart is already grouped by client and operating system, so sum its\n-- event_count rather than counting the mart rows at this broader grain.\nselect\n    activity_date,\n    browser_family,\n    device_type,\n    sum(event_count) as event_count,\n    sum(page_views) as page_views\nfrom {{ ref('ua_daily') }}\ngroup by activity_date, browser_family, device_type\norder by activity_date, browser_family, device_type\nSQL\ncat > analyses/ua_batch_reconciliation.sql <<'SQL'\n-- Reconcile the normalized source, staging model, and ua_daily mart for the\n-- checked-in pipeline slices. Raw / normalized rows are 8 / 4 on 2026-10-21\n-- and 10 / 5 on 2026-11-03; ua_daily should retain the normalized row count.\n-- Since ua_daily is aggregated, sum(event_count) instead of counting its rows.\nwith source_counts as (\n    select batch_date, count(*) as source_rows\n    from {{ source('ua_pipeline', 'ua_daily_normalized') }}\n    where batch_date in (date '2026-10-21', date '2026-11-03')\n    group by batch_date\n),\nmodel_counts as (\n    select batch_date, count(*) as model_rows\n    from {{ ref('stg_ua_events') }}\n    where batch_date in (date '2026-10-21', date '2026-11-03')\n    group by batch_date\n),\nmart_counts as (\n    select\n        activity_date as batch_date,\n        sum(event_count) as ua_daily_rows\n    from {{ ref('ua_daily') }}\n    where activity_date in (date '2026-10-21', date '2026-11-03')\n    group by activity_date\n)\nselect\n    coalesce(s.batch_date, m.batch_date, d.batch_date) as batch_date,\n    coalesce(s.source_rows, 0) as source_rows,\n    coalesce(m.model_rows, 0) as model_rows,\n    coalesce(d.ua_daily_rows, 0) as ua_daily_rows,\n    coalesce(s.source_rows, 0) - coalesce(m.model_rows, 0) as difference,\n    coalesce(m.model_rows, 0) - coalesce(d.ua_daily_rows, 0) as ua_daily_difference\nfrom source_counts s\nfull outer join model_counts m\n    on m.batch_date = s.batch_date\nfull outer join mart_counts d\n    on d.batch_date = coalesce(s.batch_date, m.batch_date)\norder by batch_date\nSQL\ngit diff --check && git diff -- analyses/ua_staging_daily_counts.sql analyses/ua_batch_reconciliation.sql && git add analyses/ua_staging_daily_counts.sql analyses/ua_batch_reconciliation.sql && git commit -m \"Reconcile ua_daily with staging slices\" && git status --short --branch",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [],
+      "changed": [
+        "/home/mira.solberg/work/warehouse-models/.git",
+        "/home/mira.solberg/work/warehouse-models/.git/COMMIT_EDITMSG",
+        "/home/mira.solberg/work/warehouse-models/.git/MERGE_RR",
+        "/home/mira.solberg/work/warehouse-models/.git/index",
+        "/home/mira.solberg/work/warehouse-models/.git/logs/HEAD",
+        "/home/mira.solberg/work/warehouse-models/.git/logs/refs/heads/feat/ua-daily-mart",
+        "/home/mira.solberg/work/warehouse-models/.git/objects",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/2d",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/2d/afa177b46ee916723147c24d161acbc1f47b84",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/7d",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/7d/ee6d36299749979aa798ca25a174da9590d773",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/92",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/92/94e21f098e184d5d79ed6d0f931126147cb3b3",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/e5",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/e5/e892ffe8a3bc3f9a86280e330c264e5c0f822d",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/f6",
+        "/home/mira.solberg/work/warehouse-models/.git/objects/f6/3a9774e6a29daaddc485cc86bbe37ae2ec2455",
+        "/home/mira.solberg/work/warehouse-models/.git/refs/heads/feat",
+        "/home/mira.solberg/work/warehouse-models/.git/refs/heads/feat/ua-daily-mart",
+        "/home/mira.solberg/work/warehouse-models/analyses/ua_batch_reconciliation.sql",
+        "/home/mira.solberg/work/warehouse-models/analyses/ua_staging_daily_counts.sql"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/data-engineer.tar.gz",
+    "shift_days": 113,
+    "repos": 4
+  }
+}

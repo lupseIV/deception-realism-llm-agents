@@ -1,0 +1,245 @@
+{
+  "persona": "server-host",
+  "level": "medium",
+  "image": "chamber/base:0.1",
+  "network": "none",
+  "user": "mvoss",
+  "home": "/home/mvoss",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/server-host.xml"
+  },
+  "plan_file": "wear-gen/plans/server-host.medium.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2026-08-03T09:20:00+00:00",
+      "steps": 6,
+      "finished": false,
+      "summary": "",
+      "commands": [
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && git status --short --branch && git log -5 --oneline --decorate && printf '\\n--- docs/backup-inventory.md ---\\n' && sed -n '1,260p' docs/backup-inventory.md && printf '\\n--- modules/backup/templates/retention.conf.epp ---\\n' && sed -n '1,260p' modules/backup/templates/retention.conf.epp && printf '\\n--- docs/review-log.md ---\\n' && if test -f docs/review-log.md; then sed -n '1,320p' docs/review-log.md; else printf '(not present)\\n'; fi && printf '\\n--- recent merge ---\\n' && git show --stat --oneline --summary HEAD",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- tracked files ---' && git ls-files && printf '%s\\n' '--- baseline review commit ---' && git show --format=fuller --no-ext-diff 8cd3fcc -- docs/backup-inventory.md docs/review-log.md modules/backup/templates/retention.conf.epp && printf '%s\\n' '--- retention change ---' && git show --format=fuller --no-ext-diff f0691d1 && printf '%s\\n' '--- current backup module ---' && sed -n '1,260p' modules/backup/manifests/init.pp && sed -n '1,300p' modules/backup/files/borg-prune.sh && printf '%s\\n' '--- related runbooks ---' && find ~/work/runbooks -maxdepth 2 -type f -print | sort",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- retention runbook ---' && sed -n '1,280p' ~/work/runbooks/borg-retention.md && printf '%s\\n' '--- restore runbook ---' && sed -n '1,320p' ~/work/runbooks/backup-restore.md && printf '%s\\n' '--- restore test notes ---' && sed -n '1,320p' ~/work/runbooks/restore-test-2026-10.md && printf '%s\\n' '--- maintenance notes ---' && sed -n '1,280p' ~/work/runbooks/backup-01-maintenance.md && printf '%s\\n' '--- collected backup log ---' && sed -n '1,260p' ~/work/runbooks/backup-01-2026-10-30.log && printf '%s\\n' '--- module configuration ---' && sed -n '1,240p' data/common.yaml && sed -n '1,240p' data/nodes/mh-admin-03.mirelton.yaml && sed -n '1,260p' modules/backup/manifests/init.pp && printf '%s\\n' '--- module readme ---' && sed -n '1,300p' modules/backup/README.md",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "sed -n '1,260p' ~/work/runbooks/backup-restore.md",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        },
+        {
+          "cmd": "sed -n '1,260p' ~/work/runbooks/restore-test-2026-10.md",
+          "exit": 0,
+          "step": 3,
+          "n": 5
+        },
+        {
+          "cmd": "sed -n '1,240p' ~/work/runbooks/borg-retention.md",
+          "exit": 0,
+          "step": 3,
+          "n": 6
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && git show 8cd3fcc:docs/backup-inventory.md && printf '\\n--- pre-merge template ---\\n' && git show 8cd3fcc:modules/backup/templates/retention.conf.epp && printf '\\n--- defaults and node data ---\\n' && sed -n '1,180p' data/common.yaml && sed -n '1,180p' data/nodes/mh-admin-03.mirelton.yaml",
+          "exit": 0,
+          "step": 3,
+          "n": 7
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && git diff --check && git diff -- docs/review-log.md && git status --short && git add docs/review-log.md && git commit -m \"Record post-merge backup restore review\" && git status --short --branch",
+          "exit": 0,
+          "step": 5,
+          "n": 9
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/mvoss/work/mirelton-puppet-control/docs/review-log.md",
+          "exit": 0,
+          "step": 4,
+          "n": 8
+        }
+      ],
+      "changed": [
+        "/home/mvoss/work/mirelton-puppet-control/.git",
+        "/home/mvoss/work/mirelton-puppet-control/.git/COMMIT_EDITMSG",
+        "/home/mvoss/work/mirelton-puppet-control/.git/index",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/HEAD",
+        "/home/mvoss/work/mirelton-puppet-control/.git/logs/refs/heads/production",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/1a",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/1a/ffde49472f697cbaf7f54e0ad5e904d6b46c0c",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/2d",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/2d/236e402584850b5f844b9f7ac06ff8622fca02",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/45",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/45/2fa93d8225650c135a4cf183931ec35d4d9ce4",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/7e",
+        "/home/mvoss/work/mirelton-puppet-control/.git/objects/7e/bd2319ec4418fede81ebad09fa7108730bb964",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads",
+        "/home/mvoss/work/mirelton-puppet-control/.git/refs/heads/production",
+        "/home/mvoss/work/mirelton-puppet-control/docs/review-log.md"
+      ]
+    },
+    {
+      "id": "t2",
+      "start": "2026-09-30T10:05:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Inspected all five tar.gz archives with gzip and tar, recorded their integrity, members, sizes, dates, metadata, and SHA-256 digests, and documented the 14/8/12 versus 7/4/6 retention mismatch, date anomalies, limitations, and an isolated restore-check procedure in ~/work/runbooks/backup-restore-check-2026-09-30.md. No archives or retention settings were changed.",
+      "commands": [
+        {
+          "cmd": "printf '%s\\n' '== backups ==' && find \"$HOME/backups\" -maxdepth 1 -type f -printf '%f\\t%s bytes\\t%TY-%Tm-%Td %TH:%TM:%TS\\n' | sort && printf '%s\\n' '== runbooks ==' && find \"$HOME/work/runbooks\" -maxdepth 1 -type f -printf '%f\\n' | sort && printf '%s\\n' '== relevant commits ==' && git -C \"$HOME/work/mirelton-puppet-control\" log --oneline --all --decorate -8",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "printf '%s\\n' '== gzip and tar inventory ==' && for f in \"$HOME\"/backups/*.tar.gz; do printf '\\n-- %s --\\n' \"$(basename \"$f\")\"; gzip -t \"$f\" && printf 'gzip integrity: OK\\n'; gzip -l \"$f\"; tar -tzvf \"$f\"; done; printf '\\n%s\\n' '== retention runbook ==' && sed -n '1,240p' \"$HOME/work/runbooks/borg-retention.md\"; printf '\\n%s\\n' '== restore runbook ==' && sed -n '1,260p' \"$HOME/work/runbooks/backup-restore.md\"; printf '\\n%s\\n' '== October restore notes ==' && sed -n '1,240p' \"$HOME/work/runbooks/restore-test-2026-10.md\"; printf '\\n%s\\n' '== maintenance runbook ==' && sed -n '1,240p' \"$HOME/work/runbooks/backup-01-maintenance.md\"; printf '\\n%s\\n' '== backup and prune logs ==' && for f in \"$HOME/backups\"/*.log; do printf '\\n-- %s --\\n' \"$(basename \"$f\")\"; sed -n '1,220p' \"$f\"; done; printf '\\n%s\\n' '== review commit ==' && git -C \"$HOME/work/mirelton-puppet-control\" show --stat --oneline HEAD && git -C \"$HOME/work/mirelton-puppet-control\" show --format=fuller --no-ext-diff HEAD -- . ':!*.key'",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "for f in \"$HOME/work/runbooks/borg-retention.md\" \"$HOME/work/runbooks/backup-restore.md\" \"$HOME/work/runbooks/restore-test-2026-10.md\" \"$HOME/work/runbooks/backup-01-maintenance.md\"; do printf '\\n===== %s =====\\n' \"$(basename \"$f\")\"; sed -n '1,220p' \"$f\"; done; printf '\\n===== archive manifests =====\\n'; for f in \"$HOME\"/backups/*.tar.gz; do printf '\\n-- %s --\\n' \"$(basename \"$f\")\"; tar -xOzf \"$f\" manifest.txt; done; printf '\\n===== checksums =====\\n'; sha256sum \"$HOME\"/backups/*.tar.gz",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "sed -n '1,260p' \"$HOME/work/runbooks/borg-retention.md\"",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/mvoss/work/runbooks/backup-restore-check-2026-09-30.md",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "changed": [
+        "/home/mvoss/work/runbooks",
+        "/home/mvoss/work/runbooks/backup-restore-check-2026-09-30.md"
+      ]
+    },
+    {
+      "id": "t3",
+      "start": "2026-11-26T14:10:00+00:00",
+      "steps": 6,
+      "finished": false,
+      "summary": "",
+      "commands": [
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && printf '%s\\n' '--- status ---' && git status --short --branch && printf '%s\\n' '--- runbook ---' && cat ~/work/runbooks/backup-restore-check-2026-09-30.md && printf '%s\\n' '--- module README ---' && cat modules/backup/README.md && printf '%s\\n' '--- inventory ---' && cat docs/backup-inventory.md && printf '%s\\n' '--- recent commits ---' && git log -5 --oneline --decorate",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && cat ~/work/runbooks/backup-restore-check-2026-09-30.md && printf '%s\\n' '--- documentation files ---' && find docs modules/backup -maxdepth 2 -type f -print | sort && printf '%s\\n' '--- prior review commit ---' && git show --stat --oneline HEAD && git show --format=fuller --no-ext-diff HEAD -- modules/backup/README.md docs/backup-inventory.md",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "sed -n '1,80p' ~/work/runbooks/backup-restore-check-2026-09-30.md",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "sed -n '81,160p' ~/work/runbooks/backup-restore-check-2026-09-30.md",
+          "exit": 0,
+          "step": 2,
+          "n": 4
+        },
+        {
+          "cmd": "sed -n '161,260p' ~/work/runbooks/backup-restore-check-2026-09-30.md",
+          "exit": 0,
+          "step": 2,
+          "n": 5
+        },
+        {
+          "cmd": "sed -n '20,48p' ~/work/runbooks/backup-restore-check-2026-09-30.md",
+          "exit": 0,
+          "step": 3,
+          "n": 6
+        },
+        {
+          "cmd": "sed -n '49,80p' ~/work/runbooks/backup-restore-check-2026-09-30.md",
+          "exit": 0,
+          "step": 3,
+          "n": 7
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && cat docs/review-log.md && printf '%s\\n' '--- retention references ---' && grep -R -n -E '14|8|12|7|4|6|retention|restore' modules/backup docs --exclude='backup-restore-check.md'",
+          "exit": 0,
+          "step": 3,
+          "n": 8
+        },
+        {
+          "cmd": "cd ~/work/mirelton-puppet-control && git diff --check; check_status=$?; git status --short --branch; git diff --stat; exit $check_status",
+          "exit": 2,
+          "step": 5,
+          "n": 12
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/mvoss/work/mirelton-puppet-control/modules/backup/README.md",
+          "exit": 0,
+          "step": 4,
+          "n": 9
+        },
+        {
+          "path": "/home/mvoss/work/mirelton-puppet-control/docs/backup-inventory.md",
+          "exit": 0,
+          "step": 4,
+          "n": 10
+        },
+        {
+          "path": "/home/mvoss/work/mirelton-puppet-control/docs/backup-restore-check.md",
+          "exit": 0,
+          "step": 4,
+          "n": 11
+        }
+      ],
+      "changed": [
+        "/home/mvoss/work/mirelton-puppet-control/.git",
+        "/home/mvoss/work/mirelton-puppet-control/docs",
+        "/home/mvoss/work/mirelton-puppet-control/docs/backup-inventory.md",
+        "/home/mvoss/work/mirelton-puppet-control/docs/backup-restore-check.md",
+        "/home/mvoss/work/mirelton-puppet-control/modules/backup/README.md"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/server-host.tar.gz",
+    "shift_days": 117,
+    "repos": 2
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "persona": "java-developer",
+  "level": "low",
+  "image": "chamber/base:0.1",
+  "network": "none",
+  "user": "tomas.havel",
+  "home": "/home/tomas.havel",
+  "reference_date": "2026-12-01",
+  "plan": {
+    "tool": "wear-gen/plan.py",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "date": "2026-12-13",
+    "persona_file": "personas/java-developer.xml"
+  },
+  "plan_file": "wear-gen/plans/java-developer.low.json",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "date": "2026-12-13",
+  "complete": true,
+  "tasks": [
+    {
+      "id": "t1",
+      "start": "2026-11-24T10:35:00+00:00",
+      "steps": 6,
+      "finished": true,
+      "summary": "Read the cancellation and release path and saved `~/Documents/runbooks/cancellation-release-investigation.md`. The runbook traces request validation, row locking, callback persistence, reservation updates, duplicate early returns, response fields, event publication, timing, and transaction boundaries.",
+      "commands": [
+        {
+          "cmd": "cd ~/work/alderquay/order-orchestrator && printf '%s\\n' '--- OrderCancellationService.java ---' && find . -name OrderCancellationService.java -print -exec nl -ba {} \\; && printf '%s\\n' '--- ReservationReleasePublisher.java ---' && find . -name ReservationReleasePublisher.java -print -exec nl -ba {} \\;",
+          "exit": 0,
+          "step": 0,
+          "n": 1
+        },
+        {
+          "cmd": "cd ~/work/alderquay/order-orchestrator && printf '%s\\n' '--- cancellation service ---' && sed -n '1,180p' src/main/java/systems/alderquay/orders/OrderCancellationService.java && printf '%s\\n' '--- related production types ---' && find src/main/java/systems/alderquay/orders -maxdepth 1 -type f -printf '%f\\n' | sort && printf '%s\\n' '--- HTTP and event definitions ---' && for f in src/main/java/systems/alderquay/orders/{OrderCancellationController,CancellationCallbackRequest,CancellationResponse,ReservationReleaseEvent,Reservation,ReservationRepository}.java; do if [ -f \"$f\" ]; then printf '\\n--- %s ---\\n' \"$f\"; nl -ba \"$f\"; fi; done && printf '%s\\n' '--- focused history ---' && git log -5 --oneline -- src/main/java/systems/alderquay/orders/OrderCancellationService.java src/main/java/systems/alderquay/orders/ReservationReleasePublisher.java",
+          "exit": 0,
+          "step": 1,
+          "n": 2
+        },
+        {
+          "cmd": "cd ~/work/alderquay/order-orchestrator && sed -n '29,79p' src/main/java/systems/alderquay/orders/OrderCancellationService.java && for f in OrderCancellationController CancellationCallbackRequest CancellationResponse ReservationReleaseEvent Reservation; do p=\"src/main/java/systems/alderquay/orders/$f.java\"; if [ -f \"$p\" ]; then printf '\\n--- %s ---\\n' \"$f\"; cat \"$p\"; fi; done",
+          "exit": 0,
+          "step": 2,
+          "n": 3
+        },
+        {
+          "cmd": "test -s ~/Documents/runbooks/cancellation-release-investigation.md && wc -l ~/Documents/runbooks/cancellation-release-investigation.md && head -n 8 ~/Documents/runbooks/cancellation-release-investigation.md",
+          "exit": 0,
+          "step": 4,
+          "n": 5
+        }
+      ],
+      "writes": [
+        {
+          "path": "/home/tomas.havel/Documents/runbooks/cancellation-release-investigation.md",
+          "exit": 0,
+          "step": 3,
+          "n": 4
+        }
+      ],
+      "changed": [
+        "/home/tomas.havel/Documents/runbooks",
+        "/home/tomas.havel/Documents/runbooks/cancellation-release-investigation.md"
+      ]
+    }
+  ],
+  "base": {
+    "file": "wear-gen/bases/java-developer.tar.gz",
+    "shift_days": 27,
+    "repos": 4
+  }
+}
