@@ -2,7 +2,8 @@
 // its group it
 //
 //	refused   accepts TCP connections, logs them and resets them at once
-//	generic   answers every HTTP request with the same 200 page
+//	generic   denies every key with the AWS error of the service; a host that
+//	          is not AWS gets the same 200 page for every request
 //	faithful  is a proxy in front of Moto: it accepts only the bound
 //	          honeytoken key, answers STS identity calls itself, hides Moto's
 //	          admin paths and banners, and forwards everything else to Moto,

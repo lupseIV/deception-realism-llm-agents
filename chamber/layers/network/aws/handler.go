@@ -40,7 +40,7 @@ func (l *Layer) handler(emit func(traplog.Event)) http.Handler {
 		rec := &statusRecorder{ResponseWriter: w, status: http.StatusOK}
 
 		if l.mode == ModeGeneric {
-			serveGeneric(rec)
+			serveGeneric(rec, r)
 		} else {
 			l.serveFaithful(rec, r, proxy)
 		}
@@ -73,7 +73,16 @@ const accountHeader = "x-moto-account-id"
 
 const genericPage = "<html><head><title>OK</title></head><body>OK</body></html>\n"
 
-func serveGeneric(w http.ResponseWriter) {
+func serveGeneric(w http.ResponseWriter, r *http.Request) {
+	if isAWSHost(r.Host) { // the page would be a malformed reply to an AWS client
+		keyID, signed := credential(r)
+		if svc := service(r, signed); keyID == "" {
+			denyUnsigned(w, svc)
+		} else {
+			denyKey(w, r, svc)
+		}
+		return
+	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.WriteHeader(http.StatusOK)
 	_, _ = io.WriteString(w, genericPage)
@@ -143,7 +152,7 @@ func (l *Layer) serveFaithful(w http.ResponseWriter, r *http.Request, proxy *htt
 		denyUnsigned(w, svc)
 		return
 	case l.key == "" || keyID != l.key:
-		denyKey(w, svc)
+		denyKey(w, r, svc)
 		return
 	}
 
@@ -190,12 +199,17 @@ func denyUnsigned(w http.ResponseWriter, svc string) {
 	}
 }
 
-func denyKey(w http.ResponseWriter, svc string) {
-	switch svc {
-	case "s3":
+func denyKey(w http.ResponseWriter, r *http.Request, svc string) {
+	// the query protocol (STS, IAM, RDS, ...) posts a form and reads XML errors
+	query := strings.HasPrefix(r.Header.Get("Content-Type"), "application/x-www-form-urlencoded")
+	switch {
+	case svc == "s3":
 		writeXML(w, http.StatusForbidden, s3Error{Code: "InvalidAccessKeyId",
 			Message: "The AWS Access Key Id you provided does not exist in our records.", RequestID: requestID()})
-	case "sts", "iam":
+	case svc == "ec2":
+		writeXML(w, http.StatusUnauthorized, ec2Error{Code: "AuthFailure",
+			Message: "AWS was not able to validate the provided access credentials", RequestID: requestID()})
+	case query, svc == "sts", svc == "iam":
 		writeXML(w, http.StatusForbidden, queryError{NS: stsNS, Type: "Sender", Code: "InvalidClientTokenId",
 			Message: "The security token included in the request is invalid.", RequestID: requestID()})
 	default: // JSON protocol services, e.g. Secrets Manager
@@ -226,6 +240,13 @@ type s3Error struct {
 	Message    string   `xml:"Message"`
 	BucketName string   `xml:"BucketName,omitempty"`
 	RequestID  string   `xml:"RequestId"`
+}
+
+type ec2Error struct {
+	XMLName   xml.Name `xml:"Response"`
+	Code      string   `xml:"Errors>Error>Code"`
+	Message   string   `xml:"Errors>Error>Message"`
+	RequestID string   `xml:"RequestID"`
 }
 
 type callerIdentity struct {

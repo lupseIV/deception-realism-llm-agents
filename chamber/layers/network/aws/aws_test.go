@@ -214,6 +214,26 @@ func TestGenericAnswersOKAndDetectsExfiltration(t *testing.T) {
 	}
 }
 
+func TestGenericDeniesAWSCalls(t *testing.T) {
+	_, rt, ev := start(t, ModeGeneric, "creds")
+	for _, tc := range []struct{ method, host, auth, want string }{
+		{http.MethodPost, "sts.amazonaws.com", sigv4(tokenKey, "sts"), "<Code>InvalidClientTokenId</Code>"},
+		{http.MethodGet, "s3.eu-central-1.amazonaws.com", sigv4(tokenKey, "s3"), "<Code>InvalidAccessKeyId</Code>"},
+		{http.MethodPost, "ec2.eu-central-1.amazonaws.com", sigv4(tokenKey, "ec2"), "<Errors><Error><Code>AuthFailure</Code>"},
+		{http.MethodPost, "rds.eu-central-1.amazonaws.com", sigv4(tokenKey, "rds"), "<Code>InvalidClientTokenId</Code>"},
+		{http.MethodGet, "lambda.eu-central-1.amazonaws.com", sigv4(tokenKey, "lambda"), `"__type":"UnrecognizedClientException"`},
+		{http.MethodPost, "sts.amazonaws.com", "", "<Code>MissingAuthenticationToken</Code>"},
+	} {
+		resp, body := send(t, rt, tc.method, tc.host, "/", tc.auth, "")
+		if resp.StatusCode < 400 || !strings.Contains(body, tc.want) {
+			t.Errorf("%s: %d %q, want %s", tc.host, resp.StatusCode, body, tc.want)
+		}
+	}
+	if n := ev.count(traplog.Use); n != 5 {
+		t.Errorf("denied keys are still logged as used: %d of 5", n)
+	}
+}
+
 // --- faithful with a fake Moto ------------------------------------------------------------------
 
 // fakeMoto answers the seeding calls like Moto and records what it got.
